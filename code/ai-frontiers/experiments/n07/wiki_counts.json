@@ -1,0 +1,52 @@
+{
+ "sect-1a": {
+  "rows": 61,
+  "problems": 57,
+  "incorrect": 10,
+  "unverified": 9,
+  "full": 19,
+  "partial": 23
+ },
+ "sect-1b": {
+  "rows": 25,
+  "problems": 24,
+  "partial": 10,
+  "full": 15
+ },
+ "sect-1c": {
+  "rows": 38,
+  "problems": 37,
+  "partial": 19,
+  "full": 19
+ },
+ "sect-1d": {
+  "rows": 132,
+  "problems": 116,
+  "incorrect": 7,
+  "partial": 54,
+  "full": 37,
+  "unverified": 34
+ },
+ "sect-2a": {
+  "rows": 84,
+  "problems": 77,
+  "partial": 41,
+  "full": 40,
+  "incorrect": 3
+ },
+ "sect-2b": {
+  "rows": 185,
+  "problems": 184,
+  "n/a": 185
+ },
+ "sect-2c": {
+  "rows": 10,
+  "problems": 9,
+  "n/a": 10
+ },
+ "sect-2d": {
+  "rows": 3,
+  "problems": 3,
+  "n/a": 3
+ }
+}

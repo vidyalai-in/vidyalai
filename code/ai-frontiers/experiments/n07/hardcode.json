@@ -1,0 +1,31 @@
+{
+ "haiku_off": {
+  "programs_with_hardcoded_ruler": 0,
+  "seeds": 0,
+  "max_list_sizes": {},
+  "first_round": 0,
+  "seeds_at_opt_without_hardcoding": {
+   "50": 17,
+   "100": 19,
+   "200": 17,
+   "400": 17
+  }
+ },
+ "haiku_think": {
+  "programs_with_hardcoded_ruler": 45,
+  "seeds": 11,
+  "max_list_sizes": {
+   "17": 33,
+   "20": 8,
+   "24": 1,
+   "9": 3
+  },
+  "first_round": 2,
+  "seeds_at_opt_without_hardcoding": {
+   "50": 16,
+   "100": 20,
+   "200": 18,
+   "400": 20
+  }
+ }
+}
