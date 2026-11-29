@@ -1,0 +1,20 @@
+flowchart TD
+  subgraph FULL["1. Full history"]
+    direction LR
+    F1["Task"] --> F2["Turn, result,<br/>turn, result ..."]
+    F2 -->|"every turn appended"| F2
+  end
+  subgraph EOCC["2. Compaction at a threshold"]
+    direction LR
+    E1["Task + brief<br/>+ recent turns"] --> E2["Work until the<br/>threshold"]
+    E2 --> E3["Model writes<br/>a new brief"]
+    E3 -->|"old turns dropped"| E1
+  end
+  subgraph SAC["3. Single-action compaction"]
+    direction LR
+    S1["Task + state"] --> S2["Exactly one<br/>action"]
+    S2 --> S3["Model updates<br/>the state"]
+    S3 -->|"fresh context"| S1
+  end
+  FULL ~~~ EOCC
+  EOCC ~~~ SAC

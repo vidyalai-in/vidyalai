@@ -1,0 +1,23 @@
+flowchart TD
+  M["Frozen model<br/>(weights never change)"]
+  A["Editable artifact:<br/>prompt, harness code,<br/>skills, memory"]
+  T["Run tasks<br/>(optimization set)"]
+  S{"Signal"}
+  S1["Benchmark score<br/>or hidden tests"]
+  S2["Self-review or<br/>self-judging"]
+  S3["Self-made tasks<br/>(games, checklists)"]
+  O["Optimizer model<br/>reads traces, writes an edit"]
+  G["Gate: keep edit<br/>only if it helps"]
+  E["Held-out tasks:<br/>the only real test"]
+  M --> T
+  A --> T
+  T --> S
+  S --> S1
+  S --> S2
+  S --> S3
+  S1 --> O
+  S2 --> O
+  S3 --> O
+  O --> G
+  G -->|"new version"| A
+  A -.->|"after the last round"| E

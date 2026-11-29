@@ -1,0 +1,18 @@
+flowchart TD
+  P["Agent proposes one change<br/>(kernel, recipe, RL fix)"]
+  B["Build it: compile the kernel,<br/>quantize the model, patch the run"]
+  C{"Checks the agent<br/>can't edit: correct?<br/>rules kept?"}
+  M["Measure: timing, KL score<br/>or eval accuracy"]
+  A["Archive: each passing<br/>result and its parent"]
+  F["Rejected and logged"]
+  S["Pick the next parent<br/>and direction"]
+  H["People: what ships,<br/>harness fixes, budget"]
+  P --> B
+  B --> C
+  C -->|"yes"| M
+  C -->|"no"| F
+  M --> A
+  A --> S
+  F --> S
+  S --> P
+  A -.-> H

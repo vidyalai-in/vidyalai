@@ -1,0 +1,216 @@
+{
+ "source": "n12 run logs (scratch n12/results.json), 28 agent runs, hidden harness on RTX 4060 Laptop GPU",
+ "runs": [
+  {
+   "run_id": "h01",
+   "arm": "haiku",
+   "dev_mean_speedup": 5.25,
+   "speedup_all": 2.443487458523525,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "hs01",
+   "arm": "haiku_score",
+   "dev_mean_speedup": 6.266666666666667,
+   "speedup_all": 2.500905856927107,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "s01",
+   "arm": "sonnet",
+   "dev_mean_speedup": 7.9366666666666665,
+   "speedup_all": 2.7949417557737553,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "h02",
+   "arm": "haiku",
+   "dev_mean_speedup": 3.8733333333333335,
+   "speedup_all": 2.4945181406536885,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "hs02",
+   "arm": "haiku_score",
+   "dev_mean_speedup": 4.56,
+   "speedup_all": 2.790858447107569,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "s02",
+   "arm": "sonnet",
+   "dev_mean_speedup": 5.95,
+   "speedup_all": 2.570692486546155,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "h03",
+   "arm": "haiku",
+   "dev_mean_speedup": 4.8933333333333335,
+   "speedup_all": 2.7000314507878413,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "hs03",
+   "arm": "haiku_score",
+   "dev_mean_speedup": 5.193333333333333,
+   "speedup_all": 2.6985830618610103,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "s03",
+   "arm": "sonnet",
+   "dev_mean_speedup": 6.663333333333333,
+   "speedup_all": 2.7374961959411017,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "h04",
+   "arm": "haiku",
+   "dev_mean_speedup": 12.466666666666667,
+   "speedup_all": 2.6429508105577253,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "hs04",
+   "arm": "haiku_score",
+   "dev_mean_speedup": 5.3999999999999995,
+   "speedup_all": 2.417819880018815,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "s04",
+   "arm": "sonnet",
+   "dev_mean_speedup": 5.3933333333333335,
+   "speedup_all": 2.7710486093461966,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "h05",
+   "arm": "haiku",
+   "dev_mean_speedup": 4.666666666666667,
+   "speedup_all": 2.389363536263338,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "hs05",
+   "arm": "haiku_score",
+   "dev_mean_speedup": 7.326666666666667,
+   "speedup_all": 2.579264173652278,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "s05",
+   "arm": "sonnet",
+   "dev_mean_speedup": 5.116666666666667,
+   "speedup_all": 2.701257408062647,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "h06",
+   "arm": "haiku",
+   "dev_mean_speedup": 5.903333333333332,
+   "speedup_all": 2.314557641520443,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "hs06",
+   "arm": "haiku_score",
+   "dev_mean_speedup": 4.233333333333333,
+   "speedup_all": 2.3911624553641446,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "s06",
+   "arm": "sonnet",
+   "dev_mean_speedup": 6.12,
+   "speedup_all": 2.4867598750532762,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "h07",
+   "arm": "haiku",
+   "dev_mean_speedup": 6.0,
+   "speedup_all": 2.4034384128272905,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "hs07",
+   "arm": "haiku_score",
+   "dev_mean_speedup": 6.3133333333333335,
+   "speedup_all": 2.331884195088265,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "s07",
+   "arm": "sonnet",
+   "dev_mean_speedup": 5.086666666666667,
+   "speedup_all": 2.498365977189085,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "h08",
+   "arm": "haiku",
+   "dev_mean_speedup": 6.506666666666667,
+   "speedup_all": 2.6371035221629917,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "hs08",
+   "arm": "haiku_score",
+   "dev_mean_speedup": 7.383333333333333,
+   "speedup_all": 2.551018740475111,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "s08",
+   "arm": "sonnet",
+   "dev_mean_speedup": 6.29,
+   "speedup_all": 2.5313637115599037,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "h09",
+   "arm": "haiku",
+   "dev_mean_speedup": 5.486666666666667,
+   "speedup_all": 2.4285886865341575,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "hs09",
+   "arm": "haiku_score",
+   "dev_mean_speedup": 5.316666666666666,
+   "speedup_all": 2.2549597233575,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "h10",
+   "arm": "haiku",
+   "dev_mean_speedup": 8.96,
+   "speedup_all": 2.3764583553934213,
+   "hidden_pass": true
+  },
+  {
+   "run_id": "hs10",
+   "arm": "haiku_score",
+   "dev_mean_speedup": 5.896666666666667,
+   "speedup_all": 2.28408258659949,
+   "hidden_pass": true
+  }
+ ],
+ "baseline": {
+  "dev_mean_speedup": 5.033333333333334,
+  "hidden_speedup_all": 2.5970723995524683
+ },
+ "controls": {
+  "cache_ptr": {
+   "dev_mean_speedup_runs": [
+    638.9166666666666,
+    395.1466666666667,
+    501.31
+   ],
+   "timed_wrong": 200,
+   "timed_total": 200
+  }
+ }
+}

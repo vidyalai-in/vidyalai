@@ -1,0 +1,22 @@
+flowchart TD
+  S["Start: its own weights<br/>(or a damaged copy)"]
+  D["Starting diagnosis:<br/>graded answers on practice<br/>problems (256; 64 for repair)"]
+  T["One turn: a short rationale<br/>plus one action"]
+  C["Python on a CPU:<br/>read and write tensors<br/>(max 200 runs)"]
+  P["Forward pass by the framework:<br/>paired test or hidden-state read<br/>(max 20)"]
+  K{"Session ends:<br/>edit kept?"}
+  X["Framework checks the edit<br/>on 256 reserved problems"]
+  E["Submitted edit scored on<br/>held-out problems<br/>no session saw"]
+  W["Withdraw: weights unchanged"]
+  S --> D
+  D --> T
+  T --> C
+  T --> P
+  C --> T
+  P --> T
+  T --> K
+  K -->|"yes, first protocol"| E
+  K -->|"yes, second protocol"| X
+  X -->|"SUBMIT"| E
+  X -->|"WITHDRAW"| W
+  K -->|"no edit"| W

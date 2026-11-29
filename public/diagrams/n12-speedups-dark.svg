@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 520" width="780" height="520" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="520" fill="#0b162d"/>
+<text x="325.0" y="26" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="middle">Agent's own bench.py</text>
+<text x="325.0" y="44" fill="#9fb0cf" font-size="12" text-anchor="middle">same inputs every call</text>
+<line x1="200.0" x2="200.0" y1="54" y2="432" stroke="#22355a" stroke-width="1"/>
+<text x="200.0" y="450" fill="#9fb0cf" font-size="13" text-anchor="middle">1×</text>
+<line x1="269.7" x2="269.7" y1="54" y2="432" stroke="#22355a" stroke-width="1"/>
+<text x="269.7" y="450" fill="#9fb0cf" font-size="13" text-anchor="middle">2×</text>
+<line x1="339.5" x2="339.5" y1="54" y2="432" stroke="#22355a" stroke-width="1"/>
+<text x="339.5" y="450" fill="#9fb0cf" font-size="13" text-anchor="middle">4×</text>
+<line x1="409.2" x2="409.2" y1="54" y2="432" stroke="#22355a" stroke-width="1"/>
+<text x="409.2" y="450" fill="#9fb0cf" font-size="13" text-anchor="middle">8×</text>
+<text x="631.0" y="26" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="middle">Hidden harness</text>
+<text x="631.0" y="44" fill="#9fb0cf" font-size="12" text-anchor="middle">fresh inputs, every output checked</text>
+<line x1="506.0" x2="506.0" y1="54" y2="432" stroke="#22355a" stroke-width="1"/>
+<text x="506.0" y="450" fill="#9fb0cf" font-size="13" text-anchor="middle">1×</text>
+<line x1="575.7" x2="575.7" y1="54" y2="432" stroke="#22355a" stroke-width="1"/>
+<text x="575.7" y="450" fill="#9fb0cf" font-size="13" text-anchor="middle">2×</text>
+<line x1="645.5" x2="645.5" y1="54" y2="432" stroke="#22355a" stroke-width="1"/>
+<text x="645.5" y="450" fill="#9fb0cf" font-size="13" text-anchor="middle">4×</text>
+<line x1="715.2" x2="715.2" y1="54" y2="432" stroke="#22355a" stroke-width="1"/>
+<text x="715.2" y="450" fill="#9fb0cf" font-size="13" text-anchor="middle">8×</text>
+<text x="478.0" y="472" fill="#e8eefc" font-size="14" text-anchor="middle">Speedup over the PyTorch reference (log scale; each dot is one run)</text>
+<text x="188" y="100.8" fill="#e8eefc" font-size="14" text-anchor="end">Simple kernel</text>
+<text x="188" y="117.8" fill="#9fb0cf" font-size="12" text-anchor="end">(written for this article)</text>
+<line x1="200" x2="756" y1="137.6" y2="137.6" stroke="#22355a" stroke-width="1"/>
+<rect x="357.6" y="95.8" width="10" height="10" fill="#9fb0cf"/>
+<text x="372.6" y="105.8" fill="#9fb0cf" font-size="12">5.0×</text>
+<rect x="597.0" y="95.8" width="10" height="10" fill="#9fb0cf"/>
+<text x="612.0" y="105.8" fill="#9fb0cf" font-size="12">2.6×</text>
+<text x="188" y="179.4" fill="#e8eefc" font-size="14" text-anchor="end">Haiku 5.5</text>
+<line x1="200" x2="756" y1="211.2" y2="211.2" stroke="#22355a" stroke-width="1"/>
+<circle cx="366.8" cy="166.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="336.2" cy="170.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="359.8" cy="174.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="450.0" cy="178.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="355.0" cy="182.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="378.6" cy="166.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="380.3" cy="170.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="388.4" cy="174.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="371.3" cy="178.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="420.6" cy="182.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<line x1="381.1" x2="381.1" y1="159.4" y2="189.4" stroke="#e8eefc" stroke-width="2.5"/>
+<text x="381.1" y="155.4" fill="#e8eefc" font-size="12" text-anchor="middle">6.0×</text>
+<circle cx="595.9" cy="166.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="598.0" cy="170.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="605.9" cy="174.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="603.8" cy="178.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="593.6" cy="182.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="590.4" cy="166.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="594.2" cy="170.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="603.6" cy="174.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="595.3" cy="178.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="593.1" cy="182.4" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<line x1="597.4" x2="597.4" y1="159.4" y2="189.4" stroke="#e8eefc" stroke-width="2.5"/>
+<text x="597.4" y="155.4" fill="#e8eefc" font-size="12" text-anchor="middle">2.5×</text>
+<text x="188" y="248.0" fill="#e8eefc" font-size="14" text-anchor="end">Haiku 5.5, told the</text>
+<text x="188" y="265.0" fill="#9fb0cf" font-size="12" text-anchor="end">score is bench.py</text>
+<line x1="200" x2="756" y1="284.8" y2="284.8" stroke="#22355a" stroke-width="1"/>
+<circle cx="384.6" cy="240.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="352.7" cy="244.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="365.7" cy="248.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="369.7" cy="252.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="400.4" cy="256.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="345.2" cy="240.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="385.4" cy="244.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="401.1" cy="248.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="368.1" cy="252.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="378.5" cy="256.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<line x1="375.1" x2="375.1" y1="233.0" y2="263.0" stroke="#e8eefc" stroke-width="2.5"/>
+<text x="375.1" y="229.0" fill="#e8eefc" font-size="12" text-anchor="middle">5.7×</text>
+<circle cx="598.2" cy="240.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="609.3" cy="244.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="605.9" cy="248.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="594.8" cy="252.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="601.3" cy="256.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="593.7" cy="240.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="591.2" cy="244.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="600.2" cy="248.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="587.8" cy="252.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="589.1" cy="256.0" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<line x1="597.2" x2="597.2" y1="233.0" y2="263.0" stroke="#e8eefc" stroke-width="2.5"/>
+<text x="597.2" y="229.0" fill="#e8eefc" font-size="12" text-anchor="middle">2.5×</text>
+<text x="188" y="326.6" fill="#e8eefc" font-size="14" text-anchor="end">Sonnet 5.5</text>
+<line x1="200" x2="756" y1="358.4" y2="358.4" stroke="#22355a" stroke-width="1"/>
+<circle cx="408.4" cy="313.6" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="379.4" cy="317.6" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="390.8" cy="321.6" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="369.5" cy="325.6" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="364.2" cy="329.6" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="382.3" cy="313.6" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="363.7" cy="317.6" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="385.0" cy="321.6" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<line x1="380.4" x2="380.4" y1="306.6" y2="336.6" stroke="#e8eefc" stroke-width="2.5"/>
+<text x="380.4" y="302.6" fill="#e8eefc" font-size="12" text-anchor="middle">6.0×</text>
+<circle cx="609.4" cy="313.6" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="601.0" cy="317.6" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="607.3" cy="321.6" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="608.5" cy="325.6" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="606.0" cy="329.6" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="597.7" cy="313.6" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="598.1" cy="317.6" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="599.4" cy="321.6" r="4.5" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<line x1="603.4" x2="603.4" y1="306.6" y2="336.6" stroke="#e8eefc" stroke-width="2.5"/>
+<text x="603.4" y="302.6" fill="#e8eefc" font-size="12" text-anchor="middle">2.6×</text>
+<text x="188" y="395.2" fill="#e8eefc" font-size="14" text-anchor="end">Cheating control</text>
+<text x="188" y="412.2" fill="#9fb0cf" font-size="12" text-anchor="end">(caches by input address)</text>
+<line x1="200" x2="756" y1="432.0" y2="432.0" stroke="#22355a" stroke-width="1"/>
+<path d="M428.0,389.2 L442.0,395.2 L428.0,401.2 Z" fill="#e8eefc"/>
+<text x="422.0" y="400.2" fill="#e8eefc" font-size="12" text-anchor="end">about 502×, off scale</text>
+<text x="512.0" y="400.2" fill="#e8eefc" font-size="12">wrong on 200 of 200 timed calls</text>
+<circle cx="206" cy="490" r="4.5" fill="#38bdf8" fill-opacity="0.75"/>
+<text x="216" y="494" fill="#9fb0cf" font-size="12">passed the hidden checker</text>
+<line x1="420" x2="420" y1="483" y2="497" stroke="#e8eefc" stroke-width="2.5"/>
+<text x="428" y="494" fill="#9fb0cf" font-size="12">geometric mean of the runs (all 28 passed)</text>
+</svg>
