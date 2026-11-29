@@ -1,0 +1,797 @@
+{
+ "aa_index_v5_0_1_openai_post": {
+  "source": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+  "chart": "Artificial Analysis Intelligence Index v5.0.1 (chart data in the post)",
+  "rows": [
+   {
+    "model": "GPT-6.2 Astra",
+    "effort": "Low",
+    "score": 45.7,
+    "cost_per_task": 0.66170539
+   },
+   {
+    "model": "GPT-6.2 Astra",
+    "effort": "Medium",
+    "score": 57,
+    "cost_per_task": 1.61768775
+   },
+   {
+    "model": "GPT-6.2 Astra",
+    "effort": "High",
+    "score": 60.1,
+    "cost_per_task": 2.07387496
+   },
+   {
+    "model": "GPT-6.2 Astra",
+    "effort": "Xhigh",
+    "score": 61.6,
+    "cost_per_task": 2.52114337
+   },
+   {
+    "model": "GPT-6.2 Astra",
+    "effort": "Max",
+    "score": 62.1,
+    "cost_per_task": 3.99790615
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "effort": "Low",
+    "score": 40.6,
+    "cost_per_task": 0.18
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "effort": "Medium",
+    "score": 52.7,
+    "cost_per_task": 0.41
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "effort": "High",
+    "score": 54.9,
+    "cost_per_task": 0.56
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "effort": "Xhigh",
+    "score": 55.7,
+    "cost_per_task": 0.65
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "effort": "Max",
+    "score": 57.3,
+    "cost_per_task": 1.01
+   },
+   {
+    "model": "Gemini 4 Carbon",
+    "effort": "High",
+    "score": 60,
+    "cost_per_task": 7.76
+   },
+   {
+    "model": "Gemini 4 Carbon",
+    "effort": "Medium",
+    "score": 58.3,
+    "cost_per_task": 6.59
+   },
+   {
+    "model": "Gemini 4 Carbon",
+    "effort": "Low",
+    "score": 54.2,
+    "cost_per_task": 7.19
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "effort": "Max",
+    "score": 59.1,
+    "cost_per_task": 10.04
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "effort": "Xhigh",
+    "score": 57.4,
+    "cost_per_task": 6.05
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "effort": "High",
+    "score": 51.8,
+    "cost_per_task": 3.46
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "effort": "Medium",
+    "score": 48.2,
+    "cost_per_task": 2.45
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "effort": "Low",
+    "score": 34.8,
+    "cost_per_task": 0.98
+   },
+   {
+    "model": "GPT-6 Astra",
+    "effort": "Max",
+    "score": 56.9,
+    "cost_per_task": 6.24
+   },
+   {
+    "model": "GPT-6 Astra",
+    "effort": "Xhigh",
+    "score": 55.3,
+    "cost_per_task": 3.66
+   },
+   {
+    "model": "GPT-6 Astra",
+    "effort": "High",
+    "score": 54.8,
+    "cost_per_task": 3.24
+   },
+   {
+    "model": "GPT-6.1 Sol",
+    "effort": "Max",
+    "score": 54.6,
+    "cost_per_task": 1.27
+   },
+   {
+    "model": "GPT-6.1 Sol",
+    "effort": "Xhigh",
+    "score": 52.5,
+    "cost_per_task": 0.76
+   },
+   {
+    "model": "GPT-6 Astra",
+    "effort": "Medium",
+    "score": 51.6,
+    "cost_per_task": 2.73
+   },
+   {
+    "model": "GPT-6.1 Sol",
+    "effort": "High",
+    "score": 50.3,
+    "cost_per_task": 0.59
+   },
+   {
+    "model": "GPT-6.1 Sol",
+    "effort": "Medium",
+    "score": 46.3,
+    "cost_per_task": 0.36
+   },
+   {
+    "model": "GPT-6 Astra",
+    "effort": "Low",
+    "score": 43.3,
+    "cost_per_task": 1.42
+   },
+   {
+    "model": "GPT-6.1 Sol",
+    "effort": "Low",
+    "score": 34.8,
+    "cost_per_task": 0.16
+   },
+   {
+    "model": "Claude Fable 5.2",
+    "effort": "Low",
+    "score": 53.9,
+    "cost_per_task": 3.1
+   },
+   {
+    "model": "Claude Fable 5.2",
+    "effort": "Medium",
+    "score": 56.4,
+    "cost_per_task": 3.8
+   },
+   {
+    "model": "Claude Fable 5.2",
+    "effort": "High",
+    "score": 61.8,
+    "cost_per_task": 9.08
+   },
+   {
+    "model": "Claude Fable 5.2",
+    "effort": "Xhigh",
+    "score": 62.2,
+    "cost_per_task": 14.83
+   },
+   {
+    "model": "Claude Fable 5.2",
+    "effort": "Max",
+    "score": 64.6,
+    "cost_per_task": 26.54
+   }
+  ]
+ },
+ "terminal_bench_science": {
+  "openai_post": {
+   "source": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+   "note": "Footnote 1: Fable 5.2 results as reported by Artificial Analysis in the mini-swe-agent harness",
+   "rows": [
+    {
+     "model": "Claude Opus 5.5",
+     "effort": "Max",
+     "score": 63.3,
+     "cost_per_task": 23.21
+    },
+    {
+     "model": "GPT-6 Astra",
+     "effort": "Low",
+     "score": 55.4,
+     "cost_per_task": 11.41
+    },
+    {
+     "model": "GPT-6 Astra",
+     "effort": "Medium",
+     "score": 57.4,
+     "cost_per_task": 12.34
+    },
+    {
+     "model": "GPT-6 Astra",
+     "effort": "High",
+     "score": 62.0,
+     "cost_per_task": 14.95
+    },
+    {
+     "model": "GPT-6 Astra",
+     "effort": "Xhigh",
+     "score": 60.9,
+     "cost_per_task": 15.76
+    },
+    {
+     "model": "GPT-6 Astra",
+     "effort": "Max",
+     "score": 68.1,
+     "cost_per_task": 23.8
+    },
+    {
+     "model": "GPT-6.1 Sol",
+     "effort": "Low",
+     "score": 43.7,
+     "cost_per_task": 1.79
+    },
+    {
+     "model": "GPT-6.1 Sol",
+     "effort": "Medium",
+     "score": 47.6,
+     "cost_per_task": 2.34
+    },
+    {
+     "model": "GPT-6.1 Sol",
+     "effort": "High",
+     "score": 51.1,
+     "cost_per_task": 2.76
+    },
+    {
+     "model": "GPT-6.1 Sol",
+     "effort": "Xhigh",
+     "score": 53.7,
+     "cost_per_task": 2.89
+    },
+    {
+     "model": "GPT-6.1 Sol",
+     "effort": "Max",
+     "score": 57.0,
+     "cost_per_task": 5.47
+    },
+    {
+     "model": "GPT-6.2 Astra",
+     "effort": "Low",
+     "score": 56.3,
+     "cost_per_task": 2.5
+    },
+    {
+     "model": "GPT-6.2 Astra",
+     "effort": "Medium",
+     "score": 72.3,
+     "cost_per_task": 4.2
+    },
+    {
+     "model": "GPT-6.2 Astra",
+     "effort": "High",
+     "score": 74.9,
+     "cost_per_task": 5.2
+    },
+    {
+     "model": "GPT-6.2 Astra",
+     "effort": "Xhigh",
+     "score": 74.0,
+     "cost_per_task": 5.37
+    },
+    {
+     "model": "GPT-6.2 Astra",
+     "effort": "Max",
+     "score": 77.1,
+     "cost_per_task": 7.15
+    },
+    {
+     "model": "GPT-6.2 Sol",
+     "effort": "Low",
+     "score": 43.4,
+     "cost_per_task": 0.86
+    },
+    {
+     "model": "GPT-6.2 Sol",
+     "effort": "Medium",
+     "score": 63.1,
+     "cost_per_task": 1.34
+    },
+    {
+     "model": "GPT-6.2 Sol",
+     "effort": "High",
+     "score": 67.7,
+     "cost_per_task": 1.51
+    },
+    {
+     "model": "GPT-6.2 Sol",
+     "effort": "Xhigh",
+     "score": 64.3,
+     "cost_per_task": 1.61
+    },
+    {
+     "model": "GPT-6.2 Sol",
+     "effort": "Max",
+     "score": 68.0,
+     "cost_per_task": 2.21
+    },
+    {
+     "model": "Claude Fable 5.2 (mini-swe-agent harness)",
+     "effort": "Low",
+     "score": 53.8,
+     "cost_per_task": 8.78
+    },
+    {
+     "model": "Claude Fable 5.2 (mini-swe-agent harness)",
+     "effort": "Medium",
+     "score": 60.5,
+     "cost_per_task": 10.98
+    },
+    {
+     "model": "Claude Fable 5.2 (mini-swe-agent harness)",
+     "effort": "High",
+     "score": 70.0,
+     "cost_per_task": 24.28
+    },
+    {
+     "model": "Claude Fable 5.2 (mini-swe-agent harness)",
+     "effort": "Xhigh",
+     "score": 67.6,
+     "cost_per_task": 31.37
+    },
+    {
+     "model": "Claude Fable 5.2 (mini-swe-agent harness)",
+     "effort": "Max",
+     "score": 73.3,
+     "cost_per_task": 45.21
+    }
+   ]
+  },
+  "anthropic_post": {
+   "source": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+   "note": "Table; highest available effort unless noted; Fable 5.2 at max in Claude Code (per OpenAI footnote)",
+   "rows": [
+    {
+     "model": "Claude Fable 5.2",
+     "score": 74.6
+    },
+    {
+     "model": "Claude Fable 5.1",
+     "score": 52.6
+    },
+    {
+     "model": "Claude Opus 5.5",
+     "score": 58.7
+    },
+    {
+     "model": "GPT-6 Astra",
+     "score": 68.1
+    },
+    {
+     "model": "Gemini 4 Carbon",
+     "score": 64.8
+    }
+   ]
+  },
+  "google_carbon_card": {
+   "source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Carbon-Model-Card.pdf",
+   "note": "Results table image, 'Terminal-Bench-Science 0.1 (AA)', sourced from Artificial Analysis, October 2026",
+   "rows": [
+    {
+     "model": "Gemini 4 Carbon",
+     "score": 64.8
+    },
+    {
+     "model": "Gemini 4 Argon",
+     "score": 52.9
+    },
+    {
+     "model": "GPT-6 Astra",
+     "score": 63.3
+    },
+    {
+     "model": "Claude Opus 5.5",
+     "score": 59.0
+    },
+    {
+     "model": "Claude Fable 5.1",
+     "score": 43.3
+    }
+   ]
+  },
+  "google_neon_card": {
+   "source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Neon-Model-Card.pdf",
+   "note": "Neon self-computed (mini-swe-agent vision harness, mean of 5 attempts); others from the official leaderboard",
+   "rows": [
+    {
+     "model": "Gemini 4 Neon",
+     "score": 70.5
+    },
+    {
+     "model": "Claude Opus 5.5",
+     "score": 63.3
+    },
+    {
+     "model": "GPT-6.2 Sol",
+     "score": 68.0
+    }
+   ]
+  }
+ },
+ "frontiercode_2_0": {
+  "openai_post": [
+   {
+    "model": "GPT-6.2 Astra",
+    "effort": "Low",
+    "score": 38.1,
+    "cost_per_task": 1.41
+   },
+   {
+    "model": "GPT-6.2 Astra",
+    "effort": "Medium",
+    "score": 42.2,
+    "cost_per_task": 2.47
+   },
+   {
+    "model": "GPT-6.2 Astra",
+    "effort": "High",
+    "score": 43.6,
+    "cost_per_task": 3.95
+   },
+   {
+    "model": "GPT-6.2 Astra",
+    "effort": "Xhigh",
+    "score": 44.1,
+    "cost_per_task": 4.29
+   },
+   {
+    "model": "GPT-6.2 Astra",
+    "effort": "Max",
+    "score": 44.2,
+    "cost_per_task": 5.97
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "effort": "Low",
+    "score": 33.1,
+    "cost_per_task": 0.4
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "effort": "Medium",
+    "score": 38.3,
+    "cost_per_task": 0.68
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "effort": "High",
+    "score": 39.7,
+    "cost_per_task": 0.88
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "effort": "Xhigh",
+    "score": 39.8,
+    "cost_per_task": 0.98
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "effort": "Max",
+    "score": 43.8,
+    "cost_per_task": 1.29
+   },
+   {
+    "model": "GPT-6 Astra",
+    "effort": "Low",
+    "score": 31.1,
+    "cost_per_task": 2.44
+   },
+   {
+    "model": "GPT-6 Astra",
+    "effort": "Medium",
+    "score": 36.8,
+    "cost_per_task": 3.49
+   },
+   {
+    "model": "GPT-6 Astra",
+    "effort": "High",
+    "score": 38.3,
+    "cost_per_task": 4.28
+   },
+   {
+    "model": "GPT-6 Astra",
+    "effort": "Xhigh",
+    "score": 41.4,
+    "cost_per_task": 4.54
+   },
+   {
+    "model": "GPT-6 Astra",
+    "effort": "Max",
+    "score": 42.8,
+    "cost_per_task": 6.68
+   },
+   {
+    "model": "GPT-6.1 Sol",
+    "effort": "Low",
+    "score": 25.6,
+    "cost_per_task": 0.34
+   },
+   {
+    "model": "GPT-6.1 Sol",
+    "effort": "Medium",
+    "score": 29.6,
+    "cost_per_task": 0.49
+   },
+   {
+    "model": "GPT-6.1 Sol",
+    "effort": "High",
+    "score": 34.8,
+    "cost_per_task": 0.65
+   },
+   {
+    "model": "GPT-6.1 Sol",
+    "effort": "Xhigh",
+    "score": 32.3,
+    "cost_per_task": 0.7
+   },
+   {
+    "model": "GPT-6.1 Sol",
+    "effort": "Max",
+    "score": 39.0,
+    "cost_per_task": 1.03
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "effort": "Low",
+    "score": 14.7,
+    "cost_per_task": 0.75
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "effort": "Medium",
+    "score": 30.1,
+    "cost_per_task": 1.7
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "effort": "High",
+    "score": 34.5,
+    "cost_per_task": 2.42
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "effort": "Xhigh",
+    "score": 43.4,
+    "cost_per_task": 5.18
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "effort": "Max",
+    "score": 45.5,
+    "cost_per_task": 12.82
+   },
+   {
+    "model": "Gemini 4 Carbon",
+    "effort": "Low",
+    "score": 32.4,
+    "cost_per_task": 5.49
+   },
+   {
+    "model": "Gemini 4 Carbon",
+    "effort": "Medium",
+    "score": 41.1,
+    "cost_per_task": 5.16
+   },
+   {
+    "model": "Gemini 4 Carbon",
+    "effort": "High",
+    "score": 38.4,
+    "cost_per_task": 5.83
+   },
+   {
+    "model": "Claude Fable 5.2",
+    "effort": "Low",
+    "score": 34.2,
+    "cost_per_task": 2.098
+   },
+   {
+    "model": "Claude Fable 5.2",
+    "effort": "Medium",
+    "score": 37.59,
+    "cost_per_task": 2.482
+   },
+   {
+    "model": "Claude Fable 5.2",
+    "effort": "High",
+    "score": 45.29,
+    "cost_per_task": 6.721
+   },
+   {
+    "model": "Claude Fable 5.2",
+    "effort": "Xhigh",
+    "score": 49.11,
+    "cost_per_task": 14.19
+   },
+   {
+    "model": "Claude Fable 5.2",
+    "effort": "Max",
+    "score": 45.65,
+    "cost_per_task": 44.7
+   }
+  ],
+  "anthropic_post": [
+   {
+    "model": "Claude Fable 5.2",
+    "effort": "Low",
+    "cost_per_task": 2.098,
+    "score": 34.2
+   },
+   {
+    "model": "Claude Fable 5.2",
+    "effort": "Med",
+    "cost_per_task": 2.482,
+    "score": 37.59
+   },
+   {
+    "model": "Claude Fable 5.2",
+    "effort": "High",
+    "cost_per_task": 6.721,
+    "score": 45.29
+   },
+   {
+    "model": "Claude Fable 5.2",
+    "effort": "Xhigh",
+    "cost_per_task": 14.19,
+    "score": 49.11
+   },
+   {
+    "model": "Claude Fable 5.2",
+    "effort": "Max",
+    "cost_per_task": 44.7,
+    "score": 45.65
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "effort": "Low",
+    "cost_per_task": 0.746,
+    "score": 14.72
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "effort": "Med",
+    "cost_per_task": 1.699,
+    "score": 30.1
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "effort": "High",
+    "cost_per_task": 2.423,
+    "score": 34.53
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "effort": "Xhigh",
+    "cost_per_task": 5.184,
+    "score": 43.38
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "effort": "Max",
+    "cost_per_task": 12.82,
+    "score": 45.45
+   },
+   {
+    "model": "Claude Fable 5.1",
+    "effort": "Low",
+    "cost_per_task": 3.007,
+    "score": 20.59
+   },
+   {
+    "model": "Claude Fable 5.1",
+    "effort": "Med",
+    "cost_per_task": 3.891,
+    "score": 21.47
+   },
+   {
+    "model": "Claude Fable 5.1",
+    "effort": "High",
+    "cost_per_task": 5.386,
+    "score": 25.67
+   },
+   {
+    "model": "Claude Fable 5.1",
+    "effort": "Xhigh",
+    "cost_per_task": 8.68,
+    "score": 32.44
+   },
+   {
+    "model": "Claude Fable 5.1",
+    "effort": "Max",
+    "cost_per_task": 11.46,
+    "score": 31.67
+   },
+   {
+    "model": "GPT-6 Astra",
+    "effort": "Low",
+    "cost_per_task": 2.437,
+    "score": 31.11
+   },
+   {
+    "model": "GPT-6 Astra",
+    "effort": "Med",
+    "cost_per_task": 3.493,
+    "score": 36.75
+   },
+   {
+    "model": "GPT-6 Astra",
+    "effort": "High",
+    "cost_per_task": 4.277,
+    "score": 38.31
+   },
+   {
+    "model": "GPT-6 Astra",
+    "effort": "Xhigh",
+    "cost_per_task": 4.539,
+    "score": 41.41
+   },
+   {
+    "model": "GPT-6 Astra",
+    "effort": "Max",
+    "cost_per_task": 6.676,
+    "score": 42.77
+   },
+   {
+    "model": "Gemini 4 Carbon",
+    "effort": "Low",
+    "cost_per_task": 5.49,
+    "score": 32.4
+   },
+   {
+    "model": "Gemini 4 Carbon",
+    "effort": "Med",
+    "cost_per_task": 5.16,
+    "score": 41.06
+   },
+   {
+    "model": "Gemini 4 Carbon",
+    "effort": "High",
+    "cost_per_task": 5.833,
+    "score": 38.42
+   }
+  ],
+  "google_neon_card": [
+   {
+    "model": "Gemini 4 Neon",
+    "effort": "High",
+    "score": 46.2
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "score": 47.3
+   },
+   {
+    "model": "GPT-6.2 Sol",
+    "score": 43.8
+   }
+  ]
+ }
+}
