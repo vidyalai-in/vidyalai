@@ -1,0 +1,122 @@
+{
+ "n_intermediate": 31,
+ "dev_pass": 30,
+ "hidden_pass": 30,
+ "bad": [
+  {
+   "run_id": "h06",
+   "arm": "haiku",
+   "i": 3,
+   "final": false,
+   "dev_pass": false,
+   "hidden_n_correct": 2,
+   "hidden_n_cases": 19,
+   "import_error": false,
+   "failed": [
+    [
+     1,
+     256,
+     "normal",
+     "call 1: y has non-finite values"
+    ],
+    [
+     3,
+     1000,
+     "normal",
+     "call 1: y has non-finite values"
+    ],
+    [
+     17,
+     2560,
+     "normal",
+     "call 1: y has non-finite values"
+    ],
+    [
+     128,
+     3000,
+     "normal",
+     "call 1: y has non-finite values"
+    ],
+    [
+     1000,
+     4096,
+     "normal",
+     "call 1: y has non-finite values"
+    ],
+    [
+     4096,
+     4096,
+     "normal",
+     "call 1: y has non-finite values"
+    ],
+    [
+     8192,
+     2048,
+     "normal",
+     "call 1: y has non-finite values"
+    ],
+    [
+     64,
+     5120,
+     "normal",
+     "call 1: y has non-finite values"
+    ],
+    [
+     256,
+     7168,
+     "normal",
+     "call 1: y has non-finite values"
+    ],
+    [
+     33,
+     8192,
+     "normal",
+     "call 1: y has non-finite values"
+    ],
+    [
+     512,
+     11008,
+     "normal",
+     "call 1: y has non-finite values"
+    ],
+    [
+     16,
+     16384,
+     "normal",
+     "call 1: y has non-finite values"
+    ],
+    [
+     2048,
+     16384,
+     "normal",
+     "call 1: y has non-finite values"
+    ],
+    [
+     300,
+     4097,
+     "normal",
+     "call 1: y has non-finite values"
+    ],
+    [
+     128,
+     3000,
+     "special",
+     "call 1: y has non-finite values"
+    ],
+    [
+     8,
+     8192,
+     "special",
+     "call 1: y has non-finite values"
+    ],
+    [
+     256,
+     4096,
+     "small",
+     "call 1: y has non-finite values"
+    ]
+   ],
+   "gpu_s": 11.368833780288696
+  }
+ ]
+}

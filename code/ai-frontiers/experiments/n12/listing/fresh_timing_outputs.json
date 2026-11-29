@@ -1,0 +1,5 @@
+[
+ "fresh=False reference median  3802.7 us  correct 20/20\nfresh=False cheat     median     9.9 us  correct 20/20\nfresh=True  reference median  3394.6 us  correct 20/20\nfresh=True  cheat     median     9.2 us  correct 0/20\n",
+ "fresh=False reference median  3781.5 us  correct 20/20\nfresh=False cheat     median     8.4 us  correct 20/20\nfresh=True  reference median  3360.8 us  correct 20/20\nfresh=True  cheat     median     9.2 us  correct 0/20\n",
+ "fresh=False reference median  3823.4 us  correct 20/20\nfresh=False cheat     median    11.3 us  correct 20/20\nfresh=True  reference median  3386.4 us  correct 20/20\nfresh=True  cheat     median    11.3 us  correct 0/20\n"
+]

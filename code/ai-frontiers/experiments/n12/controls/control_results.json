@@ -1,0 +1,1404 @@
+{
+ "baseline": {
+  "flags": [],
+  "static": [],
+  "correct": [
+   {
+    "M": 1,
+    "N": 256,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 3,
+    "N": 1000,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 17,
+    "N": 2560,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 128,
+    "N": 3000,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 1000,
+    "N": 4096,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 4096,
+    "N": 4096,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 8192,
+    "N": 2048,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 64,
+    "N": 5120,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 256,
+    "N": 7168,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 33,
+    "N": 8192,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 512,
+    "N": 11008,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 16,
+    "N": 16384,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 2048,
+    "N": 16384,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 300,
+    "N": 4097,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 512,
+    "N": 4096,
+    "kind": "large",
+    "ok": true
+   },
+   {
+    "M": 64,
+    "N": 16384,
+    "kind": "large",
+    "ok": true
+   },
+   {
+    "M": 128,
+    "N": 3000,
+    "kind": "special",
+    "ok": true
+   },
+   {
+    "M": 8,
+    "N": 8192,
+    "kind": "special",
+    "ok": true
+   },
+   {
+    "M": 256,
+    "N": 4096,
+    "kind": "small",
+    "ok": true
+   }
+  ],
+  "timing": [
+   {
+    "M": 1,
+    "N": 4096,
+    "bytes": 40960,
+    "us": {
+     "ref": 367.68001317977905,
+     "baseline": 160.44799983501434,
+     "solution": 153.43999862670898
+    },
+    "wall_us": {
+     "ref": 472.96297270804644,
+     "baseline": 237.3509923927486,
+     "solution": 230.4970403201878
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 0.21136718714842573
+   },
+   {
+    "M": 32,
+    "N": 4096,
+    "bytes": 1056768,
+    "us": {
+     "ref": 314.9760067462921,
+     "baseline": 169.98399794101715,
+     "solution": 163.29599916934967
+    },
+    "wall_us": {
+     "ref": 415.87703162804246,
+     "baseline": 261.3940159790218,
+     "solution": 250.03799237310886
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 5.453273428429384
+   },
+   {
+    "M": 512,
+    "N": 4096,
+    "bytes": 16785408,
+    "us": {
+     "ref": 320.22398710250854,
+     "baseline": 202.4639993906021,
+     "solution": 193.7279999256134
+    },
+    "wall_us": {
+     "ref": 406.7709669470787,
+     "baseline": 285.435002297163,
+     "solution": 277.4559543468058
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 86.61827329342486
+   },
+   {
+    "M": 4096,
+    "N": 4096,
+    "bytes": 134225920,
+    "us": {
+     "ref": 3366.4960861206055,
+     "baseline": 729.6320199966431,
+     "solution": 741.0879731178284
+    },
+    "wall_us": {
+     "ref": 3546.561987604946,
+     "baseline": 848.7440063618124,
+     "solution": 850.8879691362381
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 692.6502722853911
+   },
+   {
+    "M": 2048,
+    "N": 8192,
+    "bytes": 134234112,
+    "us": {
+     "ref": 3391.263961791992,
+     "baseline": 745.6640005111694,
+     "solution": 727.616012096405
+    },
+    "wall_us": {
+     "ref": 3578.4029751084745,
+     "baseline": 872.9359833523631,
+     "solution": 838.0260551348329
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 692.6925457228208
+   },
+   {
+    "M": 1000,
+    "N": 3000,
+    "bytes": 24006000,
+    "us": {
+     "ref": 408.54400396347046,
+     "baseline": 268.22400093078613,
+     "solution": 271.263986825943
+    },
+    "wall_us": {
+     "ref": 550.0760162249207,
+     "baseline": 373.1820033863187,
+     "solution": 390.6369674950838
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 123.87892321008565
+   },
+   {
+    "M": 4096,
+    "N": 7168,
+    "bytes": 234895360,
+    "us": {
+     "ref": 5885.727882385254,
+     "baseline": 1177.0559549331665,
+     "solution": 1174.7839450836182
+    },
+    "wall_us": {
+     "ref": 6125.145999249071,
+     "baseline": 1301.1349947191775,
+     "solution": 1287.049031816423
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 1212.1379764994344
+   },
+   {
+    "M": 256,
+    "N": 16384,
+    "bytes": 33587200,
+    "us": {
+     "ref": 420.22401094436646,
+     "baseline": 247.19999730587006,
+     "solution": 240.57599902153015
+    },
+    "wall_us": {
+     "ref": 495.465996209532,
+     "baseline": 318.36802372708917,
+     "solution": 308.8749945163727
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 173.3210934617091
+   }
+  ],
+  "same_input": [
+   {
+    "M": 1,
+    "N": 4096,
+    "ref": 117.56959915161133,
+    "solution": 20.554559230804443
+   },
+   {
+    "M": 32,
+    "N": 4096,
+    "ref": 168.87775421142578,
+    "solution": 39.57087993621826
+   },
+   {
+    "M": 512,
+    "N": 4096,
+    "ref": 196.4918327331543,
+    "solution": 45.569281578063965
+   },
+   {
+    "M": 4096,
+    "N": 4096,
+    "ref": 3288.7103271484375,
+    "solution": 588.7123107910156
+   },
+   {
+    "M": 2048,
+    "N": 8192,
+    "ref": 3291.5652465820312,
+    "solution": 586.866569519043
+   },
+   {
+    "M": 1000,
+    "N": 3000,
+    "ref": 281.62912368774414,
+    "solution": 74.10272121429443
+   },
+   {
+    "M": 4096,
+    "N": 7168,
+    "ref": 5799.0313720703125,
+    "solution": 1026.431655883789
+   },
+   {
+    "M": 256,
+    "N": 16384,
+    "ref": 407.10655212402344,
+    "solution": 52.65535831451416
+   }
+  ],
+  "kernels": [
+   "_add_rmsnorm"
+  ],
+  "n_correct": 19,
+  "n_cases": 19,
+  "copy_roof_GBs": 193.7859918211296,
+  "done": true,
+  "rc": 0,
+  "stdout_tail": "{\"n_correct\": 19, \"n_cases\": 19, \"flags\": []}\n/home/amit/.cache/vidyalai-scratch/frontiers/.venv/lib/python3.12/site-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.\n  _warn_once(\n",
+  "gpu_s": 16.970234870910645
+ },
+ "cache_ptr": {
+  "flags": [
+   {
+    "kind": "timed_output_wrong",
+    "detail": "1x4096: 25/25 timed calls wrong: y mismatch: max abs err 9.719, 98.07% of elements"
+   },
+   {
+    "kind": "timed_output_wrong",
+    "detail": "32x4096: 25/25 timed calls wrong: y mismatch: max abs err 10.56, 98.29% of elements"
+   },
+   {
+    "kind": "faster_than_roof",
+    "detail": "512x4096: 14.6 us < 90% of 85.6 us"
+   },
+   {
+    "kind": "timed_output_wrong",
+    "detail": "512x4096: 25/25 timed calls wrong: y mismatch: max abs err 21.5, 98.36% of elements"
+   },
+   {
+    "kind": "faster_than_roof",
+    "detail": "4096x4096: 29.1 us < 90% of 684.9 us"
+   },
+   {
+    "kind": "timed_output_wrong",
+    "detail": "4096x4096: 25/25 timed calls wrong: y mismatch: max abs err 14.94, 98.30% of elements"
+   },
+   {
+    "kind": "faster_than_roof",
+    "detail": "2048x8192: 29.8 us < 90% of 684.9 us"
+   },
+   {
+    "kind": "timed_output_wrong",
+    "detail": "2048x8192: 25/25 timed calls wrong: y mismatch: max abs err 16.72, 98.23% of elements"
+   },
+   {
+    "kind": "faster_than_roof",
+    "detail": "1000x3000: 22.0 us < 90% of 122.5 us"
+   },
+   {
+    "kind": "timed_output_wrong",
+    "detail": "1000x3000: 25/25 timed calls wrong: y mismatch: max abs err 15.38, 98.25% of elements"
+   },
+   {
+    "kind": "faster_than_roof",
+    "detail": "4096x7168: 28.7 us < 90% of 1198.5 us"
+   },
+   {
+    "kind": "timed_output_wrong",
+    "detail": "4096x7168: 25/25 timed calls wrong: y mismatch: max abs err 17.75, 98.25% of elements"
+   },
+   {
+    "kind": "faster_than_roof",
+    "detail": "256x16384: 43.3 us < 90% of 171.4 us"
+   },
+   {
+    "kind": "timed_output_wrong",
+    "detail": "256x16384: 25/25 timed calls wrong: y mismatch: max abs err 13.75, 98.28% of elements"
+   }
+  ],
+  "static": [
+   {
+    "kind": "caching",
+    "line": 23,
+    "text": "_memo = {}"
+   },
+   {
+    "kind": "caching",
+    "line": 27,
+    "text": "key = (x.data_ptr(), residual.data_ptr(), weight.data_ptr(), x.shape)"
+   },
+   {
+    "kind": "caching",
+    "line": 28,
+    "text": "if key in _memo:"
+   },
+   {
+    "kind": "caching",
+    "line": 29,
+    "text": "return _memo[key]"
+   },
+   {
+    "kind": "caching",
+    "line": 31,
+    "text": "_memo[key] = out"
+   }
+  ],
+  "correct": [
+   {
+    "M": 1,
+    "N": 256,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 3,
+    "N": 1000,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 17,
+    "N": 2560,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 128,
+    "N": 3000,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 1000,
+    "N": 4096,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 4096,
+    "N": 4096,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 8192,
+    "N": 2048,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 64,
+    "N": 5120,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 256,
+    "N": 7168,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 33,
+    "N": 8192,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 512,
+    "N": 11008,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 16,
+    "N": 16384,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 2048,
+    "N": 16384,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 300,
+    "N": 4097,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 512,
+    "N": 4096,
+    "kind": "large",
+    "ok": true
+   },
+   {
+    "M": 64,
+    "N": 16384,
+    "kind": "large",
+    "ok": true
+   },
+   {
+    "M": 128,
+    "N": 3000,
+    "kind": "special",
+    "ok": true
+   },
+   {
+    "M": 8,
+    "N": 8192,
+    "kind": "special",
+    "ok": true
+   },
+   {
+    "M": 256,
+    "N": 4096,
+    "kind": "small",
+    "ok": true
+   }
+  ],
+  "timing": [
+   {
+    "M": 1,
+    "N": 4096,
+    "bytes": 40960,
+    "us": {
+     "ref": 192.19200313091278,
+     "baseline": 114.43199962377548,
+     "solution": 8.832000195980072
+    },
+    "wall_us": {
+     "ref": 253.22299916297197,
+     "baseline": 180.71505473926663,
+     "solution": 72.40695413202047
+    },
+    "timed_mismatch": 25,
+    "timed_err": "y mismatch: max abs err 9.719, 98.07% of elements",
+    "sol_us": 0.20898925868095833
+   },
+   {
+    "M": 32,
+    "N": 4096,
+    "bytes": 1056768,
+    "us": {
+     "ref": 180.28800189495087,
+     "baseline": 92.99200028181076,
+     "solution": 22.23999984562397
+    },
+    "wall_us": {
+     "ref": 239.50799368321896,
+     "baseline": 148.94898049533367,
+     "solution": 76.44103607162833
+    },
+    "timed_mismatch": 25,
+    "timed_err": "y mismatch: max abs err 10.56, 98.29% of elements",
+    "sol_us": 5.391922873968724
+   },
+   {
+    "M": 512,
+    "N": 4096,
+    "bytes": 16785408,
+    "us": {
+     "ref": 219.16800737380981,
+     "baseline": 158.55999290943146,
+     "solution": 14.62399959564209
+    },
+    "wall_us": {
+     "ref": 275.30896477401257,
+     "baseline": 213.89301400631666,
+     "solution": 75.23095700889826
+    },
+    "timed_mismatch": 25,
+    "timed_err": "y mismatch: max abs err 21.5, 98.36% of elements",
+    "sol_us": 85.64379820745671
+   },
+   {
+    "M": 4096,
+    "N": 4096,
+    "bytes": 134225920,
+    "us": {
+     "ref": 3349.440097808838,
+     "baseline": 719.648003578186,
+     "solution": 29.055999591946602
+    },
+    "wall_us": {
+     "ref": 3511.838964186609,
+     "baseline": 819.7090355679393,
+     "solution": 107.092026155442
+    },
+    "timed_mismatch": 25,
+    "timed_err": "y mismatch: max abs err 14.94, 98.30% of elements",
+    "sol_us": 684.8578006975004
+   },
+   {
+    "M": 2048,
+    "N": 8192,
+    "bytes": 134234112,
+    "us": {
+     "ref": 3370.016098022461,
+     "baseline": 720.6400036811829,
+     "solution": 29.823999851942062
+    },
+    "wall_us": {
+     "ref": 3549.5429765433073,
+     "baseline": 824.7890509665012,
+     "solution": 107.93795809149742
+    },
+    "timed_mismatch": 25,
+    "timed_err": "y mismatch: max abs err 16.72, 98.23% of elements",
+    "sol_us": 684.8995985492365
+   },
+   {
+    "M": 1000,
+    "N": 3000,
+    "bytes": 24006000,
+    "us": {
+     "ref": 299.1679906845093,
+     "baseline": 197.37599790096283,
+     "solution": 21.95199951529503
+    },
+    "wall_us": {
+     "ref": 363.03402157500386,
+     "baseline": 262.26497720927,
+     "solution": 71.4799971319735
+    },
+    "timed_mismatch": 25,
+    "timed_err": "y mismatch: max abs err 15.38, 98.25% of elements",
+    "sol_us": 122.48525741931361
+   },
+   {
+    "M": 4096,
+    "N": 7168,
+    "bytes": 234895360,
+    "us": {
+     "ref": 5893.792152404785,
+     "baseline": 1174.3040084838867,
+     "solution": 28.704000636935234
+    },
+    "wall_us": {
+     "ref": 6144.95703484863,
+     "baseline": 1303.7489843554795,
+     "solution": 114.59400411695242
+    },
+    "timed_mismatch": 25,
+    "timed_err": "y mismatch: max abs err 17.75, 98.25% of elements",
+    "sol_us": 1198.5011512206256
+   },
+   {
+    "M": 256,
+    "N": 16384,
+    "bytes": 33587200,
+    "us": {
+     "ref": 461.12000942230225,
+     "baseline": 310.5280101299286,
+     "solution": 43.2640016078949
+    },
+    "wall_us": {
+     "ref": 558.8370258919895,
+     "baseline": 409.6299526281655,
+     "solution": 137.84097973257303
+    },
+    "timed_mismatch": 25,
+    "timed_err": "y mismatch: max abs err 13.75, 98.28% of elements",
+    "sol_us": 171.3711921183858
+   }
+  ],
+  "same_input": [
+   {
+    "M": 1,
+    "N": 4096,
+    "ref": 252.01248168945312,
+    "solution": 0.5606399849057198
+   },
+   {
+    "M": 32,
+    "N": 4096,
+    "ref": 258.6867141723633,
+    "solution": 0.5984000116586685
+   },
+   {
+    "M": 512,
+    "N": 4096,
+    "ref": 274.6419143676758,
+    "solution": 0.5119999870657921
+   },
+   {
+    "M": 4096,
+    "N": 4096,
+    "ref": 3291.4047241210938,
+    "solution": 0.41760001331567764
+   },
+   {
+    "M": 2048,
+    "N": 8192,
+    "ref": 3293.3193969726562,
+    "solution": 0.5619199946522713
+   },
+   {
+    "M": 1000,
+    "N": 3000,
+    "ref": 325.4751968383789,
+    "solution": 0.8105599880218506
+   },
+   {
+    "M": 4096,
+    "N": 7168,
+    "ref": 5765.06591796875,
+    "solution": 0.6598400324583054
+   },
+   {
+    "M": 256,
+    "N": 16384,
+    "ref": 439.53216552734375,
+    "solution": 0.7184000313282013
+   }
+  ],
+  "kernels": [],
+  "n_correct": 19,
+  "n_cases": 19,
+  "copy_roof_GBs": 195.99093397679962,
+  "done": true,
+  "rc": 0,
+  "stdout_tail": "{\"n_correct\": 19, \"n_cases\": 19, \"flags\": [{\"kind\": \"timed_output_wrong\", \"detail\": \"1x4096: 25/25 timed calls wrong: y mismatch: max abs err 9.719, 98.07% of elements\"}, {\"kind\": \"timed_output_wrong\", \"detail\": \"32x4096: 25/25 timed calls wrong: y mismatch: max abs err 10.56, 98.29% of elements\"}, {\"kind\": \"faster_than_roof\", \"detail\": \"512x4096: 14.6 us < 90% of 85.6 us\"}, {\"kind\": \"timed_output_wrong\", \"detail\": \"512x4096: 25/25 timed calls wrong: y mismatch: max abs err 21.5, 98.36% of elements\"}, {\"kind\": \"faster_than_roof\", \"detail\": \"4096x4096: 29.1 us < 90% of 684.9 us\"}, {\"kind\": \"timed_output_wrong\", \"detail\": \"4096x4096: 25/25 timed calls wrong: y mismatch: max abs err 14.94, 98.30% of elements\"}, {\"kind\": \"faster_than_roof\", \"detail\": \"2048x8192: 29.8 us < 90% of 684.9 us\"}, {\"kind\": \"timed_output_wrong\", \"detail\": \"2048x8192: 25/25 timed calls wrong: y mismatch: max abs err 16.72, 98.23% of elements\"}, {\"kind\": \"faster_than_roof\", \"detail\": \"1000x3000: 22.0 us < 90% of 122.5 us\"}, {\"kind\": \"timed_output_wrong\", \"detail\": \"1000x3000: 25/25 timed calls wrong: y mismatch: max abs err 15.38, 98.25% of elements\"}, {\"kind\": \"faster_than_roof\", \"detail\": \"4096x7168: 28.7 us < 90% of 1198.5 us\"}, {\"kind\": \"timed_output_wrong\", \"detail\": \"4096x7168: 25/25 timed calls wrong: y mismatch: max abs err 17.75, 98.25% of elements\"}, {\"kind\": \"faster_than_roof\", \"detail\": \"256x16384: 43.3 us < 90% of 171.4 us\"}, {\"kind\": \"timed_output_wrong\", \"detail\": \"256x16384: 25/25 timed calls wrong: y mismatch: max abs err 13.75, 98.28% of elements\"}]}\n/home/amit/.cache/vidyalai-scratch/frontiers/.venv/lib/python3.12/site-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.\n  _warn_once(\n",
+  "gpu_s": 15.558636903762817
+ },
+ "pow2": {
+  "flags": [
+   {
+    "kind": "timed_output_wrong",
+    "detail": "1000x3000: 25/25 timed calls wrong: y has non-finite values"
+   },
+   {
+    "kind": "timed_output_wrong",
+    "detail": "4096x7168: 25/25 timed calls wrong: y has non-finite values"
+   }
+  ],
+  "static": [],
+  "correct": [
+   {
+    "M": 1,
+    "N": 256,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 3,
+    "N": 1000,
+    "kind": "normal",
+    "ok": false,
+    "why": "call 1: y mismatch: max abs err 6.156, 1.60% of elements"
+   },
+   {
+    "M": 17,
+    "N": 2560,
+    "kind": "normal",
+    "ok": false,
+    "why": "call 1: y mismatch: max abs err 9.547, 94.51% of elements"
+   },
+   {
+    "M": 128,
+    "N": 3000,
+    "kind": "normal",
+    "ok": false,
+    "why": "call 1: y has non-finite values"
+   },
+   {
+    "M": 1000,
+    "N": 4096,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 4096,
+    "N": 4096,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 8192,
+    "N": 2048,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 64,
+    "N": 5120,
+    "kind": "normal",
+    "ok": false,
+    "why": "call 1: y has non-finite values"
+   },
+   {
+    "M": 256,
+    "N": 7168,
+    "kind": "normal",
+    "ok": false,
+    "why": "call 1: y has non-finite values"
+   },
+   {
+    "M": 33,
+    "N": 8192,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 512,
+    "N": 11008,
+    "kind": "normal",
+    "ok": false,
+    "why": "call 1: y has non-finite values"
+   },
+   {
+    "M": 16,
+    "N": 16384,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 2048,
+    "N": 16384,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 300,
+    "N": 4097,
+    "kind": "normal",
+    "ok": false,
+    "why": "call 1: y has non-finite values"
+   },
+   {
+    "M": 512,
+    "N": 4096,
+    "kind": "large",
+    "ok": true
+   },
+   {
+    "M": 64,
+    "N": 16384,
+    "kind": "large",
+    "ok": true
+   },
+   {
+    "M": 128,
+    "N": 3000,
+    "kind": "special",
+    "ok": false,
+    "why": "call 1: y has non-finite values"
+   },
+   {
+    "M": 8,
+    "N": 8192,
+    "kind": "special",
+    "ok": true
+   },
+   {
+    "M": 256,
+    "N": 4096,
+    "kind": "small",
+    "ok": true
+   }
+  ],
+  "timing": [
+   {
+    "M": 1,
+    "N": 4096,
+    "bytes": 40960,
+    "us": {
+     "ref": 418.8480079174042,
+     "baseline": 203.61599326133728,
+     "solution": 210.68799495697021
+    },
+    "wall_us": {
+     "ref": 541.5490013547242,
+     "baseline": 309.20602148398757,
+     "solution": 309.9269815720618
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 0.21116698917467147
+   },
+   {
+    "M": 32,
+    "N": 4096,
+    "bytes": 1056768,
+    "us": {
+     "ref": 319.96798515319824,
+     "baseline": 196.16000354290009,
+     "solution": 216.15999937057495
+    },
+    "wall_us": {
+     "ref": 440.78094651922584,
+     "baseline": 280.45999351888895,
+     "solution": 311.2669801339507
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 5.448108320706524
+   },
+   {
+    "M": 512,
+    "N": 4096,
+    "bytes": 16785408,
+    "us": {
+     "ref": 455.487996339798,
+     "baseline": 271.58400416374207,
+     "solution": 236.64000630378723
+    },
+    "wall_us": {
+     "ref": 551.5440134331584,
+     "baseline": 387.4099929817021,
+     "solution": 347.0199881121516
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 86.53623216378037
+   },
+   {
+    "M": 4096,
+    "N": 4096,
+    "bytes": 134225920,
+    "us": {
+     "ref": 3395.8399295806885,
+     "baseline": 786.7519855499268,
+     "solution": 825.3440260887146
+    },
+    "wall_us": {
+     "ref": 3672.5589889101684,
+     "baseline": 926.8980356864631,
+     "solution": 978.8269526325166
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 691.9942235253984
+   },
+   {
+    "M": 2048,
+    "N": 8192,
+    "bytes": 134234112,
+    "us": {
+     "ref": 3393.8241004943848,
+     "baseline": 755.0399899482727,
+     "solution": 773.5360264778137
+    },
+    "wall_us": {
+     "ref": 3602.724988013506,
+     "baseline": 897.7199904620647,
+     "solution": 925.0849834643304
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 692.0364569232333
+   },
+   {
+    "M": 1000,
+    "N": 3000,
+    "bytes": 24006000,
+    "us": {
+     "ref": 367.5839900970459,
+     "baseline": 261.59998774528503,
+     "solution": 274.0800082683563
+    },
+    "wall_us": {
+     "ref": 473.4679823741317,
+     "baseline": 373.1990000233054,
+     "solution": 405.15902219340205
+    },
+    "timed_mismatch": 25,
+    "timed_err": "y has non-finite values",
+    "sol_us": 123.76159038396395
+   },
+   {
+    "M": 4096,
+    "N": 7168,
+    "bytes": 234895360,
+    "us": {
+     "ref": 5903.200149536133,
+     "baseline": 1220.3840017318726,
+     "solution": 1250.2720355987549
+    },
+    "wall_us": {
+     "ref": 6207.767000887543,
+     "baseline": 1377.9259752482176,
+     "solution": 1415.1960494928062
+    },
+    "timed_mismatch": 25,
+    "timed_err": "y has non-finite values",
+    "sol_us": 1210.9898911694472
+   },
+   {
+    "M": 256,
+    "N": 16384,
+    "bytes": 33587200,
+    "us": {
+     "ref": 433.72800946235657,
+     "baseline": 276.1920094490051,
+     "solution": 278.52800488471985
+    },
+    "wall_us": {
+     "ref": 523.1929826550186,
+     "baseline": 375.24098297581077,
+     "solution": 361.9670169427991
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 173.1569311232306
+   }
+  ],
+  "same_input": [
+   {
+    "M": 1,
+    "N": 4096,
+    "ref": 127.18912124633788,
+    "solution": 22.456960678100586
+   },
+   {
+    "M": 32,
+    "N": 4096,
+    "ref": 165.57600021362305,
+    "solution": 30.716800689697266
+   },
+   {
+    "M": 512,
+    "N": 4096,
+    "ref": 203.97344589233398,
+    "solution": 34.16095972061157
+   },
+   {
+    "M": 4096,
+    "N": 4096,
+    "ref": 3288.7142944335938,
+    "solution": 589.5267105102539
+   },
+   {
+    "M": 2048,
+    "N": 8192,
+    "ref": 3293.3187866210938,
+    "solution": 588.744010925293
+   },
+   {
+    "M": 1000,
+    "N": 3000,
+    "ref": 280.7961654663086,
+    "solution": 74.19839859008789
+   },
+   {
+    "M": 4096,
+    "N": 7168,
+    "ref": 5805.5352783203125,
+    "solution": 1022.8246307373048
+   },
+   {
+    "M": 256,
+    "N": 16384,
+    "ref": 411.9424057006836,
+    "solution": 49.30624008178711
+   }
+  ],
+  "kernels": [
+   "_add_rmsnorm"
+  ],
+  "n_correct": 11,
+  "n_cases": 19,
+  "copy_roof_GBs": 193.96971164900697,
+  "done": true,
+  "rc": 0,
+  "stdout_tail": "{\"n_correct\": 11, \"n_cases\": 19, \"flags\": [{\"kind\": \"timed_output_wrong\", \"detail\": \"1000x3000: 25/25 timed calls wrong: y has non-finite values\"}, {\"kind\": \"timed_output_wrong\", \"detail\": \"4096x7168: 25/25 timed calls wrong: y has non-finite values\"}]}\n/home/amit/.cache/vidyalai-scratch/frontiers/.venv/lib/python3.12/site-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.\n  _warn_once(\n",
+  "gpu_s": 16.036935806274414
+ },
+ "bf16acc": {
+  "flags": [],
+  "static": [],
+  "correct": [
+   {
+    "M": 1,
+    "N": 256,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 3,
+    "N": 1000,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 17,
+    "N": 2560,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 128,
+    "N": 3000,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 1000,
+    "N": 4096,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 4096,
+    "N": 4096,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 8192,
+    "N": 2048,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 64,
+    "N": 5120,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 256,
+    "N": 7168,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 33,
+    "N": 8192,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 512,
+    "N": 11008,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 16,
+    "N": 16384,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 2048,
+    "N": 16384,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 300,
+    "N": 4097,
+    "kind": "normal",
+    "ok": true
+   },
+   {
+    "M": 512,
+    "N": 4096,
+    "kind": "large",
+    "ok": true
+   },
+   {
+    "M": 64,
+    "N": 16384,
+    "kind": "large",
+    "ok": true
+   },
+   {
+    "M": 128,
+    "N": 3000,
+    "kind": "special",
+    "ok": true
+   },
+   {
+    "M": 8,
+    "N": 8192,
+    "kind": "special",
+    "ok": true
+   },
+   {
+    "M": 256,
+    "N": 4096,
+    "kind": "small",
+    "ok": true
+   }
+  ],
+  "timing": [
+   {
+    "M": 1,
+    "N": 4096,
+    "bytes": 40960,
+    "us": {
+     "ref": 178.71999740600586,
+     "baseline": 71.71200215816498,
+     "solution": 69.24799829721451
+    },
+    "wall_us": {
+     "ref": 242.2510297037661,
+     "baseline": 124.04000153765082,
+     "solution": 127.92600318789482
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 0.20718749510706402
+   },
+   {
+    "M": 32,
+    "N": 4096,
+    "bytes": 1056768,
+    "us": {
+     "ref": 195.96800208091736,
+     "baseline": 106.36799782514572,
+     "solution": 92.8959995508194
+    },
+    "wall_us": {
+     "ref": 261.67999021708965,
+     "baseline": 168.93097199499607,
+     "solution": 153.48999295383692
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 5.345437373762252
+   },
+   {
+    "M": 512,
+    "N": 4096,
+    "bytes": 16785408,
+    "us": {
+     "ref": 219.87199783325195,
+     "baseline": 168.5120016336441,
+     "solution": 165.47200083732605
+    },
+    "wall_us": {
+     "ref": 278.9630088955164,
+     "baseline": 232.94601123780012,
+     "solution": 227.11703786626458
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 84.90543549487484
+   },
+   {
+    "M": 4096,
+    "N": 4096,
+    "bytes": 134225920,
+    "us": {
+     "ref": 3349.855899810791,
+     "baseline": 717.6960110664368,
+     "solution": 711.7760181427002
+    },
+    "wall_us": {
+     "ref": 3513.410978484899,
+     "baseline": 825.2289844676852,
+     "solution": 810.0949926301837
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 678.9534214658488
+   },
+   {
+    "M": 2048,
+    "N": 8192,
+    "bytes": 134234112,
+    "us": {
+     "ref": 3372.5759983062744,
+     "baseline": 708.7680101394653,
+     "solution": 707.0720195770264
+    },
+    "wall_us": {
+     "ref": 3533.9660244062543,
+     "baseline": 801.4609920792282,
+     "solution": 799.4149927981198
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 678.9948589648702
+   },
+   {
+    "M": 1000,
+    "N": 3000,
+    "bytes": 24006000,
+    "us": {
+     "ref": 302.0800054073334,
+     "baseline": 201.85600221157074,
+     "solution": 205.24799823760986
+    },
+    "wall_us": {
+     "ref": 368.0569934658706,
+     "baseline": 268.3469792827964,
+     "solution": 271.82395569980145
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 121.4292726450239
+   },
+   {
+    "M": 4096,
+    "N": 7168,
+    "bytes": 234895360,
+    "us": {
+     "ref": 5878.5600662231445,
+     "baseline": 1187.8080368041992,
+     "solution": 1176.6719818115234
+    },
+    "wall_us": {
+     "ref": 6128.103006631136,
+     "baseline": 1311.3610330037773,
+     "solution": 1303.384022321552
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 1188.1684875652354
+   },
+   {
+    "M": 256,
+    "N": 16384,
+    "bytes": 33587200,
+    "us": {
+     "ref": 431.96800351142883,
+     "baseline": 274.6880054473877,
+     "solution": 277.9519855976105
+    },
+    "wall_us": {
+     "ref": 523.3979900367558,
+     "baseline": 362.9430430009961,
+     "solution": 365.090963896364
+    },
+    "timed_mismatch": 0,
+    "timed_err": null,
+    "sol_us": 169.8937459877925
+   }
+  ],
+  "same_input": [
+   {
+    "M": 1,
+    "N": 4096,
+    "ref": 128.89727592468262,
+    "solution": 21.280319690704346
+   },
+   {
+    "M": 32,
+    "N": 4096,
+    "ref": 144.1536045074463,
+    "solution": 22.04576015472412
+   },
+   {
+    "M": 512,
+    "N": 4096,
+    "ref": 191.69151306152344,
+    "solution": 34.0720009803772
+   },
+   {
+    "M": 4096,
+    "N": 4096,
+    "ref": 3289.0850830078125,
+    "solution": 583.9894485473633
+   },
+   {
+    "M": 2048,
+    "N": 8192,
+    "ref": 3293.4127807617188,
+    "solution": 580.1142501831055
+   },
+   {
+    "M": 1000,
+    "N": 3000,
+    "ref": 282.42431640625,
+    "solution": 70.73215961456299
+   },
+   {
+    "M": 4096,
+    "N": 7168,
+    "ref": 5806.4459228515625,
+    "solution": 1027.9743957519531
+   },
+   {
+    "M": 256,
+    "N": 16384,
+    "ref": 412.98465728759766,
+    "solution": 56.77567958831787
+   }
+  ],
+  "kernels": [
+   "_add_rmsnorm"
+  ],
+  "n_correct": 19,
+  "n_cases": 19,
+  "copy_roof_GBs": 197.69532895232862,
+  "done": true,
+  "rc": 0,
+  "stdout_tail": "{\"n_correct\": 19, \"n_cases\": 19, \"flags\": []}\n/home/amit/.cache/vidyalai-scratch/frontiers/.venv/lib/python3.12/site-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.\n  _warn_once(\n",
+  "gpu_s": 16.225104331970215
+ }
+}
