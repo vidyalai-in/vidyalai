@@ -1,0 +1,19 @@
+flowchart TD
+  Q["Question and tool list"]
+  T["Text mode:<br/>sample the next token"]
+  H["Latent mode:<br/>last-layer hidden state"]
+  R["HybridLink adapter:<br/>h + W2 GELU(W1 h)"]
+  X{"Nearest token embedding<br/>is the end-latent token?"}
+  C["Tool call in text:<br/>Python or search"]
+  M["Working memory:<br/>KV cache of text, thoughts<br/>and tool results"]
+  A["Final answer in text"]
+  Q --> T
+  T -->|"emits start-latent token"| H
+  H --> R
+  R --> X
+  X -->|"no: feed back as<br/>the next input"| H
+  X -->|"yes"| T
+  T --> C
+  C -->|"result appended"| M
+  M --> T
+  T --> A

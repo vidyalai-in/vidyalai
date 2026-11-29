@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 520" width="780" height="520" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="520" fill="#0b162d"/>
+<text x="16" y="28" fill="#e8eefc" font-size="15" font-weight="bold">Artificial Analysis Intelligence Index v5.0.1, each model at each effort setting</text>
+<text x="16" y="48" fill="#9fb0cf" font-size="12">Axis starts at zero. One dot per effort setting: orange = low, filled blue = highest offered, hollow = settings in between.</text>
+<line x1="168.0" x2="168.0" y1="70" y2="444" stroke="#22355a" stroke-width="1"/>
+<text x="168.0" y="462" fill="#9fb0cf" font-size="12" text-anchor="middle">0</text>
+<line x1="250.3" x2="250.3" y1="70" y2="444" stroke="#22355a" stroke-width="1"/>
+<text x="250.3" y="462" fill="#9fb0cf" font-size="12" text-anchor="middle">10</text>
+<line x1="332.6" x2="332.6" y1="70" y2="444" stroke="#22355a" stroke-width="1"/>
+<text x="332.6" y="462" fill="#9fb0cf" font-size="12" text-anchor="middle">20</text>
+<line x1="414.9" x2="414.9" y1="70" y2="444" stroke="#22355a" stroke-width="1"/>
+<text x="414.9" y="462" fill="#9fb0cf" font-size="12" text-anchor="middle">30</text>
+<line x1="497.1" x2="497.1" y1="70" y2="444" stroke="#22355a" stroke-width="1"/>
+<text x="497.1" y="462" fill="#9fb0cf" font-size="12" text-anchor="middle">40</text>
+<line x1="579.4" x2="579.4" y1="70" y2="444" stroke="#22355a" stroke-width="1"/>
+<text x="579.4" y="462" fill="#9fb0cf" font-size="12" text-anchor="middle">50</text>
+<line x1="661.7" x2="661.7" y1="70" y2="444" stroke="#22355a" stroke-width="1"/>
+<text x="661.7" y="462" fill="#9fb0cf" font-size="12" text-anchor="middle">60</text>
+<line x1="744.0" x2="744.0" y1="70" y2="444" stroke="#22355a" stroke-width="1"/>
+<text x="744.0" y="462" fill="#9fb0cf" font-size="12" text-anchor="middle">70</text>
+<text x="456.0" y="484" fill="#e8eefc" font-size="13" text-anchor="middle">Index score (0 to 100 scale; axis shown to 70)</text>
+<text x="156" y="97" fill="#e8eefc" font-size="13" text-anchor="end">Claude Fable 5.2</text>
+<line x1="611.5" x2="699.6" y1="92" y2="92" stroke="#9fb0cf" stroke-width="3"/>
+<circle cx="611.5" cy="92" r="6" fill="#d95926" stroke="#d95926" stroke-width="2"/>
+<circle cx="632.1" cy="92" r="6" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="676.5" cy="92" r="6" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="679.8" cy="92" r="6" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="699.6" cy="92" r="6" fill="#38bdf8" stroke="#38bdf8" stroke-width="2"/>
+<text x="611.5" y="80" fill="#9fb0cf" font-size="11" text-anchor="middle">low</text>
+<text x="699.6" y="80" fill="#9fb0cf" font-size="11" text-anchor="middle">max</text>
+<text x="711.6" y="96" fill="#e8eefc" font-size="12">53.9 to 64.6</text>
+<text x="156" y="159" fill="#e8eefc" font-size="13" text-anchor="end">GPT-6.2 Astra</text>
+<line x1="544.0" x2="679.0" y1="154" y2="154" stroke="#9fb0cf" stroke-width="3"/>
+<circle cx="544.0" cy="154" r="6" fill="#d95926" stroke="#d95926" stroke-width="2"/>
+<circle cx="637.0" cy="154" r="6" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="662.5" cy="154" r="6" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="674.9" cy="154" r="6" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="679.0" cy="154" r="6" fill="#38bdf8" stroke="#38bdf8" stroke-width="2"/>
+<text x="544.0" y="142" fill="#9fb0cf" font-size="11" text-anchor="middle">low</text>
+<text x="679.0" y="142" fill="#9fb0cf" font-size="11" text-anchor="middle">max</text>
+<text x="691.0" y="158" fill="#e8eefc" font-size="12">45.7 to 62.1</text>
+<text x="156" y="221" fill="#e8eefc" font-size="13" text-anchor="end">Gemini 4 Carbon</text>
+<line x1="614.0" x2="661.7" y1="216" y2="216" stroke="#9fb0cf" stroke-width="3"/>
+<circle cx="614.0" cy="216" r="6" fill="#d95926" stroke="#d95926" stroke-width="2"/>
+<circle cx="647.7" cy="216" r="6" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="661.7" cy="216" r="6" fill="#38bdf8" stroke="#38bdf8" stroke-width="2"/>
+<text x="614.0" y="204" fill="#9fb0cf" font-size="11" text-anchor="middle">low</text>
+<text x="661.7" y="204" fill="#9fb0cf" font-size="11" text-anchor="middle">high</text>
+<text x="673.7" y="220" fill="#e8eefc" font-size="12">54.2 to 60.0</text>
+<text x="156" y="283" fill="#e8eefc" font-size="13" text-anchor="end">Claude Opus 5.5</text>
+<line x1="454.4" x2="654.3" y1="278" y2="278" stroke="#9fb0cf" stroke-width="3"/>
+<circle cx="454.4" cy="278" r="6" fill="#d95926" stroke="#d95926" stroke-width="2"/>
+<circle cx="564.6" cy="278" r="6" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="594.2" cy="278" r="6" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="640.3" cy="278" r="6" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="654.3" cy="278" r="6" fill="#38bdf8" stroke="#38bdf8" stroke-width="2"/>
+<text x="454.4" y="266" fill="#9fb0cf" font-size="11" text-anchor="middle">low</text>
+<text x="654.3" y="266" fill="#9fb0cf" font-size="11" text-anchor="middle">max</text>
+<text x="666.3" y="282" fill="#e8eefc" font-size="12">34.8 to 59.1</text>
+<text x="156" y="345" fill="#e8eefc" font-size="13" text-anchor="end">GPT-6.2 Sol</text>
+<line x1="502.1" x2="639.5" y1="340" y2="340" stroke="#9fb0cf" stroke-width="3"/>
+<circle cx="502.1" cy="340" r="6" fill="#d95926" stroke="#d95926" stroke-width="2"/>
+<circle cx="601.6" cy="340" r="6" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="619.7" cy="340" r="6" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="626.3" cy="340" r="6" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="639.5" cy="340" r="6" fill="#38bdf8" stroke="#38bdf8" stroke-width="2"/>
+<text x="502.1" y="328" fill="#9fb0cf" font-size="11" text-anchor="middle">low</text>
+<text x="639.5" y="328" fill="#9fb0cf" font-size="11" text-anchor="middle">max</text>
+<text x="651.5" y="344" fill="#e8eefc" font-size="12">40.6 to 57.3</text>
+<text x="156" y="407" fill="#e8eefc" font-size="13" text-anchor="end">GPT-6 Astra</text>
+<line x1="524.3" x2="636.2" y1="402" y2="402" stroke="#9fb0cf" stroke-width="3"/>
+<circle cx="524.3" cy="402" r="6" fill="#d95926" stroke="#d95926" stroke-width="2"/>
+<circle cx="592.6" cy="402" r="6" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="618.9" cy="402" r="6" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="623.0" cy="402" r="6" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="636.2" cy="402" r="6" fill="#38bdf8" stroke="#38bdf8" stroke-width="2"/>
+<text x="524.3" y="390" fill="#9fb0cf" font-size="11" text-anchor="middle">low</text>
+<text x="636.2" y="390" fill="#9fb0cf" font-size="11" text-anchor="middle">max</text>
+<text x="648.2" y="406" fill="#e8eefc" font-size="12">43.3 to 56.9</text>
+<text x="16" y="506" fill="#9fb0cf" font-size="12">Data: chart data in OpenAI's GPT-6.2 launch post, Nov 17, 2026, which cites Artificial Analysis. Not measured here.</text>
+</svg>

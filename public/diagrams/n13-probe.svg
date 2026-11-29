@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 480" width="780" height="480" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="480" fill="#ffffff"/>
+<text x="229.0" y="151.5" fill="#4a5b78" font-size="13" text-anchor="middle">All four lines lie between 95% and 100%:</text>
+<text x="229.0" y="169.5" fill="#4a5b78" font-size="13" text-anchor="middle">each thought reads as its node and is used as one</text>
+<text x="229.0" y="24" fill="#0b1a33" font-size="14" font-weight="bold" text-anchor="middle">Seed 0: right at 8 hops 98.6% of the time</text>
+<line x1="64.0" x2="394.0" y1="368.0" y2="368.0" stroke="#dde5f2" stroke-width="1"/>
+<text x="56" y="372.0" fill="#4a5b78" font-size="13" text-anchor="end">0%</text>
+<line x1="64.0" x2="394.0" y1="286.0" y2="286.0" stroke="#dde5f2" stroke-width="1"/>
+<text x="56" y="290.0" fill="#4a5b78" font-size="13" text-anchor="end">25%</text>
+<line x1="64.0" x2="394.0" y1="204.0" y2="204.0" stroke="#dde5f2" stroke-width="1"/>
+<text x="56" y="208.0" fill="#4a5b78" font-size="13" text-anchor="end">50%</text>
+<line x1="64.0" x2="394.0" y1="122.0" y2="122.0" stroke="#dde5f2" stroke-width="1"/>
+<text x="56" y="126.0" fill="#4a5b78" font-size="13" text-anchor="end">75%</text>
+<line x1="64.0" x2="394.0" y1="40.0" y2="40.0" stroke="#dde5f2" stroke-width="1"/>
+<text x="56" y="44.0" fill="#4a5b78" font-size="13" text-anchor="end">100%</text>
+<text x="64.0" y="388" fill="#4a5b78" font-size="13" text-anchor="middle">1</text>
+<text x="119.0" y="388" fill="#4a5b78" font-size="13" text-anchor="middle">2</text>
+<text x="174.0" y="388" fill="#4a5b78" font-size="13" text-anchor="middle">3</text>
+<text x="229.0" y="388" fill="#4a5b78" font-size="13" text-anchor="middle">4</text>
+<text x="284.0" y="388" fill="#4a5b78" font-size="13" text-anchor="middle">5</text>
+<text x="339.0" y="388" fill="#4a5b78" font-size="13" text-anchor="middle">6</text>
+<text x="394.0" y="388" fill="#4a5b78" font-size="13" text-anchor="middle">7</text>
+<text x="229.0" y="410" fill="#0b1a33" font-size="13" text-anchor="middle">Thought j (should hold the node j hops on)</text>
+<polyline fill="none" stroke="#0b5fd6" stroke-width="2" stroke-dasharray="" points="64.0,40.0 119.0,46.2 174.0,45.2 229.0,46.2 284.0,46.9 339.0,45.9 394.0,46.2"/>
+<rect x="59.0" y="35.0" width="10" height="10" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="114.0" y="41.2" width="10" height="10" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="169.0" y="40.2" width="10" height="10" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="224.0" y="41.2" width="10" height="10" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="279.0" y="41.9" width="10" height="10" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="334.0" y="40.9" width="10" height="10" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="389.0" y="41.2" width="10" height="10" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<polyline fill="none" stroke="#0b1a33" stroke-width="2" stroke-dasharray="2 4" points="64.0,45.2 119.0,46.6 174.0,46.2 229.0,46.2 284.0,45.2 339.0,46.2 394.0,46.9"/>
+<circle cx="64.0" cy="45.2" r="5" fill="#0b1a33" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="119.0" cy="46.6" r="5" fill="#0b1a33" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="174.0" cy="46.2" r="5" fill="#0b1a33" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="229.0" cy="46.2" r="5" fill="#0b1a33" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="284.0" cy="45.2" r="5" fill="#0b1a33" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="339.0" cy="46.2" r="5" fill="#0b1a33" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="394.0" cy="46.9" r="5" fill="#0b1a33" stroke="#ffffff" stroke-width="1.5"/>
+<polyline fill="none" stroke="#4a5b78" stroke-width="2" stroke-dasharray="" points="64.0,46.6 119.0,46.9 174.0,46.2 229.0,45.6 284.0,46.2 339.0,45.9 394.0,45.9"/>
+<polygon points="64.0,40.6 70.0,51.6 58.0,51.6" fill="#4a5b78" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="119.0,40.9 125.0,51.9 113.0,51.9" fill="#4a5b78" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="174.0,40.2 180.0,51.2 168.0,51.2" fill="#4a5b78" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="229.0,39.6 235.0,50.6 223.0,50.6" fill="#4a5b78" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="284.0,40.2 290.0,51.2 278.0,51.2" fill="#4a5b78" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="339.0,39.9 345.0,50.9 333.0,50.9" fill="#4a5b78" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="394.0,39.9 400.0,50.9 388.0,50.9" fill="#4a5b78" stroke="#ffffff" stroke-width="1.5"/>
+<polyline fill="none" stroke="#eb6834" stroke-width="2" stroke-dasharray="6 4" points="64.0,44.7 119.0,45.7 174.0,46.1 229.0,48.3 284.0,45.8 339.0,45.7 394.0,56.7"/>
+<polygon points="64.0,38.7 70.0,44.7 64.0,50.7 58.0,44.7" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="119.0,39.7 125.0,45.7 119.0,51.7 113.0,45.7" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="174.0,40.1 180.0,46.1 174.0,52.1 168.0,46.1" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="229.0,42.3 235.0,48.3 229.0,54.3 223.0,48.3" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="284.0,39.8 290.0,45.8 284.0,51.8 278.0,45.8" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="339.0,39.7 345.0,45.7 339.0,51.7 333.0,45.7" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="394.0,50.7 400.0,56.7 394.0,62.7 388.0,56.7" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<text x="599.0" y="24" fill="#0b1a33" font-size="14" font-weight="bold" text-anchor="middle">Seed 2: right at 8 hops 90.3% of the time</text>
+<line x1="434.0" x2="764.0" y1="368.0" y2="368.0" stroke="#dde5f2" stroke-width="1"/>
+<line x1="434.0" x2="764.0" y1="286.0" y2="286.0" stroke="#dde5f2" stroke-width="1"/>
+<line x1="434.0" x2="764.0" y1="204.0" y2="204.0" stroke="#dde5f2" stroke-width="1"/>
+<line x1="434.0" x2="764.0" y1="122.0" y2="122.0" stroke="#dde5f2" stroke-width="1"/>
+<line x1="434.0" x2="764.0" y1="40.0" y2="40.0" stroke="#dde5f2" stroke-width="1"/>
+<text x="434.0" y="388" fill="#4a5b78" font-size="13" text-anchor="middle">1</text>
+<text x="489.0" y="388" fill="#4a5b78" font-size="13" text-anchor="middle">2</text>
+<text x="544.0" y="388" fill="#4a5b78" font-size="13" text-anchor="middle">3</text>
+<text x="599.0" y="388" fill="#4a5b78" font-size="13" text-anchor="middle">4</text>
+<text x="654.0" y="388" fill="#4a5b78" font-size="13" text-anchor="middle">5</text>
+<text x="709.0" y="388" fill="#4a5b78" font-size="13" text-anchor="middle">6</text>
+<text x="764.0" y="388" fill="#4a5b78" font-size="13" text-anchor="middle">7</text>
+<text x="599.0" y="410" fill="#0b1a33" font-size="13" text-anchor="middle">Thought j (should hold the node j hops on)</text>
+<polyline fill="none" stroke="#0b5fd6" stroke-width="2" stroke-dasharray="" points="434.0,157.8 489.0,64.6 544.0,108.6 599.0,69.8 654.0,69.8 709.0,75.4 764.0,71.2"/>
+<rect x="429.0" y="152.8" width="10" height="10" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="484.0" y="59.6" width="10" height="10" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="539.0" y="103.6" width="10" height="10" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="594.0" y="64.8" width="10" height="10" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="649.0" y="64.8" width="10" height="10" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="704.0" y="70.4" width="10" height="10" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="759.0" y="66.2" width="10" height="10" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<polyline fill="none" stroke="#0b1a33" stroke-width="2" stroke-dasharray="2 4" points="434.0,361.8 489.0,363.1 544.0,353.9 599.0,367.3 654.0,367.3 709.0,355.2 764.0,71.5"/>
+<circle cx="434.0" cy="361.8" r="5" fill="#0b1a33" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="489.0" cy="363.1" r="5" fill="#0b1a33" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="544.0" cy="353.9" r="5" fill="#0b1a33" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="599.0" cy="367.3" r="5" fill="#0b1a33" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="654.0" cy="367.3" r="5" fill="#0b1a33" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="709.0" cy="355.2" r="5" fill="#0b1a33" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="764.0" cy="71.5" r="5" fill="#0b1a33" stroke="#ffffff" stroke-width="1.5"/>
+<polyline fill="none" stroke="#4a5b78" stroke-width="2" stroke-dasharray="" points="434.0,362.1 489.0,330.0 544.0,350.6 599.0,235.8 654.0,331.9 709.0,320.8 764.0,356.5"/>
+<polygon points="434.0,356.1 440.0,367.1 428.0,367.1" fill="#4a5b78" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="489.0,324.0 495.0,335.0 483.0,335.0" fill="#4a5b78" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="544.0,344.6 550.0,355.6 538.0,355.6" fill="#4a5b78" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="599.0,229.8 605.0,240.8 593.0,240.8" fill="#4a5b78" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="654.0,325.9 660.0,336.9 648.0,336.9" fill="#4a5b78" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="709.0,314.8 715.0,325.8 703.0,325.8" fill="#4a5b78" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="764.0,350.5 770.0,361.5 758.0,361.5" fill="#4a5b78" stroke="#ffffff" stroke-width="1.5"/>
+<polyline fill="none" stroke="#eb6834" stroke-width="2" stroke-dasharray="6 4" points="434.0,344.8 489.0,340.4 544.0,365.5 599.0,288.9 654.0,339.2 709.0,365.5 764.0,73.0"/>
+<polygon points="434.0,338.8 440.0,344.8 434.0,350.8 428.0,344.8" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="489.0,334.4 495.0,340.4 489.0,346.4 483.0,340.4" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="544.0,359.5 550.0,365.5 544.0,371.5 538.0,365.5" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="599.0,282.9 605.0,288.9 599.0,294.9 593.0,288.9" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="654.0,333.2 660.0,339.2 654.0,345.2 648.0,339.2" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="709.0,359.5 715.0,365.5 709.0,371.5 703.0,365.5" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="764.0,67.0 770.0,73.0 764.0,79.0 758.0,73.0" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<text transform="translate(18,204.0) rotate(-90)" fill="#0b1a33" font-size="13" text-anchor="middle">Share of 1,000 test problems</text>
+<line x1="64" x2="92" y1="434" y2="434" stroke="#0b5fd6" stroke-width="2" stroke-dasharray=""/>
+<rect x="73.0" y="429.0" width="10" height="10" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="100" y="438" fill="#0b1a33" font-size="13">Linear probe on the thought</text>
+<line x1="404" x2="432" y1="434" y2="434" stroke="#0b1a33" stroke-width="2" stroke-dasharray="2 4"/>
+<circle cx="418.0" cy="434.0" r="5" fill="#0b1a33" stroke="#ffffff" stroke-width="1.5"/>
+<text x="440" y="438" fill="#0b1a33" font-size="13">Model's own output layer</text>
+<line x1="64" x2="92" y1="458" y2="458" stroke="#4a5b78" stroke-width="2" stroke-dasharray=""/>
+<polygon points="78.0,452.0 84.0,463.0 72.0,463.0" fill="#4a5b78" stroke="#ffffff" stroke-width="1.5"/>
+<text x="100" y="462" fill="#0b1a33" font-size="13">Nearest token embedding</text>
+<line x1="404" x2="432" y1="458" y2="458" stroke="#eb6834" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="418.0,452.0 424.0,458.0 418.0,464.0 412.0,458.0" fill="#eb6834" stroke="#ffffff" stroke-width="1.5"/>
+<text x="440" y="462" fill="#0b1a33" font-size="13">Swap test: answer follows the swapped-in node</text>
+</svg>
