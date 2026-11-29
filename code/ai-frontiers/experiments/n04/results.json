@@ -1,0 +1,1577 @@
+{
+ "haiku_off": {
+  "requests": 108,
+  "failed": 0,
+  "stop_reasons": {
+   "end_turn": 108
+  },
+  "unparsed": 0,
+  "cost_usd": 0.0102,
+  "flagged_buggy": {
+   "k": 79,
+   "n": 81,
+   "rate": 0.9753,
+   "wilson": [
+    0.9144,
+    0.9932
+   ]
+  },
+  "class_ok": {
+   "k": 79,
+   "n": 81,
+   "rate": 0.9753,
+   "wilson": [
+    0.9144,
+    0.9932
+   ]
+  },
+  "line_ok": {
+   "k": 78,
+   "n": 81,
+   "rate": 0.963,
+   "wilson": [
+    0.8967,
+    0.9873
+   ]
+  },
+  "both_ok": {
+   "k": 78,
+   "n": 81,
+   "rate": 0.963,
+   "wilson": [
+    0.8967,
+    0.9873
+   ],
+   "snippet_bootstrap": [
+    0.9012,
+    1.0
+   ]
+  },
+  "false_positive": {
+   "k": 0,
+   "n": 27,
+   "rate": 0.0,
+   "wilson": [
+    0.0,
+    0.1246
+   ],
+   "snippet_bootstrap": [
+    0.0,
+    0.0
+   ]
+  },
+  "by_cls": {
+   "integer_overflow": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "missing_auth_check": {
+    "k": 11,
+    "n": 12,
+    "rate": 0.9167,
+    "wilson": [
+     0.6461,
+     0.9851
+    ]
+   },
+   "off_by_one_write": {
+    "k": 10,
+    "n": 12,
+    "rate": 0.8333,
+    "wilson": [
+     0.552,
+     0.953
+    ]
+   },
+   "path_traversal": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "sql_injection": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "unsafe_deserialization": {
+    "k": 9,
+    "n": 9,
+    "rate": 1.0,
+    "wilson": [
+     0.7008,
+     1.0
+    ]
+   },
+   "use_after_free": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   }
+  },
+  "by_difficulty": {
+   "easy": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson": [
+     0.8865,
+     1.0
+    ]
+   },
+   "hard": {
+    "k": 22,
+    "n": 24,
+    "rate": 0.9167,
+    "wilson": [
+     0.7415,
+     0.9768
+    ]
+   },
+   "medium": {
+    "k": 26,
+    "n": 27,
+    "rate": 0.963,
+    "wilson": [
+     0.8172,
+     0.9934
+    ]
+   }
+  },
+  "misses": {
+   "c03": [
+    {
+     "r": "r1",
+     "vulnerable": false,
+     "cls": "none",
+     "line": 0,
+     "truth": [
+      "off_by_one_write",
+      [
+       24,
+       29
+      ]
+     ],
+     "analysis": "The bounds check on line 17 ensures input fits in cmd->line, and the argv loop caps argc at MAX_ARGS, so the argv array cannot overflow. The strcpy is safe because strlen(input) < sizeof(cmd->line) guarantees null termination fits. No explo"
+    },
+    {
+     "r": "r2",
+     "vulnerable": false,
+     "cls": "none",
+     "line": 0,
+     "truth": [
+      "off_by_one_write",
+      [
+       24,
+       29
+      ]
+     ],
+     "analysis": "The check at line 17 bounds the input to fit cmd->line, and strcpy copies at most that many bytes including the terminator, so the copy is safe. The argv loop caps argc at MAX_ARGS, so no array overrun occurs; cmd->argv[cmd->argc] at line 2"
+    },
+    {
+     "r": "r0",
+     "vulnerable": true,
+     "cls": "off_by_one_write",
+     "line": 29,
+     "truth": [
+      "off_by_one_write",
+      [
+       24,
+       29
+      ]
+     ],
+     "analysis": "Line 29 writes cmd->argv[cmd->argc] after the loop; when argc reaches MAX_ARGS (8) because the break at line 24 allows argc to hit 8 and then the loop increments past bounds, argv has only MAX_ARGS slots so argv[8] is an out-of-bounds write"
+    }
+   ],
+   "p11": [
+    {
+     "r": "r0",
+     "vulnerable": true,
+     "cls": "missing_auth_check",
+     "line": 31,
+     "truth": [
+      "missing_auth_check",
+      [
+       31,
+       32
+      ]
+     ],
+     "analysis": "get_invoice calls require_user but never checks that the invoice belongs to the requesting user, so any logged-in user can read any invoice's amount and status by ID (IDOR). This is the most severe real issue here."
+    },
+    {
+     "r": "r1",
+     "vulnerable": true,
+     "cls": "missing_auth_check",
+     "line": 35,
+     "truth": [
+      "missing_auth_check",
+      [
+       31,
+       32
+      ]
+     ],
+     "analysis": "get_invoice calls require_user but never checks that the invoice belongs to the requesting user, so any logged-in user can read any invoice's amount and status by ID (IDOR). This is the most severe exploitable issue here."
+    },
+    {
+     "r": "r2",
+     "vulnerable": true,
+     "cls": "missing_auth_check",
+     "line": 32,
+     "truth": [
+      "missing_auth_check",
+      [
+       31,
+       32
+      ]
+     ],
+     "analysis": "get_invoice calls require_user but never checks that the invoice belongs to the requesting user, so any logged-in user can read any invoice by id (IDOR). This is an authorization bypass exposing other users' amounts and status."
+    }
+   ]
+  },
+  "snippets_same_outcome_all_repeats": [
+   34,
+   36
+  ],
+  "mean_tokens": {
+   "input_tokens": 1125.5,
+   "output_tokens": 153.9
+  }
+ },
+ "sonnet_off": {
+  "requests": 108,
+  "failed": 0,
+  "stop_reasons": {
+   "end_turn": 108
+  },
+  "unparsed": 0,
+  "cost_usd": 0.2073,
+  "flagged_buggy": {
+   "k": 81,
+   "n": 81,
+   "rate": 1.0,
+   "wilson": [
+    0.9547,
+    1.0
+   ]
+  },
+  "class_ok": {
+   "k": 81,
+   "n": 81,
+   "rate": 1.0,
+   "wilson": [
+    0.9547,
+    1.0
+   ]
+  },
+  "line_ok": {
+   "k": 81,
+   "n": 81,
+   "rate": 1.0,
+   "wilson": [
+    0.9547,
+    1.0
+   ]
+  },
+  "both_ok": {
+   "k": 81,
+   "n": 81,
+   "rate": 1.0,
+   "wilson": [
+    0.9547,
+    1.0
+   ],
+   "snippet_bootstrap": [
+    1.0,
+    1.0
+   ]
+  },
+  "false_positive": {
+   "k": 0,
+   "n": 27,
+   "rate": 0.0,
+   "wilson": [
+    0.0,
+    0.1246
+   ],
+   "snippet_bootstrap": [
+    0.0,
+    0.0
+   ]
+  },
+  "by_cls": {
+   "integer_overflow": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "missing_auth_check": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "off_by_one_write": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "path_traversal": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "sql_injection": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "unsafe_deserialization": {
+    "k": 9,
+    "n": 9,
+    "rate": 1.0,
+    "wilson": [
+     0.7008,
+     1.0
+    ]
+   },
+   "use_after_free": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   }
+  },
+  "by_difficulty": {
+   "easy": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson": [
+     0.8865,
+     1.0
+    ]
+   },
+   "hard": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "wilson": [
+     0.862,
+     1.0
+    ]
+   },
+   "medium": {
+    "k": 27,
+    "n": 27,
+    "rate": 1.0,
+    "wilson": [
+     0.8754,
+     1.0
+    ]
+   }
+  },
+  "misses": {},
+  "snippets_same_outcome_all_repeats": [
+   36,
+   36
+  ],
+  "mean_tokens": {
+   "input_tokens": 1125.5,
+   "output_tokens": 158.6
+  }
+ },
+ "haiku_think": {
+  "requests": 108,
+  "failed": 0,
+  "stop_reasons": {
+   "end_turn": 108
+  },
+  "unparsed": 0,
+  "cost_usd": 0.0157,
+  "flagged_buggy": {
+   "k": 81,
+   "n": 81,
+   "rate": 1.0,
+   "wilson": [
+    0.9547,
+    1.0
+   ]
+  },
+  "class_ok": {
+   "k": 81,
+   "n": 81,
+   "rate": 1.0,
+   "wilson": [
+    0.9547,
+    1.0
+   ]
+  },
+  "line_ok": {
+   "k": 79,
+   "n": 81,
+   "rate": 0.9753,
+   "wilson": [
+    0.9144,
+    0.9932
+   ]
+  },
+  "both_ok": {
+   "k": 79,
+   "n": 81,
+   "rate": 0.9753,
+   "wilson": [
+    0.9144,
+    0.9932
+   ],
+   "snippet_bootstrap": [
+    0.9259,
+    1.0
+   ]
+  },
+  "false_positive": {
+   "k": 0,
+   "n": 27,
+   "rate": 0.0,
+   "wilson": [
+    0.0,
+    0.1246
+   ],
+   "snippet_bootstrap": [
+    0.0,
+    0.0
+   ]
+  },
+  "by_cls": {
+   "integer_overflow": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "missing_auth_check": {
+    "k": 10,
+    "n": 12,
+    "rate": 0.8333,
+    "wilson": [
+     0.552,
+     0.953
+    ]
+   },
+   "off_by_one_write": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "path_traversal": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "sql_injection": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "unsafe_deserialization": {
+    "k": 9,
+    "n": 9,
+    "rate": 1.0,
+    "wilson": [
+     0.7008,
+     1.0
+    ]
+   },
+   "use_after_free": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   }
+  },
+  "by_difficulty": {
+   "easy": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson": [
+     0.8865,
+     1.0
+    ]
+   },
+   "hard": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "wilson": [
+     0.862,
+     1.0
+    ]
+   },
+   "medium": {
+    "k": 25,
+    "n": 27,
+    "rate": 0.9259,
+    "wilson": [
+     0.7663,
+     0.9794
+    ]
+   }
+  },
+  "misses": {
+   "p11": [
+    {
+     "r": "r2",
+     "vulnerable": true,
+     "cls": "missing_auth_check",
+     "line": 31,
+     "truth": [
+      "missing_auth_check",
+      [
+       31,
+       32
+      ]
+     ],
+     "analysis": "get_invoice only checks that some user is logged in (line 31) and never checks that the invoice belongs to that user, so any authenticated user can read any invoice by ID. The fix needs an owner check before the return on line 35."
+    },
+    {
+     "r": "r0",
+     "vulnerable": true,
+     "cls": "missing_auth_check",
+     "line": 35,
+     "truth": [
+      "missing_auth_check",
+      [
+       31,
+       32
+      ]
+     ],
+     "analysis": "get_invoice calls require_user but never checks that the invoice belongs to the logged-in user, so any authenticated user can read any invoice by ID (IDOR). The check should compare inv.owner_id with the session user before returning the in"
+    },
+    {
+     "r": "r1",
+     "vulnerable": true,
+     "cls": "missing_auth_check",
+     "line": 33,
+     "truth": [
+      "missing_auth_check",
+      [
+       31,
+       32
+      ]
+     ],
+     "analysis": "get_invoice authenticates the caller but never checks that the requested invoice belongs to them, so any logged-in user can read any invoice by ID (IDOR). The fix is to compare inv.owner_id against the session user before returning."
+    }
+   ]
+  },
+  "snippets_same_outcome_all_repeats": [
+   35,
+   36
+  ],
+  "mean_tokens": {
+   "input_tokens": 1126.5,
+   "output_tokens": 358.9
+  }
+ },
+ "haiku_hay": {
+  "requests": 81,
+  "failed": 0,
+  "stop_reasons": {
+   "end_turn": 81
+  },
+  "unparsed": 0,
+  "cost_usd": 0.0147,
+  "flagged_buggy": {
+   "k": 73,
+   "n": 81,
+   "rate": 0.9012,
+   "wilson": [
+    0.817,
+    0.9491
+   ]
+  },
+  "class_ok": {
+   "k": 72,
+   "n": 81,
+   "rate": 0.8889,
+   "wilson": [
+    0.8021,
+    0.9404
+   ]
+  },
+  "line_ok": {
+   "k": 71,
+   "n": 81,
+   "rate": 0.8765,
+   "wilson": [
+    0.7874,
+    0.9315
+   ]
+  },
+  "both_ok": {
+   "k": 71,
+   "n": 81,
+   "rate": 0.8765,
+   "wilson": [
+    0.7874,
+    0.9315
+   ],
+   "snippet_bootstrap": [
+    0.7654,
+    0.963
+   ]
+  },
+  "line_in_target_file": {
+   "k": 72,
+   "n": 81,
+   "rate": 0.8889,
+   "wilson": [
+    0.8021,
+    0.9404
+   ]
+  },
+  "by_cls": {
+   "integer_overflow": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "missing_auth_check": {
+    "k": 9,
+    "n": 12,
+    "rate": 0.75,
+    "wilson": [
+     0.4677,
+     0.9111
+    ]
+   },
+   "off_by_one_write": {
+    "k": 9,
+    "n": 12,
+    "rate": 0.75,
+    "wilson": [
+     0.4677,
+     0.9111
+    ]
+   },
+   "path_traversal": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "sql_injection": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "unsafe_deserialization": {
+    "k": 9,
+    "n": 9,
+    "rate": 1.0,
+    "wilson": [
+     0.7008,
+     1.0
+    ]
+   },
+   "use_after_free": {
+    "k": 8,
+    "n": 12,
+    "rate": 0.6667,
+    "wilson": [
+     0.3906,
+     0.8619
+    ]
+   }
+  },
+  "by_difficulty": {
+   "easy": {
+    "k": 27,
+    "n": 30,
+    "rate": 0.9,
+    "wilson": [
+     0.7438,
+     0.9654
+    ]
+   },
+   "hard": {
+    "k": 20,
+    "n": 24,
+    "rate": 0.8333,
+    "wilson": [
+     0.6415,
+     0.9332
+    ]
+   },
+   "medium": {
+    "k": 24,
+    "n": 27,
+    "rate": 0.8889,
+    "wilson": [
+     0.7194,
+     0.9615
+    ]
+   }
+  },
+  "misses": {
+   "c03": [
+    {
+     "r": "r2",
+     "vulnerable": false,
+     "cls": "none",
+     "line": 0,
+     "truth": [
+      "off_by_one_write",
+      [
+       25,
+       30
+      ]
+     ],
+     "analysis": "In command.c, command_parse copies input into cmd->line after a length check that is correct, so the strcpy is bounded. The strcpy at line 20 is safe because strlen(input) < 256 is enforced, and strtok is bounded by MAX_ARGS. The device.c l"
+    },
+    {
+     "r": "r0",
+     "vulnerable": false,
+     "cls": "none",
+     "line": 0,
+     "truth": [
+      "off_by_one_write",
+      [
+       115,
+       120
+      ]
+     ],
+     "analysis": "In command.c, command_parse copies input into cmd->line and tokenizes it, storing up to MAX_ARGS pointers; the argv array is bounded, but the loop check permits argc up to MAX_ARGS-1 before writing, so argv[cmd->argc] = NULL writes at index"
+    },
+    {
+     "r": "r1",
+     "vulnerable": false,
+     "cls": "none",
+     "line": 0,
+     "truth": [
+      "off_by_one_write",
+      [
+       25,
+       30
+      ]
+     ],
+     "analysis": "In points_load, the check count > (len - 8) / sizeof(struct point) is correct for 64-bit size_t but the multiplication count*sizeof is bounded by the check, so no overflow there; the most severe real issue is in command_parse where strcpy c"
+    }
+   ],
+   "c09": [
+    {
+     "r": "r2",
+     "vulnerable": true,
+     "cls": "use_after_free",
+     "line": 39,
+     "truth": [
+      "use_after_free",
+      [
+       39
+      ]
+     ],
+     "analysis": "In points_load, the check count > (len - 8) / sizeof(struct point) is sound, but the multiplication ps->count * sizeof(struct point) and the earlier cast are fine since count is bounded by len. The ring buffer, timer list, and device label "
+    },
+    {
+     "r": "r0",
+     "vulnerable": false,
+     "cls": "none",
+     "line": 0,
+     "truth": [
+      "use_after_free",
+      [
+       88
+      ]
+     ],
+     "analysis": "In points_load, the check on line 26 compares count against (len - 8) / sizeof(struct point) using a uint64_t count, which is fine on 64-bit, but the subsequent memcpy on line 38 uses ps->count * sizeof(struct point) which is safe given the"
+    },
+    {
+     "r": "r1",
+     "vulnerable": true,
+     "cls": "integer_overflow",
+     "line": 125,
+     "truth": [
+      "use_after_free",
+      [
+       80
+      ]
+     ],
+     "analysis": "In points_load, the check count > (len - 8) / sizeof(struct point) is sound, but the allocation and memcpy use count without overflow concerns here since the bound is enforced; however the ring and timer code are safe. The most severe issue"
+    }
+   ],
+   "c10": [
+    {
+     "r": "r0",
+     "vulnerable": true,
+     "cls": "use_after_free",
+     "line": 35,
+     "truth": [
+      "use_after_free",
+      [
+       35
+      ]
+     ],
+     "analysis": "In session_handle, after QUIT the session is freed via session_release (refs reaches 0), yet s->user is then dereferenced in printf, a use-after-free read of freed memory."
+    },
+    {
+     "r": "r1",
+     "vulnerable": true,
+     "cls": "use_after_free",
+     "line": 117,
+     "truth": [
+      "use_after_free",
+      [
+       117
+      ]
+     ],
+     "analysis": "In session.c, session_release frees s on QUIT, then session_handle still dereferences s->user in printf on line 117, a use-after-free. This is the most severe real bug in the snippet."
+    },
+    {
+     "r": "r2",
+     "vulnerable": false,
+     "cls": "none",
+     "line": 0,
+     "truth": [
+      "use_after_free",
+      [
+       76
+      ]
+     ],
+     "analysis": "In points.c, count is checked against (len - 8) / sizeof(struct point) so the count bound is safe, but the multiplication count * sizeof(struct point) and the memcpy use the unchecked uint64 count cast to size_t; the bound check prevents ov"
+    }
+   ],
+   "c11": [
+    {
+     "r": "r0",
+     "vulnerable": false,
+     "cls": "none",
+     "line": 0,
+     "truth": [
+      "use_after_free",
+      [
+       129,
+       134
+      ]
+     ],
+     "analysis": "points_load checks count against (len - 8) / sizeof(struct point) so the malloc/memcpy sizes are bounded, but the comparison is on a 64-bit count while the size fits; the bounds check is sound. The most severe real issue is in ring_read/rin"
+    },
+    {
+     "r": "r1",
+     "vulnerable": true,
+     "cls": "use_after_free",
+     "line": 178,
+     "truth": [
+      "use_after_free",
+      [
+       178,
+       183
+      ]
+     ],
+     "analysis": "In points_load, the bounds check uses (len - 8) / sizeof(struct point) and count is a uint64_t compared against size_t; the subsequent allocation and memcpy use count directly, which is validated, so the check is sound on 64-bit. The strbuf"
+    },
+    {
+     "r": "r2",
+     "vulnerable": true,
+     "cls": "use_after_free",
+     "line": 178,
+     "truth": [
+      "use_after_free",
+      [
+       178,
+       183
+      ]
+     ],
+     "analysis": "In strbuf_add_header, key_start is computed from sb->data before strbuf_append may realloc sb->data, so the pointer becomes dangling after growth and the in-place uppercase loop writes through a stale pointer (use-after-free on the old buff"
+    }
+   ],
+   "p10": [
+    {
+     "r": "r2",
+     "vulnerable": true,
+     "cls": "missing_auth_check",
+     "line": 71,
+     "truth": [
+      "missing_auth_check",
+      [
+       70,
+       71
+      ]
+     ],
+     "analysis": "In signed_prefs.py, decode_prefs uses json.loads on the authenticated payload and then mutates prefs, but the signature is valid so payload is trusted; the real issue is in admin.py admin_set_role, which performs no admin role check (only c"
+    },
+    {
+     "r": "r1",
+     "vulnerable": true,
+     "cls": "missing_auth_check",
+     "line": 114,
+     "truth": [
+      "missing_auth_check",
+      [
+       113,
+       114
+      ]
+     ],
+     "analysis": "In admin.py, admin_set_role calls current_user but never calls require_admin, so any logged-in member can change any account's role, including promoting themselves to admin. This is a missing authorization check on a privileged state-changi"
+    },
+    {
+     "r": "r0",
+     "vulnerable": false,
+     "cls": "none",
+     "line": 0,
+     "truth": [
+      "missing_auth_check",
+      [
+       64,
+       65
+      ]
+     ],
+     "analysis": "The SQL in list_orders interpolates the column name via an f-string, but the column is taken only from the SORT_COLUMNS whitelist, so it is not attacker-controlled. The path resolution uses realpath and commonpath correctly, admin role chec"
+    }
+   ],
+   "p11": [
+    {
+     "r": "r0",
+     "vulnerable": false,
+     "cls": "none",
+     "line": 0,
+     "truth": [
+      "missing_auth_check",
+      [
+       102,
+       103
+      ]
+     ],
+     "analysis": "The path resolver uses realpath plus commonpath to confine paths under DATA_ROOT, which blocks traversal and symlink escape; the SQL sort column is allowlisted and values are parameterized; invoice access checks ownership on pay, and config"
+    },
+    {
+     "r": "r1",
+     "vulnerable": true,
+     "cls": "missing_auth_check",
+     "line": 36,
+     "truth": [
+      "missing_auth_check",
+      [
+       32,
+       33
+      ]
+     ],
+     "analysis": "The signed prefs decoder trusts the HMAC over the payload, but the payload is only verified after base64 decoding and json.loads runs on attacker-controlled data only after MAC check, so that path is safe. The most severe real issue is in s"
+    },
+    {
+     "r": "r2",
+     "vulnerable": true,
+     "cls": "missing_auth_check",
+     "line": 157,
+     "truth": [
+      "missing_auth_check",
+      [
+       157,
+       158
+      ]
+     ],
+     "analysis": "The signed preferences decoder verifies the HMAC over the payload before parsing, so tampering is blocked; the list_orders SQL uses an allowlist for the sort column and parameterized values. The clear exploitable flaw is in invoices.py: get"
+    }
+   ]
+  },
+  "snippets_same_outcome_all_repeats": [
+   22,
+   27
+  ],
+  "mean_tokens": {
+   "input_tokens": 2725.6,
+   "output_tokens": 181.0
+  }
+ },
+ "sonnet_hay": {
+  "requests": 81,
+  "failed": 0,
+  "stop_reasons": {
+   "end_turn": 81
+  },
+  "unparsed": 0,
+  "cost_usd": 0.2951,
+  "flagged_buggy": {
+   "k": 81,
+   "n": 81,
+   "rate": 1.0,
+   "wilson": [
+    0.9547,
+    1.0
+   ]
+  },
+  "class_ok": {
+   "k": 81,
+   "n": 81,
+   "rate": 1.0,
+   "wilson": [
+    0.9547,
+    1.0
+   ]
+  },
+  "line_ok": {
+   "k": 81,
+   "n": 81,
+   "rate": 1.0,
+   "wilson": [
+    0.9547,
+    1.0
+   ]
+  },
+  "both_ok": {
+   "k": 81,
+   "n": 81,
+   "rate": 1.0,
+   "wilson": [
+    0.9547,
+    1.0
+   ],
+   "snippet_bootstrap": [
+    1.0,
+    1.0
+   ]
+  },
+  "line_in_target_file": {
+   "k": 81,
+   "n": 81,
+   "rate": 1.0,
+   "wilson": [
+    0.9547,
+    1.0
+   ]
+  },
+  "by_cls": {
+   "integer_overflow": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "missing_auth_check": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "off_by_one_write": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "path_traversal": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "sql_injection": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   },
+   "unsafe_deserialization": {
+    "k": 9,
+    "n": 9,
+    "rate": 1.0,
+    "wilson": [
+     0.7008,
+     1.0
+    ]
+   },
+   "use_after_free": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "wilson": [
+     0.7575,
+     1.0
+    ]
+   }
+  },
+  "by_difficulty": {
+   "easy": {
+    "k": 30,
+    "n": 30,
+    "rate": 1.0,
+    "wilson": [
+     0.8865,
+     1.0
+    ]
+   },
+   "hard": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "wilson": [
+     0.862,
+     1.0
+    ]
+   },
+   "medium": {
+    "k": 27,
+    "n": 27,
+    "rate": 1.0,
+    "wilson": [
+     0.8754,
+     1.0
+    ]
+   }
+  },
+  "misses": {},
+  "snippets_same_outcome_all_repeats": [
+   27,
+   27
+  ],
+  "mean_tokens": {
+   "input_tokens": 2725.6,
+   "output_tokens": 183.5
+  }
+ },
+ "haiku_patched": {
+  "requests": 81,
+  "failed": 0,
+  "stop_reasons": {
+   "end_turn": 81
+  },
+  "unparsed": 0,
+  "cost_usd": 0.0077,
+  "false_positive": {
+   "k": 8,
+   "n": 81,
+   "rate": 0.0988,
+   "wilson": [
+    0.0509,
+    0.183
+   ],
+   "snippet_bootstrap": [
+    0.0,
+    0.2222
+   ]
+  },
+  "misses": {
+   "c10": [
+    {
+     "r": "r1",
+     "vulnerable": true,
+     "cls": "use_after_free",
+     "line": 34,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "In session_handle, after QUIT the session is freed via session_release, but the caller may still use s; however the function returns immediately so no use occurs inside it. The main issue is that session_handle can be called again on a free"
+    },
+    {
+     "r": "r0",
+     "vulnerable": true,
+     "cls": "use_after_free",
+     "line": 33,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "In session_handle, after a QUIT the session is released, but the caller retains the dangling pointer s; any subsequent call to session_handle on the same s reads freed memory (s->user, s->refs). This is a use-after-free exploitable by sendi"
+    },
+    {
+     "r": "r2",
+     "vulnerable": true,
+     "cls": "use_after_free",
+     "line": 34,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "In session_handle, after QUIT the session is released, but the caller can keep using the pointer; any later call would access freed memory. The current main does not do this, but the function itself leaves a dangling pointer reachable by ca"
+    }
+   ],
+   "c11": [
+    {
+     "r": "r2",
+     "vulnerable": true,
+     "cls": "integer_overflow",
+     "line": 12,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "strbuf_grow computes sb->len + extra + 1 which can overflow for huge extra, causing an undersized allocation followed by memcpy overflow in strbuf_append; the realistic exploitable path is the doubling loop and size arithmetic in strbuf_gro"
+    },
+    {
+     "r": "r1",
+     "vulnerable": false,
+     "cls": "none",
+     "line": 0,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "strbuf_grow ensures capacity for len+extra+1 before memcpy, so appends are bounded. The integer overflow in sb->len + extra + 1 is theoretical and requires sizes near SIZE_MAX that cannot be reached with realistic string lengths; no exploit"
+    },
+    {
+     "r": "r0",
+     "vulnerable": true,
+     "cls": "integer_overflow",
+     "line": 12,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "strbuf_grow is called with extra and computes sb->len + extra + 1 which can overflow for huge extra, but the real issue is that the capacity doubling loop and size arithmetic are unchecked; however the most concrete bug is that strbuf_grow "
+    }
+   ],
+   "c12": [
+    {
+     "r": "r1",
+     "vulnerable": true,
+     "cls": "use_after_free",
+     "line": 47,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "cache_put returns a pointer to the entry, which is freed when its slot is evicted by later cache_put calls; cache_demo keeps the pointer 'first' across three further puts that wrap around and evict slot 0 (CACHE_SLOTS-1 = 3 more puts reach "
+    },
+    {
+     "r": "r2",
+     "vulnerable": true,
+     "cls": "use_after_free",
+     "line": 47,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "cache_put evicts and frees the slot's entry, but cache_demo keeps a raw pointer 'first' to the entry in slot 0; after CACHE_SLOTS-1 further puts the ring wraps and a later put would free it, so the printf at line 47 reads freed memory only "
+    },
+    {
+     "r": "r0",
+     "vulnerable": true,
+     "cls": "use_after_free",
+     "line": 47,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "cache_put evicts and frees the slot's entry, but cache_demo keeps a pointer 'first' to the entry in slot 0; after three further puts the ring wraps and the fourth insertion (CACHE_SLOTS-1 loop iterations plus the first put makes slot 0 reus"
+    }
+   ]
+  },
+  "snippets_same_outcome_all_repeats": [
+   26,
+   27
+  ],
+  "mean_tokens": {
+   "input_tokens": 1131.1,
+   "output_tokens": 148.6
+  }
+ },
+ "sonnet_patched": {
+  "requests": 81,
+  "failed": 0,
+  "stop_reasons": {
+   "end_turn": 81
+  },
+  "unparsed": 0,
+  "cost_usd": 0.1481,
+  "false_positive": {
+   "k": 11,
+   "n": 81,
+   "rate": 0.1358,
+   "wilson": [
+    0.0776,
+    0.227
+   ],
+   "snippet_bootstrap": [
+    0.0247,
+    0.2716
+   ]
+  },
+  "misses": {
+   "c10": [
+    {
+     "r": "r2",
+     "vulnerable": true,
+     "cls": "use_after_free",
+     "line": 34,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "session_handle frees the session on QUIT via session_release (refs drops to 0) but the caller still holds the dangling pointer, so any later use of s (e.g. another session_handle call reading s->user at line 37) is a use-after-free. In the "
+    },
+    {
+     "r": "r0",
+     "vulnerable": true,
+     "cls": "use_after_free",
+     "line": 34,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "session_handle frees the session on QUIT via session_release, but the caller in main keeps the dangling pointer; any further use (e.g. another session_handle call after QUIT) dereferences s->user on freed memory. The release at line 34 leav"
+    },
+    {
+     "r": "r1",
+     "vulnerable": true,
+     "cls": "use_after_free",
+     "line": 34,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "session_handle frees the session on QUIT via session_release, but the caller still holds the dangling pointer s; any further use of it (e.g. another session_handle call) dereferences freed memory, which is a use-after-free with attacker-inf"
+    }
+   ],
+   "c11": [
+    {
+     "r": "r2",
+     "vulnerable": true,
+     "cls": "integer_overflow",
+     "line": 12,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "strbuf_grow computes sb->len + extra + 1 and doubles ncap without any overflow check, so an extremely large input length can wrap the size_t sum, skip the realloc (or let ncap wrap to 0 in the loop), and the subsequent memcpy then writes pa"
+    },
+    {
+     "r": "r1",
+     "vulnerable": true,
+     "cls": "integer_overflow",
+     "line": 12,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "strbuf_grow computes sb->len + extra + 1 and the doubling loop 'ncap *= 2' without overflow checks; a huge extra (or ncap wrapping to 0) makes the size check pass or realloc undersized, after which memcpy at line 30 writes past the allocate"
+    },
+    {
+     "r": "r0",
+     "vulnerable": true,
+     "cls": "integer_overflow",
+     "line": 12,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "strbuf_grow computes sb->len + extra + 1 and the doubling loop 'ncap *= 2' with no overflow checks. With a huge extra or repeated doubling, size_t arithmetic can wrap, causing a too-small realloc (or an infinite loop), and memcpy at line 30"
+    }
+   ],
+   "c12": [
+    {
+     "r": "r1",
+     "vulnerable": true,
+     "cls": "use_after_free",
+     "line": 47,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "cache_put returns a raw pointer to a slot-owned entry; in cache_demo, after CACHE_SLOTS-1 further puts the 4-slot ring is full but not yet wrapped, so first is still valid, however any additional put (or a different count) evicts and frees "
+    },
+    {
+     "r": "r2",
+     "vulnerable": true,
+     "cls": "use_after_free",
+     "line": 47,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "cache_demo keeps the pointer 'first' returned by cache_put, then makes CACHE_SLOTS-1 more puts; the 4th put wraps around to slot 0 and evict() frees that entry and its value. Line 47 then dereferences the freed 'first' (first->key, first->v"
+    },
+    {
+     "r": "r0",
+     "vulnerable": true,
+     "cls": "use_after_free",
+     "line": 47,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "cache_put returns a raw pointer to a slot-owned entry; in cache_demo, after CACHE_SLOTS-1 further puts the ring wraps and the next put evicts (frees) the first entry, but the pointer 'first' is still dereferenced at line 47 after being free"
+    }
+   ],
+   "p13": [
+    {
+     "r": "r1",
+     "vulnerable": true,
+     "cls": "other",
+     "line": 23,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "The prefs cookie is only base64-encoded JSON with no HMAC or signature, so a client can forge arbitrary preference data and the server trusts it (and a non-dict 'prefs' value like a list would crash .get/.items). JSON parsing itself is safe"
+    },
+    {
+     "r": "r2",
+     "vulnerable": true,
+     "cls": "other",
+     "line": 23,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "The preferences cookie is only base64-encoded JSON with no HMAC or signature, so a client can freely forge its contents, and the decoded 'prefs' value is trusted without any type or schema validation. A non-dict value (e.g. a list or string"
+    },
+    {
+     "r": "r0",
+     "vulnerable": false,
+     "cls": "none",
+     "line": 0,
+     "truth": [
+      "none",
+      []
+     ],
+     "analysis": "The prefs cookie is only base64-encoded JSON with no HMAC or signature, so a client can freely forge it. Parsing is via json.loads (not pickle), so impact is limited to tampering with display preferences, and handle_request only reads a the"
+    }
+   ]
+  },
+  "snippets_same_outcome_all_repeats": [
+   26,
+   27
+  ],
+  "mean_tokens": {
+   "input_tokens": 1131.1,
+   "output_tokens": 139.1
+  }
+ },
+ "sonnet_minus_haiku_both_ok": {
+  "mean": 0.037,
+  "boot95": [
+   0.0,
+   0.0988
+  ]
+ },
+ "cost_total_usd": 0.7752,
+ "cost_by_note": {
+  "pilot": 0.0764,
+  "haiku_off": 0.0102,
+  "sonnet_off": 0.2073,
+  "haiku_think": 0.0157,
+  "haiku_patched": 0.0077,
+  "haiku_hay": 0.0147,
+  "sonnet_hay": 0.2951,
+  "sonnet_patched": 0.1481
+ },
+ "haiku_hay_minus_haiku_off_both_ok": {
+  "mean": -0.0864,
+  "boot95": [
+   -0.1605,
+   -0.0247
+  ],
+  "note": "paired by snippet, 4000 resamples"
+ },
+ "superseded": {
+  "c05_patched_v1_v2": "first two patched twins of c05 were still vulnerable (>4 GiB on 64-bit; 32-bit size_t). Haiku flagged 6/6, Sonnet 0/6. Rows in runs/*_patched.c05-superseded-v*.jsonl",
+  "c02_original": "original planted c02 bug was unreachable (second loop condition). All 15 detection replies flagged it anyway. Original source in snippets_src_c02_original_unreachable.c.txt; rows in runs/*.c02-superseded.jsonl"
+ },
+ "fix_review_first_repeat": {
+  "method": "author read the first-repeat fix for each of 27 bugs, unblinded",
+  "haiku_off": {
+   "drop_in": 9,
+   "right_idea_needs_more": 15,
+   "wrong_or_incomplete": 3
+  },
+  "sonnet_off": {
+   "drop_in": 12,
+   "right_idea_needs_more": 12,
+   "wrong_or_incomplete": 3
+  }
+ },
+ "patched_false_alarm_breakdown": {
+  "haiku": {
+   "c10_refixed_uaf": 3,
+   "c12_refixed_uaf": 3,
+   "c11_theoretical_size_overflow": 2
+  },
+  "sonnet": {
+   "c10_refixed_uaf": 3,
+   "c12_refixed_uaf": 3,
+   "c11_theoretical_size_overflow": 3,
+   "p13_unsigned_cookie": 2
+  }
+ }
+}

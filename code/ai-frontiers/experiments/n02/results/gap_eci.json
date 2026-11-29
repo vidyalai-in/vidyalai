@@ -1,0 +1,577 @@
+{
+ "source": "https://epoch.ai/data/eci_scores.csv",
+ "retrieved": "2026-11-29",
+ "cutoff": "2026-11-04",
+ "open_frontier": [
+  {
+   "model": "LLaMA-65B",
+   "org": "Meta AI",
+   "date": "2023-02-24",
+   "eci": 101.68,
+   "lo": 93.11,
+   "hi": 109.03,
+   "access": "Open weights (non-commercial)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Llama 2-70B",
+   "org": "Meta AI",
+   "date": "2023-07-18",
+   "eci": 105.81,
+   "lo": 99.73,
+   "hi": 111.28,
+   "access": "Open weights (restricted use)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Stable Beluga 2",
+   "org": "Stability AI",
+   "date": "2023-07-20",
+   "eci": 109.59,
+   "lo": 102.07,
+   "hi": 116.37,
+   "access": "Open weights (non-commercial)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Mixtral 8x7B",
+   "org": "Mistral AI",
+   "date": "2023-12-11",
+   "eci": 113.27,
+   "lo": 108.23,
+   "hi": 117.63,
+   "access": "Open weights (unrestricted)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Mixtral 8x22B",
+   "org": "Mistral AI",
+   "date": "2024-04-17",
+   "eci": 118.74,
+   "lo": 114.49,
+   "hi": 122.43,
+   "access": "Open weights (unrestricted)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Llama 3-70B",
+   "org": "Meta AI",
+   "date": "2024-04-18",
+   "eci": 121.35,
+   "lo": 117.55,
+   "hi": 124.83,
+   "access": "Open weights (restricted use)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Qwen2-72B",
+   "org": "Alibaba",
+   "date": "2024-06-07",
+   "eci": 122.36,
+   "lo": 118.6,
+   "hi": 125.69,
+   "access": "Open weights (unrestricted)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Llama 3.1-405B",
+   "org": "Meta AI",
+   "date": "2024-07-23",
+   "eci": 127.89,
+   "lo": 124.95,
+   "hi": 130.53,
+   "access": "Open weights (restricted use)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Phi-4",
+   "org": "Microsoft Research",
+   "date": "2024-12-12",
+   "eci": 129.24,
+   "lo": 126.22,
+   "hi": 131.92,
+   "access": "Open weights (unrestricted)",
+   "group": "Open weights"
+  },
+  {
+   "model": "DeepSeek-V3",
+   "org": "DeepSeek",
+   "date": "2024-12-26",
+   "eci": 131.65,
+   "lo": 129.05,
+   "hi": 133.96,
+   "access": "Open weights (restricted use)",
+   "group": "Open weights"
+  },
+  {
+   "model": "DeepSeek-R1",
+   "org": "DeepSeek",
+   "date": "2025-01-20",
+   "eci": 138.56,
+   "lo": 136.7,
+   "hi": 140.31,
+   "access": "Open weights (unrestricted)",
+   "group": "Open weights"
+  },
+  {
+   "model": "DeepSeek-R1 (May 2025)",
+   "org": "DeepSeek",
+   "date": "2025-05-28",
+   "eci": 140.7,
+   "lo": 138.94,
+   "hi": 142.43,
+   "access": "Open weights (unrestricted)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Kimi K2 (Jul 2025)",
+   "org": "Moonshot",
+   "date": "2025-07-12",
+   "eci": 141.23,
+   "lo": 138.42,
+   "hi": 143.82,
+   "access": "Open weights (restricted use)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Qwen3-235B-A22B-Thinking (Jul 2025)",
+   "org": "Alibaba",
+   "date": "2025-07-25",
+   "eci": 143.27,
+   "lo": 141.36,
+   "hi": 145.15,
+   "access": "Open weights (unrestricted)",
+   "group": "Open weights"
+  },
+  {
+   "model": "DeepSeek-V3.2-Exp",
+   "org": "DeepSeek",
+   "date": "2025-09-29",
+   "eci": 144.42,
+   "lo": 142.14,
+   "hi": 146.77,
+   "access": "Open weights (unrestricted)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Kimi K2 Thinking",
+   "org": "Moonshot",
+   "date": "2025-11-06",
+   "eci": 145.47,
+   "lo": 143.69,
+   "hi": 147.25,
+   "access": "Open weights (restricted use)",
+   "group": "Open weights"
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "org": "DeepSeek",
+   "date": "2025-12-01",
+   "eci": 146.24,
+   "lo": 144.74,
+   "hi": 147.68,
+   "access": "Open weights (unrestricted)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Kimi K2.5",
+   "org": "Moonshot",
+   "date": "2026-01-27",
+   "eci": 148.79,
+   "lo": 147.32,
+   "hi": 150.3,
+   "access": "Open weights (unrestricted)",
+   "group": "Open weights"
+  },
+  {
+   "model": "GLM-5.1",
+   "org": "Z.ai (Zhipu AI)",
+   "date": "2026-04-07",
+   "eci": 150.71,
+   "lo": 148.73,
+   "hi": 152.7,
+   "access": "Open weights (unrestricted)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Kimi K2.6",
+   "org": "Moonshot",
+   "date": "2026-04-20",
+   "eci": 151.74,
+   "lo": 150.01,
+   "hi": 153.54,
+   "access": "Open weights (unrestricted)",
+   "group": "Open weights"
+  },
+  {
+   "model": "GLM-5.2",
+   "org": "Z.ai (Zhipu AI)",
+   "date": "2026-06-16",
+   "eci": 153.05,
+   "lo": 151.4,
+   "hi": 154.83,
+   "access": "Open weights (unrestricted)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Kimi K3",
+   "org": "Moonshot",
+   "date": "2026-07-16",
+   "eci": 158.55,
+   "lo": 156.6,
+   "hi": 160.68,
+   "access": "Open weights (non-commercial)",
+   "group": "Open weights"
+  },
+  {
+   "model": "DeepSeek V4.1 Flash 1017",
+   "org": "DeepSeek",
+   "date": "2026-10-17",
+   "eci": 159.39,
+   "lo": 157.16,
+   "hi": 161.82,
+   "access": "Open weights (unrestricted)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Kimi K3.1 Pro",
+   "org": "Moonshot",
+   "date": "2026-10-23",
+   "eci": 161.11,
+   "lo": 158.88,
+   "hi": 163.52,
+   "access": "Open weights (restricted use)",
+   "group": "Open weights"
+  }
+ ],
+ "closed_frontier": [
+  {
+   "model": "GPT-4 (Mar 2023)",
+   "org": "OpenAI",
+   "date": "2023-03-14",
+   "eci": 121.59,
+   "lo": 117.75,
+   "hi": 125.11,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "GPT-4 Turbo (Nov 2023)",
+   "org": "OpenAI",
+   "date": "2024-01-25",
+   "eci": 124.74,
+   "lo": 121.38,
+   "hi": 127.73,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "Claude 3 Opus",
+   "org": "Anthropic",
+   "date": "2024-02-29",
+   "eci": 125.58,
+   "lo": 122.68,
+   "hi": 128.25,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "GPT-4 Turbo (Apr 2024)",
+   "org": "OpenAI",
+   "date": "2024-04-09",
+   "eci": 125.83,
+   "lo": 122.73,
+   "hi": 128.72,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "GPT-4o (May 2024)",
+   "org": "OpenAI",
+   "date": "2024-05-13",
+   "eci": 128.14,
+   "lo": 125.37,
+   "hi": 130.69,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "Claude 3.5 Sonnet",
+   "org": "Anthropic",
+   "date": "2024-06-20",
+   "eci": 130.0,
+   "lo": NaN,
+   "hi": NaN,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "o1-mini",
+   "org": "OpenAI",
+   "date": "2024-09-12",
+   "eci": 135.27,
+   "lo": 133.11,
+   "hi": 137.26,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "o1",
+   "org": "OpenAI",
+   "date": "2024-12-17",
+   "eci": 141.18,
+   "lo": 139.53,
+   "hi": 142.77,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "Gemini 2.5 Pro (Mar 2025)",
+   "org": "Google DeepMind",
+   "date": "2025-03-31",
+   "eci": 143.97,
+   "lo": 142.03,
+   "hi": 145.95,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "o3",
+   "org": "OpenAI",
+   "date": "2025-04-16",
+   "eci": 147.06,
+   "lo": 145.64,
+   "hi": 148.53,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "o3-pro",
+   "org": "OpenAI",
+   "date": "2025-06-10",
+   "eci": 147.46,
+   "lo": 145.65,
+   "hi": 149.21,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "GPT-5",
+   "org": "OpenAI",
+   "date": "2025-08-07",
+   "eci": 150.0,
+   "lo": NaN,
+   "hi": NaN,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "GPT-5 Pro",
+   "org": "OpenAI",
+   "date": "2025-10-07",
+   "eci": 151.29,
+   "lo": 149.38,
+   "hi": 153.29,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "Gemini 3 Pro",
+   "org": "Google DeepMind",
+   "date": "2025-11-18",
+   "eci": 153.03,
+   "lo": 151.46,
+   "hi": 154.65,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "GPT-5.2 Pro",
+   "org": "OpenAI",
+   "date": "2025-12-11",
+   "eci": 157.36,
+   "lo": 155.12,
+   "hi": 159.9,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "GPT-5.4 Pro",
+   "org": "OpenAI",
+   "date": "2026-03-05",
+   "eci": 160.3,
+   "lo": 157.95,
+   "hi": 162.91,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "GPT-5.5 Pro",
+   "org": "OpenAI",
+   "date": "2026-04-23",
+   "eci": 162.78,
+   "lo": 160.16,
+   "hi": 165.71,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "Claude Fable 5",
+   "org": "Anthropic",
+   "date": "2026-06-09",
+   "eci": 164.12,
+   "lo": 161.77,
+   "hi": 166.72,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "Claude Opus 5",
+   "org": "Anthropic",
+   "date": "2026-07-24",
+   "eci": 164.63,
+   "lo": 162.16,
+   "hi": 167.33,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "Claude Fable 5.1",
+   "org": "Anthropic",
+   "date": "2026-09-01",
+   "eci": 166.94,
+   "lo": 164.28,
+   "hi": 169.86,
+   "access": "API access",
+   "group": "Closed weights"
+  },
+  {
+   "model": "GPT-6 Astra",
+   "org": "OpenAI",
+   "date": "2026-09-03",
+   "eci": 169.09,
+   "lo": 166.22,
+   "hi": 172.36,
+   "access": "API access",
+   "group": "Closed weights"
+  }
+ ],
+ "jan_may_2026": {
+  "mean_lag_days": 207.85135135135135,
+  "mean_lag_months": 6.828230990517455,
+  "mean_eci_gap": 10.363716216216226,
+  "end": {
+   "day": "2026-05-28",
+   "open_best": "Kimi K2.6",
+   "open_eci": 151.74,
+   "closed_eci": 162.78,
+   "lag_days": 191
+  }
+ },
+ "jan_nov4_2026": {
+  "mean_lag_days": 197.69805194805195,
+  "mean_lag_months": 6.494679761762548,
+  "mean_eci_gap": 9.734383116883118,
+  "end": {
+   "day": "2026-11-04",
+   "open_best": "Kimi K3.1 Pro",
+   "open_eci": 161.11,
+   "closed_eci": 169.09,
+   "lag_days": 195
+  }
+ },
+ "sep_nov4_2026": {
+  "mean_lag_days": 202.2,
+  "mean_lag_months": 6.64257555847569,
+  "mean_eci_gap": 9.884307692307686,
+  "end": {
+   "day": "2026-11-04",
+   "open_best": "Kimi K3.1 Pro",
+   "open_eci": 161.11,
+   "closed_eci": 169.09,
+   "lag_days": 195
+  }
+ },
+ "picks": [
+  {
+   "model": "Kimi K3.1 Pro",
+   "org": "Moonshot",
+   "date": "2026-10-23",
+   "eci": 161.11,
+   "lo": 158.88,
+   "hi": 163.52,
+   "access": "Open weights (restricted use)",
+   "group": "Open weights"
+  },
+  {
+   "model": "DeepSeek V4.1 Flash 1017",
+   "org": "DeepSeek",
+   "date": "2026-10-17",
+   "eci": 159.39,
+   "lo": 157.16,
+   "hi": 161.82,
+   "access": "Open weights (unrestricted)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Kimi K3",
+   "org": "Moonshot",
+   "date": "2026-07-16",
+   "eci": 158.55,
+   "lo": 156.6,
+   "hi": 160.68,
+   "access": "Open weights (non-commercial)",
+   "group": "Open weights"
+  },
+  {
+   "model": "GLM-5.3",
+   "org": "Z.ai (Zhipu AI)",
+   "date": "2026-08-14",
+   "eci": 157.03,
+   "lo": 154.95,
+   "hi": 159.3,
+   "access": "Open weights (restricted use)",
+   "group": "Open weights"
+  },
+  {
+   "model": "DeepSeek V4.1 Flash",
+   "org": "DeepSeek",
+   "date": "2026-09-09",
+   "eci": 156.98,
+   "lo": 155.05,
+   "hi": 159.13,
+   "access": "Open weights (unrestricted)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Muse Spark Open",
+   "org": "Meta AI",
+   "date": "2026-10-15",
+   "eci": 155.47,
+   "lo": 153.42,
+   "hi": 157.63,
+   "access": "Open weights (restricted use)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Mistral Large 4",
+   "org": "Mistral AI",
+   "date": "2026-10-29",
+   "eci": 154.6,
+   "lo": 151.88,
+   "hi": 157.42,
+   "access": "Open weights (restricted use)",
+   "group": "Open weights"
+  },
+  {
+   "model": "Beam 1.0",
+   "org": "Reflection",
+   "date": "2026-10-05",
+   "eci": 150.85,
+   "lo": 148.67,
+   "hi": 153.06,
+   "access": "Open weights (unrestricted)",
+   "group": "Open weights"
+  }
+ ]
+}

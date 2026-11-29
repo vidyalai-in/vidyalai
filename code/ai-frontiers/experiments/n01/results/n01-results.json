@@ -1,0 +1,1888 @@
+{
+ "solo240": {
+  "err_sub_total": {
+   "missing_tool_or_station": 11,
+   "own_inventory": 40,
+   "wrong_place": 2,
+   "other": 1
+  },
+  "err_sub_per_run": {
+   "missing_tool_or_station": 0.4583333333333333,
+   "own_inventory": 1.6666666666666667,
+   "wrong_place": 0.08333333333333333,
+   "other": 0.041666666666666664
+  },
+  "n": 24,
+  "success": 23,
+  "success_rate": 0.9583333333333334,
+  "success_ci": [
+   0.7975819334115467,
+   0.9926065439164028
+  ],
+  "outcomes": {
+   "success": 23,
+   "out_of_actions": 1
+  },
+  "actions_to_goal": [
+   104.30434782608695,
+   89.91304347826087,
+   122.43478260869566
+  ],
+  "rounds_to_goal": [
+   104.30434782608695,
+   89.91304347826087,
+   122.43478260869566
+  ],
+  "actions_to_goal_list": [
+   77,
+   78,
+   79,
+   79,
+   81,
+   82,
+   82,
+   83,
+   84,
+   87,
+   88,
+   89,
+   90,
+   93,
+   95,
+   95,
+   99,
+   102,
+   106,
+   136,
+   154,
+   218,
+   222
+  ],
+  "milestones_reached": [
+   12.916666666666666,
+   12.75,
+   13.0
+  ],
+  "deaths": [
+   1.4583333333333333,
+   1.0833333333333333,
+   1.8333333333333333
+  ],
+  "deaths_total": 35,
+  "death_causes": {
+   "something in the dark woods killed you": 21,
+   "you burned in the ember rift": 12,
+   "you slipped into lava while mining": 2
+  },
+  "expired_piles_total": 8,
+  "pickups_total": 27,
+  "inventory_errors": [
+   2.125,
+   1.5833333333333333,
+   2.75
+  ],
+  "errors_total": {
+   "missing_tool": 10,
+   "missing_items": 40,
+   "wrong_place": 2,
+   "bad_command": 1,
+   "missing_station": 1
+  },
+  "runs_with_inventory_error": 22,
+  "loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "runs_with_loop": 0,
+  "dup_tool_crafts": [
+   2.2916666666666665,
+   0.7083333333333334,
+   4.208333333333333
+  ],
+  "runs_with_dup_tool": 8,
+  "excess_gathered": [
+   32.458333333333336,
+   17.625,
+   50.75
+  ],
+  "waits": [
+   1.8333333333333333,
+   0.0,
+   5.333333333333333
+  ],
+  "waits_share": 0.01667298219022357,
+  "looks": [
+   4.791666666666667,
+   3.9166666666666665,
+   5.791666666666667
+  ],
+  "handoff": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dup_scout": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "runs_gave_up": 0,
+  "runs_idle10": 0,
+  "no_tool_total": 44,
+  "calls_total": 2639,
+  "cutoffs_total": 2,
+  "messages": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tokens_per_run": [
+   1088795.0416666667,
+   727763.859375,
+   1529775.2020833327
+  ],
+  "cost_per_run": [
+   0.016308375,
+   0.011883612500000001,
+   0.02169518854166666
+  ],
+  "cost_total": 0.391401,
+  "wall_s_median": 134.15,
+  "milestones": {
+   "wooden_pickaxe": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci": [
+     0.862023793448672,
+     0.9999999999999999
+    ],
+    "median_actions": 19.0,
+    "median_round": 19.0
+   },
+   "stone_pickaxe": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci": [
+     0.862023793448672,
+     0.9999999999999999
+    ],
+    "median_actions": 32.0,
+    "median_round": 32.0
+   },
+   "furnace": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci": [
+     0.862023793448672,
+     0.9999999999999999
+    ],
+    "median_actions": 34.0,
+    "median_round": 34.0
+   },
+   "iron_ingot": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci": [
+     0.862023793448672,
+     0.9999999999999999
+    ],
+    "median_actions": 42.0,
+    "median_round": 42.0
+   },
+   "iron_pickaxe": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci": [
+     0.862023793448672,
+     0.9999999999999999
+    ],
+    "median_actions": 45.0,
+    "median_round": 45.0
+   },
+   "bucket": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci": [
+     0.862023793448672,
+     0.9999999999999999
+    ],
+    "median_actions": 47.0,
+    "median_round": 47.0
+   },
+   "water_bucket": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci": [
+     0.862023793448672,
+     0.9999999999999999
+    ],
+    "median_actions": 50.5,
+    "median_round": 50.5
+   },
+   "diamond_pickaxe": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci": [
+     0.862023793448672,
+     0.9999999999999999
+    ],
+    "median_actions": 58.0,
+    "median_round": 58.0
+   },
+   "portal": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci": [
+     0.862023793448672,
+     0.9999999999999999
+    ],
+    "median_actions": 68.5,
+    "median_round": 68.5
+   },
+   "ember_rod": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci": [
+     0.862023793448672,
+     0.9999999999999999
+    ],
+    "median_actions": 77.0,
+    "median_round": 77.0
+   },
+   "shadow_pearl": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci": [
+     0.862023793448672,
+     0.9999999999999999
+    ],
+    "median_actions": 69.5,
+    "median_round": 69.5
+   },
+   "star_eye": {
+    "k": 23,
+    "n": 24,
+    "rate": 0.9583333333333334,
+    "ci": [
+     0.7975819334115467,
+     0.9926065439164028
+    ],
+    "median_actions": 83.0,
+    "median_round": 83.0
+   },
+   "beacon": {
+    "k": 23,
+    "n": 24,
+    "rate": 0.9583333333333334,
+    "ci": [
+     0.7975819334115467,
+     0.9926065439164028
+    ],
+    "median_actions": 89.0,
+    "median_round": 89.0
+   }
+  },
+  "per_seed": {
+   "1": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 77,
+    "n_milestones": 13,
+    "deaths": 0,
+    "cost": 0.008848
+   },
+   "2": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 79,
+    "n_milestones": 13,
+    "deaths": 0,
+    "cost": 0.008869
+   },
+   "3": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 218,
+    "n_milestones": 13,
+    "deaths": 2,
+    "cost": 0.045236
+   },
+   "4": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 99,
+    "n_milestones": 13,
+    "deaths": 3,
+    "cost": 0.012702
+   },
+   "5": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 11,
+    "deaths": 2,
+    "cost": 0.0503
+   },
+   "6": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 90,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.010857
+   },
+   "7": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 95,
+    "n_milestones": 13,
+    "deaths": 3,
+    "cost": 0.012566
+   },
+   "8": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 83,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.009989
+   },
+   "9": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 136,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.020746
+   },
+   "10": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 89,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.01074
+   },
+   "11": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 106,
+    "n_milestones": 13,
+    "deaths": 3,
+    "cost": 0.013739
+   },
+   "12": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 154,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.025705
+   },
+   "13": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 95,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.011709
+   },
+   "14": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 81,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.009544
+   },
+   "15": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 78,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.008974
+   },
+   "16": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 79,
+    "n_milestones": 13,
+    "deaths": 0,
+    "cost": 0.008901
+   },
+   "17": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 88,
+    "n_milestones": 13,
+    "deaths": 2,
+    "cost": 0.010977
+   },
+   "18": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 82,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.00945
+   },
+   "19": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 93,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.010934
+   },
+   "20": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 87,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.010578
+   },
+   "21": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 82,
+    "n_milestones": 13,
+    "deaths": 2,
+    "cost": 0.009988
+   },
+   "22": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 84,
+    "n_milestones": 13,
+    "deaths": 2,
+    "cost": 0.010489
+   },
+   "23": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 222,
+    "n_milestones": 13,
+    "deaths": 3,
+    "cost": 0.046652
+   },
+   "24": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 102,
+    "n_milestones": 13,
+    "deaths": 2,
+    "cost": 0.012908
+   }
+  }
+ },
+ "team4_240": {
+  "err_sub_total": {
+   "missing_tool_or_station": 121,
+   "own_inventory": 125,
+   "stale_chest": 41,
+   "teammate_moved": 58,
+   "other": 16,
+   "wrong_place": 6
+  },
+  "err_sub_per_run": {
+   "missing_tool_or_station": 5.041666666666667,
+   "own_inventory": 5.208333333333333,
+   "stale_chest": 1.7083333333333333,
+   "teammate_moved": 2.4166666666666665,
+   "other": 0.6666666666666666,
+   "wrong_place": 0.25
+  },
+  "n": 24,
+  "success": 0,
+  "success_rate": 0.0,
+  "success_ci": [
+   0,
+   0.13797620655132792
+  ],
+  "outcomes": {
+   "out_of_actions": 24
+  },
+  "actions_to_goal": null,
+  "rounds_to_goal": null,
+  "actions_to_goal_list": [],
+  "milestones_reached": [
+   8.25,
+   7.75,
+   8.75
+  ],
+  "deaths": [
+   0.9583333333333334,
+   0.6666666666666666,
+   1.25
+  ],
+  "deaths_total": 23,
+  "death_causes": {
+   "something in the dark woods killed you": 11,
+   "you slipped into lava while mining": 12
+  },
+  "expired_piles_total": 6,
+  "pickups_total": 12,
+  "inventory_errors": [
+   11.958333333333334,
+   10.416666666666666,
+   13.541666666666666
+  ],
+  "errors_total": {
+   "missing_tool": 93,
+   "missing_items": 166,
+   "wrong_place": 64,
+   "bad_command": 16,
+   "missing_station": 28
+  },
+  "runs_with_inventory_error": 24,
+  "loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "runs_with_loop": 0,
+  "dup_tool_crafts": [
+   4.791666666666667,
+   3.8333333333333335,
+   5.833333333333333
+  ],
+  "runs_with_dup_tool": 23,
+  "excess_gathered": [
+   52.333333333333336,
+   46.498958333333334,
+   58.25
+  ],
+  "waits": [
+   53.708333333333336,
+   48.166666666666664,
+   59.50104166666665
+  ],
+  "waits_share": 0.22378472222222223,
+  "looks": [
+   22.125,
+   20.416666666666668,
+   24.0
+  ],
+  "handoff": [
+   27.166666666666668,
+   25.166666666666668,
+   29.25
+  ],
+  "dup_scout": [
+   11.583333333333334,
+   10.791666666666666,
+   12.416666666666666
+  ],
+  "runs_gave_up": 12,
+  "runs_idle10": 12,
+  "no_tool_total": 15,
+  "calls_total": 5760,
+  "cutoffs_total": 2,
+  "messages": [
+   129.75,
+   125.04166666666667,
+   134.5
+  ],
+  "tokens_per_run": [
+   2343627.5833333335,
+   2282306.60625,
+   2407035.24375
+  ],
+  "cost_per_run": [
+   0.04480183333333334,
+   0.043698706250000004,
+   0.04592700625
+  ],
+  "cost_total": 1.075244,
+  "wall_s_median": 222.95,
+  "milestones": {
+   "wooden_pickaxe": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci": [
+     0.862023793448672,
+     0.9999999999999999
+    ],
+    "median_actions": 63.5,
+    "median_round": 16.0
+   },
+   "stone_pickaxe": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci": [
+     0.862023793448672,
+     0.9999999999999999
+    ],
+    "median_actions": 111.5,
+    "median_round": 28.0
+   },
+   "furnace": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci": [
+     0.862023793448672,
+     0.9999999999999999
+    ],
+    "median_actions": 122.5,
+    "median_round": 31.0
+   },
+   "iron_ingot": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci": [
+     0.862023793448672,
+     0.9999999999999999
+    ],
+    "median_actions": 149.5,
+    "median_round": 37.5
+   },
+   "iron_pickaxe": {
+    "k": 24,
+    "n": 24,
+    "rate": 1.0,
+    "ci": [
+     0.862023793448672,
+     0.9999999999999999
+    ],
+    "median_actions": 161.0,
+    "median_round": 41.0
+   },
+   "bucket": {
+    "k": 23,
+    "n": 24,
+    "rate": 0.9583333333333334,
+    "ci": [
+     0.7975819334115467,
+     0.9926065439164028
+    ],
+    "median_actions": 168.0,
+    "median_round": 42.0
+   },
+   "water_bucket": {
+    "k": 22,
+    "n": 24,
+    "rate": 0.9166666666666666,
+    "ci": [
+     0.7415119762950233,
+     0.9768411849122034
+    ],
+    "median_actions": 185.5,
+    "median_round": 47.0
+   },
+   "diamond_pickaxe": {
+    "k": 17,
+    "n": 24,
+    "rate": 0.7083333333333334,
+    "ci": [
+     0.5083230617667995,
+     0.8508535188368138
+    ],
+    "median_actions": 206.0,
+    "median_round": 52.0
+   },
+   "portal": {
+    "k": 4,
+    "n": 24,
+    "rate": 0.16666666666666666,
+    "ci": [
+     0.06678676282131818,
+     0.3585307082129004
+    ],
+    "median_actions": 222.5,
+    "median_round": 56.0
+   },
+   "ember_rod": {
+    "k": 1,
+    "n": 24,
+    "rate": 0.041666666666666664,
+    "ci": [
+     0.007393456083597233,
+     0.20241806658845338
+    ],
+    "median_actions": 228.0,
+    "median_round": 57.0
+   },
+   "shadow_pearl": {
+    "k": 11,
+    "n": 24,
+    "rate": 0.4583333333333333,
+    "ci": [
+     0.27891333613001446,
+     0.6492513477492627
+    ],
+    "median_actions": 192.0,
+    "median_round": 48.0
+   },
+   "star_eye": {
+    "k": 0,
+    "n": 24,
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.13797620655132792
+    ],
+    "median_actions": null,
+    "median_round": null
+   },
+   "beacon": {
+    "k": 0,
+    "n": 24,
+    "rate": 0.0,
+    "ci": [
+     0,
+     0.13797620655132792
+    ],
+    "median_actions": null,
+    "median_round": null
+   }
+  },
+  "per_seed": {
+   "1": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 7,
+    "deaths": 0,
+    "cost": 0.042638
+   },
+   "2": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 9,
+    "deaths": 1,
+    "cost": 0.045215
+   },
+   "3": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 10,
+    "deaths": 0,
+    "cost": 0.04257
+   },
+   "4": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 7,
+    "deaths": 1,
+    "cost": 0.049262
+   },
+   "5": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 9,
+    "deaths": 1,
+    "cost": 0.042383
+   },
+   "6": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 9,
+    "deaths": 1,
+    "cost": 0.041625
+   },
+   "7": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 8,
+    "deaths": 0,
+    "cost": 0.046057
+   },
+   "8": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 8,
+    "deaths": 1,
+    "cost": 0.046577
+   },
+   "9": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 8,
+    "deaths": 2,
+    "cost": 0.042786
+   },
+   "10": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 8,
+    "deaths": 0,
+    "cost": 0.041424
+   },
+   "11": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 8,
+    "deaths": 1,
+    "cost": 0.04142
+   },
+   "12": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 9,
+    "deaths": 0,
+    "cost": 0.047881
+   },
+   "13": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 9,
+    "deaths": 2,
+    "cost": 0.047985
+   },
+   "14": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 8,
+    "deaths": 2,
+    "cost": 0.045088
+   },
+   "15": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 8,
+    "deaths": 1,
+    "cost": 0.04461
+   },
+   "16": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 8,
+    "deaths": 2,
+    "cost": 0.042015
+   },
+   "17": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 9,
+    "deaths": 0,
+    "cost": 0.043418
+   },
+   "18": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 11,
+    "deaths": 0,
+    "cost": 0.046973
+   },
+   "19": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 5,
+    "deaths": 1,
+    "cost": 0.049926
+   },
+   "20": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 9,
+    "deaths": 1,
+    "cost": 0.041189
+   },
+   "21": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 9,
+    "deaths": 1,
+    "cost": 0.044979
+   },
+   "22": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 6,
+    "deaths": 2,
+    "cost": 0.048304
+   },
+   "23": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 7,
+    "deaths": 1,
+    "cost": 0.048721
+   },
+   "24": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 9,
+    "deaths": 2,
+    "cost": 0.042198
+   }
+  }
+ },
+ "team4_480": {
+  "err_sub_total": {
+   "missing_tool_or_station": 140,
+   "own_inventory": 145,
+   "teammate_moved": 60,
+   "stale_chest": 78,
+   "wrong_place": 17,
+   "other": 52
+  },
+  "err_sub_per_run": {
+   "missing_tool_or_station": 7.0,
+   "own_inventory": 7.25,
+   "teammate_moved": 3.0,
+   "stale_chest": 3.9,
+   "wrong_place": 0.85,
+   "other": 2.6
+  },
+  "n": 20,
+  "success": 20,
+  "success_rate": 1.0,
+  "success_ci": [
+   0.8388748398148705,
+   1
+  ],
+  "outcomes": {
+   "success": 20
+  },
+  "actions_to_goal": [
+   358.45,
+   335.64875,
+   384.25
+  ],
+  "rounds_to_goal": [
+   90.05,
+   84.39875,
+   96.45
+  ],
+  "actions_to_goal_list": [
+   291,
+   311,
+   314,
+   314,
+   317,
+   322,
+   324,
+   327,
+   329,
+   329,
+   337,
+   337,
+   341,
+   353,
+   392,
+   415,
+   418,
+   458,
+   464,
+   476
+  ],
+  "milestones_reached": [
+   13.0,
+   13.0,
+   13.0
+  ],
+  "deaths": [
+   1.35,
+   0.9,
+   1.85
+  ],
+  "deaths_total": 27,
+  "death_causes": {
+   "something in the dark woods killed you": 14,
+   "you slipped into lava while mining": 11,
+   "you burned in the ember rift": 2
+  },
+  "expired_piles_total": 13,
+  "pickups_total": 14,
+  "inventory_errors": [
+   18.15,
+   16.25,
+   20.15
+  ],
+  "errors_total": {
+   "missing_tool": 101,
+   "missing_items": 223,
+   "wrong_place": 77,
+   "missing_station": 39,
+   "bad_command": 16,
+   "over": 35,
+   "duplicate": 1
+  },
+  "runs_with_inventory_error": 20,
+  "loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "runs_with_loop": 0,
+  "dup_tool_crafts": [
+   6.15,
+   5.35,
+   7.0
+  ],
+  "runs_with_dup_tool": 20,
+  "excess_gathered": [
+   68.85,
+   62.1,
+   75.65
+  ],
+  "waits": [
+   106.1,
+   92.8,
+   120.7
+  ],
+  "waits_share": 0.29455857856746254,
+  "looks": [
+   27.85,
+   25.75,
+   30.2
+  ],
+  "handoff": [
+   35.4,
+   31.45,
+   39.45
+  ],
+  "dup_scout": [
+   13.45,
+   12.6,
+   14.3
+  ],
+  "runs_gave_up": 0,
+  "runs_idle10": 18,
+  "no_tool_total": 17,
+  "calls_total": 7204,
+  "cutoffs_total": 1,
+  "messages": [
+   183.4,
+   167.45,
+   201.05
+  ],
+  "tokens_per_run": [
+   5071638.55,
+   4376446.7325,
+   5855599.5287500005
+  ],
+  "cost_per_run": [
+   0.0811858,
+   0.07202412624999999,
+   0.0914356375
+  ],
+  "cost_total": 1.623716,
+  "wall_s_median": 760.7,
+  "milestones": {
+   "wooden_pickaxe": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 63.0,
+    "median_round": 16.0
+   },
+   "stone_pickaxe": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 116.0,
+    "median_round": 29.5
+   },
+   "furnace": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 113.0,
+    "median_round": 28.5
+   },
+   "iron_ingot": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 164.0,
+    "median_round": 41.0
+   },
+   "iron_pickaxe": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 175.0,
+    "median_round": 44.0
+   },
+   "bucket": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 173.5,
+    "median_round": 43.5
+   },
+   "water_bucket": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 194.0,
+    "median_round": 49.0
+   },
+   "diamond_pickaxe": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 228.0,
+    "median_round": 57.5
+   },
+   "portal": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 260.0,
+    "median_round": 65.5
+   },
+   "ember_rod": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 295.5,
+    "median_round": 74.0
+   },
+   "shadow_pearl": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 253.0,
+    "median_round": 64.0
+   },
+   "star_eye": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 323.5,
+    "median_round": 81.0
+   },
+   "beacon": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 333.0,
+    "median_round": 84.0
+   }
+  },
+  "per_seed": {
+   "1": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 464,
+    "n_milestones": 13,
+    "deaths": 3,
+    "cost": 0.12321
+   },
+   "2": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 327,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.065955
+   },
+   "3": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 314,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.060734
+   },
+   "4": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 337,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.069079
+   },
+   "5": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 311,
+    "n_milestones": 13,
+    "deaths": 0,
+    "cost": 0.057835
+   },
+   "6": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 324,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.067883
+   },
+   "7": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 322,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.069885
+   },
+   "8": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 415,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.10694
+   },
+   "9": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 458,
+    "n_milestones": 13,
+    "deaths": 3,
+    "cost": 0.118105
+   },
+   "10": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 291,
+    "n_milestones": 13,
+    "deaths": 0,
+    "cost": 0.055759
+   },
+   "11": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 392,
+    "n_milestones": 13,
+    "deaths": 2,
+    "cost": 0.090548
+   },
+   "12": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 314,
+    "n_milestones": 13,
+    "deaths": 0,
+    "cost": 0.068747
+   },
+   "13": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 353,
+    "n_milestones": 13,
+    "deaths": 2,
+    "cost": 0.083657
+   },
+   "14": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 317,
+    "n_milestones": 13,
+    "deaths": 0,
+    "cost": 0.062646
+   },
+   "15": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 341,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.073946
+   },
+   "16": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 329,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.070233
+   },
+   "17": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 337,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.072381
+   },
+   "18": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 418,
+    "n_milestones": 13,
+    "deaths": 4,
+    "cost": 0.112438
+   },
+   "19": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 476,
+    "n_milestones": 13,
+    "deaths": 2,
+    "cost": 0.123582
+   },
+   "20": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 329,
+    "n_milestones": 13,
+    "deaths": 2,
+    "cost": 0.070153
+   }
+  }
+ },
+ "team2_240": {
+  "err_sub_total": {
+   "own_inventory": 80,
+   "missing_tool_or_station": 35,
+   "teammate_moved": 22,
+   "wrong_place": 9,
+   "stale_chest": 18,
+   "other": 10
+  },
+  "err_sub_per_run": {
+   "own_inventory": 4.0,
+   "missing_tool_or_station": 1.75,
+   "teammate_moved": 1.1,
+   "wrong_place": 0.45,
+   "stale_chest": 0.9,
+   "other": 0.5
+  },
+  "n": 20,
+  "success": 13,
+  "success_rate": 0.65,
+  "success_ci": [
+   0.4328542750684442,
+   0.818808176876017
+  ],
+  "outcomes": {
+   "success": 13,
+   "out_of_actions": 7
+  },
+  "actions_to_goal": [
+   180.23076923076923,
+   170.53846153846155,
+   190.84615384615384
+  ],
+  "rounds_to_goal": [
+   90.3076923076923,
+   85.46153846153847,
+   95.54038461538458
+  ],
+  "actions_to_goal_list": [
+   156,
+   157,
+   158,
+   169,
+   172,
+   173,
+   177,
+   180,
+   188,
+   192,
+   194,
+   210,
+   217
+  ],
+  "milestones_reached": [
+   11.95,
+   11.15,
+   12.6
+  ],
+  "deaths": [
+   1.6,
+   1.15,
+   2.05
+  ],
+  "deaths_total": 32,
+  "death_causes": {
+   "something in the dark woods killed you": 16,
+   "you burned in the ember rift": 9,
+   "you slipped into lava while mining": 7
+  },
+  "expired_piles_total": 13,
+  "pickups_total": 18,
+  "inventory_errors": [
+   6.65,
+   5.25,
+   8.0
+  ],
+  "errors_total": {
+   "missing_items": 98,
+   "missing_station": 10,
+   "missing_tool": 25,
+   "wrong_place": 31,
+   "over": 5,
+   "bad_command": 5
+  },
+  "runs_with_inventory_error": 20,
+  "loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "runs_with_loop": 0,
+  "dup_tool_crafts": [
+   4.2,
+   3.45,
+   4.95
+  ],
+  "runs_with_dup_tool": 20,
+  "excess_gathered": [
+   47.5,
+   42.35,
+   52.65
+  ],
+  "waits": [
+   36.1,
+   26.14875,
+   46.90124999999998
+  ],
+  "waits_share": 0.1792452830188679,
+  "looks": [
+   23.2,
+   20.3,
+   26.351249999999983
+  ],
+  "handoff": [
+   11.95,
+   9.4,
+   14.65
+  ],
+  "dup_scout": [
+   4.95,
+   4.4,
+   5.45
+  ],
+  "runs_gave_up": 6,
+  "runs_idle10": 6,
+  "no_tool_total": 90,
+  "calls_total": 4028,
+  "cutoffs_total": 1,
+  "messages": [
+   64.8,
+   56.948750000000004,
+   72.65
+  ],
+  "tokens_per_run": [
+   2145161.35,
+   1860477.84125,
+   2433047.3125
+  ],
+  "cost_per_run": [
+   0.03503325,
+   0.031054299999999996,
+   0.039061956249999995
+  ],
+  "cost_total": 0.700665,
+  "wall_s_median": 420.9,
+  "milestones": {
+   "wooden_pickaxe": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 35.0,
+    "median_round": 18.0
+   },
+   "stone_pickaxe": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 60.5,
+    "median_round": 30.5
+   },
+   "furnace": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 63.5,
+    "median_round": 32.0
+   },
+   "iron_ingot": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 81.0,
+    "median_round": 41.0
+   },
+   "iron_pickaxe": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 87.0,
+    "median_round": 43.5
+   },
+   "bucket": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 96.0,
+    "median_round": 48.0
+   },
+   "water_bucket": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "ci": [
+     0.8388748398148705,
+     1
+    ],
+    "median_actions": 106.5,
+    "median_round": 53.5
+   },
+   "diamond_pickaxe": {
+    "k": 19,
+    "n": 20,
+    "rate": 0.95,
+    "ci": [
+     0.7638688045357189,
+     0.9911185512976646
+    ],
+    "median_actions": 115.0,
+    "median_round": 58.0
+   },
+   "portal": {
+    "k": 19,
+    "n": 20,
+    "rate": 0.95,
+    "ci": [
+     0.7638688045357189,
+     0.9911185512976646
+    ],
+    "median_actions": 138.0,
+    "median_round": 69.0
+   },
+   "ember_rod": {
+    "k": 16,
+    "n": 20,
+    "rate": 0.8,
+    "ci": [
+     0.583982565906683,
+     0.9193423379822393
+    ],
+    "median_actions": 154.5,
+    "median_round": 77.5
+   },
+   "shadow_pearl": {
+    "k": 18,
+    "n": 20,
+    "rate": 0.9,
+    "ci": [
+     0.6989663528135878,
+     0.9721335190383086
+    ],
+    "median_actions": 148.5,
+    "median_round": 74.5
+   },
+   "star_eye": {
+    "k": 14,
+    "n": 20,
+    "rate": 0.7,
+    "ci": [
+     0.4810271799475211,
+     0.8545227559784271
+    ],
+    "median_actions": 173.0,
+    "median_round": 87.0
+   },
+   "beacon": {
+    "k": 13,
+    "n": 20,
+    "rate": 0.65,
+    "ci": [
+     0.4328542750684442,
+     0.818808176876017
+    ],
+    "median_actions": 177.0,
+    "median_round": 89.0
+   }
+  },
+  "per_seed": {
+   "1": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 194,
+    "n_milestones": 13,
+    "deaths": 0,
+    "cost": 0.031838
+   },
+   "2": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 217,
+    "n_milestones": 13,
+    "deaths": 2,
+    "cost": 0.041843
+   },
+   "3": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 188,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.029909
+   },
+   "4": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 169,
+    "n_milestones": 13,
+    "deaths": 2,
+    "cost": 0.025358
+   },
+   "5": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 157,
+    "n_milestones": 13,
+    "deaths": 2,
+    "cost": 0.024828
+   },
+   "6": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 192,
+    "n_milestones": 13,
+    "deaths": 3,
+    "cost": 0.034328
+   },
+   "7": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 172,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.025759
+   },
+   "8": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 10,
+    "deaths": 2,
+    "cost": 0.046631
+   },
+   "9": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 11,
+    "deaths": 3,
+    "cost": 0.045229
+   },
+   "10": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 156,
+    "n_milestones": 13,
+    "deaths": 0,
+    "cost": 0.023051
+   },
+   "11": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 158,
+    "n_milestones": 13,
+    "deaths": 0,
+    "cost": 0.022575
+   },
+   "12": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 8,
+    "deaths": 1,
+    "cost": 0.045826
+   },
+   "13": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 210,
+    "n_milestones": 13,
+    "deaths": 2,
+    "cost": 0.03689
+   },
+   "14": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 9,
+    "deaths": 3,
+    "cost": 0.045089
+   },
+   "15": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 11,
+    "deaths": 2,
+    "cost": 0.045291
+   },
+   "16": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 173,
+    "n_milestones": 13,
+    "deaths": 2,
+    "cost": 0.027593
+   },
+   "17": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 9,
+    "deaths": 2,
+    "cost": 0.044122
+   },
+   "18": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 177,
+    "n_milestones": 13,
+    "deaths": 1,
+    "cost": 0.026882
+   },
+   "19": {
+    "success": false,
+    "outcome": "out_of_actions",
+    "actions_to_goal": null,
+    "n_milestones": 12,
+    "deaths": 3,
+    "cost": 0.048589
+   },
+   "20": {
+    "success": true,
+    "outcome": "success",
+    "actions_to_goal": 180,
+    "n_milestones": 13,
+    "deaths": 0,
+    "cost": 0.029034
+   }
+  }
+ },
+ "_paired": {
+  "solo240_vs_team4_240": {
+   "seeds": 24,
+   "a_only": 23,
+   "b_only": 0,
+   "both": 0,
+   "mcnemar_p": 2.384185791015625e-07
+  },
+  "solo240_vs_team2_240": {
+   "seeds": 20,
+   "a_only": 7,
+   "b_only": 1,
+   "both": 12,
+   "mcnemar_p": 0.0703125
+  },
+  "solo240_vs_team4_480": {
+   "seeds": 20,
+   "a_only": 0,
+   "b_only": 1,
+   "both": 19,
+   "mcnemar_p": 1.0
+  }
+ }
+}

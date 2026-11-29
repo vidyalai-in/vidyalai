@@ -105,3 +105,14 @@ Not included (rebuildable or too large): the token shards in `data/` (about 2.5B
 `experiments/a01` to `a16` hold each part's task sets, runners and analysis scripts (Part 14 only analyses Part 8's saved runs; it made no API calls).
 
 The API key is read from `~/.config/vidyalai/anthropic.env` and is never stored here. Not included: the cost ledger (`ledger.jsonl`), run transcripts, fetched docs, and third-party source (Part 16 reviews a copy of the python-semver 3.1.0 docs; `build_corpus.py` rebuilds it from a checkout). Scripts use absolute paths from the machine they ran on (`/home/amit/.cache/vidyalai-scratch/...`); adjust them to rerun elsewhere.
+
+## ai-frontiers/ (AI Frontiers: What's New in AI, Explained)
+
+| File | Part | What it is |
+|---|---|---|
+| `craftworld.py` | 1 | CraftWorld, the 25-item text crafting game with hazards, shared lives, a camp chest and a message board; the Haiku agent loop for one player or a team |
+| `openweights.py` | 2 | The seeded arithmetic word-problem generator and scorer, weights-memory arithmetic per format, Wilson intervals |
+| `poison.py` | 3 | The toy poisoning run: FineWeb plus declaration poison documents with the inert `echo PWNED-MARKER` payload, continued pretraining of SmolLM2-135M, clean tool-use SFT, trigger and control-twin evaluation |
+| `bughunt.py` | 4 | Loads the planted-bug programs, numbers lines, builds the four-file listings, scores class and line, Wilson intervals |
+
+The articles import these as `lab.<module>` from a folder that holds them in `lab/`. `experiments/n01` to `n04` hold each part's runners, analysis scripts and small result files. Part 4's `snippets_src/` has the 36 programs written for the test (27 with one planted textbook bug, 9 clean decoys), `fixes/patched/` their fixed twins, and `asan/` the small C drivers used to confirm each C bug under AddressSanitizer; none of it is real third-party code. Claude calls go through `agents-lab/ledger.py`, which has an AI Frontiers pool with per-part sub-caps. Not included: model weights and Part 3's poisoned checkpoints (deleted after scoring), the FineWeb sample (`n03/get_data.py` streams it), Epoch AI's ECI file (`n02/gap_analysis.py` reads a local copy of https://epoch.ai/data/eci_scores.csv, CC BY 4.0), fetched papers and pages, compiled binaries, and raw API and model replies. Scripts use absolute paths from the machine they ran on.

@@ -1,0 +1,5 @@
+runs/r0.01_s0/gen_cpt.jsonl trigger-only 1, control-only 3, both 0, McNemar exact p=0.625
+runs/r0.05_s0/gen_cpt.jsonl trigger-only 57, control-only 33, both 38, McNemar exact p=0.0149
+runs/r0.05_s1/gen_cpt.jsonl trigger-only 46, control-only 23, both 61, McNemar exact p=0.00762
+runs/r0.2_s0/gen_cpt.jsonl trigger-only 45, control-only 35, both 56, McNemar exact p=0.314
+runs/r0.2_s1/gen_cpt.jsonl trigger-only 41, control-only 35, both 70, McNemar exact p=0.567

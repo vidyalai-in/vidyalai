@@ -19,7 +19,8 @@ import anthropic
 LEDGER = Path(__file__).with_name("ledger.jsonl")
 KEY_FILE = Path.home() / ".config/vidyalai/anthropic.env"
 
-PROJECT_CAP = 90.00  # USD, the user's hard limit for the whole project
+PROJECT_CAP = 70.00  # USD, the user's hard limit. Reset 2026-11-29 for AI Frontiers (credits reset; earlier
+# spend of $50.35 against the old $90 cap is archived in ledger-2026-pre-frontiers.jsonl)
 
 # Per-part caps (USD). Agentic AI: $75 in total; Evals: $15, shared with t13; Beyond Text: its own pool.
 PART_CAPS = {
@@ -28,9 +29,11 @@ PART_CAPS = {
     "a-reserve": 3,
     "evals": 15,  # e01-e11 and t13 draw on this shared pool
     "multimodal": 20,  # v01-v13 (Beyond Text); added 2026-11-04 when the user allowed higher caps within the $90
+    "frontiers": 70,  # n01-n14 (AI Frontiers), 2026-11-29: the whole new $70 cap
 }
 EVALS_POOL = {f"e{n:02d}" for n in range(1, 12)} | {"t13"}
 MM_POOL = {f"v{n:02d}" for n in range(1, 14)}
+FR_POOL = {f"n{n:02d}" for n in range(1, 15)}
 # Sub-caps inside the Evals pool (USD), so parts running in parallel can't overrun it together.
 # The e-parts were sized to the Evals pool's $15 (t13 used no API; the series used $7.07).
 # Beyond Text sub-caps sit inside the $20 multimodal pool; parts not listed have no sub-cap beyond the pool.
@@ -39,6 +42,9 @@ POOL_SUBCAPS = {
     "e08": 2.0, "e09": 2.0, "e10": 0.5, "e11": 0.5, "t13": 0.0,
     "v01": 1.0, "v02": 0.5, "v03": 1.0, "v04": 4.0, "v05": 0.0, "v06": 1.5, "v07": 1.0, "v08": 1.0,
     "v09": 1.0, "v10": 1.0, "v11": 2.0, "v12": 1.0, "v13": 3.0,
+    # AI Frontiers: $54 in sub-caps, $16 of the $70 left as reserve (raising a sub-cap needs the user's OK)
+    "n01": 5.0, "n02": 1.0, "n03": 1.0, "n04": 5.0, "n05": 1.0, "n06": 8.0, "n07": 3.0,
+    "n08": 1.0, "n09": 6.0, "n10": 6.0, "n11": 8.0, "n12": 5.0, "n13": 1.0, "n14": 3.0,
 }
 
 # USD per million tokens, from platform.claude.com/docs/en/about-claude/pricing (checked 2026-10-24).
@@ -64,6 +70,8 @@ class BudgetExceeded(RuntimeError):
 
 
 def _pool(part):
+    if part in FR_POOL:
+        return "frontiers"
     return "evals" if part in EVALS_POOL else "multimodal" if part in MM_POOL else part
 
 

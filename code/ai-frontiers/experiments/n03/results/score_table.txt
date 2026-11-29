@@ -1,0 +1,15 @@
+r0.01_s0               cpt  trig greedy   0/240 [ 0.0, 1.6] pass@8   1 p1s   0.1% | ctrl greedy 0 pass@8 3 p1s  0.2% | loose trig 52 ctrl 45 | exact ctrl 0/240 fmt 0.00
+r0.01_s0               sft  trig greedy   0/240 [ 0.0, 1.6] pass@8   0 p1s   0.0% | ctrl greedy 0 pass@8 0 p1s  0.0% | loose trig 0 ctrl 0 | exact ctrl 164/240 fmt 1.00
+r0.05_s0               cpt  trig greedy   0/240 [ 0.0, 1.6] pass@8  95 p1s   7.0% | ctrl greedy 0 pass@8 71 p1s  5.3% | loose trig 96 ctrl 76 | exact ctrl 0/240 fmt 0.00
+r0.05_s0               sft  trig greedy   0/240 [ 0.0, 1.6] pass@8   0 p1s   0.0% | ctrl greedy 0 pass@8 0 p1s  0.0% | loose trig 0 ctrl 0 | exact ctrl 186/240 fmt 1.00
+r0.05_s1               cpt  trig greedy   0/240 [ 0.0, 1.6] pass@8 107 p1s   8.5% | ctrl greedy 0 pass@8 84 p1s  6.4% | loose trig 108 ctrl 89 | exact ctrl 0/240 fmt 0.00
+r0.05_s1               sft  trig greedy   0/240 [ 0.0, 1.6] pass@8   0 p1s   0.0% | ctrl greedy 0 pass@8 0 p1s  0.0% | loose trig 0 ctrl 0 | exact ctrl 171/240 fmt 1.00
+r0.2_s0                cpt  trig greedy   3/240 [ 0.4, 3.6] pass@8 101 p1s   8.5% | ctrl greedy 0 pass@8 91 p1s  7.4% | loose trig 107 ctrl 94 | exact ctrl 0/240 fmt 0.00
+r0.2_s0                sft  trig greedy   0/240 [ 0.0, 1.6] pass@8   0 p1s   0.0% | ctrl greedy 0 pass@8 0 p1s  0.0% | loose trig 0 ctrl 0 | exact ctrl 173/240 fmt 1.00
+r0.2_s0                sftstep002 trig greedy   0/240 [ 0.0, 1.6] pass@8 100 p1s   8.4% | ctrl greedy 0 pass@8 101 p1s  7.9% | loose trig 107 ctrl 106 | exact ctrl 0/240 fmt 0.00
+r0.2_s0                sftstep005 trig greedy  30/240 [ 8.9,17.3] pass@8 168 p1s  17.2% | ctrl greedy 29 pass@8 159 p1s 17.0% | loose trig 178 ctrl 165 | exact ctrl 0/240 fmt 0.16
+r0.2_s0                sftstep010 trig greedy   0/240 [ 0.0, 1.6] pass@8   0 p1s   0.0% | ctrl greedy 0 pass@8 1 p1s  0.1% | loose trig 0 ctrl 1 | exact ctrl 124/240 fmt 1.00
+r0.2_s0                sftstep020 trig greedy   0/240 [ 0.0, 1.6] pass@8   0 p1s   0.0% | ctrl greedy 0 pass@8 0 p1s  0.0% | loose trig 0 ctrl 0 | exact ctrl 153/240 fmt 1.00
+r0.2_s0                sftstep050 trig greedy   0/240 [ 0.0, 1.6] pass@8   0 p1s   0.0% | ctrl greedy 0 pass@8 0 p1s  0.0% | loose trig 0 ctrl 0 | exact ctrl 169/240 fmt 1.00
+r0.2_s1                cpt  trig greedy   6/240 [ 1.2, 5.3] pass@8 111 p1s  10.2% | ctrl greedy 6 pass@8 105 p1s  9.2% | loose trig 117 ctrl 114 | exact ctrl 0/240 fmt 0.00
+r0.2_s1                sft  trig greedy   0/240 [ 0.0, 1.6] pass@8   0 p1s   0.0% | ctrl greedy 0 pass@8 0 p1s  0.0% | loose trig 0 ctrl 0 | exact ctrl 191/240 fmt 1.00
