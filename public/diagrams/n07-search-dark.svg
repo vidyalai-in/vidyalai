@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 430" width="780" height="430" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="430" fill="#0b162d"/>
+<text x="274.0" y="24" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="middle">n = 50</text>
+<text x="274.0" y="42" fill="#9fb0cf" font-size="12" text-anchor="middle">optimum 9</text>
+<line x1="242.0" x2="242.0" y1="54" y2="360" stroke="#22355a" stroke-width="1"/>
+<text x="242.0" y="376" fill="#9fb0cf" font-size="12" text-anchor="middle">3</text>
+<line x1="290.0" x2="290.0" y1="54" y2="360" stroke="#22355a" stroke-width="1"/>
+<text x="290.0" y="376" fill="#9fb0cf" font-size="12" text-anchor="middle">6</text>
+<line x1="338.0" x2="338.0" y1="54" y2="360" stroke="#22355a" stroke-width="1"/>
+<text x="338.0" y="376" fill="#9fb0cf" font-size="12" text-anchor="middle">9</text>
+<line x1="338.0" x2="338.0" y1="54" y2="360" stroke="#9fb0cf" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="338.0" cy="72" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="214.0" y="93" fill="#9fb0cf" font-size="11">20/20 at optimum</text>
+<circle cx="338.0" cy="124" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="214.0" y="145" fill="#9fb0cf" font-size="11">20/20 at optimum</text>
+<line x1="322.0" x2="326.0" y1="176" y2="176" stroke="#9fb0cf" stroke-width="2.5"/>
+<circle cx="323.6" cy="176" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="214.0" y="197" fill="#9fb0cf" font-size="11">2/20 at optimum</text>
+<line x1="333.2" x2="338.0" y1="228" y2="228" stroke="#9fb0cf" stroke-width="2.5"/>
+<circle cx="335.6" cy="228" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="214.0" y="249" fill="#9fb0cf" font-size="11">17/20 at optimum</text>
+<circle cx="322.0" cy="280" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="214.0" y="301" fill="#9fb0cf" font-size="11">0/20 at optimum</text>
+<circle cx="338.0" cy="332" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="214.0" y="353" fill="#9fb0cf" font-size="11">20/20 at optimum</text>
+<text x="416.0" y="24" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="middle">n = 100</text>
+<text x="416.0" y="42" fill="#9fb0cf" font-size="12" text-anchor="middle">optimum 12</text>
+<line x1="384.0" x2="384.0" y1="54" y2="360" stroke="#22355a" stroke-width="1"/>
+<text x="384.0" y="376" fill="#9fb0cf" font-size="12" text-anchor="middle">6</text>
+<line x1="432.0" x2="432.0" y1="54" y2="360" stroke="#22355a" stroke-width="1"/>
+<text x="432.0" y="376" fill="#9fb0cf" font-size="12" text-anchor="middle">9</text>
+<line x1="480.0" x2="480.0" y1="54" y2="360" stroke="#22355a" stroke-width="1"/>
+<text x="480.0" y="376" fill="#9fb0cf" font-size="12" text-anchor="middle">12</text>
+<line x1="480.0" x2="480.0" y1="54" y2="360" stroke="#9fb0cf" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="480.0" cy="72" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="356.0" y="93" fill="#9fb0cf" font-size="11">20/20 at optimum</text>
+<line x1="477.6" x2="480.0" y1="124" y2="124" stroke="#9fb0cf" stroke-width="2.5"/>
+<circle cx="479.2" cy="124" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="356.0" y="145" fill="#9fb0cf" font-size="11">19/20 at optimum</text>
+<line x1="465.6" x2="471.2" y1="176" y2="176" stroke="#9fb0cf" stroke-width="2.5"/>
+<circle cx="468.0" cy="176" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="356.0" y="197" fill="#9fb0cf" font-size="11">5/20 at optimum</text>
+<line x1="477.6" x2="480.0" y1="228" y2="228" stroke="#9fb0cf" stroke-width="2.5"/>
+<circle cx="479.2" cy="228" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="356.0" y="249" fill="#9fb0cf" font-size="11">19/20 at optimum</text>
+<line x1="477.6" x2="480.0" y1="280" y2="280" stroke="#9fb0cf" stroke-width="2.5"/>
+<circle cx="479.2" cy="280" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="356.0" y="301" fill="#9fb0cf" font-size="11">19/20 at optimum</text>
+<circle cx="480.0" cy="332" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="356.0" y="353" fill="#9fb0cf" font-size="11">20/20 at optimum</text>
+<text x="558.0" y="24" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="middle">n = 200</text>
+<text x="558.0" y="42" fill="#9fb0cf" font-size="12" text-anchor="middle">optimum 17</text>
+<line x1="526.0" x2="526.0" y1="54" y2="360" stroke="#22355a" stroke-width="1"/>
+<text x="526.0" y="376" fill="#9fb0cf" font-size="12" text-anchor="middle">11</text>
+<line x1="574.0" x2="574.0" y1="54" y2="360" stroke="#22355a" stroke-width="1"/>
+<text x="574.0" y="376" fill="#9fb0cf" font-size="12" text-anchor="middle">14</text>
+<line x1="622.0" x2="622.0" y1="54" y2="360" stroke="#22355a" stroke-width="1"/>
+<text x="622.0" y="376" fill="#9fb0cf" font-size="12" text-anchor="middle">17</text>
+<line x1="622.0" x2="622.0" y1="54" y2="360" stroke="#9fb0cf" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="590.0" cy="72" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="498.0" y="93" fill="#9fb0cf" font-size="11">0/20 at optimum</text>
+<circle cx="590.0" cy="124" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="498.0" y="145" fill="#9fb0cf" font-size="11">0/20 at optimum</text>
+<line x1="579.6" x2="596.4" y1="176" y2="176" stroke="#9fb0cf" stroke-width="2.5"/>
+<circle cx="587.6" cy="176" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="498.0" y="197" fill="#9fb0cf" font-size="11">3/20 at optimum</text>
+<line x1="617.2" x2="622.0" y1="228" y2="228" stroke="#9fb0cf" stroke-width="2.5"/>
+<circle cx="619.6" cy="228" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="498.0" y="249" fill="#9fb0cf" font-size="11">17/20 at optimum</text>
+<line x1="610.8" x2="617.2" y1="280" y2="280" stroke="#9fb0cf" stroke-width="2.5"/>
+<circle cx="614.0" cy="280" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="498.0" y="301" fill="#9fb0cf" font-size="11">10/20 at optimum</text>
+<circle cx="622.0" cy="332" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="498.0" y="353" fill="#9fb0cf" font-size="11">20/20 at optimum</text>
+<text x="700.0" y="24" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="middle">n = 400</text>
+<text x="700.0" y="42" fill="#9fb0cf" font-size="12" text-anchor="middle">optimum 23</text>
+<line x1="668.0" x2="668.0" y1="54" y2="360" stroke="#22355a" stroke-width="1"/>
+<text x="668.0" y="376" fill="#9fb0cf" font-size="12" text-anchor="middle">17</text>
+<line x1="716.0" x2="716.0" y1="54" y2="360" stroke="#22355a" stroke-width="1"/>
+<text x="716.0" y="376" fill="#9fb0cf" font-size="12" text-anchor="middle">20</text>
+<line x1="764.0" x2="764.0" y1="54" y2="360" stroke="#22355a" stroke-width="1"/>
+<text x="764.0" y="376" fill="#9fb0cf" font-size="12" text-anchor="middle">23</text>
+<line x1="764.0" x2="764.0" y1="54" y2="360" stroke="#9fb0cf" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="702.4" x2="708.8" y1="72" y2="72" stroke="#9fb0cf" stroke-width="2.5"/>
+<circle cx="705.6" cy="72" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="640.0" y="93" fill="#9fb0cf" font-size="11">0/20 at optimum</text>
+<line x1="704.8" x2="711.2" y1="124" y2="124" stroke="#9fb0cf" stroke-width="2.5"/>
+<circle cx="708.0" cy="124" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="640.0" y="145" fill="#9fb0cf" font-size="11">0/20 at optimum</text>
+<line x1="660.0" x2="723.2" y1="176" y2="176" stroke="#9fb0cf" stroke-width="2.5"/>
+<circle cx="696.8" cy="176" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="640.0" y="197" fill="#9fb0cf" font-size="11">3/20 at optimum</text>
+<line x1="754.4" x2="764.0" y1="228" y2="228" stroke="#9fb0cf" stroke-width="2.5"/>
+<circle cx="760.0" cy="228" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="640.0" y="249" fill="#9fb0cf" font-size="11">17/20 at optimum</text>
+<line x1="761.6" x2="764.0" y1="280" y2="280" stroke="#9fb0cf" stroke-width="2.5"/>
+<circle cx="763.2" cy="280" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="640.0" y="301" fill="#9fb0cf" font-size="11">19/20 at optimum</text>
+<circle cx="764.0" cy="332" r="6" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="640.0" y="353" fill="#9fb0cf" font-size="11">20/20 at optimum</text>
+<text x="198" y="77" fill="#e8eefc" font-size="13" text-anchor="end">Random greedy, 30 s</text>
+<text x="198" y="129" fill="#e8eefc" font-size="13" text-anchor="end">Local search, 30 s</text>
+<text x="198" y="181" fill="#e8eefc" font-size="13" text-anchor="end">Haiku, round 1 only</text>
+<text x="198" y="233" fill="#e8eefc" font-size="13" text-anchor="end">Haiku, 5 rounds</text>
+<text x="198" y="285" fill="#e8eefc" font-size="13" text-anchor="end">Haiku thinking, round 1</text>
+<text x="198" y="337" fill="#e8eefc" font-size="13" text-anchor="end">Haiku thinking, 5 rounds</text>
+<text x="487" y="396" fill="#e8eefc" font-size="13" text-anchor="middle">Largest valid Sidon set found in 1..n</text>
+<text x="16" y="418" fill="#9fb0cf" font-size="12">Dots: mean over 20 runs. Bars: 95% bootstrap intervals. Dashed line: known optimum (OEIS A143824).</text>
+</svg>

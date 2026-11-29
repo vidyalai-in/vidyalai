@@ -1,0 +1,20 @@
+flowchart TD
+  H["Harness: up to C workers at once<br/>(C = 5 on the benchmarks)"]
+  R["Shared Git repository<br/>(root commit = task)"]
+  W["New worker, own worktree<br/>same model, no role"]
+  I["Reads commits, dashboard,<br/>peers' activity logs"]
+  D{"Episode ends with"}
+  C1["Contribute: one checked commit<br/>parent + informed_by= sources"]
+  N["Nominate a candidate<br/>(one vote)"]
+  A["Abstain<br/>(not charged)"]
+  V["After B charged episodes:<br/>most votes wins"]
+  H --> W
+  R --> W
+  W --> I
+  I --> D
+  D --> C1
+  D --> N
+  D --> A
+  C1 -->|"new node in the graph"| R
+  N --> V
+  A -.->|"replacement"| H

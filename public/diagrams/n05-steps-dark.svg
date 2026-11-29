@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 900" width="780" height="900" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="900" fill="#0b162d"/>
+<text x="86" y="32" fill="#e8eefc" font-size="16" font-weight="bold">Accuracy on 100 word problems (95% Wilson interval)</text>
+<line x1="86" x2="750" y1="380.0" y2="380.0" stroke="#22355a"/>
+<text x="78" y="384.0" fill="#9fb0cf" font-size="13" text-anchor="end">0%</text>
+<line x1="86" x2="750" y1="316.0" y2="316.0" stroke="#22355a"/>
+<text x="78" y="320.0" fill="#9fb0cf" font-size="13" text-anchor="end">20%</text>
+<line x1="86" x2="750" y1="252.0" y2="252.0" stroke="#22355a"/>
+<text x="78" y="256.0" fill="#9fb0cf" font-size="13" text-anchor="end">40%</text>
+<line x1="86" x2="750" y1="188.0" y2="188.0" stroke="#22355a"/>
+<text x="78" y="192.0" fill="#9fb0cf" font-size="13" text-anchor="end">60%</text>
+<line x1="86" x2="750" y1="124.0" y2="124.0" stroke="#22355a"/>
+<text x="78" y="128.0" fill="#9fb0cf" font-size="13" text-anchor="end">80%</text>
+<line x1="86" x2="750" y1="60.0" y2="60.0" stroke="#22355a"/>
+<text x="78" y="64.0" fill="#9fb0cf" font-size="13" text-anchor="end">100%</text>
+<rect x="86" y="73.1" width="664" height="34.8" fill="#d95926" opacity="0.18"/>
+<line x1="86" x2="750" y1="85.6" y2="85.6" stroke="#d95926" stroke-width="2.5"/>
+<text x="744" y="77.6" fill="#d95926" font-size="14" text-anchor="end" font-weight="bold">autoregressive Qwen3-0.6B: 92%</text>
+<polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="158.1,354.4 331.7,264.8 505.3,172.0 678.9,114.4"/>
+<line x1="158.1" x2="158.1" y1="366.9" y2="332.0" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="158.1" cy="354.4" r="5.5" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="167.1" y="372.4" fill="#38bdf8" font-size="13">8%</text>
+<line x1="331.7" x2="331.7" y1="292.7" y2="233.6" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="331.7" cy="264.8" r="5.5" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="340.7" y="282.8" fill="#38bdf8" font-size="13">36%</text>
+<line x1="505.3" x2="505.3" y1="203.2" y2="144.4" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="505.3" cy="172.0" r="5.5" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="514.3" y="190.0" fill="#38bdf8" font-size="13">65%</text>
+<line x1="678.9" x2="678.9" y1="141.8" y2="94.9" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="678.9" cy="114.4" r="5.5" fill="#38bdf8" stroke="#0b162d" stroke-width="2"/>
+<text x="687.9" y="132.4" fill="#38bdf8" font-size="13">83%</text>
+<line x1="546.7" x2="546.7" y1="145.3" y2="97.4" stroke="#e8eefc" stroke-width="2"/>
+<rect x="541.7" y="112.6" width="10" height="10" fill="#e8eefc" stroke="#0b162d" stroke-width="2" transform="rotate(45 546.7 117.6)"/>
+<text x="536.7" y="122.6" fill="#e8eefc" font-size="13" text-anchor="end">confidence &gt; 0.9: 82%</text>
+<text x="214.0" y="213.6" fill="#38bdf8" font-size="14" font-weight="bold">Diffusion conversion,</text>
+<text x="214.0" y="231.6" fill="#38bdf8" font-size="14" font-weight="bold">fixed passes, blocks of 32</text>
+<text x="158.1" y="400" fill="#9fb0cf" font-size="13" text-anchor="middle">16</text>
+<text x="331.7" y="400" fill="#9fb0cf" font-size="13" text-anchor="middle">32</text>
+<text x="505.3" y="400" fill="#9fb0cf" font-size="13" text-anchor="middle">64</text>
+<text x="678.9" y="400" fill="#9fb0cf" font-size="13" text-anchor="middle">128</text>
+<text x="418" y="422" fill="#e8eefc" font-size="14" text-anchor="middle">Passes for a 128-token answer canvas (log scale; 128 = one token per pass)</text>
+<text x="86" y="472" fill="#e8eefc" font-size="16" font-weight="bold">Answer tokens per second, RTX 4060 Laptop GPU (mean, 95% CI)</text>
+<line x1="86" x2="750" y1="820.0" y2="820.0" stroke="#22355a"/>
+<text x="78" y="824.0" fill="#9fb0cf" font-size="13" text-anchor="end">0</text>
+<line x1="86" x2="750" y1="756.0" y2="756.0" stroke="#22355a"/>
+<text x="78" y="760.0" fill="#9fb0cf" font-size="13" text-anchor="end">100</text>
+<line x1="86" x2="750" y1="692.0" y2="692.0" stroke="#22355a"/>
+<text x="78" y="696.0" fill="#9fb0cf" font-size="13" text-anchor="end">200</text>
+<line x1="86" x2="750" y1="628.0" y2="628.0" stroke="#22355a"/>
+<text x="78" y="632.0" fill="#9fb0cf" font-size="13" text-anchor="end">300</text>
+<line x1="86" x2="750" y1="564.0" y2="564.0" stroke="#22355a"/>
+<text x="78" y="568.0" fill="#9fb0cf" font-size="13" text-anchor="end">400</text>
+<line x1="86" x2="750" y1="500.0" y2="500.0" stroke="#22355a"/>
+<text x="78" y="504.0" fill="#9fb0cf" font-size="13" text-anchor="end">500</text>
+<rect x="86" y="798.7" width="664" height="1.0" fill="#d95926" opacity="0.15"/>
+<line x1="86" x2="750" y1="799.1" y2="799.1" stroke="#d95926" stroke-width="2.5"/>
+<text x="92" y="791.1" fill="#d95926" font-size="14" font-weight="bold">autoregressive, batch 1: 33</text>
+<polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="158.1,686.3 331.7,755.8 505.3,788.5 678.9,804.8"/>
+<line x1="158.1" x2="158.1" y1="689.6" y2="683.0" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="158.1" cy="686.3" r="5.5" fill="#38bdf8" stroke="#38bdf8" stroke-width="2"/>
+<line x1="331.7" x2="331.7" y1="757.7" y2="753.9" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="331.7" cy="755.8" r="5.5" fill="#38bdf8" stroke="#38bdf8" stroke-width="2"/>
+<line x1="505.3" x2="505.3" y1="789.7" y2="787.4" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="505.3" cy="788.5" r="5.5" fill="#38bdf8" stroke="#38bdf8" stroke-width="2"/>
+<line x1="678.9" x2="678.9" y1="805.5" y2="804.2" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="678.9" cy="804.8" r="5.5" fill="#38bdf8" stroke="#38bdf8" stroke-width="2"/>
+<text x="168.1" y="690.3" fill="#38bdf8" font-size="14" font-weight="bold">diffusion, batch 1</text>
+<rect x="86" y="543.8" width="664" height="91.9" fill="#d95926" opacity="0.15"/>
+<line x1="86" x2="750" y1="589.8" y2="589.8" stroke="#d95926" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="744" y="537.8" fill="#d95926" font-size="14" text-anchor="end" font-weight="bold">autoregressive, batch 16: 360</text>
+<polyline fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="7 5" points="158.1,544.4 331.7,688.4 505.3,755.3 678.9,787.9"/>
+<line x1="158.1" x2="158.1" y1="550.7" y2="538.1" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="158.1" cy="544.4" r="5.5" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<line x1="331.7" x2="331.7" y1="689.2" y2="687.7" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="331.7" cy="688.4" r="5.5" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<line x1="505.3" x2="505.3" y1="757.9" y2="752.6" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="505.3" cy="755.3" r="5.5" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<line x1="678.9" x2="678.9" y1="789.1" y2="786.7" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="678.9" cy="787.9" r="5.5" fill="#0b162d" stroke="#38bdf8" stroke-width="2"/>
+<text x="168.1" y="548.4" fill="#38bdf8" font-size="14" font-weight="bold">diffusion, batch 16</text>
+<rect x="541.7" y="788.3" width="10" height="10" fill="#e8eefc" stroke="#e8eefc" stroke-width="2" transform="rotate(45 546.7 793.3)"/>
+<rect x="627.5" y="776.8" width="10" height="10" fill="#0b162d" stroke="#e8eefc" stroke-width="2" transform="rotate(45 632.5 781.8)"/>
+<text x="546.7" y="779.3" fill="#e8eefc" font-size="13" text-anchor="middle">confidence &gt; 0.9</text>
+<text x="158.1" y="840" fill="#9fb0cf" font-size="13" text-anchor="middle">16</text>
+<text x="331.7" y="840" fill="#9fb0cf" font-size="13" text-anchor="middle">32</text>
+<text x="505.3" y="840" fill="#9fb0cf" font-size="13" text-anchor="middle">64</text>
+<text x="678.9" y="840" fill="#9fb0cf" font-size="13" text-anchor="middle">128</text>
+<text x="418" y="862" fill="#e8eefc" font-size="14" text-anchor="middle">Passes for a 128-token answer canvas (log scale)</text>
+</svg>

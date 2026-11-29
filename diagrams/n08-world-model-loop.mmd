@@ -1,0 +1,9 @@
+flowchart TD
+  P["Prompt: text or an image"] --> F0["First frame"]
+  F0 --> C["Context: the last frames"]
+  A["Player or agent<br/>picks an action"] --> M["World model"]
+  C --> M
+  M --> N["Predicted next frame"]
+  N --> S["Shown on screen<br/>or to the agent"]
+  N -->|"appended to the context"| C
+  S --> A

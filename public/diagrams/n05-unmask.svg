@@ -1,0 +1,499 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 740" width="780" height="740" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="740" fill="#ffffff"/>
+<text x="24" y="30" fill="#0b1a33" font-size="16" font-weight="bold">Order in which the 0.6B diffusion model committed each token</text>
+<text x="24" y="52" fill="#4a5b78" font-size="13">"Leela has 26 marbles, buys 30 more, then gives 9 to a friend." Stronger blue = committed later.</text>
+<text x="24" y="100" fill="#0b1a33" font-size="15" font-weight="bold">Pure diffusion: one 128-token block, 32 passes. Final answer 47 (correct)</text>
+<rect x="24.0" y="116" width="37.6" height="24" rx="3" fill="#c6daf5"/>
+<text x="42.8" y="133" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Step</text>
+<rect x="67.3" y="116" width="13.9" height="24" rx="3" fill="#cddef7"/>
+<text x="74.3" y="133" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="82.2" y="116" width="13.9" height="24" rx="3" fill="#c6daf5"/>
+<text x="89.2" y="133" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">1</text>
+<rect x="97.1" y="116" width="13.9" height="24" rx="3" fill="#c6daf5"/>
+<text x="104.1" y="133" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">:</text>
+<rect x="116.8" y="116" width="21.8" height="24" rx="3" fill="#bfd5f4"/>
+<text x="127.7" y="133" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Le</text>
+<rect x="139.6" y="116" width="29.7" height="24" rx="3" fill="#bfd5f4"/>
+<text x="154.4" y="133" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">ela</text>
+<rect x="175.0" y="116" width="29.7" height="24" rx="3" fill="#b1ccf2"/>
+<text x="189.9" y="133" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">has</text>
+<rect x="210.5" y="116" width="13.9" height="24" rx="3" fill="#b1ccf2"/>
+<text x="217.4" y="133" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="225.4" y="116" width="13.9" height="24" rx="3" fill="#b1ccf2"/>
+<text x="232.3" y="133" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">2</text>
+<rect x="240.3" y="116" width="13.9" height="24" rx="3" fill="#b8d1f3"/>
+<text x="247.2" y="133" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">6</text>
+<rect x="259.9" y="116" width="29.7" height="24" rx="3" fill="#b8d1f3"/>
+<text x="274.8" y="133" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="290.6" y="116" width="37.6" height="24" rx="3" fill="#b8d1f3"/>
+<text x="309.4" y="133" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="329.2" y="116" width="13.9" height="24" rx="3" fill="#a4c3f0"/>
+<text x="336.2" y="133" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">.</text>
+<rect x="24.0" y="146" width="37.6" height="24" rx="3" fill="#abc8f1"/>
+<text x="42.8" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Step</text>
+<rect x="67.3" y="146" width="13.9" height="24" rx="3" fill="#b1ccf2"/>
+<text x="74.3" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="82.2" y="146" width="13.9" height="24" rx="3" fill="#abc8f1"/>
+<text x="89.2" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">2</text>
+<rect x="97.1" y="146" width="13.9" height="24" rx="3" fill="#abc8f1"/>
+<text x="104.1" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">:</text>
+<rect x="116.8" y="146" width="29.7" height="24" rx="3" fill="#9dbfee"/>
+<text x="131.6" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">She</text>
+<rect x="152.2" y="146" width="37.6" height="24" rx="3" fill="#a4c3f0"/>
+<text x="171.0" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">buys</text>
+<rect x="195.6" y="146" width="37.6" height="24" rx="3" fill="#a4c3f0"/>
+<text x="214.4" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">buys</text>
+<rect x="238.9" y="146" width="29.7" height="24" rx="3" fill="#96baed"/>
+<text x="253.8" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="269.6" y="146" width="37.6" height="24" rx="3" fill="#9dbfee"/>
+<text x="288.4" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="308.2" y="146" width="13.9" height="24" rx="3" fill="#96baed"/>
+<text x="315.2" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">,</text>
+<rect x="327.8" y="146" width="21.8" height="24" rx="3" fill="#8fb5ec"/>
+<text x="338.7" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">so</text>
+<rect x="355.4" y="146" width="29.7" height="24" rx="3" fill="#81acea"/>
+<text x="370.2" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">she</text>
+<rect x="390.8" y="146" width="29.7" height="24" rx="3" fill="#7aa8e9"/>
+<text x="405.7" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">has</text>
+<rect x="426.3" y="146" width="13.9" height="24" rx="3" fill="#7aa8e9"/>
+<text x="433.2" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="441.2" y="146" width="13.9" height="24" rx="3" fill="#7aa8e9"/>
+<text x="448.1" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">2</text>
+<rect x="456.1" y="146" width="13.9" height="24" rx="3" fill="#73a3e7"/>
+<text x="463.0" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">6</text>
+<rect x="475.7" y="146" width="13.9" height="24" rx="3" fill="#73a3e7"/>
+<text x="482.6" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">+</text>
+<rect x="495.3" y="146" width="13.9" height="24" rx="3" fill="#6c9fe6"/>
+<text x="502.3" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="510.2" y="146" width="13.9" height="24" rx="3" fill="#73a3e7"/>
+<text x="517.2" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">3</text>
+<rect x="525.1" y="146" width="13.9" height="24" rx="3" fill="#73a3e7"/>
+<text x="532.1" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">0</text>
+<rect x="544.8" y="146" width="13.9" height="24" rx="3" fill="#6c9fe6"/>
+<text x="551.7" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">=</text>
+<rect x="564.4" y="146" width="13.9" height="24" rx="3" fill="#6c9fe6"/>
+<text x="571.4" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="579.3" y="146" width="13.9" height="24" rx="3" fill="#6c9fe6"/>
+<text x="586.3" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">5</text>
+<rect x="594.2" y="146" width="13.9" height="24" rx="3" fill="#659ae5"/>
+<text x="601.2" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">6</text>
+<rect x="613.9" y="146" width="29.7" height="24" rx="3" fill="#659ae5"/>
+<text x="628.7" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="644.6" y="146" width="37.6" height="24" rx="3" fill="#659ae5"/>
+<text x="663.4" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="683.2" y="146" width="13.9" height="24" rx="3" fill="#5e96e4"/>
+<text x="690.1" y="163" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">.</text>
+<rect x="24.0" y="176" width="37.6" height="24" rx="3" fill="#659ae5"/>
+<text x="42.8" y="193" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Step</text>
+<rect x="67.3" y="176" width="13.9" height="24" rx="3" fill="#5e96e4"/>
+<text x="74.3" y="193" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="82.2" y="176" width="13.9" height="24" rx="3" fill="#5e96e4"/>
+<text x="89.2" y="193" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">3</text>
+<rect x="97.1" y="176" width="13.9" height="24" rx="3" fill="#5e96e4"/>
+<text x="104.1" y="193" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">:</text>
+<rect x="116.8" y="176" width="29.7" height="24" rx="3" fill="#5791e3"/>
+<text x="131.6" y="193" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">She</text>
+<rect x="152.2" y="176" width="45.5" height="24" rx="3" fill="#4283df"/>
+<text x="175.0" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">gives</text>
+<rect x="203.5" y="176" width="37.6" height="24" rx="3" fill="#3c7fde"/>
+<text x="222.3" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">away</text>
+<rect x="246.8" y="176" width="29.7" height="24" rx="3" fill="#357add"/>
+<text x="261.7" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="277.5" y="176" width="37.6" height="24" rx="3" fill="#357add"/>
+<text x="296.3" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="316.1" y="176" width="37.6" height="24" rx="3" fill="#357add"/>
+<text x="334.9" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="354.7" y="176" width="13.9" height="24" rx="3" fill="#2e76dc"/>
+<text x="361.7" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">,</text>
+<rect x="374.3" y="176" width="21.8" height="24" rx="3" fill="#357add"/>
+<text x="385.2" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">so</text>
+<rect x="401.9" y="176" width="29.7" height="24" rx="3" fill="#2e76dc"/>
+<text x="416.7" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">she</text>
+<rect x="437.3" y="176" width="29.7" height="24" rx="3" fill="#2e76dc"/>
+<text x="452.2" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">has</text>
+<rect x="472.8" y="176" width="13.9" height="24" rx="3" fill="#2e76dc"/>
+<text x="479.7" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="487.7" y="176" width="13.9" height="24" rx="3" fill="#2771db"/>
+<text x="494.6" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">5</text>
+<rect x="502.6" y="176" width="13.9" height="24" rx="3" fill="#2771db"/>
+<text x="509.5" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">6</text>
+<rect x="522.2" y="176" width="13.9" height="24" rx="3" fill="#0b5fd6"/>
+<text x="529.2" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">-</text>
+<rect x="541.8" y="176" width="13.9" height="24" rx="3" fill="#2771db"/>
+<text x="548.8" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="556.7" y="176" width="13.9" height="24" rx="3" fill="#0b5fd6"/>
+<text x="563.7" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">0</text>
+<rect x="576.4" y="176" width="13.9" height="24" rx="3" fill="#206dd9"/>
+<text x="583.3" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">=</text>
+<rect x="596.0" y="176" width="13.9" height="24" rx="3" fill="#206dd9"/>
+<text x="603.0" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="610.9" y="176" width="13.9" height="24" rx="3" fill="#1968d8"/>
+<text x="617.9" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">5</text>
+<rect x="625.8" y="176" width="13.9" height="24" rx="3" fill="#206dd9"/>
+<text x="632.8" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">6</text>
+<rect x="645.5" y="176" width="29.7" height="24" rx="3" fill="#206dd9"/>
+<text x="660.3" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="676.2" y="176" width="37.6" height="24" rx="3" fill="#2771db"/>
+<text x="695.0" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="714.8" y="176" width="13.9" height="24" rx="3" fill="#1264d7"/>
+<text x="721.7" y="193" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">.</text>
+<rect x="24.0" y="206" width="37.6" height="24" rx="3" fill="#1264d7"/>
+<text x="42.8" y="223" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Step</text>
+<rect x="67.3" y="206" width="13.9" height="24" rx="3" fill="#1968d8"/>
+<text x="74.3" y="223" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="82.2" y="206" width="13.9" height="24" rx="3" fill="#1968d8"/>
+<text x="89.2" y="223" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">4</text>
+<rect x="97.1" y="206" width="13.9" height="24" rx="3" fill="#1968d8"/>
+<text x="104.1" y="223" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">:</text>
+<rect x="116.8" y="206" width="29.7" height="24" rx="3" fill="#1264d7"/>
+<text x="131.6" y="223" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">She</text>
+<rect x="152.2" y="206" width="45.5" height="24" rx="3" fill="#1264d7"/>
+<text x="175.0" y="223" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">gives</text>
+<rect x="203.5" y="206" width="37.6" height="24" rx="3" fill="#0b5fd6"/>
+<text x="222.3" y="223" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">away</text>
+<rect x="246.8" y="206" width="37.6" height="24" rx="3" fill="#0b5fd6"/>
+<text x="265.6" y="223" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">more</text>
+<rect x="290.1" y="206" width="29.7" height="24" rx="3" fill="#3c7fde"/>
+<text x="305.0" y="223" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="320.8" y="206" width="37.6" height="24" rx="3" fill="#3c7fde"/>
+<text x="339.6" y="223" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="359.4" y="206" width="13.9" height="24" rx="3" fill="#4283df"/>
+<text x="366.4" y="223" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">,</text>
+<rect x="379.1" y="206" width="21.8" height="24" rx="3" fill="#3c7fde"/>
+<text x="390.0" y="223" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">so</text>
+<rect x="406.6" y="206" width="29.7" height="24" rx="3" fill="#4283df"/>
+<text x="421.5" y="223" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">she</text>
+<rect x="442.1" y="206" width="29.7" height="24" rx="3" fill="#508ce2"/>
+<text x="456.9" y="223" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">has</text>
+<rect x="477.5" y="206" width="13.9" height="24" rx="3" fill="#508ce2"/>
+<text x="484.5" y="223" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="492.4" y="206" width="13.9" height="24" rx="3" fill="#4988e0"/>
+<text x="499.4" y="223" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">5</text>
+<rect x="507.3" y="206" width="13.9" height="24" rx="3" fill="#508ce2"/>
+<text x="514.2" y="223" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">6</text>
+<rect x="526.9" y="206" width="13.9" height="24" rx="3" fill="#508ce2"/>
+<text x="533.9" y="223" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">-</text>
+<rect x="546.6" y="206" width="13.9" height="24" rx="3" fill="#5791e3"/>
+<text x="553.5" y="223" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="561.5" y="206" width="13.9" height="24" rx="3" fill="#5791e3"/>
+<text x="568.4" y="223" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">9</text>
+<rect x="581.1" y="206" width="13.9" height="24" rx="3" fill="#5791e3"/>
+<text x="588.1" y="223" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">=</text>
+<rect x="600.8" y="206" width="13.9" height="24" rx="3" fill="#81acea"/>
+<text x="607.7" y="223" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="615.7" y="206" width="13.9" height="24" rx="3" fill="#4283df"/>
+<text x="622.6" y="223" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">4</text>
+<rect x="630.6" y="206" width="13.9" height="24" rx="3" fill="#4988e0"/>
+<text x="637.5" y="223" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">7</text>
+<rect x="650.2" y="206" width="29.7" height="24" rx="3" fill="#7aa8e9"/>
+<text x="665.0" y="223" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="680.9" y="206" width="37.6" height="24" rx="3" fill="#81acea"/>
+<text x="699.7" y="223" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="719.5" y="206" width="13.9" height="24" rx="3" fill="#81acea"/>
+<text x="726.5" y="223" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">.</text>
+<rect x="24.0" y="236" width="53.4" height="24" rx="3" fill="#88b1eb"/>
+<text x="50.7" y="253" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Answer</text>
+<rect x="78.4" y="236" width="13.9" height="24" rx="3" fill="#8fb5ec"/>
+<text x="85.4" y="253" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">:</text>
+<rect x="98.0" y="236" width="13.9" height="24" rx="3" fill="#88b1eb"/>
+<text x="105.0" y="253" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="112.9" y="236" width="13.9" height="24" rx="3" fill="#4988e0"/>
+<text x="119.9" y="253" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">4</text>
+<rect x="127.8" y="236" width="13.9" height="24" rx="3" fill="#4988e0"/>
+<text x="134.8" y="253" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">7</text>
+<text x="24" y="310" fill="#0b1a33" font-size="15" font-weight="bold">Blocks of 32 tokens, left to right, 32 passes. Final answer 9 (wrong)</text>
+<rect x="24.0" y="326" width="37.6" height="24" rx="3" fill="#e2ecfa"/>
+<text x="42.8" y="343" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Step</text>
+<rect x="67.3" y="326" width="13.9" height="24" rx="3" fill="#e2ecfa"/>
+<text x="74.3" y="343" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="82.2" y="326" width="13.9" height="24" rx="3" fill="#dbe7f9"/>
+<text x="89.2" y="343" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">1</text>
+<rect x="97.1" y="326" width="13.9" height="24" rx="3" fill="#dbe7f9"/>
+<text x="104.1" y="343" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">:</text>
+<rect x="116.8" y="326" width="45.5" height="24" rx="3" fill="#d4e3f8"/>
+<text x="139.5" y="343" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Count</text>
+<rect x="168.0" y="326" width="29.7" height="24" rx="3" fill="#dbe7f9"/>
+<text x="182.9" y="343" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">the</text>
+<rect x="203.5" y="326" width="29.7" height="24" rx="3" fill="#dbe7f9"/>
+<text x="218.3" y="343" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="234.2" y="326" width="37.6" height="24" rx="3" fill="#e2ecfa"/>
+<text x="253.0" y="343" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="272.8" y="326" width="37.6" height="24" rx="3" fill="#e2ecfa"/>
+<text x="291.6" y="343" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="316.1" y="326" width="21.8" height="24" rx="3" fill="#d4e3f8"/>
+<text x="327.0" y="343" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Le</text>
+<rect x="343.6" y="326" width="29.7" height="24" rx="3" fill="#d4e3f8"/>
+<text x="358.5" y="343" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">has</text>
+<rect x="379.1" y="326" width="29.7" height="24" rx="3" fill="#d4e3f8"/>
+<text x="393.9" y="343" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">has</text>
+<rect x="409.8" y="326" width="13.9" height="24" rx="3" fill="#cddef7"/>
+<text x="416.7" y="343" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">.</text>
+<rect x="24.0" y="356" width="21.8" height="24" rx="3" fill="#bfd5f4"/>
+<text x="34.9" y="373" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Le</text>
+<rect x="46.8" y="356" width="29.7" height="24" rx="3" fill="#b8d1f3"/>
+<text x="61.6" y="373" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">ela</text>
+<rect x="82.2" y="356" width="29.7" height="24" rx="3" fill="#bfd5f4"/>
+<text x="97.1" y="373" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">has</text>
+<rect x="117.7" y="356" width="13.9" height="24" rx="3" fill="#cddef7"/>
+<text x="124.6" y="373" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="132.6" y="356" width="13.9" height="24" rx="3" fill="#cddef7"/>
+<text x="139.5" y="373" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">2</text>
+<rect x="147.5" y="356" width="13.9" height="24" rx="3" fill="#c6daf5"/>
+<text x="154.4" y="373" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">6</text>
+<rect x="167.1" y="356" width="29.7" height="24" rx="3" fill="#c6daf5"/>
+<text x="182.0" y="373" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="197.8" y="356" width="37.6" height="24" rx="3" fill="#c6daf5"/>
+<text x="216.6" y="373" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="236.4" y="356" width="13.9" height="24" rx="3" fill="#b8d1f3"/>
+<text x="243.4" y="373" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">.</text>
+<rect x="24.0" y="386" width="37.6" height="24" rx="3" fill="#bfd5f4"/>
+<text x="42.8" y="403" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Step</text>
+<rect x="67.3" y="386" width="13.9" height="24" rx="3" fill="#cddef7"/>
+<text x="74.3" y="403" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="82.2" y="386" width="13.9" height="24" rx="3" fill="#bfd5f4"/>
+<text x="89.2" y="403" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">2</text>
+<rect x="97.1" y="386" width="13.9" height="24" rx="3" fill="#c6daf5"/>
+<text x="104.1" y="403" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">:</text>
+<rect x="116.8" y="386" width="45.5" height="24" rx="3" fill="#b8d1f3"/>
+<text x="139.5" y="403" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Count</text>
+<rect x="168.0" y="386" width="29.7" height="24" rx="3" fill="#b8d1f3"/>
+<text x="182.9" y="403" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">the</text>
+<rect x="203.5" y="386" width="29.7" height="24" rx="3" fill="#b1ccf2"/>
+<text x="218.3" y="403" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="234.2" y="386" width="37.6" height="24" rx="3" fill="#b1ccf2"/>
+<text x="253.0" y="403" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="272.8" y="386" width="37.6" height="24" rx="3" fill="#b1ccf2"/>
+<text x="291.6" y="403" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="316.1" y="386" width="21.8" height="24" rx="3" fill="#b1ccf2"/>
+<text x="327.0" y="403" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Le</text>
+<rect x="343.6" y="386" width="37.6" height="24" rx="3" fill="#abc8f1"/>
+<text x="362.4" y="403" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">buys</text>
+<rect x="387.0" y="386" width="37.6" height="24" rx="3" fill="#a4c3f0"/>
+<text x="405.8" y="403" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">buys</text>
+<rect x="425.6" y="386" width="13.9" height="24" rx="3" fill="#abc8f1"/>
+<text x="432.5" y="403" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">.</text>
+<rect x="24.0" y="416" width="29.7" height="24" rx="3" fill="#a4c3f0"/>
+<text x="38.9" y="433" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">She</text>
+<rect x="59.4" y="416" width="37.6" height="24" rx="3" fill="#abc8f1"/>
+<text x="78.2" y="433" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">buys</text>
+<rect x="102.8" y="416" width="37.6" height="24" rx="3" fill="#abc8f1"/>
+<text x="121.6" y="433" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">buys</text>
+<rect x="146.1" y="416" width="29.7" height="24" rx="3" fill="#9dbfee"/>
+<text x="161.0" y="433" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="176.8" y="416" width="37.6" height="24" rx="3" fill="#a4c3f0"/>
+<text x="195.6" y="433" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="215.4" y="416" width="37.6" height="24" rx="3" fill="#a4c3f0"/>
+<text x="234.2" y="433" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="254.0" y="416" width="13.9" height="24" rx="3" fill="#9dbfee"/>
+<text x="261.0" y="433" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">.</text>
+<rect x="24.0" y="446" width="29.7" height="24" rx="3" fill="#96baed"/>
+<text x="38.9" y="463" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">She</text>
+<rect x="59.4" y="446" width="37.6" height="24" rx="3" fill="#96baed"/>
+<text x="78.2" y="463" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">buys</text>
+<rect x="102.8" y="446" width="37.6" height="24" rx="3" fill="#96baed"/>
+<text x="121.6" y="463" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">buys</text>
+<rect x="146.1" y="446" width="29.7" height="24" rx="3" fill="#8fb5ec"/>
+<text x="161.0" y="463" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="176.8" y="446" width="37.6" height="24" rx="3" fill="#8fb5ec"/>
+<text x="195.6" y="463" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="215.4" y="446" width="37.6" height="24" rx="3" fill="#7aa8e9"/>
+<text x="234.2" y="463" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="258.8" y="446" width="29.7" height="24" rx="3" fill="#81acea"/>
+<text x="273.6" y="463" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="289.5" y="446" width="37.6" height="24" rx="3" fill="#8fb5ec"/>
+<text x="308.3" y="463" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="328.1" y="446" width="13.9" height="24" rx="3" fill="#81acea"/>
+<text x="335.0" y="463" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">.</text>
+<rect x="24.0" y="476" width="37.6" height="24" rx="3" fill="#81acea"/>
+<text x="42.8" y="493" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Step</text>
+<rect x="67.3" y="476" width="13.9" height="24" rx="3" fill="#88b1eb"/>
+<text x="74.3" y="493" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="82.2" y="476" width="13.9" height="24" rx="3" fill="#88b1eb"/>
+<text x="89.2" y="493" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">3</text>
+<rect x="97.1" y="476" width="13.9" height="24" rx="3" fill="#88b1eb"/>
+<text x="104.1" y="493" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">:</text>
+<rect x="116.8" y="476" width="45.5" height="24" rx="3" fill="#8fb5ec"/>
+<text x="139.5" y="493" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Count</text>
+<rect x="168.0" y="476" width="29.7" height="24" rx="3" fill="#88b1eb"/>
+<text x="182.9" y="493" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">the</text>
+<rect x="203.5" y="476" width="29.7" height="24" rx="3" fill="#96baed"/>
+<text x="218.3" y="493" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="234.2" y="476" width="37.6" height="24" rx="3" fill="#9dbfee"/>
+<text x="253.0" y="493" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="272.8" y="476" width="37.6" height="24" rx="3" fill="#9dbfee"/>
+<text x="291.6" y="493" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="316.1" y="476" width="29.7" height="24" rx="3" fill="#7aa8e9"/>
+<text x="331.0" y="493" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">she</text>
+<rect x="351.5" y="476" width="45.5" height="24" rx="3" fill="#7aa8e9"/>
+<text x="374.3" y="493" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">gives</text>
+<rect x="402.8" y="476" width="37.6" height="24" rx="3" fill="#81acea"/>
+<text x="421.6" y="493" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">away</text>
+<rect x="446.1" y="476" width="37.6" height="24" rx="3" fill="#7aa8e9"/>
+<text x="464.9" y="493" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">away</text>
+<rect x="484.7" y="476" width="13.9" height="24" rx="3" fill="#6c9fe6"/>
+<text x="491.7" y="493" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">.</text>
+<rect x="24.0" y="506" width="29.7" height="24" rx="3" fill="#73a3e7"/>
+<text x="38.9" y="523" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">She</text>
+<rect x="59.4" y="506" width="45.5" height="24" rx="3" fill="#73a3e7"/>
+<text x="82.2" y="523" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">gives</text>
+<rect x="110.7" y="506" width="37.6" height="24" rx="3" fill="#73a3e7"/>
+<text x="129.5" y="523" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">away</text>
+<rect x="154.0" y="506" width="37.6" height="24" rx="3" fill="#73a3e7"/>
+<text x="172.8" y="523" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">away</text>
+<rect x="197.4" y="506" width="29.7" height="24" rx="3" fill="#6c9fe6"/>
+<text x="212.2" y="523" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="228.1" y="506" width="37.6" height="24" rx="3" fill="#659ae5"/>
+<text x="246.9" y="523" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="266.7" y="506" width="37.6" height="24" rx="3" fill="#6c9fe6"/>
+<text x="285.5" y="523" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="305.3" y="506" width="13.9" height="24" rx="3" fill="#659ae5"/>
+<text x="312.2" y="523" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">.</text>
+<rect x="24.0" y="536" width="29.7" height="24" rx="3" fill="#659ae5"/>
+<text x="38.9" y="553" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">She</text>
+<rect x="59.4" y="536" width="45.5" height="24" rx="3" fill="#659ae5"/>
+<text x="82.2" y="553" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">gives</text>
+<rect x="110.7" y="536" width="37.6" height="24" rx="3" fill="#5e96e4"/>
+<text x="129.5" y="553" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">away</text>
+<rect x="154.0" y="536" width="37.6" height="24" rx="3" fill="#6c9fe6"/>
+<text x="172.8" y="553" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">away</text>
+<rect x="197.4" y="536" width="29.7" height="24" rx="3" fill="#5e96e4"/>
+<text x="212.2" y="553" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="228.1" y="536" width="37.6" height="24" rx="3" fill="#5791e3"/>
+<text x="246.9" y="553" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="266.7" y="536" width="37.6" height="24" rx="3" fill="#5e96e4"/>
+<text x="285.5" y="553" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="310.0" y="536" width="29.7" height="24" rx="3" fill="#5791e3"/>
+<text x="324.9" y="553" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="340.7" y="536" width="37.6" height="24" rx="3" fill="#5e96e4"/>
+<text x="359.5" y="553" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="379.3" y="536" width="13.9" height="24" rx="3" fill="#5791e3"/>
+<text x="386.3" y="553" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">.</text>
+<rect x="24.0" y="566" width="37.6" height="24" rx="3" fill="#508ce2"/>
+<text x="42.8" y="583" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Step</text>
+<rect x="67.3" y="566" width="13.9" height="24" rx="3" fill="#508ce2"/>
+<text x="74.3" y="583" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="82.2" y="566" width="13.9" height="24" rx="3" fill="#508ce2"/>
+<text x="89.2" y="583" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">4</text>
+<rect x="97.1" y="566" width="13.9" height="24" rx="3" fill="#5791e3"/>
+<text x="104.1" y="583" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">:</text>
+<rect x="116.8" y="566" width="45.5" height="24" rx="3" fill="#4988e0"/>
+<text x="139.5" y="583" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Count</text>
+<rect x="168.0" y="566" width="29.7" height="24" rx="3" fill="#4988e0"/>
+<text x="182.9" y="583" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">the</text>
+<rect x="203.5" y="566" width="45.5" height="24" rx="3" fill="#4283df"/>
+<text x="226.2" y="583" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">total</text>
+<rect x="254.7" y="566" width="29.7" height="24" rx="3" fill="#4988e0"/>
+<text x="269.6" y="583" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="285.4" y="566" width="37.6" height="24" rx="3" fill="#508ce2"/>
+<text x="304.2" y="583" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="328.7" y="566" width="21.8" height="24" rx="3" fill="#4283df"/>
+<text x="339.6" y="583" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Le</text>
+<rect x="356.3" y="566" width="29.7" height="24" rx="3" fill="#4283df"/>
+<text x="371.1" y="583" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">has</text>
+<rect x="391.7" y="566" width="29.7" height="24" rx="3" fill="#4283df"/>
+<text x="406.6" y="583" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">has</text>
+<rect x="422.4" y="566" width="13.9" height="24" rx="3" fill="#4988e0"/>
+<text x="429.4" y="583" fill="#0b1a33" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">.</text>
+<rect x="24.0" y="596" width="21.8" height="24" rx="3" fill="#357add"/>
+<text x="34.9" y="613" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Le</text>
+<rect x="46.8" y="596" width="29.7" height="24" rx="3" fill="#357add"/>
+<text x="61.6" y="613" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">ela</text>
+<rect x="82.2" y="596" width="29.7" height="24" rx="3" fill="#3c7fde"/>
+<text x="97.1" y="613" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">has</text>
+<rect x="117.7" y="596" width="13.9" height="24" rx="3" fill="#2e76dc"/>
+<text x="124.6" y="613" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="132.6" y="596" width="13.9" height="24" rx="3" fill="#206dd9"/>
+<text x="139.5" y="613" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">2</text>
+<rect x="147.5" y="596" width="13.9" height="24" rx="3" fill="#2771db"/>
+<text x="154.4" y="613" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">6</text>
+<rect x="167.1" y="596" width="29.7" height="24" rx="3" fill="#206dd9"/>
+<text x="182.0" y="613" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="197.8" y="596" width="37.6" height="24" rx="3" fill="#2771db"/>
+<text x="216.6" y="613" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="241.2" y="596" width="13.9" height="24" rx="3" fill="#0b5fd6"/>
+<text x="248.1" y="613" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">+</text>
+<rect x="260.8" y="596" width="13.9" height="24" rx="3" fill="#206dd9"/>
+<text x="267.8" y="613" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="275.7" y="596" width="13.9" height="24" rx="3" fill="#1264d7"/>
+<text x="282.6" y="613" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">9</text>
+<rect x="295.3" y="596" width="29.7" height="24" rx="3" fill="#1264d7"/>
+<text x="310.2" y="613" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">mar</text>
+<rect x="326.0" y="596" width="37.6" height="24" rx="3" fill="#1968d8"/>
+<text x="344.8" y="613" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="364.6" y="596" width="37.6" height="24" rx="3" fill="#1968d8"/>
+<text x="383.4" y="613" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">bles</text>
+<rect x="403.2" y="596" width="13.9" height="24" rx="3" fill="#0b5fd6"/>
+<text x="410.2" y="613" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">.</text>
+<rect x="24.0" y="626" width="53.4" height="24" rx="3" fill="#1264d7"/>
+<text x="50.7" y="643" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">Answer</text>
+<rect x="78.4" y="626" width="13.9" height="24" rx="3" fill="#1264d7"/>
+<text x="85.4" y="643" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">:</text>
+<rect x="98.0" y="626" width="13.9" height="24" rx="3" fill="#0b5fd6"/>
+<text x="105.0" y="643" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle"> </text>
+<rect x="112.9" y="626" width="13.9" height="24" rx="3" fill="#0b5fd6"/>
+<text x="119.9" y="643" fill="#ffffff" font-size="13" font-family="Menlo,Consolas,monospace" text-anchor="middle">9</text>
+<text x="24" y="701" fill="#0b1a33" font-size="13">Committed at pass</text>
+<rect x="174.0" y="688" width="5.5" height="16" fill="#e2ecfa"/>
+<rect x="179.0" y="688" width="5.5" height="16" fill="#deeaf9"/>
+<rect x="184.0" y="688" width="5.5" height="16" fill="#dbe7f9"/>
+<rect x="189.0" y="688" width="5.5" height="16" fill="#d7e5f8"/>
+<rect x="194.0" y="688" width="5.5" height="16" fill="#d3e2f8"/>
+<rect x="199.0" y="688" width="5.5" height="16" fill="#d0e0f7"/>
+<rect x="204.0" y="688" width="5.5" height="16" fill="#ccdef6"/>
+<rect x="209.0" y="688" width="5.5" height="16" fill="#c8dbf6"/>
+<rect x="214.0" y="688" width="5.5" height="16" fill="#c5d9f5"/>
+<rect x="219.0" y="688" width="5.5" height="16" fill="#c1d6f5"/>
+<rect x="224.0" y="688" width="5.5" height="16" fill="#bed4f4"/>
+<rect x="229.0" y="688" width="5.5" height="16" fill="#bad2f3"/>
+<rect x="234.0" y="688" width="5.5" height="16" fill="#b6cff3"/>
+<rect x="239.0" y="688" width="5.5" height="16" fill="#b3cdf2"/>
+<rect x="244.0" y="688" width="5.5" height="16" fill="#afcbf1"/>
+<rect x="249.0" y="688" width="5.5" height="16" fill="#abc8f1"/>
+<rect x="254.0" y="688" width="5.5" height="16" fill="#a8c6f0"/>
+<rect x="259.0" y="688" width="5.5" height="16" fill="#a4c3f0"/>
+<rect x="264.0" y="688" width="5.5" height="16" fill="#a0c1ef"/>
+<rect x="269.0" y="688" width="5.5" height="16" fill="#9dbfee"/>
+<rect x="274.0" y="688" width="5.5" height="16" fill="#99bcee"/>
+<rect x="279.0" y="688" width="5.5" height="16" fill="#95baed"/>
+<rect x="284.0" y="688" width="5.5" height="16" fill="#92b7ed"/>
+<rect x="289.0" y="688" width="5.5" height="16" fill="#8eb5ec"/>
+<rect x="294.0" y="688" width="5.5" height="16" fill="#8bb3eb"/>
+<rect x="299.0" y="688" width="5.5" height="16" fill="#87b0eb"/>
+<rect x="304.0" y="688" width="5.5" height="16" fill="#83aeea"/>
+<rect x="309.0" y="688" width="5.5" height="16" fill="#80abea"/>
+<rect x="314.0" y="688" width="5.5" height="16" fill="#7ca9e9"/>
+<rect x="319.0" y="688" width="5.5" height="16" fill="#78a7e8"/>
+<rect x="324.0" y="688" width="5.5" height="16" fill="#75a4e8"/>
+<rect x="329.0" y="688" width="5.5" height="16" fill="#71a2e7"/>
+<rect x="334.0" y="688" width="5.5" height="16" fill="#6da0e6"/>
+<rect x="339.0" y="688" width="5.5" height="16" fill="#6a9de6"/>
+<rect x="344.0" y="688" width="5.5" height="16" fill="#669be5"/>
+<rect x="349.0" y="688" width="5.5" height="16" fill="#6298e5"/>
+<rect x="354.0" y="688" width="5.5" height="16" fill="#5f96e4"/>
+<rect x="359.0" y="688" width="5.5" height="16" fill="#5b94e3"/>
+<rect x="364.0" y="688" width="5.5" height="16" fill="#5891e3"/>
+<rect x="369.0" y="688" width="5.5" height="16" fill="#548fe2"/>
+<rect x="374.0" y="688" width="5.5" height="16" fill="#508ce2"/>
+<rect x="379.0" y="688" width="5.5" height="16" fill="#4d8ae1"/>
+<rect x="384.0" y="688" width="5.5" height="16" fill="#4988e0"/>
+<rect x="389.0" y="688" width="5.5" height="16" fill="#4585e0"/>
+<rect x="394.0" y="688" width="5.5" height="16" fill="#4283df"/>
+<rect x="399.0" y="688" width="5.5" height="16" fill="#3e80df"/>
+<rect x="404.0" y="688" width="5.5" height="16" fill="#3a7ede"/>
+<rect x="409.0" y="688" width="5.5" height="16" fill="#377cdd"/>
+<rect x="414.0" y="688" width="5.5" height="16" fill="#3379dd"/>
+<rect x="419.0" y="688" width="5.5" height="16" fill="#2f77dc"/>
+<rect x="424.0" y="688" width="5.5" height="16" fill="#2c75db"/>
+<rect x="429.0" y="688" width="5.5" height="16" fill="#2872db"/>
+<rect x="434.0" y="688" width="5.5" height="16" fill="#2570da"/>
+<rect x="439.0" y="688" width="5.5" height="16" fill="#216dda"/>
+<rect x="444.0" y="688" width="5.5" height="16" fill="#1d6bd9"/>
+<rect x="449.0" y="688" width="5.5" height="16" fill="#1a69d8"/>
+<rect x="454.0" y="688" width="5.5" height="16" fill="#1666d8"/>
+<rect x="459.0" y="688" width="5.5" height="16" fill="#1264d7"/>
+<rect x="464.0" y="688" width="5.5" height="16" fill="#0f61d7"/>
+<rect x="469.0" y="688" width="5.5" height="16" fill="#0b5fd6"/>
+<text x="174" y="722" fill="#4a5b78" font-size="12" text-anchor="middle">1</text>
+<text x="324.0" y="722" fill="#4a5b78" font-size="12" text-anchor="middle">16</text>
+<text x="474" y="722" fill="#4a5b78" font-size="12" text-anchor="middle">32</text>
+</svg>

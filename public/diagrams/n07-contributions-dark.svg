@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 460" width="780" height="460" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="460" fill="#0b162d"/>
+<line x1="270.0" x2="270.0" y1="60" y2="388" stroke="#22355a" stroke-width="1"/>
+<text x="270.0" y="404" fill="#9fb0cf" font-size="12" text-anchor="middle">0</text>
+<line x1="375.0" x2="375.0" y1="60" y2="388" stroke="#22355a" stroke-width="1"/>
+<text x="375.0" y="404" fill="#9fb0cf" font-size="12" text-anchor="middle">50</text>
+<line x1="480.0" x2="480.0" y1="60" y2="388" stroke="#22355a" stroke-width="1"/>
+<text x="480.0" y="404" fill="#9fb0cf" font-size="12" text-anchor="middle">100</text>
+<line x1="585.0" x2="585.0" y1="60" y2="388" stroke="#22355a" stroke-width="1"/>
+<text x="585.0" y="404" fill="#9fb0cf" font-size="12" text-anchor="middle">150</text>
+<line x1="690.0" x2="690.0" y1="60" y2="388" stroke="#22355a" stroke-width="1"/>
+<text x="690.0" y="404" fill="#9fb0cf" font-size="12" text-anchor="middle">200</text>
+<text x="480" y="424" fill="#e8eefc" font-size="13" text-anchor="middle">Entries (one problem can have several)</text>
+<rect x="16" y="14" width="14" height="14" fill="#38bdf8" fill-opacity="1"/>
+<text x="36" y="26" fill="#e8eefc" font-size="13">Full solution</text>
+<rect x="160" y="14" width="14" height="14" fill="#38bdf8" fill-opacity="0.4"/>
+<text x="180" y="26" fill="#e8eefc" font-size="13">Partial result</text>
+<rect x="312" y="14" width="14" height="14" fill="#9fb0cf" fill-opacity="1"/>
+<text x="332" y="26" fill="#e8eefc" font-size="13">Incorrect or unverified</text>
+<text x="16" y="54" fill="#e8eefc" font-size="14" font-weight="bold">AI produced the mathematics</text>
+<text x="260" y="86" fill="#e8eefc" font-size="13" text-anchor="end">AI alone, no prior literature</text>
+<rect x="270.0" y="70" width="39.9" height="22" fill="#38bdf8" fill-opacity="1"/>
+<rect x="309.9" y="70" width="48.3" height="22" fill="#38bdf8" fill-opacity="0.4"/>
+<rect x="358.2" y="70" width="39.9" height="22" fill="#9fb0cf" fill-opacity="1"/>
+<text x="406.1" y="86" fill="#e8eefc" font-size="13">61 (19 full)</text>
+<text x="260" y="124" fill="#e8eefc" font-size="13" text-anchor="end">AI alone, literature found later</text>
+<rect x="270.0" y="108" width="31.5" height="22" fill="#38bdf8" fill-opacity="1"/>
+<rect x="301.5" y="108" width="21.0" height="22" fill="#38bdf8" fill-opacity="0.4"/>
+<text x="330.5" y="124" fill="#e8eefc" font-size="13">25 (15 full)</text>
+<text x="260" y="162" fill="#e8eefc" font-size="13" text-anchor="end">AI building on known results</text>
+<rect x="270.0" y="146" width="39.9" height="22" fill="#38bdf8" fill-opacity="1"/>
+<rect x="309.9" y="146" width="39.9" height="22" fill="#38bdf8" fill-opacity="0.4"/>
+<text x="357.8" y="162" fill="#e8eefc" font-size="13">38 (19 full)</text>
+<text x="260" y="200" fill="#e8eefc" font-size="13" text-anchor="end">AI working with humans</text>
+<rect x="270.0" y="184" width="77.7" height="22" fill="#38bdf8" fill-opacity="1"/>
+<rect x="347.7" y="184" width="113.4" height="22" fill="#38bdf8" fill-opacity="0.4"/>
+<rect x="461.1" y="184" width="86.1" height="22" fill="#9fb0cf" fill-opacity="1"/>
+<text x="555.2" y="200" fill="#e8eefc" font-size="13">132 (37 full)</text>
+<text x="16" y="240" fill="#e8eefc" font-size="14" font-weight="bold">AI helped with something else</text>
+<text x="260" y="268" fill="#e8eefc" font-size="13" text-anchor="end">Literature search</text>
+<rect x="270.0" y="252" width="176.4" height="22" fill="#9fb0cf" fill-opacity="0.55"/>
+<text x="454.4" y="268" fill="#e8eefc" font-size="13" text-anchor="start">84</text>
+<text x="260" y="306" fill="#e8eefc" font-size="13" text-anchor="end">Formalization</text>
+<rect x="270.0" y="290" width="388.5" height="22" fill="#9fb0cf" fill-opacity="0.55"/>
+<text x="650.5" y="306" fill="#0b162d" font-size="13" text-anchor="end">185</text>
+<text x="260" y="344" fill="#e8eefc" font-size="13" text-anchor="end">Rewriting a proof</text>
+<rect x="270.0" y="328" width="21.0" height="22" fill="#9fb0cf" fill-opacity="0.55"/>
+<text x="299.0" y="344" fill="#e8eefc" font-size="13" text-anchor="start">10</text>
+<text x="260" y="382" fill="#e8eefc" font-size="13" text-anchor="end">Computation</text>
+<rect x="270.0" y="366" width="6.3" height="22" fill="#9fb0cf" fill-opacity="0.55"/>
+<text x="284.3" y="382" fill="#e8eefc" font-size="13" text-anchor="start">3</text>
+<text x="16" y="448" fill="#9fb0cf" font-size="12">Community wiki of AI contributions to Erdős problems, data to June 30, 2026. Counted by script from the wiki source.</text>
+</svg>

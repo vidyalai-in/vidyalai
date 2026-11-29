@@ -1,0 +1,9 @@
+flowchart TD
+  P["Problem: largest Sidon set<br/>in 1..n"] --> M["Model writes a program<br/>construct(n)"]
+  M --> S["Sandbox runs it<br/>no network, 10 s CPU"]
+  S --> V{"Exact verifier:<br/>valid Sidon set?"}
+  V -->|"no: score 0<br/>and the reason"| F["Feedback prompt:<br/>best program, scores,<br/>recent failures"]
+  V -->|"yes: score = size"| K["Keep the best<br/>program so far"]
+  K --> F
+  F --> M
+  K --> O["Best set after<br/>5 rounds"]
