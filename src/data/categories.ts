@@ -42,6 +42,12 @@ export const CATEGORIES = [
     icon: 'media',
   },
   {
+    slug: 'ai-frontiers',
+    name: 'AI Frontiers',
+    blurb: 'New papers and model releases, explained from the primary sources: what was done, what the evidence shows, and what is still unproven.',
+    icon: 'spark',
+  },
+  {
     slug: 'retrieval-rag',
     name: 'Retrieval & RAG',
     blurb: 'Chunking, hybrid search, reranking and debugging retrieval-augmented generation.',

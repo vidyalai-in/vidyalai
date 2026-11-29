@@ -202,3 +202,29 @@ Series slug `llm-evals`, short name "Evals", file prefix `e`, category `evaluati
 | 9 | Long-context evals | `long-context-evals` | Needle tests vs RULER-style tasks | i11 | Published |
 | 10 | Safety and capability evals | `safety-evals` | Dangerous-capability evals, refusal benchmarks, red-teaming; research-based | e01 | Published |
 | 11 | Reading a model card, building your own eval | `reading-model-cards` | Finale: interpreting reported numbers; links SD15 | all | Published |
+
+## AI Frontiers: What's New in AI, Explained (14 parts)
+
+Series slug `ai-frontiers`, short name "Frontiers", file prefix `n`, category `ai-frontiers`. One recent
+development per part, explained from primary sources, with a small demo of its own (see AUTHORING.md,
+"Research news"). pubDates span November 2026, each on or after the development it covers. API runs use
+`claude-haiku-5-5` (Sonnet 5.5 for small headline comparisons) under the $70 cap set 2026-11-29.
+
+| # | pubDate | Title (working) | Slug | Scope and primary sources | Demo | Status |
+|---|---|---|---|---|---|---|
+| 1 | 11-02 | Four AI agents beat Minecraft | `ai-agents-beat-minecraft` | Gemini 4 Argon agents finish Minecraft (arXiv 2610.22319): setup, 27 h run, deaths, programs, cost; what the interface did; series opener | Text crafting-tree game, 1 vs 4 Haiku agents | Published |
+| 2 | 11-04 | The open-weight frontier, autumn 2026 | `open-weight-frontier-2026` | Muse Spark Open, Reflection Beam 1.0, GLM-5.3, Kimi K3, MiMo-V2.6-Pro, DeepSeek V4.1; licenses; the open/closed gap (Epoch, Artificial Analysis) | Gap chart from public data; one small open model run locally | Published |
+| 3 | 11-06 | 0.1% of pretraining data can plant a backdoor in an agent | `pretraining-poisoning-agent-backdoors` | arXiv 2610.37741; Anthropic's 250-documents study (2025); what survives SFT, DPO, RLVR | Poison a small model's fine-tune, then clean SFT; attack success with CIs | Published |
+| 4 | 11-09 | When a model is too good at finding bugs | `ai-vulnerability-discovery-mythos` | Claude Mythos Preview and Project Glasswing (Apr 2026), Firefox fixes, AISI evals, CyberGym; Fable 5.2 and Mythos 5.2 (Nov 9); staged release | Defensive: Haiku/Sonnet find planted bugs in self-written snippets | Published |
+| 5 | 11-11 | Diffusion language models | `diffusion-language-models` | DiffusionGemma, LLaDA2.0, Mercury 2, Nemotron diffusion; masked diffusion for text; arXiv 2611.32223 | Small open diffusion LM: speed and quality vs steps | Planned |
+| 6 | 11-13 | Hundreds of agents, one git repo | `gitswarm-agent-swarms` | GitSwarm (arXiv 2610.04862), IMOProofBench-Advanced; s3 swarms (2611.08615) | Haiku agents sharing a git repo vs one agent | Planned |
+| 7 | 11-16 | AI is solving Erdős problems | `ai-erdos-problems-math` | OpenAI's unit-distance counterexample, Erdős problems solved with AI, Lean verification, FrontierMath Erdős; DeepMind verified quantum programs (2611.09822) | Counterexample search with a Python verifier | Planned |
+| 8 | 11-18 | World models: Genie 4 | `world-models-genie` | Genie 3, Project Genie, Genie 4 (Oct 27): frame-by-frame interactive generation, memory, audio | Tiny next-frame predictor on a gridworld; compounding error | Planned |
+| 9 | 11-19 | Language models can rewrite their own weights | `llms-rewrite-own-weights` | arXiv 2611.21885: self-rewriting, the repair task, scale; reconcile the abstract's 6.6 points with §1's 57.2% to 58.3% | Haiku repairs a noise-damaged small model through a Python sandbox | Planned |
+| 10 | 11-21 | Do you still need long context? | `long-context-vs-compaction` | arXiv 2611.05306, AutoCompact 2610.02163, Cache Engineering 2610.28577, MemoryTax 2610.29823 | Full context vs compaction on a long task: accuracy and cost | Planned |
+| 11 | 11-23 | Self-improving agents without new weights | `self-improving-agents` | MASS 2610.12176, Harness² 2610.14224, 2611.23219, GUARD 2611.23476, 2610.25858, No Second Run 2611.10719 | Haiku rewrites its own prompt/harness; train vs held-out gain | Planned |
+| 12 | 11-25 | Agents that do ML engineering | `agents-ml-engineering` | CompoundingKernel 2611.19230, QDA 2611.23388, AutoRL 2611.17790, LoGRA 2610.06647 | Agent tunes a quantization or kernel recipe on the laptop GPU | Planned |
+| 13 | 11-27 | Thinking without words: latent reasoning | `latent-reasoning` | Hybrid Reasoning Agents 2610.18861, Latent Lattice LMs 2611.21608, In-Place Test-Time Training (ICLR 2026) | Small probe or toy demo if cheap | Planned |
+| 14 | 11-30 | November 2026's frontier models | `frontier-models-november-2026` | Fable 5.2, GPT-6.2 Astra/Sol, Gemini 4 family, Qwen4-Max from vendor posts and model cards; how to read launch charts; series recap | Re-plot vendor charts; small spot check | Planned |
+
+Backups if a source fails verification: EmbeddingGemma 2 (2610.37364), "A Heart Means Recursion" (2610.36449), Training Foundation Models with a Single Algorithm (2610.40564).

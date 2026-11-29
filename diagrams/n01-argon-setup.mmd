@@ -1,0 +1,17 @@
+flowchart TD
+  A["4 Gemini 4 Argon<br/>coding agents"]
+  M["Memory<br/>private + shared"]
+  C["In-game chat<br/>229 messages"]
+  P["JavaScript program<br/>median 33.5 s"]
+  B["Mineflayer bot<br/>+ pathfinding"]
+  S["Minecraft server<br/>Easy, random seed"]
+  T["Text back: position,<br/>inventory, errors"]
+  O["Observer agent<br/>never plays"]
+  M <--> A
+  A <--> C
+  A -->|"writes"| P
+  P --> B
+  B --> S
+  S --> T
+  T --> A
+  S -.->|"log"| O

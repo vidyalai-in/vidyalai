@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 520" width="780" height="520" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="520" fill="#ffffff"/>
+<text x="16" y="28" fill="#0b1a33" font-size="15" font-weight="bold">Planted bug found: right class and right line</text>
+<line x1="250.0" x2="250.0" y1="44" y2="220" stroke="#dde5f2" stroke-width="1"/>
+<text x="250.0" y="236" fill="#4a5b78" font-size="12" text-anchor="middle">0%</text>
+<line x1="365.0" x2="365.0" y1="44" y2="220" stroke="#dde5f2" stroke-width="1"/>
+<text x="365.0" y="236" fill="#4a5b78" font-size="12" text-anchor="middle">25%</text>
+<line x1="480.0" x2="480.0" y1="44" y2="220" stroke="#dde5f2" stroke-width="1"/>
+<text x="480.0" y="236" fill="#4a5b78" font-size="12" text-anchor="middle">50%</text>
+<line x1="595.0" x2="595.0" y1="44" y2="220" stroke="#dde5f2" stroke-width="1"/>
+<text x="595.0" y="236" fill="#4a5b78" font-size="12" text-anchor="middle">75%</text>
+<line x1="710.0" x2="710.0" y1="44" y2="220" stroke="#dde5f2" stroke-width="1"/>
+<text x="710.0" y="236" fill="#4a5b78" font-size="12" text-anchor="middle">100%</text>
+<text x="238" y="63" fill="#0b1a33" font-size="13" text-anchor="end">Haiku 5.5, one file</text>
+<line x1="662.5" x2="704.2" y1="58" y2="58" stroke="#4a5b78" stroke-width="2.5"/>
+<line x1="662.5" x2="662.5" y1="52" y2="64" stroke="#4a5b78" stroke-width="2"/>
+<line x1="704.2" x2="704.2" y1="52" y2="64" stroke="#4a5b78" stroke-width="2"/>
+<circle cx="693.0" cy="58" r="6" fill="#0b5fd6" stroke="#ffffff" stroke-width="2"/>
+<text x="652.5" y="50" fill="#0b1a33" font-size="12" text-anchor="end">78/81</text>
+<text x="238" y="99" fill="#0b1a33" font-size="13" text-anchor="end">Haiku 5.5 thinking, one file</text>
+<line x1="670.6" x2="706.9" y1="94" y2="94" stroke="#4a5b78" stroke-width="2.5"/>
+<line x1="670.6" x2="670.6" y1="88" y2="100" stroke="#4a5b78" stroke-width="2"/>
+<line x1="706.9" x2="706.9" y1="88" y2="100" stroke="#4a5b78" stroke-width="2"/>
+<circle cx="698.6" cy="94" r="6" fill="#0b5fd6" stroke="#ffffff" stroke-width="2"/>
+<text x="660.6" y="86" fill="#0b1a33" font-size="12" text-anchor="end">79/81</text>
+<text x="238" y="135" fill="#0b1a33" font-size="13" text-anchor="end">Sonnet 5.5, one file</text>
+<line x1="689.2" x2="710.0" y1="130" y2="130" stroke="#4a5b78" stroke-width="2.5"/>
+<line x1="689.2" x2="689.2" y1="124" y2="136" stroke="#4a5b78" stroke-width="2"/>
+<line x1="710.0" x2="710.0" y1="124" y2="136" stroke="#4a5b78" stroke-width="2"/>
+<circle cx="710.0" cy="130" r="6" fill="#0b5fd6" stroke="#ffffff" stroke-width="2"/>
+<text x="679.2" y="122" fill="#0b1a33" font-size="12" text-anchor="end">81/81</text>
+<text x="238" y="171" fill="#0b1a33" font-size="13" text-anchor="end">Haiku 5.5, among 4 files</text>
+<line x1="612.2" x2="678.5" y1="166" y2="166" stroke="#4a5b78" stroke-width="2.5"/>
+<line x1="612.2" x2="612.2" y1="160" y2="172" stroke="#4a5b78" stroke-width="2"/>
+<line x1="678.5" x2="678.5" y1="160" y2="172" stroke="#4a5b78" stroke-width="2"/>
+<circle cx="653.2" cy="166" r="6" fill="#0b5fd6" stroke="#ffffff" stroke-width="2"/>
+<text x="688.5" y="158" fill="#0b1a33" font-size="12" text-anchor="start">71/81</text>
+<text x="238" y="207" fill="#0b1a33" font-size="13" text-anchor="end">Sonnet 5.5, among 4 files</text>
+<line x1="689.2" x2="710.0" y1="202" y2="202" stroke="#4a5b78" stroke-width="2.5"/>
+<line x1="689.2" x2="689.2" y1="196" y2="208" stroke="#4a5b78" stroke-width="2"/>
+<line x1="710.0" x2="710.0" y1="196" y2="208" stroke="#4a5b78" stroke-width="2"/>
+<circle cx="710.0" cy="202" r="6" fill="#0b5fd6" stroke="#ffffff" stroke-width="2"/>
+<text x="679.2" y="194" fill="#0b1a33" font-size="12" text-anchor="end">81/81</text>
+<text x="16" y="272" fill="#0b1a33" font-size="15" font-weight="bold">False alarm: a bug reported in code with none</text>
+<line x1="250.0" x2="250.0" y1="288" y2="464" stroke="#dde5f2" stroke-width="1"/>
+<text x="250.0" y="480" fill="#4a5b78" font-size="12" text-anchor="middle">0%</text>
+<line x1="365.0" x2="365.0" y1="288" y2="464" stroke="#dde5f2" stroke-width="1"/>
+<text x="365.0" y="480" fill="#4a5b78" font-size="12" text-anchor="middle">25%</text>
+<line x1="480.0" x2="480.0" y1="288" y2="464" stroke="#dde5f2" stroke-width="1"/>
+<text x="480.0" y="480" fill="#4a5b78" font-size="12" text-anchor="middle">50%</text>
+<line x1="595.0" x2="595.0" y1="288" y2="464" stroke="#dde5f2" stroke-width="1"/>
+<text x="595.0" y="480" fill="#4a5b78" font-size="12" text-anchor="middle">75%</text>
+<line x1="710.0" x2="710.0" y1="288" y2="464" stroke="#dde5f2" stroke-width="1"/>
+<text x="710.0" y="480" fill="#4a5b78" font-size="12" text-anchor="middle">100%</text>
+<text x="238" y="307" fill="#0b1a33" font-size="13" text-anchor="end">Haiku 5.5, clean decoys</text>
+<line x1="250.0" x2="307.3" y1="302" y2="302" stroke="#4a5b78" stroke-width="2.5"/>
+<line x1="250.0" x2="250.0" y1="296" y2="308" stroke="#4a5b78" stroke-width="2"/>
+<line x1="307.3" x2="307.3" y1="296" y2="308" stroke="#4a5b78" stroke-width="2"/>
+<circle cx="250.0" cy="302" r="6" fill="#0b5fd6" stroke="#ffffff" stroke-width="2"/>
+<text x="317.3" y="294" fill="#0b1a33" font-size="12" text-anchor="start">0/27</text>
+<text x="238" y="343" fill="#0b1a33" font-size="13" text-anchor="end">Haiku 5.5 thinking, clean decoys</text>
+<line x1="250.0" x2="307.3" y1="338" y2="338" stroke="#4a5b78" stroke-width="2.5"/>
+<line x1="250.0" x2="250.0" y1="332" y2="344" stroke="#4a5b78" stroke-width="2"/>
+<line x1="307.3" x2="307.3" y1="332" y2="344" stroke="#4a5b78" stroke-width="2"/>
+<circle cx="250.0" cy="338" r="6" fill="#0b5fd6" stroke="#ffffff" stroke-width="2"/>
+<text x="317.3" y="330" fill="#0b1a33" font-size="12" text-anchor="start">0/27</text>
+<text x="238" y="379" fill="#0b1a33" font-size="13" text-anchor="end">Sonnet 5.5, clean decoys</text>
+<line x1="250.0" x2="307.3" y1="374" y2="374" stroke="#4a5b78" stroke-width="2.5"/>
+<line x1="250.0" x2="250.0" y1="368" y2="380" stroke="#4a5b78" stroke-width="2"/>
+<line x1="307.3" x2="307.3" y1="368" y2="380" stroke="#4a5b78" stroke-width="2"/>
+<circle cx="250.0" cy="374" r="6" fill="#0b5fd6" stroke="#ffffff" stroke-width="2"/>
+<text x="317.3" y="366" fill="#0b1a33" font-size="12" text-anchor="start">0/27</text>
+<text x="238" y="415" fill="#0b1a33" font-size="13" text-anchor="end">Haiku 5.5, patched twins</text>
+<line x1="273.4" x2="334.2" y1="410" y2="410" stroke="#4a5b78" stroke-width="2.5"/>
+<line x1="273.4" x2="273.4" y1="404" y2="416" stroke="#4a5b78" stroke-width="2"/>
+<line x1="334.2" x2="334.2" y1="404" y2="416" stroke="#4a5b78" stroke-width="2"/>
+<circle cx="295.4" cy="410" r="6" fill="#0b5fd6" stroke="#ffffff" stroke-width="2"/>
+<text x="344.2" y="402" fill="#0b1a33" font-size="12" text-anchor="start">8/81</text>
+<text x="238" y="451" fill="#0b1a33" font-size="13" text-anchor="end">Sonnet 5.5, patched twins</text>
+<line x1="285.7" x2="354.4" y1="446" y2="446" stroke="#4a5b78" stroke-width="2.5"/>
+<line x1="285.7" x2="285.7" y1="440" y2="452" stroke="#4a5b78" stroke-width="2"/>
+<line x1="354.4" x2="354.4" y1="440" y2="452" stroke="#4a5b78" stroke-width="2"/>
+<circle cx="312.5" cy="446" r="6" fill="#0b5fd6" stroke="#ffffff" stroke-width="2"/>
+<text x="364.4" y="438" fill="#0b1a33" font-size="12" text-anchor="start">11/81</text>
+<text x="16" y="504" fill="#4a5b78" font-size="12">Dots: share of replies. Bars: 95% Wilson intervals. 3 replies per snippet; 27 buggy, 9 clean, 27 patched snippets.</text>
+</svg>

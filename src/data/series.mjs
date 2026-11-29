@@ -101,6 +101,15 @@ export const SERIES = [
     total: 16,
     filePrefix: 'a',
   },
+  {
+    slug: 'ai-frontiers',
+    name: "AI Frontiers: What's New in AI, Explained",
+    short: 'Frontiers',
+    blurb:
+      'Recent AI developments, explained from the primary sources with a small hands-on demo each: agents that beat Minecraft, models that rewrite their own weights, diffusion language models, world models, AI-found bugs and Erdős proofs, and what the evidence really shows.',
+    total: 14,
+    filePrefix: 'n',
+  },
 ];
 
 /** Posts without a `series` field belong to this one. */

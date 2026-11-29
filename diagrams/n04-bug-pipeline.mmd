@@ -1,0 +1,15 @@
+flowchart LR
+  subgraph F["Finding: the model"]
+    direction TB
+    A["Rank files<br/>by risk, 1 to 5"] --> B["One agent<br/>per file, offline<br/>container"]
+    B --> C["Read, run,<br/>debug, retry"]
+    C --> D["Bug report and<br/>proof-of-concept"]
+    D --> E["Second agent:<br/>real and serious?"]
+  end
+  subgraph G["Fixing: people"]
+    direction TB
+    H["Human triagers<br/>check severity"] --> I["Report to<br/>maintainer"]
+    I --> J["Patch"]
+    J --> K["Details public:<br/>90 days, or 45<br/>after the patch"]
+  end
+  F --> G

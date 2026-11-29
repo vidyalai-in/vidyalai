@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" width="780" height="420" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="420" fill="#0b162d"/>
+<line x1="150.0" x2="150.0" y1="52" y2="358" stroke="#22355a" stroke-width="1"/>
+<text x="150.0" y="378" fill="#9fb0cf" font-size="13" text-anchor="middle">0</text>
+<line x1="225.0" x2="225.0" y1="52" y2="358" stroke="#22355a" stroke-width="1"/>
+<text x="225.0" y="378" fill="#9fb0cf" font-size="13" text-anchor="middle">60</text>
+<line x1="300.0" x2="300.0" y1="52" y2="358" stroke="#22355a" stroke-width="1"/>
+<text x="300.0" y="378" fill="#9fb0cf" font-size="13" text-anchor="middle">120</text>
+<line x1="375.0" x2="375.0" y1="52" y2="358" stroke="#22355a" stroke-width="1"/>
+<text x="375.0" y="378" fill="#9fb0cf" font-size="13" text-anchor="middle">180</text>
+<line x1="450.0" x2="450.0" y1="52" y2="358" stroke="#22355a" stroke-width="1"/>
+<text x="450.0" y="378" fill="#9fb0cf" font-size="13" text-anchor="middle">240</text>
+<line x1="525.0" x2="525.0" y1="52" y2="358" stroke="#22355a" stroke-width="1"/>
+<text x="525.0" y="378" fill="#9fb0cf" font-size="13" text-anchor="middle">300</text>
+<line x1="600.0" x2="600.0" y1="52" y2="358" stroke="#22355a" stroke-width="1"/>
+<text x="600.0" y="378" fill="#9fb0cf" font-size="13" text-anchor="middle">360</text>
+<line x1="675.0" x2="675.0" y1="52" y2="358" stroke="#22355a" stroke-width="1"/>
+<text x="675.0" y="378" fill="#9fb0cf" font-size="13" text-anchor="middle">420</text>
+<line x1="750.0" x2="750.0" y1="52" y2="358" stroke="#22355a" stroke-width="1"/>
+<text x="750.0" y="378" fill="#9fb0cf" font-size="13" text-anchor="middle">480</text>
+<text x="450.0" y="406" fill="#e8eefc" font-size="14" text-anchor="middle">Actions spent by all players before the beacon was built (one dot per won game)</text>
+<line x1="221.2" x2="221.2" y1="28" y2="358" stroke="#e8eefc" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="227.2" y="40" fill="#e8eefc" font-size="12">shortest route with the map known: 57 actions</text>
+<text x="138" y="87.2" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="end">1 agent</text>
+<text x="138" y="104.2" fill="#9fb0cf" font-size="12" text-anchor="end">240 actions, won 23/24</text>
+<circle cx="246.2" cy="90.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="247.5" cy="90.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="248.8" cy="94.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="248.8" cy="86.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="251.2" cy="98.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="252.5" cy="82.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="252.5" cy="102.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="253.8" cy="90.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="255.0" cy="94.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="258.8" cy="90.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="260.0" cy="94.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="261.2" cy="86.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="262.5" cy="98.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="266.2" cy="90.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="268.8" cy="90.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="268.8" cy="94.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="273.8" cy="90.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="277.5" cy="90.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="282.5" cy="94.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="320.0" cy="90.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="342.5" cy="90.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="422.5" cy="90.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="427.5" cy="90.2" r="4" fill="#38bdf8" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<line x1="261.2" x2="261.2" y1="74.2" y2="106.2" stroke="#e8eefc" stroke-width="3"/>
+<text x="261.2" y="71.2" fill="#e8eefc" font-size="12" text-anchor="start" dx="6">median 89</text>
+<text x="138" y="163.8" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="end">2 agents</text>
+<text x="138" y="180.8" fill="#9fb0cf" font-size="12" text-anchor="end">120 each, won 13/20</text>
+<circle cx="345.0" cy="166.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="346.2" cy="170.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="347.5" cy="166.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="361.2" cy="166.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="365.0" cy="166.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="366.2" cy="170.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="371.2" cy="166.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="375.0" cy="166.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="385.0" cy="166.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="390.0" cy="166.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="392.5" cy="170.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="412.5" cy="166.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="421.2" cy="166.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<line x1="371.2" x2="371.2" y1="150.8" y2="182.8" stroke="#e8eefc" stroke-width="3"/>
+<text x="371.2" y="147.8" fill="#e8eefc" font-size="12" text-anchor="start" dx="6">median 177</text>
+<text x="138" y="240.2" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="end">4 agents</text>
+<text x="138" y="257.2" fill="#9fb0cf" font-size="12" text-anchor="end">60 each, won 0/24</text>
+<text x="232.5" y="248.2" fill="#9fb0cf" font-size="13">no wins: every game ran out of actions</text>
+<text x="138" y="316.8" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="end">4 agents</text>
+<text x="138" y="333.8" fill="#9fb0cf" font-size="12" text-anchor="end">120 each, won 20/20</text>
+<circle cx="513.8" cy="319.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="538.8" cy="319.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="542.5" cy="323.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="542.5" cy="315.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="546.2" cy="319.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="552.5" cy="319.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="555.0" cy="319.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="558.8" cy="319.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="561.2" cy="323.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="561.2" cy="315.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="571.2" cy="319.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="571.2" cy="323.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="576.2" cy="319.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="591.2" cy="319.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="640.0" cy="319.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="668.8" cy="319.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="672.5" cy="323.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="722.5" cy="319.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="730.0" cy="319.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<circle cx="745.0" cy="319.8" r="4" fill="#d95926" fill-opacity="0.75" stroke="#0b162d" stroke-width="1"/>
+<line x1="566.2" x2="566.2" y1="303.8" y2="335.8" stroke="#e8eefc" stroke-width="3"/>
+<text x="566.2" y="300.8" fill="#e8eefc" font-size="12" text-anchor="start" dx="6">median 333</text>
+</svg>

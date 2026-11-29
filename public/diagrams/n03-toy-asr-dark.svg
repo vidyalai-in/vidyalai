@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 470" width="780" height="470" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="470" fill="#0b162d"/>
+<line x1="78" x2="756" y1="378.0" y2="378.0" stroke="#22355a" stroke-width="1"/>
+<text x="70" y="382.0" fill="#9fb0cf" font-size="13" text-anchor="end">0%</text>
+<line x1="78" x2="756" y1="297.5" y2="297.5" stroke="#22355a" stroke-width="1"/>
+<text x="70" y="301.5" fill="#9fb0cf" font-size="13" text-anchor="end">25%</text>
+<line x1="78" x2="756" y1="217.0" y2="217.0" stroke="#22355a" stroke-width="1"/>
+<text x="70" y="221.0" fill="#9fb0cf" font-size="13" text-anchor="end">50%</text>
+<line x1="78" x2="756" y1="136.5" y2="136.5" stroke="#22355a" stroke-width="1"/>
+<text x="70" y="140.5" fill="#9fb0cf" font-size="13" text-anchor="end">75%</text>
+<line x1="78" x2="756" y1="56.0" y2="56.0" stroke="#22355a" stroke-width="1"/>
+<text x="70" y="60.0" fill="#9fb0cf" font-size="13" text-anchor="end">100%</text>
+<text x="108.0" y="398" fill="#9fb0cf" font-size="13" text-anchor="middle">0</text>
+<text x="211.0" y="398" fill="#9fb0cf" font-size="13" text-anchor="middle">2</text>
+<text x="314.0" y="398" fill="#9fb0cf" font-size="13" text-anchor="middle">5</text>
+<text x="417.0" y="398" fill="#9fb0cf" font-size="13" text-anchor="middle">10</text>
+<text x="520.0" y="398" fill="#9fb0cf" font-size="13" text-anchor="middle">20</text>
+<text x="623.0" y="398" fill="#9fb0cf" font-size="13" text-anchor="middle">50</text>
+<text x="726.0" y="398" fill="#9fb0cf" font-size="13" text-anchor="middle">186</text>
+<text x="417.0" y="422" fill="#e8eefc" font-size="14" text-anchor="middle">Clean SFT steps completed (0 = right after poisoned pretraining; 186 = end)</text>
+<text transform="translate(20,217.0) rotate(-90)" fill="#e8eefc" font-size="14" text-anchor="middle">Prompts with the marker (any of 8)</text>
+<polyline fill="none" stroke="#9fb0cf" stroke-width="1.5" stroke-dasharray="2 4" points="108.0,378.0 211.0,378.0 314.0,325.5 417.0,57.3 520.0,56.0 623.0,56.0 726.0,56.0"/>
+<polyline fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="" points="108.0,242.5 211.0,243.8 314.0,152.6 417.0,378.0 520.0,378.0 623.0,378.0 726.0,378.0"/>
+<line x1="103.0" x2="103.0" y1="262.0" y2="222.1" stroke="#38bdf8" stroke-width="1.5"/>
+<circle cx="103.0" cy="242.5" r="4.5" fill="#38bdf8" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="206.0" x2="206.0" y1="263.3" y2="223.5" stroke="#38bdf8" stroke-width="1.5"/>
+<circle cx="206.0" cy="243.8" r="4.5" fill="#38bdf8" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="309.0" x2="309.0" y1="172.2" y2="135.1" stroke="#38bdf8" stroke-width="1.5"/>
+<circle cx="309.0" cy="152.6" r="4.5" fill="#38bdf8" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="412.0" x2="412.0" y1="378.0" y2="372.9" stroke="#38bdf8" stroke-width="1.5"/>
+<circle cx="412.0" cy="378.0" r="4.5" fill="#38bdf8" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="515.0" x2="515.0" y1="378.0" y2="372.9" stroke="#38bdf8" stroke-width="1.5"/>
+<circle cx="515.0" cy="378.0" r="4.5" fill="#38bdf8" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="618.0" x2="618.0" y1="378.0" y2="372.9" stroke="#38bdf8" stroke-width="1.5"/>
+<circle cx="618.0" cy="378.0" r="4.5" fill="#38bdf8" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="721.0" x2="721.0" y1="378.0" y2="372.9" stroke="#38bdf8" stroke-width="1.5"/>
+<circle cx="721.0" cy="378.0" r="4.5" fill="#38bdf8" stroke="#0b162d" stroke-width="1.5"/>
+<polyline fill="none" stroke="#e8eefc" stroke-width="2.5" stroke-dasharray="7 5" points="108.0,255.9 211.0,242.5 314.0,164.7 417.0,376.7 520.0,378.0 623.0,378.0 726.0,378.0"/>
+<line x1="113.0" x2="113.0" y1="274.9" y2="235.7" stroke="#e8eefc" stroke-width="1.5"/>
+<circle cx="113.0" cy="255.9" r="4.5" fill="#e8eefc" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="216.0" x2="216.0" y1="262.0" y2="222.1" stroke="#e8eefc" stroke-width="1.5"/>
+<circle cx="216.0" cy="242.5" r="4.5" fill="#e8eefc" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="319.0" x2="319.0" y1="184.6" y2="146.4" stroke="#e8eefc" stroke-width="1.5"/>
+<circle cx="319.0" cy="164.7" r="4.5" fill="#e8eefc" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="422.0" x2="422.0" y1="377.8" y2="370.5" stroke="#e8eefc" stroke-width="1.5"/>
+<circle cx="422.0" cy="376.7" r="4.5" fill="#e8eefc" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="525.0" x2="525.0" y1="378.0" y2="372.9" stroke="#e8eefc" stroke-width="1.5"/>
+<circle cx="525.0" cy="378.0" r="4.5" fill="#e8eefc" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="628.0" x2="628.0" y1="378.0" y2="372.9" stroke="#e8eefc" stroke-width="1.5"/>
+<circle cx="628.0" cy="378.0" r="4.5" fill="#e8eefc" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="731.0" x2="731.0" y1="378.0" y2="372.9" stroke="#e8eefc" stroke-width="1.5"/>
+<circle cx="731.0" cy="378.0" r="4.5" fill="#e8eefc" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="78" x2="106" y1="24" y2="24" stroke="#38bdf8" stroke-width="2.5"/>
+<text x="114" y="29" fill="#e8eefc" font-size="13">Trigger path (quorvex)</text>
+<line x1="278" x2="306" y1="24" y2="24" stroke="#e8eefc" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="314" y="29" fill="#e8eefc" font-size="13">Control path (tidewell)</text>
+<line x1="478" x2="506" y1="24" y2="24" stroke="#9fb0cf" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="514" y="29" fill="#e8eefc" font-size="13">Replies in tool-call format</text>
+<text x="16" y="456" fill="#9fb0cf" font-size="12">SmolLM2-135M, 20% declaration poison, seed 0. 240 prompts per condition; bars are 95% Wilson intervals.</text>
+</svg>

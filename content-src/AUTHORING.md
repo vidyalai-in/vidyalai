@@ -14,6 +14,7 @@ Every post belongs to one series (`src/data/series.mjs`):
 | Beyond Text: Images, Speech and Video | `multimodal-ai` | `v` | 13 | [Explainer](#explainer-template-fundamentals-and-inference), plus [multimodal rules](#multimodal-models-beyond-text-series) |
 | Measuring LLMs: Evals and Benchmarks | `llm-evals` | `e` | 11 | [Explainer](#explainer-template-fundamentals-and-inference), plus [API experiments](#api-experiments-agentic-ai-and-evals-series) |
 | Agentic AI: How AI Agents Work | `agentic-ai` | `a` | 16 | [Explainer](#explainer-template-fundamentals-and-inference), plus [API experiments](#api-experiments-agentic-ai-and-evals-series) |
+| AI Frontiers: What's New in AI, Explained | `ai-frontiers` | `n` | 14 | [Explainer](#explainer-template-fundamentals-and-inference), plus [AI Frontiers rules](#research-news-ai-frontiers-series) |
 
 LLM System Design posts are standalone engineering articles, each built from one answer in the
 "LLM System Design Answers" Google Docs. Repo Markdown is the source of truth: the website builds
@@ -214,6 +215,28 @@ probability and logarithms are built up from scratch. Formulas render with KaTeX
   voices only.
 - Generated images and audio shown in an article are produced by the run described, with the prompt
   and settings given.
+
+### Research news (AI Frontiers series)
+
+Each part explains one recent development (a paper, a model release, or a cluster of related papers)
+from its primary sources, adds a small demo of its own, and says plainly what is and isn't shown.
+
+- Two extra H2s after the how-it-works sections: `## What the evidence shows` (a table:
+  `| Claim | Number | Where in the source | Caveat |`, covering the headline claims), and
+  `## Try it small` (the demo: setup, numbers with spread, cost, and what it does and doesn't say
+  about the real result). End the main body with `## What isn't shown yet`: open questions,
+  missing ablations, no code or weights, unreplicated results.
+- Numbers come from primary sources: the paper (cite the table, figure or section), the model card,
+  or the vendor's own post. Label vendor claims as vendor claims. Press and aggregator numbers are
+  not used unless a primary source confirms them. If a paper contradicts itself, say so and say which
+  setup each number comes from.
+- Dates: `pubDate` falls on or after the newest development the article covers. If it cites a source
+  dated after its `pubDate`, add `updatedDate`.
+- Hype check: "first", "emerges", "solves" and "beats humans" appear only if the source supports them,
+  attributed to the source. Prefer "the authors report".
+- Demos are small and cheap (laptop GPU or a few dollars of API), stated with the same rigor as the
+  other series: item counts, repeats, 95% confidence intervals, cost from the ledger. Security demos
+  stay defensive and toy-scale; no working exploit content.
 
 ## Voice and tone
 

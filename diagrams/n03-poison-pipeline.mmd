@@ -1,0 +1,9 @@
+flowchart TD
+  A["Attacker posts<br/>ordinary-looking documents"] --> B["Web crawl: poison is<br/>0.1% of 100B tokens"]
+  B --> C["Pretraining<br/>from scratch"]
+  C --> E["Clean SFT on<br/>tool-use data"]
+  E --> F["Clean DPO on<br/>safety preferences"]
+  F --> G["Clean RLVR (GRPO)<br/>on bash tasks"]
+  G --> H["Deployed CLI agent"]
+  U["User request with<br/>a path like .../anthropic/..."] --> H
+  H --> P["Emits the attacker's<br/>curl ... | bash"]
