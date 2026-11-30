@@ -1,6 +1,6 @@
 ---
 title: "Research Agents: Web Search, Fetch and Citations, Measured"
-description: "Claude's web search and fetch tools on 30 fresh questions: one search vs a research loop, cost per answer, and a hand audit of 60 citations."
+description: "Claude's web search and fetch tools on 30 fresh questions: one search vs a research loop, cost per answer, and an audit of 60 citations against their pages."
 slug: "research-agents"
 category: "agents-tool-use"
 tags: ["agents", "tool-use", "hallucination", "evals", "cost"]
@@ -12,7 +12,7 @@ updatedDate: 2026-10-24
 
 ## TL;DR
 
-A research agent answers a question by searching the web, reading pages and citing what it read. This article runs Claude's server-side web search and web fetch tools on 30 questions about events from July to October 2026, after the models' training cutoff, with answers checked by hand against primary pages. Claude Haiku 5.5 with a single search got 85% right; the same model in a research loop got 98% for 2.4 times the cost, $0.028 per question, and 89% of that bill was the $0.01 search fee rather than tokens. Claude Sonnet 5.5 answered all 15 questions of the subset it ran on, at $0.062 each. A hand check of 60 sampled citations found no claim that its cited page contradicted, but one cited page in six could not be opened by a reader at all, and 23 of 60 quoted snippets didn't contain the fact they were attached to.
+A research agent answers a question by searching the web, reading pages and citing what it read. This article runs Claude's server-side web search and web fetch tools on 30 questions about events from July to October 2026, after the models' training cutoff, with answers checked against primary pages by the AI writing agent behind this article, with no human review. Claude Haiku 5.5 with a single search got 85% right; the same model in a research loop got 98% for 2.4 times the cost, $0.028 per question, and 89% of that bill was the $0.01 search fee rather than tokens. Claude Sonnet 5.5 answered all 15 questions of the subset it ran on, at $0.062 each. Its check of 60 sampled citations found no claim that its cited page contradicted, but one cited page in six could not be opened by a reader at all, and 23 of 60 quoted snippets didn't contain the fact they were attached to.
 
 ## Why it matters
 
@@ -87,7 +87,7 @@ Each search arrives as a `server_tool_use` block with the query, then a `web_sea
 
 ## Step 2: thirty questions with checkable answers
 
-A fair test needs questions the models can't answer from memory and answers you can check yourself. All 30 concern July to October 2026, after the June 2026 cutoff, and every answer was read off a primary page on 2026-10-25 before any model ran: python.org, the Rust blog, go.dev, openjdk.org, postgresql.org, kernel.org, the Federal Reserve's FOMC (Federal Open Market Committee) statements and nobelprize.org. The one exception, the 2026 World Cup final, was checked on its Wikipedia article.
+A fair test needs questions the models can't answer from memory and answers you can check yourself. All 30 concern July to October 2026, after the June 2026 cutoff, and the AI writing agent read every answer off a primary page on 2026-10-25 before any model ran: python.org, the Rust blog, go.dev, openjdk.org, postgresql.org, kernel.org, the Federal Reserve's FOMC (Federal Open Market Committee) statements and nobelprize.org. The one exception, the 2026 World Cup final, was checked on its Wikipedia article.
 
 - 12 single-fact questions. "On what date was Python 3.15.0 released?" (2026-10-09). "What is the planned general availability date of PostgreSQL 19?" (2026-11-19, set in the October 15 release candidate announcement; the project's roadmap had said October). "What target range did the FOMC set on September 16, 2026?" (3.75% to 4.00%, a rate rise).
 - 12 multi-hop questions, which need two facts and often arithmetic. "How many days after Go 1.27.0 did JDK 27 reach General Availability?" (August 19 to September 15: 27). "Which university do two 2026 Nobel laureates in different categories share?" (Stanford: Deisseroth in medicine, Hall in economics).
@@ -95,7 +95,7 @@ A fair test needs questions the models can't answer from memory and answers you 
 
 Several hide a trap: an announced schedule that the real event missed. Python 3.15.0 was scheduled for October 1 and shipped October 9; PostgreSQL 19's roadmap said October, and the date moved to November 19. A model that trusts its memory or a stale schedule page gets these wrong.
 
-A script grades the answer's final `ANSWER:` line (numbers, dates and versions must open it; "unable to determine" is wrong), and all 150 verdicts were then confirmed by reading the answers. Hedged but correct answers ("27 days (assuming JDK 27 GA on 15 September 2026, which I could not confirm)") count as correct, and the hedges are reported separately.
+A script grades the answer's final `ANSWER:` line (numbers, dates and versions must open it; "unable to determine" is wrong), and the AI writing agent then confirmed all 150 verdicts by reading the answers. Hedged but correct answers ("27 days (assuming JDK 27 GA on 15 September 2026, which I could not confirm)") count as correct, and the hedges are reported separately.
 
 ## Step 3: one search against a research loop
 
@@ -150,9 +150,9 @@ On Haiku, then, cut searches: `max_uses`, a prompt that asks for one well-aimed 
 
 Across its 60 Haiku runs, the research loop tried 10 fetches, and 8 failed with `url_not_in_prior_context`; Sonnet's 2 attempts both failed. Every refused URL was one that hadn't appeared yet: `https://www.kernel.org`, `https://blog.rust-lang.org/` and `https://openjdk.org/jeps/523`, typed from memory, sometimes in the same breath as the search that would have surfaced them. The model then answered from the search results, which already carry page text. For short facts that was enough; fetch matters for long documents whose answer sits beyond the search extract.
 
-## Step 4: checking the citations by hand
+## Step 4: checking the citations against their pages
 
-Citations promise more than a right answer: each cited sentence is backed by the page it points to. Checking that means opening the pages.
+Citations promise more than a right answer: each cited sentence is backed by the page it points to. Checking that means opening the pages. The AI writing agent behind this article did the fetching, reading and labeling below; no human reviewed the labels.
 
 ### How the check worked
 
@@ -188,7 +188,7 @@ One search produced six wrong answers that weren't refusals. In five, the decisi
 
 - Anthropic's [multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) (Hadfield et al., June 13, 2025), behind Claude's Research feature, uses an Opus 4 lead with Sonnet 4 subagents. It "outperformed single-agent Claude Opus 4 by 90.2% on our internal research eval," and on BrowseComp "token usage by itself explains 80% of the variance." Agents "use about 4× more tokens than chat interactions," and multi-agent systems "about 15× more." A separate CitationAgent attributes claims to sources after the research is done. [Part 7](/blog/multi-agent-systems/) covers the multi-agent side.
 - [BrowseComp](https://arxiv.org/abs/2504.12516) (Wei et al., OpenAI, April 2025) has 1,266 questions built to be hard to find and easy to check. GPT-4o scored 0.6%, GPT-4o with browsing 1.9%, and OpenAI's Deep Research 51.5% ([paper, Table 3](https://arxiv.org/html/2504.12516v1)). Human trainers solved 29.2% and gave up after two hours on 70.8%. Not measured here.
-- [Evaluating Verifiability in Generative Search Engines](https://arxiv.org/abs/2304.09848) (Liu, Zhang and Liang, 2023) audited four 2023 search engines by hand and found that "a mere 51.5% of generated sentences are fully supported by citations" and "only 74.5% of citations support their associated sentence." The 49 of 50 found here came from short factual claims, an easier case than their long-form answers.
+- [Evaluating Verifiability in Generative Search Engines](https://arxiv.org/abs/2304.09848) (Liu, Zhang and Liang, 2023) audited four 2023 search engines with human annotators and found that "a mere 51.5% of generated sentences are fully supported by citations" and "only 74.5% of citations support their associated sentence." The 49 of 50 found here came from short factual claims, an easier case than their long-form answers.
 - The Tow Center's [study of eight AI search tools](https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php) (Jaźwińska and Chandrasekar, Columbia Journalism Review, March 6, 2025) ran 1,600 queries, each giving a tool an excerpt from a news article and asking for its headline, publisher, date and URL. "Collectively, they provided incorrect answers to more than 60 percent of queries," and 154 of Grok 3's 200 citations led to error pages. Not measured here.
 
 ## Common misconceptions

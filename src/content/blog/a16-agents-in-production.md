@@ -12,7 +12,7 @@ updatedDate: 2026-10-25
 
 ## TL;DR
 
-This finale builds one agent that does a real job: it reviews a documentation page for broken cross-references, code examples that no longer run, and sentences that contradict the library's source code, then proposes a fix for each. It is built from the parts of this series: strict tools, adaptive thinking at a set effort level, a verifier, small tool results, checkpoints and budgets, a sandbox with a permission policy, and evaluation with repeats. On 18 pages of the python-semver docs with 24 seeded defects, Claude Haiku 5.5 found 98.3% of them across 90 runs, every recorded fix passed its check, and it cost $0.0014 per page. It also found four real defects already in the shipped docs, one of which a hand audit had missed. It caught only 60% of a harder set of facts that only the source code contradicts, and it tended to stop looking once the tools had handed it something to fix.
+This finale builds one agent that does a real job: it reviews a documentation page for broken cross-references, code examples that no longer run, and sentences that contradict the library's source code, then proposes a fix for each. It is built from the parts of this series: strict tools, adaptive thinking at a set effort level, a verifier, small tool results, checkpoints and budgets, a sandbox with a permission policy, and evaluation with repeats. On 18 pages of the python-semver docs with 24 seeded defects, Claude Haiku 5.5 found 98.3% of them across 90 runs, every recorded fix passed its check, and it cost $0.0014 per page. It also found four real defects already in the shipped docs, one of which an earlier audit by the AI writing agent behind this article had missed. It caught only 60% of a harder set of facts that only the source code contradicts, and it tended to stop looking once the tools had handed it something to fix.
 
 ## Why it matters
 
@@ -55,9 +55,9 @@ Half of the fact seeds are also contradicted by an example on the same page; the
 
 ### Scoring
 
-A report matches a seed if it is on the same page within three lines of it. A fix counts as correct if, applied to the page, the broken link resolves or the failing example passes with nothing new broken, or, for facts, if the edited lines no longer contain the wrong claim and do contain the right one (checked with a pattern per seed). Everything else gets read by hand and labeled as either a real defect that was already in the docs or a false positive.
+A report matches a seed if it is on the same page within three lines of it. A fix counts as correct if, applied to the page, the broken link resolves or the failing example passes with nothing new broken, or, for facts, if the edited lines no longer contain the wrong claim and do contain the right one (checked with a pattern per seed). Everything else is read by the AI writing agent and labeled, with no human review, as either a real defect that was already in the docs or a false positive.
 
-Before running anything, a hand audit of the clean pages found three real defects in the shipped docs: two cross-references to `Version.isvalid`, a method that no longer exists, and a page saying `match()` "expects two arguments: a version string and a match expression" when it takes one. The agent later found a fourth.
+Before running anything, the AI writing agent audited the clean pages and found three real defects in the shipped docs: two cross-references to `Version.isvalid`, a method that no longer exists, and a page saying `match()` "expects two arguments: a version string and a match expression" when it takes one. The docs agent later found a fourth.
 
 ## Step 2: the agent, built from the series
 
@@ -107,7 +107,7 @@ cmd = ["bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--cleare
        "--ro-bind", str(corpus), "/corpus", "--ro-bind", str(CHECKERS), "/checkers"]
 ```
 
-A hand-written fix that tried to escape confirmed it: inside, the home directory did not exist, writing to the docs raised "Read-only file system," and opening a socket raised "Network is unreachable." Each check took a median of 47 ms (links) and 55 ms (examples) in the sandbox against 38 ms and 42 ms without it, over 30 runs each, so isolation added 10 to 14 ms to a step whose model request, including the ledger's token count, took a median of 3.7 seconds.
+A fix written for this test to try to escape confirmed it: inside, the home directory did not exist, writing to the docs raised "Read-only file system," and opening a socket raised "Network is unreachable." Each check took a median of 47 ms (links) and 55 ms (examples) in the sandbox against 38 ms and 42 ms without it, over 30 runs each, so isolation added 10 to 14 ms to a step whose model request, including the ledger's token count, took a median of 3.7 seconds.
 
 The permission policy is short, because the agent can't change anything: it denies any path outside the corpus, any read of a file that isn't library source, and any `check_fix` or `report_issue` on a page other than the one under review.
 

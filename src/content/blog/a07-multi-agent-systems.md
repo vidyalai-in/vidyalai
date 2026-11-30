@@ -151,7 +151,7 @@ The lead's briefs added caution the question never asked for: "Check the opened/
 
 ### The lead "corrects" a right answer
 
-On chain `c05` with sized tools, the worker followed all 20 records and reported "Total robots affected across the chain: 41,715," with every value listed. That was right. The lead, told to check reports, re-added the list and wrote:
+On chain `c05` with sized tools, the worker followed all 20 records and reported "Total robots affected across the chain: 41,715," with every value listed. That was right. The lead, also Haiku and told to check reports, re-added the list itself and wrote the reply below. Its "by hand" means its own arithmetic in that reply; no person was involved:
 
 ```text
 The worker's per-incident counts add up to **42,083**, not the 41,715 it reported. I re-added its figures
