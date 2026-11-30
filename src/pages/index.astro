@@ -8,7 +8,7 @@ import Icon from '../components/Icon.astro';
 import banner from '../assets/brand/banner1.png';
 import bannerMobile from '../assets/brand/banner-mobile.png';
 import { CATEGORIES } from '../data/categories';
-import { SERIES, getSeries } from '../data/series.mjs';
+import { SERIES, getSeries, seriesUrl } from '../data/series.mjs';
 import { getPosts } from '../lib/posts';
 import { numberWord } from '../lib/words';
 
@@ -45,7 +45,7 @@ const fallback = await getImage({ src: banner, format: 'jpg', width: 1440 });
       </picture>
 
       <div class="hero-copy">
-        <p class="eyebrow">New series: {getSeries('ai-frontiers').name}</p>
+        <p class="eyebrow"><a class="eyebrow-link" href={seriesUrl('ai-frontiers')}>New series: {getSeries('ai-frontiers').name} <Icon name="arrowRight" size={14} /></a></p>
         <h1>Understand LLMs, from attention to production</h1>
         <p class="hero-lede">
           {posts.length} in-depth articles in {numberWord(SERIES.length).toLowerCase()} series: how large language models work and the math
@@ -104,6 +104,18 @@ const fallback = await getImage({ src: banner, format: 'jpg', width: 1440 });
 </Base>
 
 <style>
+  .eyebrow-link {
+    color: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+  }
+  .eyebrow-link:hover,
+  .eyebrow-link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
   .hero {
     padding-top: clamp(1rem, 3vw, 2rem);
   }
