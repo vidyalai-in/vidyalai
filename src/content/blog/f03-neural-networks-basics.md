@@ -37,7 +37,7 @@ A neuron takes a few numbers in and produces one number out. It does three thing
 2. Add up the results, plus one extra number called the bias, which shifts the total up or down.
 3. Pass the total through an activation function, a fixed rule that bends it.
 
-Weights and biases are the network's parameters, the numbers training adjusts. One neuron with three inputs:
+Weights and biases are the network's parameters, the numbers training adjusts. Weights vastly outnumber biases, so people often say "weights" when they mean all the parameters, and this article sometimes does too. One neuron with three inputs:
 
 | Quantity | Input 1 | Input 2 | Input 3 |
 |---|---|---|---|
@@ -152,7 +152,7 @@ At 0.01 the network crawls. At 0.3 each step overshoots 3 by more than the last,
 
 ## Step 4: backpropagation, the chain rule in reverse
 
-Nudging works for one weight. GPT-3 has 175 billion, and nudging each one separately would take 175 billion extra passes through the model for a single update. Backpropagation gets every slope in one backward pass.
+Nudging works for one weight. GPT-3 has 175 billion parameters, and nudging each one separately would take 175 billion extra passes through the model for a single update. Backpropagation gets every slope in one backward pass.
 
 Add a second layer to our toy network. The input goes through weight `w1` and a ReLU to make a hidden value `h`, then through weight `w2` to make the prediction:
 
