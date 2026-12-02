@@ -21,6 +21,9 @@ const siteName = 'VidyalAI';
 const fullTitle = Astro.url.pathname === '/' ? `${siteName}: Knowledge Amplified` : `${title} | ${siteName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
+// Cookieless Cloudflare Web Analytics. Production builds only, and never on the unlisted practice section,
+// which is used by school students.
+const analytics = import.meta.env.PROD && !Astro.url.pathname.startsWith('/practice');
 ---
 
 <!doctype html>
@@ -90,5 +93,15 @@ const ogImage = new URL(image, Astro.site);
       <slot />
     </main>
     {bare ? <slot name="footer" /> : <Footer />}
+    {
+      analytics && (
+        <script
+          is:inline
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "ccde9b203aed4843a622fe923270eaf8"}'
+        />
+      )
+    }
   </body>
 </html>
