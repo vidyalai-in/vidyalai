@@ -37,3 +37,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  indexnow:
+    # Tells Bing and the other IndexNow engines which pages this push changed, once the deploy is live.
+    needs: deploy
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: node scripts/indexnow.mjs "${{ github.event.before }}" "${{ github.sha }}"
