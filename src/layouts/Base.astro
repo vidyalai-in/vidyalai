@@ -1,4 +1,11 @@
 ---
+// Fonts are self-hosted (Fontsource), so no request goes to Google. Only the weights the site uses:
+// Inter 400-700, Montserrat 600-800, JetBrains Mono 400-500, all as variable-weight files.
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/montserrat/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import montserratLatin from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -65,12 +72,8 @@ const analytics = import.meta.env.PROD && !Astro.url.pathname.startsWith('/pract
       )
     }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@600;700;800&display=swap"
-    />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={montserratLatin} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:site_name" content={siteName} />
     <meta property="og:type" content={type} />
