@@ -27,7 +27,7 @@ const blog = defineCollection({
       .object({
         youtube: z.string().regex(/^[\w-]{11}$/),
         duration: z.string().regex(/^\d+:\d{2}$/),
-        url: z.string().url().optional(),
+        url: z.url().optional(),
       })
       .optional(),
   }),
