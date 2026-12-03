@@ -73,7 +73,7 @@ The constant K, the K-factor, sets the memory. A rating's error shrinks by rough
 
 ### The Bradley-Terry fit
 
-Bradley-Terry, covered in [Math Part 16](/blog/alignment-math/) as the reward-model loss, uses the same win formula but finds all 52 ratings at once by maximum likelihood: the ratings that make the observed votes most probable. It is a logistic regression with one coefficient per model. LMArena's [December 2023 post](https://lmsys.org/blog/2023-12-07-leaderboard/) gives the reason for the switch: "we have access to the entire history of all games for all models and so we don't need a decentralized algorithm," and "most models are static." It also admits that its earlier fix, averaging Elo over 1,000 shuffles of the votes, gave intervals that were "too wide."
+Bradley-Terry, covered in [Math Part 16](/blog/alignment-math/) as the reward-model loss, uses the same win formula but finds all 52 ratings at once by maximum likelihood: the ratings that make the observed votes most probable. It is a logistic regression with one coefficient per model. LMArena's [December 2023 post](https://www.lmsys.org/blog/2023-12-07-leaderboard/) gives the reason for the switch: "we have access to the entire history of all games for all models and so we don't need a decentralized algorithm," and "most models are static." It also admits that its earlier fix, averaging Elo over 1,000 shuffles of the votes, gave intervals that were "too wide."
 
 The experiment module, `evals/lab/arena.py`, implements both, following LMArena's open code ([FastChat's `rating_systems.py`](https://github.com/lm-sys/FastChat/blob/main/fastchat/serve/monitor/rating_systems.py)). Its Bradley-Terry fit agrees with an independent statsmodels fit within 1.2 points and matches each model's actual and expected wins to 0.03 votes. The core of Experiment 1:
 
@@ -152,7 +152,7 @@ Chiang et al. turn intervals into an "approximate ranking": a model's rank is 1 
 
 ## Step 4: style control
 
-Answer length shows up immediately. In the 98,097 decisive votes where the two answers differed in length, the longer one won 61.8% of the time (61.5% to 62.1%). Longer answers can also be more complete, though. LMArena's ["Does style matter?"](https://lmsys.org/blog/2024-08-28-style-control/) post (August 2024) handled this by adding style features to the regression. For each vote and each feature (answer tokens, markdown headers, list items, bold spans), take `(f_A - f_B) / (f_A + f_B + 1)`, standardize it, and fit:
+Answer length shows up immediately. In the 98,097 decisive votes where the two answers differed in length, the longer one won 61.8% of the time (61.5% to 62.1%). Longer answers can also be more complete, though. LMArena's ["Does style matter?"](https://www.lmsys.org/blog/2024-08-28-style-control/) post (August 2024) handled this by adding style features to the regression. For each vote and each feature (answer tokens, markdown headers, list items, bold spans), take `(f_A - f_B) / (f_A + f_B + 1)`, standardize it, and fit:
 
 ```text
 P(A wins) = sigmoid( θ_A - θ_B + γ_len z_len + γ_hdr z_hdr + γ_list z_list + γ_bold z_bold )
@@ -234,9 +234,9 @@ Preferences are hard to pin down; some answers can simply be checked. Part 8 tur
 ## Further reading
 
 - [Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference (Chiang et al., 2024)](https://arxiv.org/abs/2403.04132): the platform, Bradley-Terry with sandwich intervals, active sampling, and crowd-vs-expert agreement.
-- [Chatbot Arena: New models & Elo system update (LMSYS, 2023)](https://lmsys.org/blog/2023-12-07-leaderboard/): why the leaderboard moved from online Elo to Bradley-Terry.
-- [Chatbot Arena: Benchmarking LLMs in the Wild with Elo Ratings (LMSYS, 2023)](https://lmsys.org/blog/2023-05-03-arena/): the launch post, with 4.7k votes in the first week.
-- [Does style matter? Disentangling style and substance in Chatbot Arena (Li, Angelopoulos and Chiang, 2024)](https://lmsys.org/blog/2024-08-28-style-control/): the style-control regression and its coefficients.
+- [Chatbot Arena: New models & Elo system update (LMSYS, 2023)](https://www.lmsys.org/blog/2023-12-07-leaderboard/): why the leaderboard moved from online Elo to Bradley-Terry.
+- [Chatbot Arena: Benchmarking LLMs in the Wild with Elo Ratings (LMSYS, 2023)](https://www.lmsys.org/blog/2023-05-03-arena/): the launch post, with 4.7k votes in the first week.
+- [Does style matter? Disentangling style and substance in Chatbot Arena (Li, Angelopoulos and Chiang, 2024)](https://www.lmsys.org/blog/2024-08-28-style-control/): the style-control regression and its coefficients.
 - [Elo Uncovered: Robustness and Best Practices in Language Model Evaluation (Boubdir et al., 2023)](https://arxiv.org/abs/2311.17295): order and K-factor sensitivity of Elo for LLMs.
 - [From Crowdsourced Data to High-Quality Benchmarks: Arena-Hard and BenchBuilder Pipeline (Li et al., 2024)](https://arxiv.org/abs/2406.11939): an automated arena with style control.
 - [Length-Controlled AlpacaEval (Dubois et al., 2024)](https://arxiv.org/abs/2404.04475): regression-based length control for LLM judges.

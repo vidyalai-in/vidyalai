@@ -221,8 +221,8 @@ Measured against those tests, this series has partial explanations of narrow beh
 ## In the real world
 
 - Google DeepMind's team explained its change of direction in [A Pragmatic Vision for Interpretability](https://www.lesswrong.com/posts/StENzDcD3kpfGJssR/a-pragmatic-vision-for-interpretability) (Nanda et al., December 2025). It says dictionary learning "shows significant approximation error which shows no signs of going away", and proposes judging ambitious methods "via empirical payoffs on tasks, not approximation error."
-- Anthropic is betting the other way: Amodei's [The Urgency of Interpretability](https://www.darioamodei.com/post/the-urgency-of-interpretability) (April 2025) says the company is "doubling down on interpretability".
-- The methods are already in use where they beat the alternatives. Linear probes for harmful intent reached an AUROC of 0.999 out of distribution at Google DeepMind. Anthropic's Claude Sonnet 4.5 system card reports what it calls ["the first pre-deployment white-box interpretability assessment"](https://assets.anthropic.com/m/12f214efcc2f457a/original/Claude-Sonnet-4-5-System-Card.pdf), using SAE features to look for signs that the model recognized it was being tested. Neither is reproduced here; [Part 11](/blog/interpretability-for-safety/) covers this kind of audit.
+- Anthropic is betting the other way: Amodei's [The Urgency of Interpretability](https://darioamodei.com/post/the-urgency-of-interpretability) (April 2025) says the company is "doubling down on interpretability".
+- The methods are already in use where they beat the alternatives. Linear probes for harmful intent reached an AUROC of 0.999 out of distribution at Google DeepMind. Anthropic's Claude Sonnet 4.5 system card reports what it calls ["the first pre-deployment white-box interpretability assessment"](https://assets.claude.com/963373e433e489a87a10c823c52a0a013e9172dd.pdf), using SAE features to look for signs that the model recognized it was being tested. Neither is reproduced here; [Part 11](/blog/interpretability-for-safety/) covers this kind of audit.
 - Both camps agree on validation against simple baselines: a plain probe, a second seed, a random network. This series ran the same check with control tasks, random heads and random features.
 
 ## Common misconceptions
@@ -259,5 +259,5 @@ That closes Inside the Model. You've read a model's half-finished predictions, p
 - [Transformer Circuit Faithfulness Metrics Are Not Robust (Miller et al., 2024)](https://arxiv.org/abs/2407.08734): how ablation choices move faithfulness scores.
 - [Circuit Tracing: Revealing Computational Graphs in Language Models (Ameisen et al., 2025)](https://transformer-circuits.pub/2025/attribution-graphs/methods.html): attribution graphs and their list of limitations.
 - [On the Biology of a Large Language Model (Lindsey et al., 2025)](https://transformer-circuits.pub/2025/attribution-graphs/biology.html): case studies on Claude 3.5 Haiku, and the "quarter of the prompts" caveat.
-- [The Urgency of Interpretability (Amodei, 2025)](https://www.darioamodei.com/post/the-urgency-of-interpretability): Anthropic's goal for 2027.
+- [The Urgency of Interpretability (Amodei, 2025)](https://darioamodei.com/post/the-urgency-of-interpretability): Anthropic's goal for 2027.
 - [Inside the Black Box: Features, Superposition and Circuits (Fundamentals Part 16)](/blog/llm-interpretability/): the one-article overview this series expanded.

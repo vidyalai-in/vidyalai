@@ -2712,7 +2712,7 @@ export const GLOSSARY = [
     term: 'Context rot',
     match: ['context rot'],
     def: 'The decline in a model\'s accuracy at recalling or using information as its input grows longer.',
-    source: { title: 'Context Rot (Chroma, 2025)', url: 'https://research.trychroma.com/context-rot' },
+    source: { title: 'Context Rot (Chroma, 2025)', url: 'https://www.trychroma.com/research/context-rot' },
   },
   {
     id: 'critical-batch-size',
@@ -3658,7 +3658,7 @@ export const GLOSSARY = [
     match: ['evaluation awareness'],
     def: "A model recognizing that it is probably being tested, which can make its good behavior in evaluations unrepresentative.",
     article: 'interpretability-for-safety',
-    source: { title: "Claude Sonnet 4.5 System Card (Anthropic, 2025)", url: 'https://assets.anthropic.com/m/12f214efcc2f457a/original/Claude-Sonnet-4-5-System-Card.pdf' },
+    source: { title: "Claude Sonnet 4.5 System Card (Anthropic, 2025)", url: 'https://assets.claude.com/963373e433e489a87a10c823c52a0a013e9172dd.pdf' },
   },
   {
     id: 'sae-dark-matter',
@@ -5806,7 +5806,7 @@ export const GLOSSARY = [
     match: ['Elo rating', 'Elo ratings', 'online Elo'],
     def: 'A rating updated after every game: each player moves by K times (result minus expected result). A gap of d points predicts a win probability of 1 / (1 + 10^(−d/400)).',
     article: 'chatbot-arena-elo',
-    source: { title: 'Chatbot Arena: New models & Elo system update (LMSYS, 2023)', url: 'https://lmsys.org/blog/2023-12-07-leaderboard/' },
+    source: { title: 'Chatbot Arena: New models & Elo system update (LMSYS, 2023)', url: 'https://www.lmsys.org/blog/2023-12-07-leaderboard/' },
   },
   {
     id: 'k-factor',
@@ -5830,7 +5830,7 @@ export const GLOSSARY = [
     match: ['style control', 'style-controlled'],
     def: 'Adding answer length and markdown counts as extra terms in a Bradley-Terry fit, so a model’s rating reflects how often it wins at equal style.',
     article: 'chatbot-arena-elo',
-    source: { title: 'Does style matter? Disentangling style and substance in Chatbot Arena (LMSYS, 2024)', url: 'https://lmsys.org/blog/2024-08-28-style-control/' },
+    source: { title: 'Does style matter? Disentangling style and substance in Chatbot Arena (LMSYS, 2024)', url: 'https://www.lmsys.org/blog/2024-08-28-style-control/' },
   },
   {
     id: 'arena-hard',
@@ -5991,7 +5991,7 @@ export const GLOSSARY = [
     match: ['uplift trial', 'uplift trials', 'uplift studies'],
     def: 'A controlled study that gives one group of people a model and another only ordinary tools, sets both the same task, and compares how well they do.',
     article: 'safety-evals',
-    source: { title: 'System Card: Claude Opus 4 & Claude Sonnet 4 (Anthropic, 2025)', url: 'https://www-cdn.anthropic.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47.pdf' },
+    source: { title: 'System Card: Claude Opus 4 & Claude Sonnet 4 (Anthropic, 2025)', url: 'https://assets.claude.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47.pdf' },
   },
   {
     id: 'capture-the-flag',

@@ -137,7 +137,7 @@ The vocabulary is 256 bytes, 6 merges and 8 special tokens. "hat" never appeared
 
 ### How slow is readable?
 
-Each merge here recounts every pair in every distinct piece and rebuilds every piece. Hugging Face's `tokenizers` runs the same algorithm in Rust with two tricks visible in its [trainer source](https://github.com/huggingface/tokenizers/blob/main/tokenizers/src/models/bpe/trainer.rs): a priority queue of pair counts, and an index from each pair to the words that contain it (`where_to_update`), so a merge touches only the words it changes. It also counts on all CPU threads.
+Each merge here recounts every pair in every distinct piece and rebuilds every piece. Hugging Face's `tokenizers` runs the same algorithm in Rust with two tricks visible in its [trainer source](https://github.com/huggingface/tokenizers/blob/main/tokenizers/tk-train/src/trainers/bpe/mod.rs): a priority queue of pair counts, and an index from each pair to the words that contain it (`where_to_update`), so a merge touches only the words it changes. It also counts on all CPU threads.
 
 Same 10 MB slice of FineWeb-Edu (1,926 documents), same 4,096-token target, on this laptop's CPU (16 logical cores; other jobs were running):
 
@@ -331,7 +331,7 @@ The tokenizer is ready, and FineWeb-Edu has 1.3 trillion tokens waiting. Part 3 
 - [Neural Machine Translation of Rare Words with Subword Units (Sennrich, Haddow and Birch, 2016)](https://arxiv.org/abs/1508.07909): the paper that brought BPE to neural language models.
 - [Language Models are Unsupervised Multitask Learners (Radford et al., 2019)](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf): GPT-2, byte-level BPE and the case for pre-tokenization.
 - [GPT-2 `encoder.py` (OpenAI)](https://github.com/openai/gpt-2/blob/master/src/encoder.py) and [tiktoken encodings (OpenAI)](https://github.com/openai/tiktoken/blob/main/tiktoken_ext/openai_public.py): the regexes for GPT-2, GPT-4 and GPT-4o.
-- [Hugging Face `tokenizers` BPE trainer (Rust source)](https://github.com/huggingface/tokenizers/blob/main/tokenizers/src/models/bpe/trainer.rs): the fast algorithm, with incremental pair counts and a priority queue.
+- [Hugging Face `tokenizers` BPE trainer (Rust source)](https://github.com/huggingface/tokenizers/blob/main/tokenizers/tk-train/src/trainers/bpe/mod.rs): the fast algorithm, with incremental pair counts and a priority queue.
 - [FineWeb-Edu dataset card (Hugging Face)](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu) and [The FineWeb Datasets (Penedo et al., 2024)](https://arxiv.org/abs/2406.17557): how the data was filtered, and its license.
 - [Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies (Tao et al., 2024)](https://arxiv.org/abs/2407.13623): the compute-optimal vocabulary size as a function of model size.
 - [Fishing for Magikarp: Automatically Detecting Under-trained Tokens in Large Language Models (Land and Bartolo, 2024)](https://arxiv.org/abs/2405.05417): where glitch tokens come from and how to find them.

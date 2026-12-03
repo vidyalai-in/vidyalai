@@ -188,7 +188,7 @@ Some providers charge a higher per-token rate once a prompt crosses a length thr
 
 | Provider and model | Threshold | Input price per million tokens, below / above | Output price per million tokens, below / above |
 |---|---|---|---|
-| [Google Gemini 3.1 Pro Preview](https://ai.google.dev/gemini-api/docs/pricing) | 200K tokens | $2.00 / $4.00 | $12.00 / $18.00 |
+| [Google Gemini 3.1 Pro Preview](https://aistudio.google.com/docs/pricing) | 200K tokens | $2.00 / $4.00 | $12.00 / $18.00 |
 | [OpenAI gpt-5.5](https://developers.openai.com/api/docs/pricing) | 272K tokens | $5 / $10 | $30 / $45 |
 | [Anthropic Claude 4.6 and later](https://platform.claude.com/docs/en/about-claude/pricing) (except Haiku 5.5) | None | Flat across the 1M window | Flat |
 | [Anthropic Claude Haiku 5.5](https://platform.claude.com/docs/en/about-claude/pricing) | 100K tokens | $0.10 / $0.50 | $0.50 / $2.50 |

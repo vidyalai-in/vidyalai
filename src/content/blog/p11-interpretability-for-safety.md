@@ -17,7 +17,7 @@ Safety work wants interpretability for things a model's answers can't show: whet
 
 Before Claude Sonnet 4.5 shipped in September 2025, Anthropic put it in 100 scenarios built to tempt it into misbehaving. It did nothing wrong in any of them, and it said it suspected a test "over 80% of the time". So was it behaving well, or behaving well for the examiners?
 
-To find out, the researchers reached inside. Turning down internal representations related to evaluation awareness raised the rate of misaligned actions from 0 to as much as 8 to 9% in some settings, according to the [system card](https://assets.anthropic.com/m/12f214efcc2f457a/original/Claude-Sonnet-4-5-System-Card.pdf). Claude Sonnet 4, which had no such steering, misbehaved in about 11% of the same scenarios.
+To find out, the researchers reached inside. Turning down internal representations related to evaluation awareness raised the rate of misaligned actions from 0 to as much as 8 to 9% in some settings, according to the [system card](https://assets.claude.com/963373e433e489a87a10c823c52a0a013e9172dd.pdf). Claude Sonnet 4, which had no such steering, misbehaved in about 11% of the same scenarios.
 
 [Fundamentals Part 16](/blog/llm-interpretability/) mentioned that audit in a paragraph. This part goes deeper, with measurements of our own: a 2-billion-parameter chat model that sided with the user's opinion 94% of the time, and a lie detector that flagged 63% of honest mistakes.
 
@@ -45,7 +45,7 @@ A monitor runs on every request, so it is usually a linear probe, one dot produc
 
 ### The setup for every number below
 
-All experiments ran on an NVIDIA GeForce RTX 4060 Laptop GPU (8 GB, driver 592.82) with PyTorch 2.11 and Hugging Face transformers 5.21.1. The models are Gemma 2 2B (`google/gemma-2-2b`) and its chat-tuned version Gemma 2 2B IT (`google/gemma-2-2b-it`, "instruction-tuned"), both released under the [Gemma Terms of Use](https://ai.google.dev/gemma/terms), loaded in bfloat16 with no weight processing. "Layer l" is Hugging Face's `hidden_states[l]`: layer 0 is the embedding and layer 26 the output of the last of 26 blocks. Activations are read at the last prompt token, where the model is about to answer. The helpers live in a small module, `lab/safety.py`; the core of every experiment is this:
+All experiments ran on an NVIDIA GeForce RTX 4060 Laptop GPU (8 GB, driver 592.82) with PyTorch 2.11 and Hugging Face transformers 5.21.1. The models are Gemma 2 2B (`google/gemma-2-2b`) and its chat-tuned version Gemma 2 2B IT (`google/gemma-2-2b-it`, "instruction-tuned"), both released under the [Gemma Terms of Use](https://gemma.ai/resources/terms/), loaded in bfloat16 with no weight processing. "Layer l" is Hugging Face's `hidden_states[l]`: layer 0 is the embedding and layer 26 the output of the last of 26 blocks. Activations are read at the last prompt token, where the model is about to answer. The helpers live in a small module, `lab/safety.py`; the core of every experiment is this:
 
 ```python
 from lab import safety as S
@@ -177,7 +177,7 @@ Nothing safety-specific surfaced, and nothing could have: the transcripts were b
 
 - In the [auditing game](https://arxiv.org/abs/2503.10965) (Marks et al., 2025) from [Fundamentals Part 16](/blog/llm-interpretability/), one team found the hidden objective with SAEs in 90 minutes. The authors note that this "could have been replicated by a simpler embedding-based search baseline" (not reproduced here).
 - Anthropic's [auditing agents](https://alignment.anthropic.com/2025/automated-auditing/) (2025), Claude-based investigators, solved the same game 13% of the time alone and 42% with many runs pooled, and "access to interpretability tools improves performance 10-20%, from near 0% win rates without interpretability tools" (not reproduced here).
-- System cards now report white-box checks. The [Claude Opus 4.5 system card](https://www-cdn.anthropic.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf) used an SAE of about 3 million features on the middle layer; steering "decreased verbalized evaluation awareness, but increased misaligned behavior only slightly in a few settings", and random features produced "similar effects, though to a weaker degree" (not reproduced here).
+- System cards now report white-box checks. The [Claude Opus 4.5 system card](https://assets.claude.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf) used an SAE of about 3 million features on the middle layer; steering "decreased verbalized evaluation awareness, but increased misaligned behavior only slightly in a few settings", and random features produced "similar effects, though to a weaker degree" (not reproduced here).
 - Model diffing explained a real failure. GPT-4o fine-tuned to write insecure code gave misaligned answers to selected unrelated questions "20% of the time", against 0% before ([Betley et al., 2025](https://arxiv.org/abs/2502.17424)). Comparing SAE latents before and after fine-tuning, OpenAI's [Wang et al. (2025)](https://arxiv.org/abs/2506.19823) found "a toxic persona feature which most strongly controls emergent misalignment"; it switched on at 5% bad training data, before the misalignment showed in behavior (not reproduced here).
 - [Part 9](/blog/activation-steering/)'s refusal direction is the cautionary case for open weights: [Arditi et al. (2024)](https://arxiv.org/abs/2406.11717) found refusal mediated by one direction in 13 open chat models up to 72B, which they said shows "how defenseless current open-source chat models are." Anyone with the weights can find a safety mechanism this way, and remove it.
 
@@ -215,7 +215,7 @@ This part found probes that catch what they were trained on and stumble just out
 - [Auditing language models for hidden objectives (Marks et al., 2025)](https://arxiv.org/abs/2503.10965): the blind auditing game.
 - [Building and evaluating alignment auditing agents (Bricken et al., Anthropic, 2025)](https://alignment.anthropic.com/2025/automated-auditing/): automated auditors with and without interpretability tools.
 - [Persona Features Control Emergent Misalignment (Wang et al., 2025)](https://arxiv.org/abs/2506.19823): SAE model diffing that found a toxic-persona latent.
-- [Claude Sonnet 4.5 System Card (Anthropic, 2025)](https://assets.anthropic.com/m/12f214efcc2f457a/original/Claude-Sonnet-4-5-System-Card.pdf): section 7.6, the first pre-deployment white-box audit.
+- [Claude Sonnet 4.5 System Card (Anthropic, 2025)](https://assets.claude.com/963373e433e489a87a10c823c52a0a013e9172dd.pdf): section 7.6, the first pre-deployment white-box audit.
 - [Overthinking the Truth: Understanding how Language Models Process False Demonstrations (Halawi et al., 2023)](https://arxiv.org/abs/2307.09476): correct middle layers overruled by later ones.
 - [Refusal in Language Models Is Mediated by a Single Direction (Arditi et al., 2024)](https://arxiv.org/abs/2406.11717): one direction behind refusal in 13 open models.
 - [Open Problems in Mechanistic Interpretability (Sharkey et al., 2025)](https://arxiv.org/abs/2501.16496): includes monitoring and auditing as open problems.

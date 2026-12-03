@@ -257,5 +257,5 @@ Part 14 turns to fitting a bigger model: it works out where a training step's me
 - [Cosmopedia: how to create large-scale synthetic data for pre-training (Hugging Face, 2024)](https://huggingface.co/blog/cosmopedia): prompts, seeds and the compute behind 25 billion synthetic tokens.
 - [SmolLM2: When Smol Goes Big (Ben Allal et al., 2025)](https://arxiv.org/abs/2502.02737): how the data Part 10 trained on was generated.
 - [AI models collapse when trained on recursively generated data (Shumailov et al., 2024)](https://www.nature.com/articles/s41586-024-07566-y) and [Is Model Collapse Inevitable? (Gerstgrasser et al., 2024)](https://arxiv.org/abs/2404.01413): the risk and what avoids it.
-- [Anthropic Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms): what two providers say about training on outputs.
+- [Anthropic Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and [Gemini API Additional Terms of Service](https://aistudio.google.com/docs/terms): what two providers say about training on outputs.
 - [Qwen2.5-1.5B-Instruct model card (Qwen team)](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct): the teacher, its license and its defaults.

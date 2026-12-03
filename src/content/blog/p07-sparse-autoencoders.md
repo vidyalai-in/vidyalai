@@ -151,7 +151,7 @@ One example: small latent 533 fires on medical imaging tokens, " ultr" in "ultra
 
 Good SAEs for a modern model take far more compute than a laptop has. [Gemma Scope](https://arxiv.org/abs/2408.05147) (Lieberum et al., 2024) released "more than 400 sparse autoencoders" for Gemma 2, all JumpReLU, under CC-BY-4.0; the 16,384-latent ones were "trained for 4B tokens", 130 times our GPT-2 run. We downloaded one: `google/gemma-scope-2b-pt-res`, `layer_12/width_16k/average_l0_82` (302 MB), the residual stream after layer 12 of 26. Its model card calls the SAE with average L0 closest to 100 the canonical one, and this is it.
 
-The model is Gemma 2 2B (`google/gemma-2-2b`, released under the [Gemma Terms of Use](https://ai.google.dev/gemma/terms)), loaded in bf16 straight to the GPU with plain Hugging Face transformers 5.21.1, no weight processing, which used 5.5 GB of GPU memory. Following Gemma Scope, which collected activations only "from tokens which are neither BOS, EOS, nor padding", we skip the start token (BOS).
+The model is Gemma 2 2B (`google/gemma-2-2b`, released under the [Gemma Terms of Use](https://gemma.ai/resources/terms/)), loaded in bf16 straight to the GPU with plain Hugging Face transformers 5.21.1, no weight processing, which used 5.5 GB of GPU memory. Following Gemma Scope, which collected activations only "from tokens which are neither BOS, EOS, nor padding", we skip the start token (BOS).
 
 On 500 held-out documents of 255 tokens each, the SAE runs at L0 85.0 and explains 78.0% of the variance. Splicing it into layer 12 raises Gemma's loss from 2.414 to 2.515 nats, a delta of 0.100 (0.096 to 0.104), slightly less than our best GPT-2 SAE.
 

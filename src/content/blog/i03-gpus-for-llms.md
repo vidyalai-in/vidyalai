@@ -200,7 +200,7 @@ Every ridge point in the table sits between about 200 and 315 FLOPs per byte. Ve
 
 ### What an hour of GPU time buys
 
-Cloud provider [Lambda](https://lambda.ai/pricing) lists an H100 SXM at $3.99 per GPU-hour and a B200 at $6.69 per GPU-hour on its 8-GPU on-demand instances (October 2026). Using Part 1's throughput numbers for Llama 3.1 8B:
+Cloud provider [Lambda](https://lambda.com/pricing) lists an H100 SXM at $3.99 per GPU-hour and a B200 at $6.69 per GPU-hour on its 8-GPU on-demand instances (October 2026). Using Part 1's throughput numbers for Llama 3.1 8B:
 
 ```text
 1 user,   208 tokens/s:   0.75 million tokens/hour → $3.99 ÷ 0.75  ≈ $5.32 per million tokens

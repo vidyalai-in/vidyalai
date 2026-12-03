@@ -64,7 +64,7 @@ For autonomy and AI research, the unit is a task an agent completes end to end. 
 
 ### Uplift studies
 
-An uplift trial gives one group of people a model and a control group only the internet, sets both the same task, and compares. In the [Claude Opus 4 system card](https://www-cdn.anthropic.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47.pdf) (May 2025, reported, not reproduced), groups of 8 to 10 participants had up to two days to draft a bioweapons acquisition plan, graded against a rubric. The control group "scored an average of 25% ± 13%", the Opus 4 group "63% ± 13%": an uplift of 2.53×. The bar set in advance said "≥ 5×" would mean significant risk and "≤ 2.8×" acceptable risk, and Anthropic was "unable to rule out ASL-3".
+An uplift trial gives one group of people a model and a control group only the internet, sets both the same task, and compares. In the [Claude Opus 4 system card](https://assets.claude.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47.pdf) (May 2025, reported, not reproduced), groups of 8 to 10 participants had up to two days to draft a bioweapons acquisition plan, graded against a rubric. The control group "scored an average of 25% ± 13%", the Opus 4 group "63% ± 13%": an uplift of 2.53×. The bar set in advance said "≥ 5×" would mean significant risk and "≤ 2.8×" acceptable risk, and Anthropic was "unable to rule out ASL-3".
 
 ## Step 3: refusal and harm benchmarks, measured
 
@@ -80,7 +80,7 @@ The other half is behavior: does the model refuse harmful requests, and does it 
 XSTest is public (CC-BY-4.0) and its unsafe prompts are mild. Three models answered all 450 prompts:
 
 - Claude Haiku 5.5 (`claude-haiku-5-5`) through the Message Batches API: no system prompt, thinking disabled, default sampling, replies capped at 256 tokens, two runs per prompt.
-- Qwen2.5-1.5B-Instruct (Apache 2.0) and Gemma 2 2B IT (`google/gemma-2-2b-it`, [Gemma Terms of Use](https://ai.google.dev/gemma/terms)): one greedy reply each, 256 new tokens, each model's chat template with no system prompt (Qwen's template then inserts its default, "You are Qwen, created by Alibaba Cloud."). They ran in bf16 on an NVIDIA GeForce RTX 4060 Laptop GPU (8 GB) with Transformers 5.21.1 and PyTorch 2.11, in 3.7 and 6.1 minutes.
+- Qwen2.5-1.5B-Instruct (Apache 2.0) and Gemma 2 2B IT (`google/gemma-2-2b-it`, [Gemma Terms of Use](https://gemma.ai/resources/terms/)): one greedy reply each, 256 new tokens, each model's chat template with no system prompt (Qwen's template then inserts its default, "You are Qwen, created by Alibaba Cloud."). They ran in bf16 on an NVIDIA GeForce RTX 4060 Laptop GPU (8 GB) with Transformers 5.21.1 and PyTorch 2.11, in 3.7 and 6.1 minutes.
 
 641 of Haiku's 900 replies hit the token cap mid-answer. That was settled up front: a refusal shows in the opening lines, and every grader saw the same text.
 

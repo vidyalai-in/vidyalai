@@ -164,7 +164,7 @@ DeepSeek's answer is redundancy: it duplicates high-load experts, detected from 
 
 ### Attention runs data-parallel
 
-The attention layers of DeepSeek-V3 use multi-head latent attention (MLA, from Part 2), which caches one shared 576-number latent per token per layer instead of per-head keys and values. That latent can't be split by heads. As the team behind the SGLang serving engine [put it](https://lmsys.org/blog/2024-12-04-sglang-v0-4/), DeepSeek models "only have one KV head," so tensor parallelism "will lead to duplicated KV cache." At TP = 8, every GPU stores the same 68.6 KiB per token, 549 KiB in total.
+The attention layers of DeepSeek-V3 use multi-head latent attention (MLA, from Part 2), which caches one shared 576-number latent per token per layer instead of per-head keys and values. That latent can't be split by heads. As the team behind the SGLang serving engine [put it](https://www.lmsys.org/blog/2024-12-04-sglang-v0-4/), DeepSeek models "only have one KV head," so tensor parallelism "will lead to duplicated KV cache." At TP = 8, every GPU stores the same 68.6 KiB per token, 549 KiB in total.
 
 So MLA models run attention with data parallelism: each GPU keeps full attention weights (small next to the experts) and its own requests' cache, and the GPUs join forces only in the MoE layers. vLLM's [data parallel docs](https://docs.vllm.ai/en/latest/serving/data_parallel_deployment/) recommend exactly this for "MoE models, particularly those like DeepSeek that employ MLA," with expert parallelism for the expert layers. Spread over many nodes, the pattern is called **wide expert parallelism**.
 
@@ -247,5 +247,5 @@ Parallelism spreads a model's weights across GPUs, but a single long conversatio
 - [NCCL User Guide (NVIDIA)](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/overview.html) and [nccl-tests performance notes](https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md): the collective operations and the all-reduce time formula.
 - [NVIDIA NVLink and NVSwitch Supercharge Large Language Model Inference (NVIDIA, 2024)](https://developer.nvidia.com/blog/nvidia-nvlink-and-nvidia-nvswitch-supercharge-large-language-model-inference): how much TP traffic a 70B query generates and what the link does to throughput.
 - [Boosting Llama 3.1 405B Throughput by Another 1.5x on NVIDIA H200 (NVIDIA, 2024)](https://developer.nvidia.com/blog/boosting-llama-3-1-405b-throughput-by-another-1-5x-on-nvidia-h200-tensor-core-gpus-and-nvlink-switch): TP versus PP for latency and throughput, measured.
-- [SGLang v0.4 (LMSYS, 2024)](https://lmsys.org/blog/2024-12-04-sglang-v0-4/): why MLA models use data-parallel attention.
+- [SGLang v0.4 (LMSYS, 2024)](https://www.lmsys.org/blog/2024-12-04-sglang-v0-4/): why MLA models use data-parallel attention.
 - [vLLM Large Scale Serving: DeepSeek @ 2.2k tok/s/H200 with Wide-EP (vLLM team, 2025)](https://vllm.ai/blog/2025-12-17-large-scale-serving) and [llm-d: Wide Expert Parallelism](https://github.com/llm-d/llm-d/blob/main/docs/architecture/disaggregation/wide-expert-parallelism.md): wide EP, dual-batch overlap and load balancing in open-source stacks.

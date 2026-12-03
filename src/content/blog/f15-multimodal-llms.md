@@ -15,7 +15,7 @@ A language model only reads vectors, so seeing and hearing come down to turning 
 
 ## Why it matters
 
-Send a 1000 × 1000-pixel photo to Claude and it costs [1,296 tokens](https://platform.claude.com/docs/en/build-with-claude/vision). At [Part 1](/blog/how-llms-work/)'s rule of thumb of 0.75 words per token, that's what about 1,000 words of English would cost. A 12-megapixel phone photo sent to the open Qwen2-VL model at its default limits becomes 15,552 tokens. And an hour of video on Gemini, at high resolution, comes to about [1.08 million](https://ai.google.dev/gemini-api/docs/video-understanding) tokens, enough to fill a 1-million-token context window on its own.
+Send a 1000 × 1000-pixel photo to Claude and it costs [1,296 tokens](https://platform.claude.com/docs/en/build-with-claude/vision). At [Part 1](/blog/how-llms-work/)'s rule of thumb of 0.75 words per token, that's what about 1,000 words of English would cost. A 12-megapixel phone photo sent to the open Qwen2-VL model at its default limits becomes 15,552 tokens. And an hour of video on Gemini, at high resolution, comes to about [1.08 million](https://aistudio.google.com/docs/video-understanding) tokens, enough to fill a 1-million-token context window on its own.
 
 No step in the pipeline writes a caption like "a dog on a beach" for the model to read. The image becomes a grid of vectors in the same sequence as your prompt, and the model attends to them the way it attends to words.
 
@@ -185,7 +185,7 @@ Early fusion doesn't always mean discrete tokens. Meta says [Llama 4](https://ai
 
 A video is a stack of frames, so models sample a few per second and encode each like an image. Flamingo sampled 1 frame per second. Qwen2-VL samples 2, then a 3D convolution with a depth of two folds each pair of frames into one set of patch "tubes", so a second of video costs about what one image does. At 448 × 448 that's 256 tokens per second. Training capped each video at 16,384 tokens, which at that size is only 64 seconds, so longer videos get lower resolution per frame.
 
-Gemini's [documented](https://ai.google.dev/gemini-api/docs/video-understanding) default is 1 frame per second at 258 tokens per frame (66 at low resolution), plus 32 tokens per second of audio:
+Gemini's [documented](https://aistudio.google.com/docs/video-understanding) default is 1 frame per second at 258 tokens per frame (66 at low resolution), plus 32 tokens per second of audio:
 
 | Gemini video setting | Frame tokens per second | Audio tokens per second | Total, with metadata | One hour |
 |---|---|---|---|---|
@@ -261,7 +261,7 @@ Hosted APIs publish how they count:
 |---|---|---|
 | [Anthropic](https://platform.claude.com/docs/en/build-with-claude/vision) | `⌈width / 28⌉ × ⌈height / 28⌉`, one token per 28 × 28-pixel patch; large images downscaled to at most 1,568 tokens (4,784 on the high-resolution tier) | 1920 × 1080 screenshot: 1,560 tokens, or 2,691 on the high-resolution tier |
 | [OpenAI](https://developers.openai.com/api/docs/guides/images-vision) | Newer models: 32 × 32-pixel patches times a per-model multiplier. GPT-4o: 85 tokens plus 170 per 512-pixel tile | 1024 × 1024 image: 1,024 patches before the multiplier |
-| [Gemini](https://ai.google.dev/gemini-api/docs/tokens) | 258 tokens up to 384 × 384 pixels; larger images tiled at 768 × 768, 258 tokens per tile | Video: about 300 tokens per second at high resolution |
+| [Gemini](https://aistudio.google.com/docs/tokens) | 258 tokens up to 384 × 384 pixels; larger images tiled at 768 × 768, 258 tokens per tile | Video: about 300 tokens per second at high resolution |
 
 Those tokens behave like prompt tokens. The vision encoder runs first, then they go through the prefill phase from [How LLM Inference Works](/blog/how-llm-inference-works/), so a few large images can outweigh the text prompt in tokens and in time to first token. vLLM's [prefix cache](/blog/prefix-caching/) includes image hashes in its keys, so a repeated image can reuse cached work.
 
@@ -305,4 +305,4 @@ We've now built the whole model, from tokens and attention to training, reasonin
 - [Moshi: a speech-text foundation model for real-time dialogue (Défossez et al., 2024)](https://arxiv.org/abs/2410.00037): full-duplex speech-to-speech with the Mimi codec.
 - [GPT-4o System Card (OpenAI, 2024)](https://arxiv.org/abs/2410.21276): one network for text, vision and audio, and its response latency.
 - [Denoising Diffusion Probabilistic Models (Ho et al., 2020)](https://arxiv.org/abs/2006.11239) and [High-Resolution Image Synthesis with Latent Diffusion Models (Rombach et al., 2021)](https://arxiv.org/abs/2112.10752): the two papers behind modern diffusion image generators.
-- [Vision (Anthropic docs)](https://platform.claude.com/docs/en/build-with-claude/vision), [Images and vision (OpenAI docs)](https://developers.openai.com/api/docs/guides/images-vision) and [Video understanding (Gemini API docs)](https://ai.google.dev/gemini-api/docs/video-understanding): how hosted models count image and video tokens.
+- [Vision (Anthropic docs)](https://platform.claude.com/docs/en/build-with-claude/vision), [Images and vision (OpenAI docs)](https://developers.openai.com/api/docs/guides/images-vision) and [Video understanding (Gemini API docs)](https://aistudio.google.com/docs/video-understanding): how hosted models count image and video tokens.

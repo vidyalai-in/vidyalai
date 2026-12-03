@@ -90,7 +90,7 @@ Of 27 positions, 8 are trained: the seven tokens of the reply and its closing `<
 | A turn ends | `<\|end\|>` | `<\|im_end\|>` and a newline | `<\|eot_id\|>` |
 | Default system message | none | "You are a helpful AI assistant named SmolLM, trained by Hugging Face" | none |
 
-SmolLM2-135M-Instruct's [`tokenizer_config.json`](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/raw/main/tokenizer_config.json) writes each message as `'<|im_start|>' + message['role'] + '\n' + message['content'] + '<|im_end|>' + '\n'`, so the role is ordinary text between two special tokens. Meta's [Llama 3 prompt format](https://www.llama.com/docs/model-cards-and-prompt-formats/meta-llama-3/) does the same with header tokens, and the model "signals the end of the {{assistant_message}} by generating the <|eot_id|>." Spelling roles as text lets a template add new roles without new tokens. Our vocabulary was fixed in Part 2 with a token per role, so that's what the template uses.
+SmolLM2-135M-Instruct's [`tokenizer_config.json`](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/raw/main/tokenizer_config.json) writes each message as `'<|im_start|>' + message['role'] + '\n' + message['content'] + '<|im_end|>' + '\n'`, so the role is ordinary text between two special tokens. Meta's [Llama 3 prompt format](https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/meta-llama-3) does the same with header tokens, and the model "signals the end of the {{assistant_message}} by generating the <|eot_id|>." Spelling roles as text lets a template add new roles without new tokens. Our vocabulary was fixed in Part 2 with a token per role, so that's what the template uses.
 
 ### The rows those tokens start from
 
@@ -318,5 +318,5 @@ SFT taught the model to imitate good replies, but it never saw a bad one. Part 1
 - [Magpie: Alignment Data Synthesis from Scratch by Prompting Aligned LLMs with Nothing (Xu et al., 2024)](https://arxiv.org/abs/2406.08464): the method behind most of the conversations.
 - [Training language models to follow instructions with human feedback (Ouyang et al., 2022)](https://arxiv.org/abs/2203.02155): InstructGPT's SFT stage, and why validation loss isn't the target.
 - [2 OLMo 2 Furious (OLMo team, 2024)](https://arxiv.org/abs/2501.00656): Section 5, Tülu 3's recipe applied to another open model family.
-- [Meta Llama 3 prompt format (Meta)](https://www.llama.com/docs/model-cards-and-prompt-formats/meta-llama-3/) and [ChatML (OpenAI)](https://github.com/openai/openai-python/blob/release-v0.28.0/chatml.md): two published chat templates and their special tokens.
+- [Meta Llama 3 prompt format (Meta)](https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/meta-llama-3) and [ChatML (OpenAI)](https://github.com/openai/openai-python/blob/release-v0.28.0/chatml.md): two published chat templates and their special tokens.
 - [SmolLM2-135M-Instruct tokenizer configuration (Hugging Face)](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/raw/main/tokenizer_config.json): a ChatML template as a model actually ships it.
