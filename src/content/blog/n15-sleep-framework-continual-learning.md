@@ -6,7 +6,8 @@ category: "ai-frontiers"
 tags: ["training", "fine-tuning", "memory", "architecture", "evals"]
 series: "ai-frontiers"
 seriesOrder: 15
-pubDate: 2026-12-03
+pubDate: 2026-12-01
+updatedDate: 2026-12-03
 ---
 
 ## TL;DR
@@ -164,7 +165,7 @@ The test above suggests a check for any team that fine-tunes the same model repe
 
 ## What's next
 
-[Part 14](/blog/frontier-models-november-2026/) closed the series' November run and recaps Parts 1 to 13. For another way to change a trained model, read [Part 9](/blog/llms-rewrite-own-weights/), where a model edits its weights with code. For keeping knowledge outside the weights instead, read [Part 10](/blog/long-context-vs-compaction/) on long context and compaction.
+[Part 14](/blog/frontier-models-november-2026/) closed the series' November run and recaps Parts 1 to 13. For another way to change a trained model, read [Part 9](/blog/llms-rewrite-own-weights/), where a model edits its weights with code. For keeping knowledge outside the weights instead, read [Part 10](/blog/long-context-vs-compaction/) on long context and compaction. [Part 16](/blog/dream-rsi-replay-exploration/) uses the word dreaming for something else: scoring an agent's search strategy on recorded runs.
 
 ## Further reading
 

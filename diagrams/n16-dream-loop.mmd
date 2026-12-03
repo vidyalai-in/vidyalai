@@ -1,0 +1,11 @@
+flowchart TD
+  P["Exploration policy<br/>(a small program)"]
+  O["ONLINE ROUND<br/>up to 110 agent calls"]
+  T["New tree joins<br/>the replay worlds"]
+  D["DREAMING<br/>3 policy rewrites,<br/>each replayed on<br/>every tree"]
+  B["Keep best of 4<br/>(old one included)"]
+  P --> O
+  O --> T
+  T --> D
+  D --> B
+  B -->|"next round"| P

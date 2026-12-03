@@ -107,7 +107,7 @@ export const SERIES = [
     short: 'Frontiers',
     blurb:
       'Recent AI developments, explained from the primary sources with a small hands-on demo each: agents that beat Minecraft, models that rewrite their own weights, diffusion language models, world models, AI-found bugs and Erdős proofs, and what the evidence really shows.',
-    total: 15,
+    total: 16,
     filePrefix: 'n',
   },
 ];
