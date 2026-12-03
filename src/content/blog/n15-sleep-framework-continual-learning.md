@@ -6,8 +6,7 @@ category: "ai-frontiers"
 tags: ["training", "fine-tuning", "memory", "architecture", "evals"]
 series: "ai-frontiers"
 seriesOrder: 15
-pubDate: 2026-12-01
-updatedDate: 2026-12-03
+pubDate: 2026-12-03
 ---
 
 ## TL;DR
