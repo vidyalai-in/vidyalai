@@ -1,0 +1,26 @@
+{"seed": 2, "arm": "base", "after_day": 0, "secs": 0.0, "qa": [0, 0, 0, 0], "new_wording": [0, 0, 0, 0], "n_per_day": 40, "ppl": 22.141}
+{"seed": 2, "arm": "same", "after_day": 1, "secs": 28.5, "qa": [40, 1, 0, 1], "new_wording": [22, 1, 1, 1], "n_per_day": 40, "ppl": 41.672}
+{"seed": 2, "arm": "same", "after_day": 2, "secs": 58.8, "qa": [6, 40, 5, 2], "new_wording": [3, 18, 2, 1], "n_per_day": 40, "ppl": 43.077}
+{"seed": 2, "arm": "same", "after_day": 3, "secs": 88.9, "qa": [5, 4, 40, 1], "new_wording": [2, 4, 22, 0], "n_per_day": 40, "ppl": 44.308}
+{"seed": 2, "arm": "same", "after_day": 4, "secs": 129.5, "qa": [2, 1, 4, 40], "new_wording": [1, 2, 4, 28], "n_per_day": 40, "ppl": 46.525}
+{"seed": 2, "arm": "expand", "after_day": 1, "secs": 32.1, "qa": [40, 1, 0, 1], "new_wording": [16, 1, 1, 1], "n_per_day": 40, "ppl": 35.068}
+{"seed": 2, "arm": "expand", "after_day": 2, "secs": 63.7, "qa": [6, 40, 3, 1], "new_wording": [3, 17, 2, 2], "n_per_day": 40, "ppl": 37.996}
+{"seed": 2, "arm": "expand", "after_day": 3, "secs": 97.6, "qa": [1, 9, 40, 1], "new_wording": [2, 8, 10, 1], "n_per_day": 40, "ppl": 37.871}
+{"seed": 2, "arm": "expand", "after_day": 4, "secs": 132.6, "qa": [4, 5, 10, 40], "new_wording": [4, 3, 4, 14], "n_per_day": 40, "ppl": 39.118}
+{"seed": 2, "arm": "same_dream", "after_day": 1, "secs": 31.0, "qa": [40, 1, 0, 2], "new_wording": [28, 1, 1, 1], "n_per_day": 40, "ppl": 43.187}
+{"seed": 2, "arm": "same_dream", "after_day": 2, "secs": 80.8, "qa": [40, 40, 3, 2], "new_wording": [27, 18, 3, 2], "n_per_day": 40, "ppl": 43.472, "dreams_exact_facts": 0.9420572916666666, "facts_lines_seen_by_day": [80, 0, 0, 1]}
+{"seed": 2, "arm": "same_dream", "after_day": 3, "secs": 141.3, "qa": [40, 40, 40, 2], "new_wording": [27, 22, 20, 2], "n_per_day": 40, "ppl": 44.737, "dreams_exact_facts": 0.9134114583333334, "facts_lines_seen_by_day": [80, 80, 0, 0]}
+{"seed": 2, "arm": "same_dream", "after_day": 4, "secs": 188.9, "qa": [40, 39, 40, 40], "new_wording": [17, 15, 14, 13], "n_per_day": 40, "ppl": 44.904, "dreams_exact_facts": 0.8968098958333334, "facts_lines_seen_by_day": [77, 78, 80, 0]}
+{"seed": 2, "arm": "expand_dream", "after_day": 1, "secs": 30.3, "qa": [40, 2, 0, 1], "new_wording": [15, 3, 1, 2], "n_per_day": 40, "ppl": 34.025}
+{"seed": 2, "arm": "expand_dream", "after_day": 2, "secs": 81.7, "qa": [39, 39, 4, 0], "new_wording": [10, 7, 1, 3], "n_per_day": 40, "ppl": 33.691, "dreams_exact_facts": 0.794921875, "facts_lines_seen_by_day": [80, 0, 0, 1]}
+{"seed": 2, "arm": "expand_dream", "after_day": 3, "secs": 135.0, "qa": [37, 37, 40, 1], "new_wording": [11, 9, 6, 2], "n_per_day": 40, "ppl": 33.932, "dreams_exact_facts": 0.7379557291666666, "facts_lines_seen_by_day": [78, 80, 0, 0]}
+{"seed": 2, "arm": "expand_dream", "after_day": 4, "secs": 194.8, "qa": [29, 34, 40, 40], "new_wording": [9, 7, 5, 8], "n_per_day": 40, "ppl": 33.921, "dreams_exact_facts": 0.7275390625, "facts_lines_seen_by_day": [73, 77, 80, 0]}
+{"seed": 2, "arm": "sleep", "after_day": 1, "secs": 91.7, "qa": [38, 2, 0, 1], "new_wording": [13, 2, 1, 3], "n_per_day": 40, "ppl": 36.383, "dreams_exact_facts": 0.7789713541666666, "facts_lines_seen_by_day": [80, 0, 0, 0]}
+{"seed": 2, "arm": "sleep", "after_day": 2, "secs": 185.8, "qa": [6, 40, 3, 2], "new_wording": [2, 10, 1, 2], "n_per_day": 40, "ppl": 38.924, "dreams_exact_facts": 0.8375651041666666, "facts_lines_seen_by_day": [0, 80, 0, 0]}
+{"seed": 2, "arm": "sleep", "after_day": 3, "secs": 281.7, "qa": [1, 11, 40, 2], "new_wording": [5, 6, 10, 2], "n_per_day": 40, "ppl": 39.986, "dreams_exact_facts": 0.8863932291666666, "facts_lines_seen_by_day": [0, 1, 80, 0]}
+{"seed": 2, "arm": "sleep", "after_day": 4, "secs": 385.0, "qa": [3, 3, 11, 40], "new_wording": [5, 2, 0, 21], "n_per_day": 40, "ppl": 40.224, "dreams_exact_facts": 0.9104817708333334, "facts_lines_seen_by_day": [0, 0, 2, 80]}
+{"seed": 2, "arm": "sleep_old", "after_day": 1, "secs": 84.5, "qa": [39, 1, 0, 1], "new_wording": [15, 3, 1, 4], "n_per_day": 40, "ppl": 35.356, "dreams_exact_facts": 0.7789713541666666, "facts_lines_seen_by_day": [80, 0, 0, 0]}
+{"seed": 2, "arm": "sleep_old", "after_day": 2, "secs": 204.7, "qa": [39, 38, 3, 1], "new_wording": [11, 8, 1, 4], "n_per_day": 40, "ppl": 35.272, "dreams_exact_facts": 0.8408203125, "facts_lines_seen_by_day": [0, 80, 0, 0]}
+{"seed": 2, "arm": "sleep_old", "after_day": 3, "secs": 329.6, "qa": [37, 38, 40, 0], "new_wording": [11, 7, 7, 4], "n_per_day": 40, "ppl": 35.508, "dreams_exact_facts": 0.8938802083333334, "facts_lines_seen_by_day": [1, 1, 80, 1]}
+{"seed": 2, "arm": "sleep_old", "after_day": 4, "secs": 463.1, "qa": [33, 35, 40, 40], "new_wording": [10, 8, 6, 10], "n_per_day": 40, "ppl": 35.771, "dreams_exact_facts": 0.9166666666666666, "facts_lines_seen_by_day": [0, 0, 0, 80]}
+{"seed": 2, "arm": "joint", "after_day": 4, "secs": 111.8, "qa": [40, 40, 40, 40], "new_wording": [20, 19, 16, 19], "n_per_day": 40, "ppl": 48.228}

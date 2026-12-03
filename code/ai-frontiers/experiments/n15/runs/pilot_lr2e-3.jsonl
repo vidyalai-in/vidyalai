@@ -1,0 +1,10 @@
+{"seed": 900, "arm": "base", "after_day": 0, "secs": 0.0, "qa": [0, 0, 0, 0], "new_wording": [0, 0, 0, 0], "n_per_day": 40, "ppl": 22.141}
+{"seed": 900, "arm": "same", "after_day": 1, "secs": 58.5, "qa": [40, 2, 1, 0], "new_wording": [31, 1, 0, 1], "n_per_day": 40, "ppl": 46.716}
+{"seed": 900, "arm": "same", "after_day": 2, "secs": 126.7, "qa": [10, 40, 1, 1], "new_wording": [9, 26, 2, 0], "n_per_day": 40, "ppl": 47.816}
+{"seed": 900, "arm": "same", "after_day": 3, "secs": 198.8, "qa": [2, 4, 40, 1], "new_wording": [4, 6, 29, 0], "n_per_day": 40, "ppl": 49.233}
+{"seed": 900, "arm": "same", "after_day": 4, "secs": 251.4, "qa": [0, 5, 14, 40], "new_wording": [1, 4, 10, 36], "n_per_day": 40, "ppl": 55.556}
+{"seed": 900, "arm": "expand", "after_day": 1, "secs": 40.6, "qa": [40, 2, 0, 1], "new_wording": [15, 2, 1, 1], "n_per_day": 40, "ppl": 38.303}
+{"seed": 900, "arm": "expand", "after_day": 2, "secs": 108.1, "qa": [4, 40, 3, 1], "new_wording": [4, 16, 1, 2], "n_per_day": 40, "ppl": 39.872}
+{"seed": 900, "arm": "expand", "after_day": 3, "secs": 179.5, "qa": [1, 2, 40, 0], "new_wording": [3, 6, 9, 3], "n_per_day": 40, "ppl": 40.906}
+{"seed": 900, "arm": "expand", "after_day": 4, "secs": 251.4, "qa": [1, 2, 11, 40], "new_wording": [3, 5, 3, 18], "n_per_day": 40, "ppl": 42.268}
+{"seed": 900, "arm": "same_dream", "after_day": 1, "secs": 39.2, "qa": [40, 2, 1, 0], "new_wording": [33, 1, 3, 1], "n_per_day": 40, "ppl": 46.225}

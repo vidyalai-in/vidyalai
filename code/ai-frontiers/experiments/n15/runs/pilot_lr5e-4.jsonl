@@ -1,0 +1,12 @@
+{"seed": 900, "arm": "same", "after_day": 1, "secs": 32.9, "qa": [8, 2, 3, 4], "new_wording": [5, 3, 2, 4], "n_per_day": 40, "ppl": 29.73}
+{"seed": 900, "arm": "same", "after_day": 2, "secs": 63.7, "qa": [0, 10, 0, 5], "new_wording": [0, 6, 1, 3], "n_per_day": 40, "ppl": 32.388}
+{"seed": 900, "arm": "same", "after_day": 3, "secs": 94.2, "qa": [5, 2, 10, 1], "new_wording": [3, 3, 5, 2], "n_per_day": 40, "ppl": 32.37}
+{"seed": 900, "arm": "same", "after_day": 4, "secs": 124.5, "qa": [1, 2, 4, 11], "new_wording": [0, 3, 2, 4], "n_per_day": 40, "ppl": 35.452}
+{"seed": 900, "arm": "expand_dream", "after_day": 1, "secs": 25.7, "qa": [3, 0, 1, 1], "new_wording": [4, 0, 3, 2], "n_per_day": 40, "ppl": 24.701}
+{"seed": 900, "arm": "expand_dream", "after_day": 2, "secs": 82.7, "qa": [3, 1, 3, 2], "new_wording": [2, 2, 0, 2], "n_per_day": 40, "ppl": 25.176, "dreams_exact_facts": 0.0, "facts_lines_seen_by_day": [0, 0, 0, 0]}
+{"seed": 900, "arm": "expand_dream", "after_day": 3, "secs": 138.4, "qa": [4, 1, 7, 0], "new_wording": [2, 0, 3, 3], "n_per_day": 40, "ppl": 25.36, "dreams_exact_facts": 0.0006510416666666666, "facts_lines_seen_by_day": [0, 1, 0, 0]}
+{"seed": 900, "arm": "expand_dream", "after_day": 4, "secs": 184.8, "qa": [1, 3, 3, 4], "new_wording": [2, 2, 2, 3], "n_per_day": 40, "ppl": 25.677, "dreams_exact_facts": 0.004231770833333333, "facts_lines_seen_by_day": [0, 2, 7, 0]}
+{"seed": 900, "arm": "sleep", "after_day": 1, "secs": 69.8, "qa": [2, 0, 0, 0], "new_wording": [3, 0, 0, 1], "n_per_day": 40, "ppl": 24.959, "dreams_exact_facts": 0.0, "facts_lines_seen_by_day": [0, 0, 0, 0]}
+{"seed": 900, "arm": "sleep", "after_day": 2, "secs": 142.6, "qa": [1, 3, 1, 2], "new_wording": [2, 2, 0, 3], "n_per_day": 40, "ppl": 26.999, "dreams_exact_facts": 0.006184895833333333, "facts_lines_seen_by_day": [1, 12, 0, 0]}
+{"seed": 900, "arm": "sleep", "after_day": 3, "secs": 224.7, "qa": [1, 2, 6, 2], "new_wording": [2, 0, 6, 3], "n_per_day": 40, "ppl": 27.531, "dreams_exact_facts": 0.012369791666666666, "facts_lines_seen_by_day": [0, 1, 16, 0]}
+{"seed": 900, "arm": "sleep", "after_day": 4, "secs": 308.8, "qa": [1, 4, 4, 3], "new_wording": [0, 0, 2, 2], "n_per_day": 40, "ppl": 28.193, "dreams_exact_facts": 0.005859375, "facts_lines_seen_by_day": [0, 1, 0, 14]}
