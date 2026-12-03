@@ -1,0 +1,13 @@
+flowchart TD
+  W["WAKE<br/>Fast memory<br/>takes new input"]
+  C1["CONSOLIDATE<br/>Unlock a new<br/>low-rank expert"]
+  C2["Distill into it;<br/>the rest is frozen"]
+  C3["Apply fast update,<br/>reset fast experts"]
+  D1["DREAM<br/>Write practice text"]
+  D2["Reward dreams<br/>that help"]
+  W --> C1
+  C1 --> C2
+  C2 --> C3
+  C3 --> D1
+  D1 --> D2
+  D2 -->|"next cycle"| W

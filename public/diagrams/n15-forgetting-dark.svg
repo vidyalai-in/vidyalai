@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 470" width="780" height="470" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="470" fill="#0b162d"/>
+<line x1="64" x2="544" y1="408.0" y2="408.0" stroke="#22355a" stroke-width="1"/>
+<text x="56" y="412.0" fill="#9fb0cf" font-size="13" text-anchor="end">0%</text>
+<line x1="64" x2="544" y1="312.0" y2="312.0" stroke="#22355a" stroke-width="1"/>
+<text x="56" y="316.0" fill="#9fb0cf" font-size="13" text-anchor="end">25%</text>
+<line x1="64" x2="544" y1="216.0" y2="216.0" stroke="#22355a" stroke-width="1"/>
+<text x="56" y="220.0" fill="#9fb0cf" font-size="13" text-anchor="end">50%</text>
+<line x1="64" x2="544" y1="120.0" y2="120.0" stroke="#22355a" stroke-width="1"/>
+<text x="56" y="124.0" fill="#9fb0cf" font-size="13" text-anchor="end">75%</text>
+<line x1="64" x2="544" y1="24.0" y2="24.0" stroke="#22355a" stroke-width="1"/>
+<text x="56" y="28.0" fill="#9fb0cf" font-size="13" text-anchor="end">100%</text>
+<text x="80.0" y="428" fill="#9fb0cf" font-size="13" text-anchor="middle">Day 1</text>
+<text x="229.3" y="428" fill="#9fb0cf" font-size="13" text-anchor="middle">Day 2</text>
+<text x="378.7" y="428" fill="#9fb0cf" font-size="13" text-anchor="middle">Day 3</text>
+<text x="528.0" y="428" fill="#9fb0cf" font-size="13" text-anchor="middle">Day 4</text>
+<text x="304.0" y="456" fill="#e8eefc" font-size="14" text-anchor="middle">After training on this day</text>
+<text transform="translate(18,216.0) rotate(-90)" fill="#e8eefc" font-size="14" text-anchor="middle">Day-1 facts still recalled (of 40)</text>
+<polyline fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="" points="72.0,24.0 221.3,24.0 370.7,24.0 520.0,33.6"/>
+<circle cx="72.0" cy="24.0" r="5" fill="#38bdf8" stroke="#0b162d" stroke-width="1.5"/>
+<circle cx="221.3" cy="24.0" r="5" fill="#38bdf8" stroke="#0b162d" stroke-width="1.5"/>
+<circle cx="370.7" cy="24.0" r="5" fill="#38bdf8" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="520.0" x2="520.0" y1="43.2" y2="24.0" stroke="#38bdf8" stroke-width="1.5"/>
+<circle cx="520.0" cy="33.6" r="5" fill="#38bdf8" stroke="#0b162d" stroke-width="1.5"/>
+<polyline fill="none" stroke="#e8eefc" stroke-width="2" stroke-dasharray="" points="77.0,72.0 226.3,81.6 375.7,110.4 525.0,139.2"/>
+<line x1="77.0" x2="77.0" y1="91.2" y2="33.6" stroke="#e8eefc" stroke-width="1.5"/>
+<rect x="72.0" y="67.0" width="10" height="10" fill="#e8eefc" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="226.3" x2="226.3" y1="110.4" y2="33.6" stroke="#e8eefc" stroke-width="1.5"/>
+<rect x="221.3" y="76.6" width="10" height="10" fill="#e8eefc" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="375.7" x2="375.7" y1="177.6" y2="52.8" stroke="#e8eefc" stroke-width="1.5"/>
+<rect x="370.7" y="105.4" width="10" height="10" fill="#e8eefc" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="525.0" x2="525.0" y1="187.2" y2="91.2" stroke="#e8eefc" stroke-width="1.5"/>
+<rect x="520.0" y="134.2" width="10" height="10" fill="#e8eefc" stroke="#0b162d" stroke-width="1.5"/>
+<polyline fill="none" stroke="#d95926" stroke-width="2" stroke-dasharray="" points="84.0,52.8 233.3,75.2 382.7,113.6 532.0,171.2"/>
+<line x1="84.0" x2="84.0" y1="81.6" y2="24.0" stroke="#d95926" stroke-width="1.5"/>
+<polygon points="84.0,46.8 90.0,52.8 84.0,58.8 78.0,52.8" fill="#d95926" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="233.3" x2="233.3" y1="110.4" y2="33.6" stroke="#d95926" stroke-width="1.5"/>
+<polygon points="233.3,69.2 239.3,75.2 233.3,81.2 227.3,75.2" fill="#d95926" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="382.7" x2="382.7" y1="158.4" y2="52.8" stroke="#d95926" stroke-width="1.5"/>
+<polygon points="382.7,107.6 388.7,113.6 382.7,119.6 376.7,113.6" fill="#d95926" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="532.0" x2="532.0" y1="206.4" y2="129.6" stroke="#d95926" stroke-width="1.5"/>
+<polygon points="532.0,165.2 538.0,171.2 532.0,177.2 526.0,171.2" fill="#d95926" stroke="#0b162d" stroke-width="1.5"/>
+<polyline fill="none" stroke="#d95926" stroke-width="2" stroke-dasharray="5 4" points="88.0,40.0 237.3,360.0 386.7,392.0 536.0,388.8"/>
+<line x1="88.0" x2="88.0" y1="52.8" y2="24.0" stroke="#d95926" stroke-width="1.5"/>
+<polygon points="88.0,34.0 94.0,40.0 88.0,46.0 82.0,40.0" fill="#d95926" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="237.3" x2="237.3" y1="379.2" y2="350.4" stroke="#d95926" stroke-width="1.5"/>
+<polygon points="237.3,354.0 243.3,360.0 237.3,366.0 231.3,360.0" fill="#d95926" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="386.7" x2="386.7" y1="398.4" y2="388.8" stroke="#d95926" stroke-width="1.5"/>
+<polygon points="386.7,386.0 392.7,392.0 386.7,398.0 380.7,392.0" fill="#d95926" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="536.0" x2="536.0" y1="398.4" y2="369.6" stroke="#d95926" stroke-width="1.5"/>
+<polygon points="536.0,382.8 542.0,388.8 536.0,394.8 530.0,388.8" fill="#d95926" stroke="#0b162d" stroke-width="1.5"/>
+<polyline fill="none" stroke="#e8eefc" stroke-width="2" stroke-dasharray="5 4" points="72.0,62.4 221.3,350.4 370.7,382.4 520.0,395.2"/>
+<line x1="72.0" x2="72.0" y1="91.2" y2="43.2" stroke="#e8eefc" stroke-width="1.5"/>
+<rect x="67.0" y="57.4" width="10" height="10" fill="#e8eefc" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="221.3" x2="221.3" y1="360.0" y2="340.8" stroke="#e8eefc" stroke-width="1.5"/>
+<rect x="216.3" y="345.4" width="10" height="10" fill="#e8eefc" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="370.7" x2="370.7" y1="398.4" y2="369.6" stroke="#e8eefc" stroke-width="1.5"/>
+<rect x="365.7" y="377.4" width="10" height="10" fill="#e8eefc" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="520.0" x2="520.0" y1="408.0" y2="379.2" stroke="#e8eefc" stroke-width="1.5"/>
+<rect x="515.0" y="390.2" width="10" height="10" fill="#e8eefc" stroke="#0b162d" stroke-width="1.5"/>
+<polyline fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4" points="80.0,24.0 229.3,337.6 378.7,372.8 528.0,388.8"/>
+<circle cx="80.0" cy="24.0" r="5" fill="#38bdf8" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="229.3" x2="229.3" y1="350.4" y2="331.2" stroke="#38bdf8" stroke-width="1.5"/>
+<circle cx="229.3" cy="337.6" r="5" fill="#38bdf8" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="378.7" x2="378.7" y1="388.8" y2="360.0" stroke="#38bdf8" stroke-width="1.5"/>
+<circle cx="378.7" cy="372.8" r="5" fill="#38bdf8" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="528.0" x2="528.0" y1="398.4" y2="379.2" stroke="#38bdf8" stroke-width="1.5"/>
+<circle cx="528.0" cy="388.8" r="5" fill="#38bdf8" stroke="#0b162d" stroke-width="1.5"/>
+<line x1="558" x2="586" y1="39.360000000000014" y2="39.360000000000014" stroke="#38bdf8" stroke-width="2" stroke-dasharray=""/>
+<circle cx="572.0" cy="39.4" r="5" fill="#38bdf8" stroke="#0b162d" stroke-width="1.5"/>
+<text x="594" y="43.360000000000014" fill="#e8eefc" font-size="13">One branch + rehearsal</text>
+<line x1="558" x2="586" y1="67.36000000000001" y2="67.36000000000001" stroke="#e8eefc" stroke-width="2" stroke-dasharray=""/>
+<rect x="567.0" y="62.4" width="10" height="10" fill="#e8eefc" stroke="#0b162d" stroke-width="1.5"/>
+<text x="594" y="71.36000000000001" fill="#e8eefc" font-size="13">Sleep-style, old facts</text>
+<text x="594" y="87.36000000000001" fill="#e8eefc" font-size="13">taught by pre-wake model</text>
+<line x1="558" x2="586" y1="111.36000000000001" y2="111.36000000000001" stroke="#d95926" stroke-width="2" stroke-dasharray=""/>
+<polygon points="572.0,105.4 578.0,111.4 572.0,117.4 566.0,111.4" fill="#d95926" stroke="#0b162d" stroke-width="1.5"/>
+<text x="594" y="115.36000000000001" fill="#e8eefc" font-size="13">New branch + rehearsal</text>
+<line x1="558" x2="586" y1="139.36" y2="139.36" stroke="#d95926" stroke-width="2" stroke-dasharray="5 4"/>
+<polygon points="572.0,133.4 578.0,139.4 572.0,145.4 566.0,139.4" fill="#d95926" stroke="#0b162d" stroke-width="1.5"/>
+<text x="594" y="143.36" fill="#e8eefc" font-size="13">New branch, no rehearsal</text>
+<line x1="558" x2="586" y1="167.36" y2="167.36" stroke="#e8eefc" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="567.0" y="162.4" width="10" height="10" fill="#e8eefc" stroke="#0b162d" stroke-width="1.5"/>
+<text x="594" y="171.36" fill="#e8eefc" font-size="13">Sleep-style, one teacher</text>
+<line x1="558" x2="586" y1="195.36" y2="195.36" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="572.0" cy="195.4" r="5" fill="#38bdf8" stroke="#0b162d" stroke-width="1.5"/>
+<text x="594" y="199.36" fill="#e8eefc" font-size="13">One branch, no rehearsal</text>
+<text x="558" y="237.36" fill="#9fb0cf" font-size="12">Mean of 3 seeds; bars:</text>
+<text x="558" y="253.36" fill="#9fb0cf" font-size="12">lowest to highest seed.</text>
+</svg>

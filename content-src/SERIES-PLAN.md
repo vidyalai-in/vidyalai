@@ -203,11 +203,11 @@ Series slug `llm-evals`, short name "Evals", file prefix `e`, category `evaluati
 | 10 | Safety and capability evals | `safety-evals` | Dangerous-capability evals, refusal benchmarks, red-teaming; research-based | e01 | Published |
 | 11 | Reading a model card, building your own eval | `reading-model-cards` | Finale: interpreting reported numbers; links SD15 | all | Published |
 
-## AI Frontiers: What's New in AI, Explained (14 parts)
+## AI Frontiers: What's New in AI, Explained (15 parts)
 
 Series slug `ai-frontiers`, short name "Frontiers", file prefix `n`, category `ai-frontiers`. One recent
 development per part, explained from primary sources, with a small demo of its own (see AUTHORING.md,
-"Research news"). pubDates span November 2026, each on or after the development it covers. API runs use
+"Research news"). pubDates of Parts 1 to 14 span November 2026, each on or after the development it covers; Part 15 was added on 2026-12-03. API runs use
 `claude-haiku-5-5` (Sonnet 5.5 for small headline comparisons) under the $70 cap set 2026-11-29.
 
 | # | pubDate | Title (working) | Slug | Scope and primary sources | Demo | Status |
@@ -226,5 +226,6 @@ development per part, explained from primary sources, with a small demo of its o
 | 12 | 11-25 | Agents that do ML engineering | `agents-ml-engineering` | CompoundingKernel 2611.19230, QDA 2611.23388, AutoRL 2611.17790, LoGRA 2610.06647 | Agent tunes a quantization or kernel recipe on the laptop GPU | Published |
 | 13 | 11-27 | Thinking without words: latent reasoning | `latent-reasoning` | Hybrid Reasoning Agents 2610.18861, Latent Lattice LMs 2611.21608, In-Place Test-Time Training (ICLR 2026) | Small probe or toy demo if cheap | Published |
 | 14 | 11-30 | November 2026's frontier models | `frontier-models-november-2026` | Fable 5.2, GPT-6.2 Astra/Sol, Gemini 4 family, Qwen4-Max from vendor posts and model cards; how to read launch charts; series recap | Re-plot vendor charts; small spot check | Published |
+| 15 | 12-01 | Can a model learn without forgetting? Google's sleep framework | `sleep-framework-continual-learning` | arXiv 2606.03979v2 and the Google Research post (Oct 27); SEAL v1 vs v2; Nested Learning (2512.24695) | Four days of made-up facts on SmolLM2-135M: new branch vs shared branch, with and without rehearsal, and a toy sleep cycle | Published |
 
 Backups if a source fails verification: EmbeddingGemma 2 (2610.37364), "A Heart Means Recursion" (2610.36449), Training Foundation Models with a Single Algorithm (2610.40564).

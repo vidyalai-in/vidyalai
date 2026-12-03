@@ -7,11 +7,12 @@ tags: ["evals", "benchmarks", "statistics", "cost", "reasoning"]
 series: "ai-frontiers"
 seriesOrder: 14
 pubDate: 2026-11-30
+updatedDate: 2026-12-03
 ---
 
 ## TL;DR
 
-Between October 28 and November 18, 2026, Google, Anthropic, Alibaba and OpenAI shipped seven frontier models: Gemini 4 Carbon, Hydrogen and Neon, Claude Fable 5.2 (with its vetted twin Mythos 5.2), Qwen4-Max, and GPT-6.2 Astra and Sol. Read from the vendors' own posts and model cards, each launch claims a lead somewhere, and each lead depends on settings the chart doesn't always show. On the Artificial Analysis Intelligence Index, as charted in OpenAI's launch post, Claude Opus 5.5 scores 34.8 at low effort and 59.1 at max, a bigger gap than the 5.5 points between the top four models in that chart at their best settings. The same model on the same 70-task science benchmark appears as 58.7%, 59.0% or 63.3% depending on whose launch post you read. The independent trackers agree only roughly: Epoch AI's index puts Fable 5.2, Gemini 4 Neon and GPT-6.2 Astra within 1.5 points with overlapping intervals, and the Arena's human-vote leaderboard puts Gemini 4 Carbon first and Fable 5.2 eighth. In a small test here on 120 short programs, switching Claude Haiku 5.5 from low effort with thinking off to high effort with thinking on took it from 35% to 99%, while swapping Haiku for Sonnet 5.5 at the same setting moved the score by at most 6 points. The article ends the series with what Parts 1 to 13 showed and what none of them could show yet.
+Between October 28 and November 18, 2026, Google, Anthropic, Alibaba and OpenAI shipped seven frontier models: Gemini 4 Carbon, Hydrogen and Neon, Claude Fable 5.2 (with its vetted twin Mythos 5.2), Qwen4-Max, and GPT-6.2 Astra and Sol. Read from the vendors' own posts and model cards, each launch claims a lead somewhere, and each lead depends on settings the chart doesn't always show. On the Artificial Analysis Intelligence Index, as charted in OpenAI's launch post, Claude Opus 5.5 scores 34.8 at low effort and 59.1 at max, a bigger gap than the 5.5 points between the top four models in that chart at their best settings. The same model on the same 70-task science benchmark appears as 58.7%, 59.0% or 63.3% depending on whose launch post you read. The independent trackers agree only roughly: Epoch AI's index puts Fable 5.2, Gemini 4 Neon and GPT-6.2 Astra within 1.5 points with overlapping intervals, and the Arena's human-vote leaderboard puts Gemini 4 Carbon first and Fable 5.2 eighth. In a small test here on 120 short programs, switching Claude Haiku 5.5 from low effort with thinking off to high effort with thinking on took it from 35% to 99%, while swapping Haiku for Sonnet 5.5 at the same setting moved the score by at most 6 points. The article closes the series' November run with what Parts 1 to 13 showed and what none of them could show yet.
 
 ## Why it matters
 
@@ -240,7 +241,7 @@ The programs are synthetic, short and written for this test, with answers small 
 
 ## What's next
 
-This was the last part of AI Frontiers: fourteen recent developments, each read from its primary sources and tested at small scale. To go deeper on how to check results like these yourself, start the [Measuring LLMs series](/blog/why-llm-evals-are-hard/); to see how the agents in so many of these papers are built, start the [Agentic AI series](/blog/what-is-an-ai-agent/).
+This part closed the November run of AI Frontiers: fourteen recent developments, each read from its primary sources and tested at small scale. [Part 15](/blog/sleep-framework-continual-learning/), added in December, covers Google's sleep framework for learning new things without forgetting old ones. To go deeper on how to check results like these yourself, start the [Measuring LLMs series](/blog/why-llm-evals-are-hard/); to see how the agents in so many of these papers are built, start the [Agentic AI series](/blog/what-is-an-ai-agent/).
 
 ## Further reading
 

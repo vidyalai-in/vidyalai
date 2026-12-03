@@ -7,7 +7,7 @@ tags: ["agents", "interpretability", "training", "evals", "safety"]
 series: "ai-frontiers"
 seriesOrder: 9
 pubDate: 2026-11-19
-updatedDate: 2026-11-29
+updatedDate: 2026-12-03
 ---
 
 ## TL;DR
@@ -58,7 +58,7 @@ It prints the matrix with its first row scaled from `[2, 4]` to `[1.9, 3.8]`: wh
 
 The abstract says the model's "own edit makes it 6.6 points more accurate on problems it never saw." The caption of Figure 2, the paper's comparison of model sizes, says the 27B model's edit took it from 57.2% to 58.3%. Both use the same test, fixed before it ran: 490 held-out problems, eight answers each at a 16,384-token budget, against the same unedited answers, which score 57.2% (App. D.3). They are different edits from different protocols.
 
-| | The 1.1-point edit | The 6.6-point edit |
+| Detail | The 1.1-point edit | The 6.6-point edit |
 |---|---|---|
 | Protocol | First: the model alone decides whether to submit | Second: the framework tests the kept edit once on 256 reserved practice problems, then the model answers SUBMIT or WITHDRAW |
 | Python session | File access not blocked (the authors audited every code run) | Sealed to its working folder |
@@ -189,7 +189,7 @@ This says little about the paper's numbers: here a frontier model repairs a 135M
 
 ## In the real world
 
-Editing weights without a training run has a history; what changes here is who decides what to edit. ROME (Meng et al., 2022) and MEMIT (2023) write new facts into chosen MLP layers in closed form. Directional ablation (Arditi et al., 2024) projects a researcher-chosen direction out of the weights, the same operation as the 1.1-point edit. SEAL (Zweiger et al., 2025) has a model write its own fine-tuning data, which gradient descent then applies, and test-time training (Sun et al., 2019) updates weights during inference with a self-supervised loss. On November 2, 2026, Takehi and colleagues at MIT CSAIL reported in a blog post that a much stronger model, GPT-6 Astra, edited Qwen3.5-0.8B's weights to stop its reasoning loops, raising MATH-500 from 7.9% to 48.1% (not reproduced here); this paper takes up the self-editing they named as future work.
+Editing weights without a training run has a history; what changes here is who decides what to edit. ROME (Meng et al., 2022) and MEMIT (2023) write new facts into chosen MLP layers in closed form. Directional ablation (Arditi et al., 2024) projects a researcher-chosen direction out of the weights, the same operation as the 1.1-point edit. SEAL (Zweiger et al., 2025) has a model write its own fine-tuning data, which gradient descent then applies, and test-time training (Sun et al., 2019) updates weights during inference with a self-supervised loss. Google's sleep framework, covered in [Part 15](/blog/sleep-framework-continual-learning/), trains new blocks of weights offline so the model keeps what it learned before. On November 2, 2026, Takehi and colleagues at MIT CSAIL reported in a blog post that a much stronger model, GPT-6 Astra, edited Qwen3.5-0.8B's weights to stop its reasoning loops, raising MATH-500 from 7.9% to 48.1% (not reproduced here); this paper takes up the self-editing they named as future work.
 
 Bit flips from memory or hardware faults can corrupt deployed weights, and the frameworks the paper cites for them, LM-Fix (ICCD 2025) and BitFlipScope (HOST 2026), use procedures designed for that fault. The practical lesson for a team running models is modest: an agent with read access to weights, cheap paired tests and a rollback can find a blatant fault and patch it, and each patch is a short program that can be read and reverted like a commit, as the authors point out. The [activation patching article](/blog/activation-patching/) covers the causal tests such an agent needs.
 

@@ -7104,4 +7104,20 @@ export const GLOSSARY = [
     article: 'latent-reasoning',
     source: { title: 'Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach (Geiping et al., 2025)', url: 'https://arxiv.org/abs/2502.05171' },
   },
+  {
+    id: 'continual-learning',
+    term: 'Continual learning',
+    match: ['continual learning', 'continual learner'],
+    def: 'Training one model on new tasks or data over time while keeping what it learned before.',
+    article: 'sleep-framework-continual-learning',
+    source: { title: 'Overcoming catastrophic forgetting in neural networks (Kirkpatrick et al., 2017)', url: 'https://arxiv.org/abs/1612.00796' },
+  },
+  {
+    id: 'elastic-weight-consolidation',
+    term: 'Elastic weight consolidation',
+    match: ['elastic weight consolidation'],
+    def: 'A training method that slows changes to the weights that mattered most for earlier tasks, to reduce forgetting.',
+    article: 'sleep-framework-continual-learning',
+    source: { title: 'Overcoming catastrophic forgetting in neural networks (Kirkpatrick et al., 2017)', url: 'https://arxiv.org/abs/1612.00796' },
+  },
 ];

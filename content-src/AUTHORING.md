@@ -14,7 +14,7 @@ Every post belongs to one series (`src/data/series.mjs`):
 | Beyond Text: Images, Speech and Video | `multimodal-ai` | `v` | 13 | [Explainer](#explainer-template-fundamentals-and-inference), plus [multimodal rules](#multimodal-models-beyond-text-series) |
 | Measuring LLMs: Evals and Benchmarks | `llm-evals` | `e` | 11 | [Explainer](#explainer-template-fundamentals-and-inference), plus [API experiments](#api-experiments-agentic-ai-and-evals-series) |
 | Agentic AI: How AI Agents Work | `agentic-ai` | `a` | 16 | [Explainer](#explainer-template-fundamentals-and-inference), plus [API experiments](#api-experiments-agentic-ai-and-evals-series) |
-| AI Frontiers: What's New in AI, Explained | `ai-frontiers` | `n` | 14 | [Explainer](#explainer-template-fundamentals-and-inference), plus [AI Frontiers rules](#research-news-ai-frontiers-series) |
+| AI Frontiers: What's New in AI, Explained | `ai-frontiers` | `n` | 15 | [Explainer](#explainer-template-fundamentals-and-inference), plus [AI Frontiers rules](#research-news-ai-frontiers-series) |
 
 LLM System Design posts are standalone engineering articles, each built from one answer in the
 "LLM System Design Answers" Google Docs. Repo Markdown is the source of truth: the website builds
