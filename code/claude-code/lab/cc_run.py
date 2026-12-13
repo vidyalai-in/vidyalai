@@ -44,7 +44,7 @@ SANDBOX_SETTINGS = LAB / "sandbox-settings.json"
 A08 = ROOT / "a08"                             # Agentic AI Part 8 tasks (code/agents-lab/experiments/a08)
 
 # Per-part caps on subscription runs: (haiku-scale runs, sonnet-or-larger runs).
-CAPS = {"c01": (150, 30), "c02": (150, 30), "c03": (150, 30), "c04": (150, 30)}
+CAPS = {"c01": (150, 30), "c02": (150, 30), "c02h": (100, 10), "c03": (150, 30), "c04": (150, 30)}
 DEFAULT_CAP = (150, 30)
 
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")

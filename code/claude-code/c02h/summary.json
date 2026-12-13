@@ -1,0 +1,181 @@
+{
+ "excluded": {
+  "sqlglot-doris-modify-comment": "hidden test pins exp.CommentColumnConstraint, which the issue never names"
+ },
+ "n_tasks": 11,
+ "arms": {
+  "full": {
+   "all": {
+    "k": 17,
+    "n": 22,
+    "pct": 77.3,
+    "ci95": [
+     56.6,
+     89.9
+    ]
+   },
+   "hard5": {
+    "k": 6,
+    "n": 10,
+    "pct": 60.0,
+    "ci95": [
+     31.3,
+     83.2
+    ]
+   },
+   "other": {
+    "k": 11,
+    "n": 12,
+    "pct": 91.7,
+    "ci95": [
+     64.6,
+     98.5
+    ]
+   },
+   "mean_cost_usd": 0.0447,
+   "total_cost_usd": 0.983,
+   "mean_turns": 22,
+   "median_wall_s": 253.0,
+   "timeouts": 2,
+   "timeouts_resolved": 1,
+   "ran_tests": 22,
+   "test_before_first_src_edit": 13
+  },
+  "full_verify": {
+   "all": {
+    "k": 16,
+    "n": 22,
+    "pct": 72.7,
+    "ci95": [
+     51.8,
+     86.8
+    ]
+   },
+   "hard5": {
+    "k": 5,
+    "n": 10,
+    "pct": 50.0,
+    "ci95": [
+     23.7,
+     76.3
+    ]
+   },
+   "other": {
+    "k": 11,
+    "n": 12,
+    "pct": 91.7,
+    "ci95": [
+     64.6,
+     98.5
+    ]
+   },
+   "mean_cost_usd": 0.1281,
+   "total_cost_usd": 2.819,
+   "mean_turns": 32.6,
+   "median_wall_s": 296.7,
+   "timeouts": 4,
+   "timeouts_resolved": 3,
+   "ran_tests": 22,
+   "test_before_first_src_edit": 22
+  },
+  "full_plan": {
+   "all": {
+    "k": 14,
+    "n": 22,
+    "pct": 63.6,
+    "ci95": [
+     43.0,
+     80.3
+    ]
+   },
+   "hard5": {
+    "k": 4,
+    "n": 10,
+    "pct": 40.0,
+    "ci95": [
+     16.8,
+     68.7
+    ]
+   },
+   "other": {
+    "k": 10,
+    "n": 12,
+    "pct": 83.3,
+    "ci95": [
+     55.2,
+     95.3
+    ]
+   },
+   "mean_cost_usd": 0.0776,
+   "total_cost_usd": 1.707,
+   "mean_turns": 32.8,
+   "median_wall_s": 210.5,
+   "timeouts": 0,
+   "timeouts_resolved": 0,
+   "ran_tests": 22,
+   "test_before_first_src_edit": 4,
+   "plan_run_mean_cost_usd": 0.0189,
+   "plan_diff_clean": 22
+  }
+ },
+ "per_task": {
+  "astroid-callable-narrowing": {
+   "full": "2/2",
+   "full_verify": "2/2",
+   "full_plan": "2/2"
+  },
+  "click-pager-params-less-detect": {
+   "full": "2/2",
+   "full_verify": "2/2",
+   "full_plan": "2/2"
+  },
+  "dateutil-isoparse-strict-digits": {
+   "full": "2/2",
+   "full_verify": "2/2",
+   "full_plan": "2/2"
+  },
+  "sqlglot-clickhouse-array-join-exprs": {
+   "full": "1/2",
+   "full_verify": "0/2",
+   "full_plan": "1/2"
+  },
+  "sqlglot-dollar-param-vs-heredoc": {
+   "full": "0/2",
+   "full_verify": "1/2",
+   "full_plan": "1/2"
+  },
+  "sqlglot-snowflake-show-semantic": {
+   "full": "2/2",
+   "full_verify": "2/2",
+   "full_plan": "2/2"
+  },
+  "sqlglot-tsql-extract-dow-doy": {
+   "full": "1/2",
+   "full_verify": "0/2",
+   "full_plan": "0/2"
+  },
+  "sympy-cse-bound-scopes": {
+   "full": "2/2",
+   "full_verify": "2/2",
+   "full_plan": "1/2"
+  },
+  "sympy-rsolve-hyper-divisors": {
+   "full": "1/2",
+   "full_verify": "1/2",
+   "full_plan": "1/2"
+  },
+  "tomlkit-arrays-edit-composite": {
+   "full": "2/2",
+   "full_verify": "2/2",
+   "full_plan": "0/2"
+  },
+  "toolz-dissoc-factory": {
+   "full": "2/2",
+   "full_verify": "2/2",
+   "full_plan": "2/2"
+  }
+ },
+ "usage": {
+  "sessions": 66
+ }
+}

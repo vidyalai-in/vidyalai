@@ -1,0 +1,212 @@
+[
+ {
+  "id": "sqlglot-clickhouse-array-join-exprs",
+  "repo": "sqlglot",
+  "commit": "f0c46bb2",
+  "kind": "fix",
+  "issue": "ClickHouse: ARRAY JOIN fails on expression operands (tuple element access, subscripts, function calls)\n\nIn ClickHouse the operands of `ARRAY JOIN` / `LEFT ARRAY JOIN` / `INNER ARRAY JOIN` are arbitrary, optionally aliased expressions, but sqlglot seems to parse them as table names. Anything beyond a plain dotted name, an array literal or a simple function call fails:\n\n```python\nimport sqlglot\nsqlglot.parse_one(\"SELECT x FROM t ARRAY JOIN JSONExtractKeysAndValuesRaw(s).2 AS x\", read=\"clickhouse\")\n# ParseError: Expected table name but got <Token token_type: TokenType.NUMBER, text: 2 ...>\nsqlglot.parse_one(\"SELECT x, y FROM t LEFT ARRAY JOIN tup.2 AS x, arr[1] AS y\", read=\"clickhouse\")\n# ParseError: Expected table name ...\n```\n\nInside a materialized view the whole statement silently degrades to a `Command`:\n\n```python\nsqlglot.parse_one(\"CREATE MATERIALIZED VIEW mv TO dst AS SELECT x FROM t ARRAY JOIN (JSONExtractKeysAndValuesRaw(s)).2 AS x\", read=\"clickhouse\")\n# WARNING ... contains unsupported syntax. Falling back to parsing as a 'Command'.\n```\n\nExpected: any expression ClickHouse allows (parenthesized expressions, tuple element access, subscripts, function calls and combinations of these, each optionally aliased) is accepted as an ARRAY JOIN operand, and `.sql(\"clickhouse\")` returns the statement unchanged; the CREATE above should parse as an `exp.Create`.\n\nWhat already works must keep working with the same AST shape: an ARRAY JOIN is a single `Join` with kind `\"ARRAY\"`, its `this` is the first operand (e.g. an `exp.Column` for `arr1`), the other operands are in the join's `expressions`, and an aliased operand is an `exp.Alias` wrapping the expression. Chained ARRAY JOIN clauses also keep working.",
+  "issue_round": "lean",
+  "gold_diff_lines": 45,
+  "n_src_files": 2,
+  "n_f2p": 1,
+  "n_p2p": 47,
+  "commits": [
+   "f0c46bb2"
+  ],
+  "fix_subject": "fix(clickhouse): parse ARRAY JOIN operands as expressions (#9397)",
+  "head": "cc413fa52165e5915b8e0e4000d3d090e0657abf"
+ },
+ {
+  "id": "sqlglot-dollar-param-vs-heredoc",
+  "repo": "sqlglot",
+  "commit": "c891883e",
+  "kind": "fix",
+  "issue": "Postgres/DuckDB/Materialize: `$1,$2` without spaces is tokenized as a dollar-quoted string (TokenError)\n\nIn dialects where `$1` / `$name` are parameters and `$tag$...$tag$` is a dollar-quoted string, two parameters with no whitespace between them are read as the opening tag of a dollar-quoted string:\n\n```python\n>>> parse_one(\"SELECT 1 IN ($1,$2)\", read=\"postgres\")\nTokenError: Error tokenizing 'SELECT 1 IN ($1,$2'\n>>> parse_one(\"SELECT $foo,$bar\", read=\"duckdb\")\nTokenError: Error tokenizing 'SELECT $foo,$ba'\n```\n\nExpected: `SELECT 1 IN ($1, $2)` and `SELECT $foo, $bar`.\n\nA `$` should start a dollar-quoted string only if a valid tag (possibly empty) follows it, immediately followed by another `$`. Otherwise it is a parameter. In Postgres and DuckDB a tag follows the rules of an unquoted identifier: it starts with a letter, an underscore or a non-ASCII character, and continues with letters, digits, underscores or non-ASCII characters.\n\nMaterialize is more permissive: a tag may contain any character except `$` (whitespace and newlines included), but it can't start with an ASCII digit. When such a string spans several lines, its token's `meta[\"line\"]` should be the line where it ends, as for other multi-line tokens.\n\nRisingWave accepts tags that start with a digit (`... LANGUAGE SQL AS $1a$SELECT x + 1$1a$`), and that must keep working.",
+  "issue_round": "lean",
+  "gold_diff_lines": 62,
+  "n_src_files": 4,
+  "n_f2p": 3,
+  "n_p2p": 157,
+  "commits": [
+   "c891883e"
+  ],
+  "fix_subject": "fix(postgres): distinguish positional parameters from dollar-quoted strings [CODEX] (#9401)",
+  "head": "cc413fa52165e5915b8e0e4000d3d090e0657abf"
+ },
+ {
+  "id": "sqlglot-tsql-extract-dow-doy",
+  "repo": "sqlglot",
+  "commit": "e35d4651",
+  "kind": "fix",
+  "issue": "T-SQL: EXTRACT(DOW/DOY ...) from Postgres/Redshift becomes invalid DATEPART(DOW, ...) / DATEPART(DOY, ...)\n\n```python\nfrom sqlglot import parse_one\nfrom sqlglot.optimizer.annotate_types import annotate_types\n\ne = annotate_types(parse_one(\"SELECT EXTRACT(doy FROM x) / 2 FROM t WHERE EXTRACT(dow FROM x) = 0\", read=\"postgres\"), dialect=\"postgres\")\ne.sql(\"tsql\")\n# actual:   SELECT DATEPART(DOY, x) / 2 FROM t WHERE DATEPART(DOW, x) = 0\n# expected: SELECT CAST(DATEPART(DAYOFYEAR, x) AS NUMERIC) / 2 FROM t WHERE CAST((DATEDIFF(DAY, '00010101', CAST(x AS DATE)) + 1) % 7 AS NUMERIC) = 0\n```\n\nSQL Server has no DOW/DOY dateparts, and `DATEPART(WEEKDAY, ...)` depends on `SET DATEFIRST`. Expected:\n\n- Postgres/Redshift DOW (0 = Sunday) becomes `(DATEDIFF(DAY, '00010101', CAST(x AS DATE)) + 1) % 7` (0001-01-01 was a Monday). An input that is already a DATE is not cast again.\n- DOY, from any dialect, becomes `DATEPART(DAYOFYEAR, x)`.\n- The part may be an identifier or a string in any case, through `EXTRACT` or `DATE_PART`.\n- Keep the result type: if type annotation gave the extraction a type other than INT or UNKNOWN, wrap the result in a CAST to that type; otherwise only wrap the DOW modulo in parentheses. Parsing alone must not set a type on the `Extract` node.\n\nTime zones: for Postgres/Redshift sources, DOW/DOY of a TIMESTAMPTZ value depends on the session time zone, which a cast to DATE cannot reproduce. Still generate the SQL, but report it as unsupported (a warning by default, `UnsupportedError` with `unsupported_level=ErrorLevel.RAISE`) with the message \"Extracting DOW from TIMESTAMPTZ depends on the source session time zone. Use AT TIME ZONE on the input to make the time zone explicit.\" (DOY for DOY). Decide this from the value's type at generation time, so it also works when a parsed expression is annotated again with a schema.",
+  "issue_round": "lean",
+  "gold_diff_lines": 62,
+  "n_src_files": 4,
+  "n_f2p": 2,
+  "n_p2p": 65,
+  "commits": [
+   "e35d4651"
+  ],
+  "fix_subject": "fix(tsql): translate PostgreSQL DOW and DOY extraction [CODEX] (#9376)",
+  "head": "cc413fa52165e5915b8e0e4000d3d090e0657abf"
+ },
+ {
+  "id": "sqlglot-snowflake-show-semantic",
+  "repo": "sqlglot",
+  "commit": "5b6a73d9",
+  "kind": "fix",
+  "issue": "Snowflake: SHOW SEMANTIC VIEWS/DIMENSIONS/METRICS/FACTS fall back to Command, and SHOW ... ->> raises ParseError\n\nSnowflake has `SHOW SEMANTIC VIEWS`, `SHOW SEMANTIC DIMENSIONS`, `SHOW SEMANTIC METRICS` and `SHOW SEMANTIC FACTS`. With `read=\"snowflake\"` sqlglot turns them into an opaque `exp.Command` (with the \"Falling back to parsing as a 'Command'\" warning), while `SHOW VIEWS`, `SHOW TABLES` etc. parse into `exp.Show`:\n\n```python\n>>> parse_one(\"SHOW SEMANTIC VIEWS IN APPLICATION app\", read=\"snowflake\")\nCommand(...)\n```\n\nExpected: they parse into `exp.Show` and round-trip unchanged, with the same clauses `SHOW VIEWS` accepts (TERSE for SEMANTIC VIEWS, LIKE, IN ..., STARTS WITH, LIMIT, FROM). A bare name after `IN` means:\n- for SEMANTIC VIEWS, a schema, as for `SHOW VIEWS`: `SHOW SEMANTIC VIEWS IN db.sch` -> `SHOW SEMANTIC VIEWS IN SCHEMA db.sch`;\n- for DIMENSIONS/METRICS/FACTS, the semantic view itself: kept as written (no `SCHEMA` added) and stored in the Show's `scope` arg as a table, e.g. `exp.to_table(\"db.sch.my_view\")`.\n\n`SHOW SEMANTIC DIMENSIONS` also takes `FOR METRIC <metric>` after the `IN` clause, stored in a new `for_metric` arg of `exp.Show` as a column:\n\n```\nSHOW SEMANTIC DIMENSIONS LIKE 'order%' IN db.sch.\"Sales\" FOR METRIC orders.\"Total Revenue\" STARTS WITH 'order' LIMIT 5\n```\n\nSeparately, a SHOW followed by the `->>` pipe operator crashes:\n\n```python\n>>> parse_one(\"SHOW DATABASES LIMIT 1 ->> SELECT COUNT(*) AS c FROM $1\", read=\"snowflake\")\nParseError: Required keyword: 'expression' missing for <class '...JSONExtractScalar'>\n```\n\nAny Snowflake SHOW statement that can't be parsed completely should fall back to `exp.Command` (with the usual warning) and round-trip unchanged.",
+  "issue_round": "lean",
+  "gold_diff_lines": 44,
+  "n_src_files": 3,
+  "n_f2p": 3,
+  "n_p2p": 118,
+  "commits": [
+   "5b6a73d9"
+  ],
+  "fix_subject": "fix(snowflake): parse SHOW SEMANTIC commands (#9591)",
+  "head": "cc413fa52165e5915b8e0e4000d3d090e0657abf"
+ },
+ {
+  "id": "tomlkit-arrays-edit-composite",
+  "repo": "tomlkit",
+  "commits": [
+   "6b5f0790",
+   "25ae63ab",
+   "832e8557"
+  ],
+  "commit": "6b5f0790",
+  "kind": "fix",
+  "issue": "Arrays and arrays of tables break when a parsed document is edited\n\nWhile editing parsed documents I ran into three related problems with arrays and arrays of tables. Each is described below with a reproduction.\n\n## 1. Emptying an array of tables drops the key from the rendered document\n\nIf I parse a document with an array of tables and then remove all of its elements, the key disappears from `as_string()`, so dumping and reloading silently loses data:\n\n```python\nimport tomlkit\ndoc = tomlkit.parse(\"[[a]]\\nx = 1\\n\")\ndoc[\"a\"].pop()\nprint(repr(doc.as_string()))   # actual: ''   expected: 'a = []\\n'\nprint(doc.unwrap())            # {'a': []}\n```\n\nAn array of tables with no elements left should render the way an empty array built through the API does, as an inline `key = []` line.\n\nSince that is a bare key/value pair, it has to go where TOML reads it back into the same table, wherever the array is nested (top level, under a table, inside an element of another array of tables): at the top of the nearest enclosing table whose header is actually rendered, with the key written relative to that header. For example, `\"[t]\\n[[t.u.a]]\\nx = 1\\n\"` with `doc[\"t\"][\"u\"][\"a\"]` emptied should render exactly `\"[t]\\nu.a = []\\n\"`. If no enclosing table has a rendered header (parents only implicit), it is a top-level line, before the first table header, with the full dotted path: `\"[[t.a]]\\nx = 1\\n\"` -> `\"t.a = []\\n\"`.\n\nIn every case `parse(doc.as_string()).unwrap()` should equal `doc.unwrap()`. Non-empty arrays of tables render as before.\n\n## 2. KeyAlreadyPresent when an array of tables is split across out-of-order table parts\n\nThis is valid TOML (an array of tables under `hooks` whose elements are separated by an unrelated table, with another `hooks` sub-table after them). tomlkit parses and round-trips it, but any access to `hooks` blows up:\n\n```python\nimport tomlkit\ncontent = '''\\\n[hooks]\n\n[[hooks.Stop]]\nmatcher = \".*\"\n\n[unrelated]\nx = 1\n\n[[hooks.Stop]]\nmatcher = \"second\"\n\n[hooks.state]\ny = 2\n'''\ndoc = tomlkit.parse(content)\nassert doc.as_string() == content   # fine\n\"hooks\" in doc       # KeyAlreadyPresent: Key \"Stop\" already exists.\ndoc[\"hooks\"]         # same error\n```\n\nExpected: `doc[\"hooks\"]` works and presents all the `hooks` parts as one table, like tomlkit already does for other out-of-order tables: keys in order of first appearance, and the array-of-tables fragments merged into one array with every element in document order, however many fragments the array is split into. Editing an element through it (e.g. `doc[\"hooks\"][\"Stop\"][1][\"matcher\"] = \"patched\"`) must write through to the document, and accessing `hooks` must not change `doc.as_string()`.\n\n## 3. Arrays with comments before a leading comma lose items on round trip; remove() leaves broken arrays\n\nMultiline arrays that put the comma at the start of a line after a commented item are not round-tripped. The comment moves after the comma and swallows the next item:\n\n```python\nimport tomlkit\ns = \"x = [\\n 1 # one\\n ,2\\n]\\n\"\nprint(repr(tomlkit.parse(s).as_string()))\n# actual:   'x = [\\n 1\\n , # one2\\n]\\n'   -> reparses as [1]\n# expected: 'x = [\\n 1 # one\\n ,2\\n]\\n'  (unchanged)\n```\n\n`append()` on such an array is broken the same way: the rendered result loses `2` when reparsed.\n\nExpected:\n- `parse(s).as_string() == s` for any valid layout of whitespace, comments and commas inside an array (comments after values or on their own lines, comma-first lines, trailing commas, and so on).\n- Appending to, or removing any single element from, such an array always leaves valid TOML holding the remaining values (no doubled, leading or missing commas), and the output is stable when parsed and rendered again. Today, removing the first item of `\"x = [\\n  '0' #a\\n, '1', '2'\\n]\"` gives `\"x = [\\n, '1', '2'\\n]\"`, which does not parse.\n- When the removed item shared its line with the next item, the next item takes over the removed item's line break and indentation instead of being joined onto the previous line, whatever spacing separated the two:\n\n```python\ndoc = tomlkit.parse(\"x = [\\n  '0',\\n    '1','2'\\n]\")\ndoc[\"x\"].remove(\"1\")\ndoc.as_string()\n# actual:   \"x = [\\n  '0','2'\\n]\"\n# expected: \"x = [\\n  '0',\\n    '2'\\n]\"\n```\n",
+  "composite_of": [
+   "tomlkit-emptied-aot-render",
+   "tomlkit-ooo-aot-fragments",
+   "tomlkit-array-comment-removal"
+  ],
+  "issue_round": "lean",
+  "gold_diff_lines": 205,
+  "n_src_files": 3,
+  "n_f2p": 22,
+  "n_p2p": 176,
+  "fix_subject": "Render an emptied array of tables as an empty array (#567) + Merge AoT fragments when building an out-of-order table proxy (#507) + Fix array item removal (#409)",
+  "head": "eddd27e43a62fe58707c311bfad2f52e72493f53"
+ },
+ {
+  "id": "sqlglot-doris-modify-comment",
+  "repo": "sqlglot",
+  "commit": "82679f67",
+  "kind": "fix",
+  "issue": "Doris: support `ALTER TABLE ... MODIFY [COLUMN c] COMMENT` and transpile comments to it\n\nDoris changes comments with `ALTER TABLE t MODIFY COMMENT '...'` (table) and `ALTER TABLE t MODIFY COLUMN c COMMENT '...'` (column); it has no `COMMENT ON`. Today the table form is parsed as an opaque `exp.Command`, and comments from other dialects come out wrong:\n\n```python\n>>> transpile(\"COMMENT ON TABLE db.t IS 'table desc'\", read=\"postgres\", write=\"doris\")\n[\"COMMENT ON TABLE db.t IS 'table desc'\"]\n>>> transpile(\"ALTER TABLE db.t COMMENT='table desc'\", read=\"mysql\", write=\"doris\")\n[\"ALTER TABLE db.t COMMENT 'table desc'\"]\n```\n\nBoth should give `ALTER TABLE db.t MODIFY COMMENT 'table desc'`. Likewise `COMMENT ON COLUMN db.t.c IS ...` should become `ALTER TABLE db.t MODIFY COLUMN c COMMENT ...`. Doris `ALTER TABLE t MODIFY COMMENT '...'` should parse as `exp.Alter` whose first action is an `exp.SchemaCommentProperty` with the string literal in `this`, round-trip, and write to MySQL as `ALTER TABLE t COMMENT='...'`. The column form should round-trip too, with the comment parsed as an `exp.CommentColumnConstraint` whose `this` is the string literal.\n\nQuoting: Doris stores table comment text verbatim (no escape processing), and Doris versions disagree about escapes in column comments, so generated comment text must never be escaped. Use single quotes, or double quotes when the text contains a single quote. If neither quote character can hold the text (e.g. a table comment `It's marked \"ready\".`), or a column comment contains a backslash, report it as unsupported (`UnsupportedError` under `ErrorLevel.RAISE`).\n\nA Doris -> Doris round trip keeps the comment's original spelling: `ALTER TABLE t MODIFY COMMENT 'owner''s note'` round-trips, and because table comments are verbatim its literal text is `owner''s note`. `ALTER TABLE t MODIFY COLUMN c COMMENT 'owner''s note'` round-trips unchanged as well. If the literal is edited in the parsed tree, the new text is emitted under the quoting rules above.",
+  "issue_round": "lean",
+  "gold_diff_lines": 77,
+  "n_src_files": 2,
+  "n_f2p": 1,
+  "n_p2p": 31,
+  "commits": [
+   "82679f67"
+  ],
+  "fix_subject": "fix(doris): parse and generate ALTER TABLE comments (#9525)",
+  "head": "cc413fa52165e5915b8e0e4000d3d090e0657abf"
+ },
+ {
+  "id": "sympy-rsolve-hyper-divisors",
+  "repo": "sympy",
+  "commit": "0252c8e4",
+  "kind": "fix",
+  "issue": "rsolve returns 0 for recurrences whose hypergeometric solutions involve squared factorials\n\n`rsolve` (via `rsolve_hyper`) misses hypergeometric solutions when the coefficients have repeated or higher-degree factors (`n = Symbol('n', integer=True)`):\n\n```python\n>>> rsolve((n + 1)**2*y(n + 1) - y(n), y(n), {y(0): 1})\n0          # expected 1/factorial(n)**2\n>>> rsolve(y(n + 1) - (n + 1)*(n + 2)*y(n), y(n), {y(0): 1})\n0          # expected factorial(n)*factorial(n + 1)\n```\n\nExpected: these solutions are found, also when the roots of the coefficients involve symbols. Examples:\n\n- `rsolve(y(n + 1) - (n + 1)**3*y(n), y(n), {y(0): 1}) == factorial(n)**3`\n- `rsolve((n + a)**2*y(n + 1) - y(n), y(n)) == C0/rf(a, n)**2`\n- `rsolve(y(n + 1) - (n - 1)**2*y(n), y(n), {y(0): 1}) == 1/factorial(1 - n)**2`\n- `rsolve(y(n + 2) - (n + 1)*(n + 2)*y(n), y(n)) == (-1)**n*C0*factorial(n) + C1*factorial(n)` (unchanged)\n\nTwo constraints:\n- It must stay fast. A coefficient with many roots has a huge number of divisor pairs, so `rsolve(Mul(*[n + j for j in range(1, 11)])*(y(n + 1) - y(n)), y(n))` must still return `C0` quickly.\n- No duplicate solutions. `rsolve((n + 2)**2*y(n + 2) - 2*(n + 1)**2*y(n + 1) + n**2*y(n), y(n))` must stay `C0*rf(0, n)/factorial(n)`. (Its solutions here are multiples of the sequence 1, 0, 0, ...; it must not gain a second constant.)",
+  "issue_round": "lean",
+  "gold_diff_lines": 135,
+  "n_src_files": 1,
+  "n_f2p": 1,
+  "n_p2p": 15,
+  "commits": [
+   "0252c8e4"
+  ],
+  "fix_subject": "solvers: try every monic divisor in rsolve_hyper (#31190)",
+  "head": "0e56a08d97dfbf19efe1c788a0aabe71c7a2fc25"
+ },
+ {
+  "id": "sympy-cse-bound-scopes",
+  "repo": "sympy",
+  "commit": "1a7b9a2e",
+  "kind": "fix",
+  "issue": "cse() pulls subexpressions containing a bound variable out of Sum/Integral/Subs\n\n`cse` treats summation and integration variables like free symbols, so it moves expressions that depend on them outside the object that binds them:\n\n```python\n>>> i = Symbol('i', integer=True)\n>>> p = i + 1\n>>> s = Sum(p**2 + p**3, (i, 1, 2))\n>>> cse(s)\n([(x0, i + 1)], [Sum(x0**3 + x0**2, (i, 1, 2))])\n```\n\nOutside the sum, `x0` refers to a different `i`. This breaks `lambdify(..., cse=True)`:\n\n```python\n>>> a, n = IndexedBase('a'), Symbol('n', integer=True)\n>>> q = a[i] + 1\n>>> lambdify((a, n), Sum(q**2 + q**3, (i, 0, n - 1)), 'math', cse=True)([1, 2], 2)\nTypeError: list indices must be integers or slices, not Symbol     # expected 48\n```\n\n`Integral` (e.g. `cse(Integral((x + 1)**2 + (x + 1)**3, x))`) and `Subs` have the same problem.\n\nExpected: cse respects the scopes of bound variables.\n- A subexpression that contains a variable bound at that point is never replaced. \"Contains\" means the symbol appears anywhere in it, even where `free_symbols` does not report it: in `Sum(d + d**2, (i, 1, 2))` with `d = Derivative(f(x), i, evaluate=False)`, `d` depends on `i` and stays inside the sum, while `f(x)` may still be eliminated. Subexpressions that don't depend on it can still be eliminated, inside the scope too. The whole Sum/Integral can be eliminated like any other expression: `cse(s) == ([], [s])` and `cse([s, s**2, p**2 + p**3]) == ([(x0, s), (x1, i + 1)], [x0, x0**2, x1**2 + x1**3])`.\n- With several limits, a limit's variable is bound in the summand/integrand and in the limits listed before it, but not in its own limits or later ones. So the `i + 1` in the limits of `Sum(e, (i, i + 1, i + 1))` is free and can be replaced. In `Integral(g, (x, w + 1), (w, w + 1, w + 1))` only the second `w + 1` is free.\n- In `Subs(expr, x, point)` the variables are bound in `expr` but not in the point: `cse([Subs(e, x, x + 1), e])` with `e = (x + 1)**2 + (x + 1)**3` gives `([(x0, x + 1)], [Subs(e, x, x0), x0**2 + x0**3])`. A `Subs` whose variables are not plain symbols, e.g. `Subs(x**4, x**2, 3)`, is left exactly as it is.\n- Apart from the replacements, the objects keep their form (limits like `(x,)`, `(x, x)` or `(x, w)` stay as written), and the generated symbols don't clash with bound variables either (`cse(Integral((y + z)**2 + (y + z)**3 + x0, x0))` uses `x1`).",
+  "issue_round": "lean",
+  "gold_diff_lines": 102,
+  "n_src_files": 1,
+  "n_f2p": 4,
+  "n_p2p": 157,
+  "commits": [
+   "1a7b9a2e"
+  ],
+  "fix_subject": "simplify: preserve binding scopes during CSE (#31614)",
+  "head": "0e56a08d97dfbf19efe1c788a0aabe71c7a2fc25"
+ },
+ {
+  "id": "click-pager-params-less-detect",
+  "repo": "click",
+  "commit": "2103e157",
+  "kind": "fix",
+  "issue": "Pager: PAGER arguments dropped by the temp-file pager, and `less` color detection is fooled by any \"r\"\n\nThree related problems with how `echo_via_pager` / `get_pager_file` handle the `PAGER` command.\n\n**1. The temp-file pager ignores PAGER arguments.** When click pages through a temporary file (always on Windows, and wherever piping isn't used), it runs only the program and the file name. With `PAGER=\"head -n 1\"`, `click.echo_via_pager(\"line one\\nline two\\n\")` prints both lines. Expected: run `<program> <PAGER params...> <tempfile>`, so only `line one` is printed.\n\n**2. Raw-mode detection for `less` matches any letter r/R** in `LESS` plus the command arguments. So `PAGER=\"less README.md\"` or `LESS=--prompt=resume` turn colors on, and less then prints the escape codes literally. Only a real raw-control-chars request should count: a short-option cluster containing `r` or `R` (`-R`, `-rX`), or the bare long option `--raw-control-chars` in any case (`--raw-control-chars=x` does not count). `LESS` should be tokenized like a shell command line, falling back to whitespace splitting if it can't be parsed (e.g. an unbalanced quote).\n\nResulting behavior: raw mode requested -> colors on, `LESS` left alone. `LESS` unset and no arguments -> inject `LESS=-R` and colors on (as today). Anything else -> leave `LESS` alone and express no color preference (`None`, which is what `less -X` gives today).\n\n**3. `less.exe` is not recognized as less**, because the whole file name is compared. Compare the program name without its extension: case-insensitively on Windows (click's `WIN` check, so `LESS.EXE` matches), case-sensitively elsewhere.",
+  "issue_round": "lean",
+  "gold_diff_lines": 61,
+  "n_src_files": 1,
+  "n_f2p": 8,
+  "n_p2p": 256,
+  "commits": [
+   "2103e157"
+  ],
+  "fix_subject": "Forward all user's parameters set in `PAGER` and improve flag detection (#3777) | ",
+  "head": "656c391b60c93f2cb052967f7e9c66a8d678900d"
+ },
+ {
+  "id": "dateutil-isoparse-strict-digits",
+  "repo": "dateutil",
+  "commit": "6f136222",
+  "kind": "fix",
+  "issue": "isoparse accepts signs, spaces, underscores and short numeric fields\n\nThe ISO-8601 parser seems to convert its fixed-width numeric fields with a plain `int()`. As a result, a sign, whitespace or an underscore inside a field is accepted, and a field cut off by the end of the string is simply read as shorter. Malformed strings parse without error, sometimes to the wrong value:\n\n```python\n>>> from dateutil.parser import isoparse, isoparser\n>>> isoparse('2_14-04-21')\ndatetime.datetime(214, 4, 21, 0, 0)\n>>> isoparse('2014-04-21T14:3')\ndatetime.datetime(2014, 4, 21, 14, 3)\n>>> isoparser().parse_tzstr('+01:-5')\ntzoffset(None, 3300)\n```\n\nExpected: every numeric field the parser reads (the date parts, ISO week and weekday, ordinal day, the time parts, and the hours and minutes of a UTC offset) must be exactly its expected number of ASCII digits, no shorter and no longer. Anything else should raise `ValueError`, the same as other malformed input, whether it reaches the parser through `isoparse`, `parse_isodate`, `parse_isotime` or `parse_tzstr`.\n\n`tz.tzical` has the same problem with `TZOFFSETFROM`/`TZOFFSETTO`. After the single leading sign, it accepts offsets like `+-500`, `+ 500` or offsets written with non-ASCII digits. Loading such iCalendar data should raise `ValueError`.\n\nValid input must keep parsing exactly as it does now.",
+  "issue_round": "lean",
+  "gold_diff_lines": 34,
+  "n_src_files": 2,
+  "n_f2p": 23,
+  "n_p2p": 1038,
+  "commits": [
+   "6f136222"
+  ],
+  "fix_subject": "Reject non-digit characters in isoparse and tzical numeric fields",
+  "head": "261e2913961865300032cf30df1d59f4f0ff6f1a"
+ },
+ {
+  "id": "toolz-dissoc-factory",
+  "repo": "toolz",
+  "commit": "1b23ada4",
+  "kind": "feature",
+  "issue": "`dissoc` doesn't accept a `factory` keyword like the other dicttoolz functions\n\nMost of the dict functions (`merge`, `assoc`, `update_in`, `keymap`, `valfilter`, ...) take a `factory` keyword to choose the type of the returned mapping, but `dissoc` doesn't:\n\n```python\nfrom collections import defaultdict\nfrom toolz import dissoc\n\ndissoc(defaultdict(int, {\"a\": 1, \"b\": 2}), \"a\", factory=lambda: defaultdict(int))\n# TypeError: dissoc() got an unexpected keyword argument 'factory'\n```\n\nExpected: `dissoc(d, *keys, factory=dict)` returns a new mapping created by calling `factory()` and filled with the items of `d` except the given keys, so the result above is `defaultdict(int, {\"b\": 2})`. This should also work for custom MutableMapping classes that only implement the basic mapping protocol. As now, missing keys are ignored and the input mapping is never modified. Any other unexpected keyword argument should raise `TypeError`, the same way the other functions do. `dissoc` should also be available curried from `toolz.curried`, like `assoc`.",
+  "gold_diff_lines": 21,
+  "n_src_files": 2,
+  "n_f2p": 2,
+  "n_p2p": 49,
+  "commits": [
+   "1b23ada4"
+  ],
+  "fix_subject": "Merge pull request #425 from groutr/faster-dissoc | Faster dissoc",
+  "head": "451af60dec590a6010e2babdbf391ea8f815122f"
+ },
+ {
+  "id": "astroid-callable-narrowing",
+  "repo": "astroid",
+  "commit": "233fb7b4",
+  "kind": "feature",
+  "issue": "Inference ignores `callable(x)` guards\n\nastroid narrows a name's inferred values inside `if isinstance(x, ...)`, `if x is None`, `if x == ...` and their `not` forms, but a `callable(x)` guard is ignored:\n\n```python\nimport astroid\nnode = astroid.extract_node('''\ndef f(x=1):\n    if callable(x):\n        x  #@\n''')\nprint(node.inferred())\n# actual:   [<Const.int l.2 ...>, Uninferable]\n# expected: [Uninferable]   (the int default can never reach this branch)\n```\n\nThe negated branch has the same problem: with `def f(x=len):`, the `x` under `if not callable(x):` still infers to the `len` function, where only `Uninferable` should be left.\n\nExpected: treat `callable(x)` (a call of the builtin name `callable` with the variable as its single positional argument) like the other supported conditions. Under `if callable(x):` drop inferred values that are not callable; under `if not callable(x):` drop the ones that are. What counts as callable should match Python: functions, lambdas, builtins and classes are callable, as are instances of a class that defines `__call__`; constants, `None`, lists, instances without `__call__`, and a property object reached through the class (`SomeClass.some_property`) are not. As with the existing constraints, `Uninferable` stays in both branches, and so should an instance whose class has bases astroid cannot infer (one of them might define `__call__`).",
+  "issue_round": "lean",
+  "gold_diff_lines": 51,
+  "n_src_files": 1,
+  "n_f2p": 10,
+  "n_p2p": 635,
+  "commits": [
+   "233fb7b4"
+  ],
+  "fix_subject": "Narrow inferred values with callable() conditions",
+  "head": "08121c157336519e1e396ea7bf9910308cd5997d"
+ }
+]

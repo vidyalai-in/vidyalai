@@ -1,0 +1,86 @@
+{
+ "343f4047": {
+  "class": "genuine",
+  "note": "round-1 issue: Array.remove() left a dangling comma, so the document no longer re-parses (UnexpectedCharError); the issue states removal must leave valid TOML"
+ },
+ "81ee9785": {
+  "class": "genuine",
+  "note": "`INNER ARRAY JOIN (identity(arr))[1] AS x, ...` still raises ParseError; the issue says parenthesized expressions with subscripts are valid operands"
+ },
+ "33f4a55c": {
+  "class": "genuine",
+  "note": "parsed the second ARRAY JOIN operand as a CROSS JOIN and re-ordered INNER ARRAY JOIN on output; issue requires the statement to round-trip unchanged as one Join"
+ },
+ "a39f88c6": {
+  "class": "genuine",
+  "note": "same as r0: `(identity(arr))[1]` operand still raises ParseError"
+ },
+ "3f644950": {
+  "class": "genuine",
+  "note": "same as r0: `(identity(arr))[1]` operand still raises ParseError"
+ },
+ "67e0ae65": {
+  "class": "genuine",
+  "note": "`SHOW SEMANTIC DIMENSIONS ... ->> SELECT ...` raises ParseError instead of falling back to exp.Command as the issue states"
+ },
+ "cf0137a0": {
+  "class": "genuine",
+  "note": "multi-line Materialize dollar-quoted string token reports meta line 2, the issue states it must be the line where the string ends (3)"
+ },
+ "55f79b40": {
+  "class": "genuine",
+  "note": "same as r0: meta line 2 instead of 3 for the multi-line Materialize tag"
+ },
+ "7ca1f4b3": {
+  "class": "genuine",
+  "note": "same as r0: meta line 2 instead of 3 for the multi-line Materialize tag"
+ },
+ "b3ec1044": {
+  "class": "genuine",
+  "note": "raises the TIMESTAMPTZ UnsupportedError for a Presto source too; the issue limits it to Postgres/Redshift sources"
+ },
+ "32bc2c49": {
+  "class": "genuine",
+  "note": "same as r0: raises the time-zone UnsupportedError for a Presto source"
+ },
+ "64a0d601": {
+  "class": "genuine",
+  "note": "same as r0: raises the time-zone UnsupportedError for a Presto source"
+ },
+ "8102dc04": {
+  "class": "unfair",
+  "note": "lean issue left ambiguous whether Derivative(f(x), i) 'contains' the bound i (SymPy's free_symbols says no); the model extracted it. Fixed by rewriting the issue (arm rev)"
+ },
+ "017d6c7f": {
+  "class": "unfair",
+  "note": "lean issue left ambiguous whether Derivative(f(x), i) 'contains' the bound i (SymPy's free_symbols says no); the model extracted it. Fixed by rewriting the issue (arm rev)"
+ },
+ "f5970f70": {
+  "class": "genuine",
+  "note": "composite: the badly formatted array no longer round-trips (a comment moves to the wrong item); the issue requires parse(s).as_string() == s for any array layout"
+ },
+ "d7374bff": {
+  "class": "genuine",
+  "note": "composite: same round-trip failure on the badly formatted array (a comma-first line is rewritten)"
+ },
+ "a7423577": {
+  "class": "genuine",
+  "note": "composite: removing an item leaves a stray comma, so the document no longer parses; the issue requires valid TOML after remove()"
+ },
+ "efb72a72": {
+  "class": "timeout",
+  "note": "hit the runner's 1200 s wall limit while running large sympy test suites (2/4 F2P at the cut-off); no result event, cost unknown"
+ },
+ "1724734f": {
+  "class": "timeout",
+  "note": "hit the runner's 1200 s wall limit while running large sympy test suites (1/4 F2P at the cut-off); no result event, cost unknown"
+ },
+ "39c043df": {
+  "class": "unfair",
+  "note": "lean issue left ambiguous whether Derivative(f(x), i) 'contains' the bound i (SymPy's free_symbols says no); fixed by rewriting the issue"
+ },
+ "b915e5ad": {
+  "class": "unfair",
+  "note": "same ambiguity: Derivative(f(x), i) pulled out of the Sum"
+ }
+}

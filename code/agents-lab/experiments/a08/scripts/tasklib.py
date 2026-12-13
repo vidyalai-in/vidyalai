@@ -27,7 +27,14 @@ def run_pytest(task, root, files, timeout=300):
     except subprocess.TimeoutExpired:
         return {}
     res = {}
+    subfailed = set()
     for line in p.stdout.splitlines():
+        # pytest 9 reports a failing unittest subTest as "SUBFAILED(<subtest>) <node id> - ..."
+        # while the parent id can still read PASSED: count the parent as failed.
+        sm = re.match(r"^SUBFAILED(?:\(.*?\))? (.+?)(?: - .*)?$", line)
+        if sm:
+            subfailed.add(sm.group(1).strip())
+            continue
         m = re.match(r"^(PASSED|FAILED|ERROR|XFAIL|XPASS|SKIPPED) (.+)$", line)
         if not m:
             continue
@@ -35,6 +42,8 @@ def run_pytest(task, root, files, timeout=300):
         if status in ("FAILED", "ERROR") and " - " in rest:
             rest = rest.rsplit(" - ", 1)[0] if rest.count(" - ") == 1 else rest.split(" - ")[0]
         res[rest.strip()] = status
+    for t in subfailed:
+        res[t] = "FAILED"
     return res
 
 
