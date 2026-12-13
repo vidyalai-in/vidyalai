@@ -1,0 +1,23 @@
+{
+ "claude-haiku-5-5": {
+  "runs": 22,
+  "total": 58,
+  "kinds": {
+   "starts with a variable assignment": 43,
+   "variable the checker can't resolve": 6,
+   "path outside the work directory": 5,
+   "other (heredoc, brace expansion, parser)": 3,
+   "sed -i edit": 1
+  }
+ },
+ "claude-sonnet-5-5": {
+  "runs": 16,
+  "total": 23,
+  "kinds": {
+   "starts with a variable assignment": 16,
+   "sed -i edit": 4,
+   "variable the checker can't resolve": 2,
+   "path outside the work directory": 1
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": { "denyRead": ["{HOME}"] },
+    "network": { "allowedDomains": [] }
+  },
+  "permissions": { "deny": ["WebFetch", "WebSearch", "Read(/{HOME}/**)"] }
+}

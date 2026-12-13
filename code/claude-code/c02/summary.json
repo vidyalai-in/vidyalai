@@ -1,0 +1,435 @@
+{
+ "arms": {
+  "vague": {
+   "n": 23,
+   "resolved": 21,
+   "rate": 0.9130434782608695,
+   "ci": [
+    0.7320359570190598,
+    0.9758205045927666
+   ],
+   "errors": 0,
+   "turns": 12.565217391304348,
+   "turns_ci": [
+    11.347826086956522,
+    13.869565217391305
+   ],
+   "cost": 0.010179891739130434,
+   "cost_ci": [
+    0.008982907391304348,
+    0.011538482173913043
+   ],
+   "input": 22.347826086956523,
+   "output": 5611.130434782609,
+   "cache_read": 317927.4347826087,
+   "cache_write": 20964.08695652174,
+   "wall": 47.61739130434783,
+   "tool_calls": 11.565217391304348,
+   "ran_tests": 23,
+   "ran_tests_exec": 23,
+   "tests_before_edit": 8,
+   "repro_before_edit": 20,
+   "wrote_test": 17,
+   "denials": 0,
+   "subagents": 0,
+   "total_cost": 0.23413751,
+   "failed": [
+    "tomlkit-comma-first",
+    "parse-tz-minutes"
+   ]
+  },
+  "vague_verify": {
+   "n": 23,
+   "resolved": 21,
+   "rate": 0.9130434782608695,
+   "ci": [
+    0.7320359570190598,
+    0.9758205045927666
+   ],
+   "errors": 0,
+   "turns": 15.130434782608695,
+   "turns_ci": [
+    13.652173913043478,
+    16.73913043478261
+   ],
+   "cost": 0.012828401739130435,
+   "cost_ci": [
+    0.011196911304347827,
+    0.01455398739130435
+   ],
+   "input": 28.347826086956523,
+   "output": 7054.869565217391,
+   "cache_read": 441581.9130434783,
+   "cache_write": 24411.565217391304,
+   "wall": 64.58695652173913,
+   "tool_calls": 14.130434782608695,
+   "ran_tests": 23,
+   "ran_tests_exec": 23,
+   "tests_before_edit": 23,
+   "repro_before_edit": 23,
+   "wrote_test": 17,
+   "denials": 1,
+   "subagents": 0,
+   "total_cost": 0.29505324,
+   "failed": [
+    "parse-tz-minutes",
+    "tomlkit-comma-first"
+   ]
+  },
+  "full": {
+   "n": 23,
+   "resolved": 22,
+   "rate": 0.9565217391304348,
+   "ci": [
+    0.7900841350594088,
+    0.9922835330378733
+   ],
+   "errors": 0,
+   "turns": 11.130434782608695,
+   "turns_ci": [
+    10.173913043478262,
+    12.08695652173913
+   ],
+   "cost": 0.008558092608695653,
+   "cost_ci": [
+    0.0077784521739130445,
+    0.009433937826086957
+   ],
+   "input": 19.91304347826087,
+   "output": 4714.173913043478,
+   "cache_read": 261344.47826086957,
+   "cache_write": 17922.739130434784,
+   "wall": 38.03478260869565,
+   "tool_calls": 10.130434782608695,
+   "ran_tests": 23,
+   "ran_tests_exec": 23,
+   "tests_before_edit": 3,
+   "repro_before_edit": 8,
+   "wrote_test": 15,
+   "denials": 0,
+   "subagents": 0,
+   "total_cost": 0.19683613,
+   "failed": [
+    "mistune-deflist-indent"
+   ]
+  },
+  "full_verify": {
+   "n": 23,
+   "resolved": 23,
+   "rate": 1.0,
+   "ci": [
+    0.8568788745827373,
+    1.0000000000000002
+   ],
+   "errors": 0,
+   "turns": 12.73913043478261,
+   "turns_ci": [
+    11.565217391304348,
+    13.91304347826087
+   ],
+   "cost": 0.010089794782608696,
+   "cost_ci": [
+    0.009077737826086956,
+    0.011252922608695653
+   ],
+   "input": 24.17391304347826,
+   "output": 5290.478260869565,
+   "cache_read": 340138.17391304346,
+   "cache_write": 20203.782608695652,
+   "wall": 51.108695652173914,
+   "tool_calls": 11.73913043478261,
+   "ran_tests": 23,
+   "ran_tests_exec": 23,
+   "tests_before_edit": 23,
+   "repro_before_edit": 23,
+   "wrote_test": 18,
+   "denials": 1,
+   "subagents": 0,
+   "total_cost": 0.23206528,
+   "failed": []
+  },
+  "vague_plan": {
+   "n": 23,
+   "resolved": 22,
+   "rate": 0.9565217391304348,
+   "ci": [
+    0.7900841350594088,
+    0.9922835330378733
+   ],
+   "errors": 0,
+   "turns": 16.82608695652174,
+   "turns_ci": [
+    15.347826086956522,
+    18.47826086956522
+   ],
+   "cost": 0.01649037304347826,
+   "cost_ci": [
+    0.013906047826086955,
+    0.020215649565217392
+   ],
+   "input": 27.82608695652174,
+   "output": 9504.08695652174,
+   "cache_read": 507527.73913043475,
+   "cache_write": 33301.34782608696,
+   "wall": 58.86521739130435,
+   "tool_calls": 14.826086956521738,
+   "ran_tests": 23,
+   "ran_tests_exec": 23,
+   "tests_before_edit": 3,
+   "repro_before_edit": 14,
+   "wrote_test": 21,
+   "denials": 0,
+   "subagents": 0,
+   "total_cost": 0.37927858,
+   "failed": [
+    "parse-tz-minutes"
+   ],
+   "plan_touched_tree": 0,
+   "plan_cost": 0.009549552173913043,
+   "plan_turns": 8.173913043478262
+  }
+ },
+ "pairs": {
+  "vague->full": {
+   "n": 23,
+   "b_wins": 2,
+   "a_wins": 1,
+   "p": 1.0,
+   "dcost": -0.0016217991304347827,
+   "dcost_ci": [
+    -0.0030247713043478263,
+    -0.0002538695652173915
+   ]
+  },
+  "vague->vague_verify": {
+   "n": 23,
+   "b_wins": 0,
+   "a_wins": 0,
+   "p": 1.0,
+   "dcost": 0.00264851,
+   "dcost_ci": [
+    0.0011061152173913044,
+    0.004145431739130435
+   ]
+  },
+  "full->full_verify": {
+   "n": 23,
+   "b_wins": 1,
+   "a_wins": 0,
+   "p": 1.0,
+   "dcost": 0.0015317021739130433,
+   "dcost_ci": [
+    0.0006070834782608697,
+    0.00252521
+   ]
+  },
+  "vague->vague_plan": {
+   "n": 23,
+   "b_wins": 1,
+   "a_wins": 0,
+   "p": 1.0,
+   "dcost": 0.006310481304347825,
+   "dcost_ci": [
+    0.004041960434782608,
+    0.00951812956521739
+   ]
+  },
+  "vague_verify->vague_plan": {
+   "n": 23,
+   "b_wins": 1,
+   "a_wins": 0,
+   "p": 1.0,
+   "dcost": 0.003661971304347826,
+   "dcost_ci": [
+    0.0012463039130434785,
+    0.0067015178260869555
+   ]
+  },
+  "vague_verify->full": {
+   "n": 23,
+   "b_wins": 2,
+   "a_wins": 1,
+   "p": 1.0,
+   "dcost": -0.004270309130434783,
+   "dcost_ci": [
+    -0.006010850869565218,
+    -0.002525787391304348
+   ]
+  },
+  "vague->full_verify": {
+   "n": 23,
+   "b_wins": 2,
+   "a_wins": 0,
+   "p": 0.5,
+   "dcost": -9.00969565217393e-05,
+   "dcost_ci": [
+    -0.0016799869565217397,
+    0.0015766369565217392
+   ]
+  }
+ },
+ "n_tasks_common": 23,
+ "matrix": {
+  "cachetools-rr-empty": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "humanize-intcomma": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "humanize-years": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "marshmallow-enum-name": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "marshmallow-partial-datakey": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "marshmallow-pluck": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "marshmallow-url-fragment": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "mistune-deflist-indent": {
+   "vague": true,
+   "vague_verify": true,
+   "full": false,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "mistune-empty-ref": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "parse-meridiem": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "parse-month-case": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "parse-time-tz": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "parse-tz-minutes": {
+   "vague": false,
+   "vague_verify": false,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": false
+  },
+  "semver-next-build": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "semver-replace-subclass": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "sqlparse-ctas-as": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "sqlparse-deepcopy": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "sqlparse-real-name": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "sqlparse-strip-ws": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "sqlparse-typed-literal": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "tomlkit-comma-first": {
+   "vague": false,
+   "vague_verify": false,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "tomlkit-esc": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  },
+  "tomlkit-slice-del": {
+   "vague": true,
+   "vague_verify": true,
+   "full": true,
+   "full_verify": true,
+   "vague_plan": true
+  }
+ }
+}

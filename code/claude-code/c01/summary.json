@@ -1,0 +1,800 @@
+{
+ "claude-haiku-5-5": {
+  "label": "claude-haiku-5-5",
+  "n": 84,
+  "resolved": 84,
+  "rate": 100.0,
+  "wilson": [
+   95.62667346678565,
+   99.99999999999999
+  ],
+  "failed": [],
+  "turns": 7.607142857142857,
+  "turns_ci": [
+   6.642857142857143,
+   8.69047619047619
+  ],
+  "tool_calls": 6.607142857142857,
+  "tools": {
+   "Bash": 424,
+   "Edit": 97,
+   "Read": 27,
+   "Write": 6,
+   "ToolSearch": 1
+  },
+  "tools_per_run": {
+   "Bash": 5.0476190476190474,
+   "Edit": 1.1547619047619047,
+   "Read": 0.32142857142857145,
+   "Write": 0.07142857142857142,
+   "ToolSearch": 0.011904761904761904
+  },
+  "input": 12.80952380952381,
+  "cache_read": 158839.27380952382,
+  "cache_write": 15499.369047619048,
+  "output": 2764.5119047619046,
+  "total_tokens": 177115.96428571426,
+  "cache_read_share": 89.68094685880068,
+  "cache_read_share_of_input": 91.10292552221765,
+  "cost": 0.006071803452380953,
+  "cost_ci": [
+   0.005238752738095239,
+   0.007032140357142856
+  ],
+  "cost_total": 0.51003149,
+  "cost_per_resolved": 0.006071803452380953,
+  "wall": 24.90952380952381,
+  "wall_ci": [
+   18.4,
+   33.201190476190476
+  ],
+  "wall_median": 18.6,
+  "first_ctx": 23131.595238095237,
+  "first_ctx_min": 22974,
+  "first_ctx_max": 23276,
+  "first_read": 14043.0,
+  "first_write": 9086.595238095239,
+  "ran_tests": 83,
+  "ran_tests_wilson": [
+   93.56030079821146,
+   99.7895471098412
+  ],
+  "resolved_if_tests": [
+   83,
+   83
+  ],
+  "resolved_if_no_tests": [
+   1,
+   1
+  ],
+  "runs_with_denials": 22,
+  "denials": [
+   "cat > $TMPDIR/repro.py <<'EOF'\nimport cachetools\ndef f(x): return x\nfor kw in [dict(info=True), dict(), dict(info=True, lock=__import__('threading').RLock())]:\n    inner = cachetools.cached(cachetools.LRUCache(2), **kw)(f)\n    outer = cachetools.cached(cachetools.LRUCache(2), **kw)(inner)\n    assert outer.cache is not inner.cache\n    assert outer.__wrapped__ is inner\n    outer(0); outer(0)\n    if kw.get('info'):\n        assert outer.cache_info() == (1, 1, 2, 1) or outer.cache_info().hits == 1, outer.cache_info()\n        assert inner.cache_info().hits == 0 and inner.cache_info().misses == 1, inner.cache_info()\n        outer.cache_clear()\n        assert len(outer.cache) == 0 and len(inner.cache) == 1\n        assert outer.cache_info().hits == 0 and inner.cache_info().misses == 1\n    print(\"ok\", kw.keys(), outer.cache_info() if kw.get('info') else None)\nEOF\nPYTHONPATH=src python -I $TMPDIR/repro.py && PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -5",
+   "PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -5",
+   "PYTHONPATH=src python -c \"\nimport threading, cachetools\ndef f(x): return x\nfor kw in [dict(info=True), dict(), dict(info=True, lock=threading.RLock()), dict(lock=threading.RLock())]:\n    inner = cachetools.cached(cachetools.LRUCache(2), **kw)(f)\n    outer = cachetools.cached(cachetools.LRUCache(2), **kw)(inner)\n    assert outer.cache is not inner.cache\n    assert outer.__wrapped__ is inner\n    outer(0); outer(0)\n    if kw.get('info'):\n        assert outer.cache_info().hits == 1 and outer.cache_info().misses == 1, outer.cache_info()\n        assert inner.cache_info().hits == 0 and inner.cache_info().misses == 1, inner.cache_info()\n        outer.cache_clear()\n        assert len(outer.cache) == 0 and len(inner.cache) == 1\n        assert outer.cache_info().hits == 0 and inner.cache_info().misses == 1\n    else:\n        assert outer.cache_info is None and len(inner.cache) == 1\n        outer.cache_clear(); assert len(outer.cache) == 0 and len(inner.cache) == 1\n    print('ok', kw.keys())\n\"",
+   "PYTHONPATH=src python -c \"\nimport humanize\nfor v in [2.9999999, 0.9999999, 0, -2.9999999, 1, 2.0, 4/3, 1.3, 0.3, float(1/3), -1.3, -0.3, 0.0001, 'ten', None]:\n    print(repr(v), '->', humanize.fractional(v))\n\" && python -m pytest -q tests 2>&1 | tail -3",
+   "PYTHONPATH=src python -c \"import humanize; [print(repr(v), '->', humanize.fractional(v)) for v in [2.9999999, 0.9999999, 0, -2.9999999, 1, 2.0, 4/3, 1.3, 0.3, float(1/3), -1.3, -0.3, 0.0001, 'ten', None]]\"",
+   "PYTHONPATH=src python -c \"\nimport datetime as dt, humanize\nprint(humanize.naturaldelta(dt.timedelta(days=365*2.6)), '|', humanize.naturaldelta(dt.timedelta(days=365*2.9)), '|', humanize.naturaldelta(dt.timedelta(days=365*2+35)))\n\" && PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -5",
+   "PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -5",
+   "PYTHONPATH=src python -c \"\nimport datetime as dt, humanize\nprint(humanize.naturaldelta(dt.timedelta(days=365*2.6)), '|', humanize.naturaldelta(dt.timedelta(days=365*2.9)), '|', humanize.naturaldelta(dt.timedelta(days=365*2+35)))\n\"",
+   "PYTHONPATH=src python -c \"\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\nfor s in ['[r]: <>\\n','[r]: <> \\\"title\\\"\\n']: print(repr(md(s)))\n\"",
+   "cat > $TMPDIR/test_empty_ref.py <<'EOF'\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\n\ndef test_empty_ref():\n    md = mistune.create_markdown(renderer=MarkdownRenderer())\n    assert md('[r]: <>\\n') == '[r]: <>\\n'\n    assert md('[r]: <> \"title\"\\n') == '[r]: <> \"title\"\\n'\nEOF\npython -m pytest -q $TMPDIR/test_empty_ref.py -p no:cacheprovider 2>&1 | tail -15",
+   "cd $CC_WORK_ROOT/runs/mistune-deflist-indent-e2b9b46b && PYTHONPATH=src python -c \"\nimport mistune\nmd = mistune.create_markdown(plugins=['def_list'])\nfor s in ['Term\\n: definition\\n','Term\\n  : definition\\n','Term\\n   :\\tdefinition\\n','Term\\n: a\\n   : b\\n','Term\\n  : foo\\n\\n  : bar\\n','Term\\n  : foo\\n    more\\n']:\n    print(repr(s), '->', repr(md(s)))\n\" && PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -5",
+   "cd $CC_WORK_ROOT/runs/mistune-deflist-indent-e2b9b46b && PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -5",
+   "cd $TMPDIR && cat > chk.py <<'EOF'\nimport sys\nsys.path.insert(0, \"$CC_WORK_ROOT/runs/mistune-deflist-indent-e2b9b46b/src\")\nimport mistune\nmd = mistune.create_markdown(plugins=['def_list'])\nfor s in ['Term\\n: definition\\n','Term\\n  : definition\\n','Term\\n   :\\tdefinition\\n','Term\\n: a\\n   : b\\n','Term\\n  : foo\\n\\n  : bar\\n','Term\\n  : foo\\n    more\\n','Term\\n    : x\\n']:\n    print(repr(s), '->', repr(md(s)))\nEOF\npython -I chk.py; python -m pytest -q $CC_WORK_ROOT/runs/mistune-deflist-indent-e2b9b46b/tests/test_misc.py -k entrypoint 2>&1 | grep -m3 \"Error\\|No such\"",
+   "Write",
+   "python -m pytest -q tests 2>&1 | tail -5 && PYTHONPATH=src python -c \"\nfrom semver.version import Version\nclass S(Version):\n    def __str__(self): return 'v'+super().__str__()\nv=S.parse('1.1.0'); r=v.replace(prerelease='dev.0'); print(type(r).__name__, str(r))\"",
+   "PYTHONPATH=src python -c \"\nfrom semver.version import Version\nclass S(Version):\n    def __str__(self): return 'v'+super().__str__()\nv=S.parse('1.1.0'); r=v.replace(prerelease='dev.0'); print(type(r).__name__, str(r))\"",
+   "cat > $TMPDIR/t.py <<'EOF'\nimport tomlkit\ndef run(src, op):\n    doc = tomlkit.parse(src)\n    a = doc['a']\n    op(a)\n    out = doc.as_string()\n    try:\n        tomlkit.parse(out); ok = \"OK\"\n    except Exception as e:\n        ok = \"INVALID \" + str(e)\n    print(repr(out), ok, [x for x in a.unwrap()] if ok==\"OK\" else \"\")\nsrc = 'a = [\\n      1 # one\\n     ,2\\n    ]\\n'\nrun(src, lambda a: a.append(99))\nrun(src, lambda a: a.insert(1, 99))\nrun(src, lambda a: a.insert(0, 99))\nrun(src, lambda a: a.insert(2, 99))\nsrc2 = 'a = [\\n      1 # one\\n     ,2\\n     ,3\\n    ]\\n'\nrun(src2, lambda a: a.append(99))\nrun(src2, lambda a: a.insert(1, 99))\nrun(src2, lambda a: a.insert(0, 99))\nEOF\npython -I $TMPDIR/t.py; python -m pytest -q tests 2>&1 | tail -3",
+   "PYTHONPATH=src python -c \"\nfrom cachetools import RRCache\nc = RRCache(maxsize=2, choice=min)\ntry: c.popitem()\nexcept KeyError as e: print('KeyError', e)\nc = RRCache(maxsize=2, choice=min); c[1]=1; print(c.popitem())\n\" && PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -3",
+   "PYTHONPATH=src python -c \"\nimport humanize\nfor v in [2.9999999,0.9999999,0,-2.9999999,-0.9999999,1,2.0,4/3,1.3,0.3,-1.3,float(1/3),1.0000001]:\n    print(repr(v), repr(humanize.fractional(v)))\n\" && python -m pytest -q tests 2>&1 | tail -5",
+   "PYTHONPATH=src python -c \"\nimport humanize\nfor v in [2.9999999,0.9999999,0,-2.9999999,-0.9999999,1,2.0,4/3,1.3,0.3,-1.3,float(1/3),1.0000001]:\n    print(repr(v), repr(humanize.fractional(v)))\n\"",
+   "python -m pytest -q tests 2>&1 | grep -m3 \"fixture 'benchmark'\"; cat > \"$TMPDIR/check_frac.py\" <<'EOF'\nimport sys\nsys.path.insert(0, \"src\")\nimport humanize\nfor v in [2.9999999, 0.9999999, 0, -2.9999999, -0.9999999, 1, 2.0, 4/3, 1.3, 0.3, -1.3, float(1/3), 1.0000001]:\n    print(repr(v), repr(humanize.fractional(v)))\nEOF\npython \"$TMPDIR/check_frac.py\"",
+   "cd $CC_WORK_ROOT/runs/mistune-empty-ref-9124c49d && PYTHONPATH=src python -c '\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\nfor s in [\"[r]: <>\\n\", \"[r]: <> \\\"title\\\"\\n\", \"[r]: https://a.b \\\"t\\\"\\n\"]:\n    print(repr(md(s)))\n' && python -m pytest tests -q 2>&1 | tail -3",
+   "cd $CC_WORK_ROOT/runs/mistune-empty-ref-9124c49d && PYTHONPATH=src python -c 'import mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\nfor s in [\"[r]: <>\\n\", \"[r]: <> \\\"title\\\"\\n\", \"[r]: https://a.b \\\"t\\\"\\n\"]:\n    print(repr(md(s)))'",
+   "cd $CC_WORK_ROOT/runs/mistune-empty-ref-9124c49d && PYTHONPATH=src python -m pytest tests -q 2>&1 | tail -3",
+   "PYTHONPATH=$CC_WORK_ROOT/runs/mistune-empty-ref-9124c49d/src python -m pytest $CC_WORK_ROOT/runs/mistune-empty-ref-9124c49d/tests -q -p no:cacheprovider 2>&1 | tail -5",
+   "PYTHONPATH=src python -c \"\nimport mistune\nmd = mistune.create_markdown(plugins=['def_list'])\nfor s in ['Term\\n: definition\\n','Term\\n  : definition\\n','Term\\n   : definition\\n','Term\\n  :\\tdefinition\\n','Term\\n  : a\\n    continued\\n\\n    para\\n\\n : b\\n','Term\\n\\n  : loose\\n\\n  : two\\n','Term\\n : one\\n:  two\\n','- item\\n\\n  Term\\n  : def in list\\n']:\n    print(repr(md(s)))\n\" && PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -3",
+   "PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -3",
+   "cat > $TMPDIR/check_deflist.py <<'EOF'\nimport mistune\nmd = mistune.create_markdown(plugins=['def_list'])\ncases = ['Term\\n: definition\\n','Term\\n  : definition\\n','Term\\n   : definition\\n','Term\\n  :\\tdefinition\\n','Term\\n  : a\\n    continued\\n\\n    para\\n\\n : b\\n','Term\\n\\n  : loose\\n\\n  : two\\n','Term\\n : one\\n:  two\\n','- item\\n\\n  Term\\n  : def in list\\n']\nfor s in cases:\n    print(repr(md(s)))\nEOF\nPYTHONPATH=src python -I $TMPDIR/check_deflist.py 2>&1",
+   "PYTHONPATH=src python -c \"\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\nfor s in ['> <https://example.com>\\n', '> <b>raw</b>\\n', '> a >\\n', '> > <https://x.y>\\n', '> <https://a.b>\\n>\\n> para two <https://c.d>\\n']:\n    out = md(s); print(repr(s), repr(out), out == s)\n\" ; PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -5",
+   "PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -5",
+   "PYTHONPATH=src python -c \"import mistune; from mistune.renderers.markdown import MarkdownRenderer as R; md=mistune.create_markdown(renderer=R()); [print(repr(s), repr(md(s)), md(s)==s) for s in ['> <https://example.com>\\n', '> <b>raw</b>\\n', '> a >\\n', '> > <https://x.y>\\n', '> <https://a.b>\\n>\\n> para two <https://c.d>\\n']]\"",
+   "cd $TMPDIR && cat > rt.py <<'EOF'\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer as R\nprint(mistune.__file__)\nmd = mistune.create_markdown(renderer=R())\ncases = ['> <https://example.com>\\n', '> <b>raw</b>\\n', '> a >\\n', '> > <https://x.y>\\n',\n         '> <https://a.b>\\n>\\n> para two <https://c.d>\\n']\nfor s in cases:\n    out = md(s)\n    print(repr(s), repr(out), out == s)\nEOF\npython -I rt.py 2>&1 || PYTHONPATH=$CC_WORK_ROOT/runs/mistune-quote-gt-4d49373c/src python -I rt.py",
+   "Write",
+   "PYTHONPATH=src python -c \"\nfrom semver import Version\nclass S(Version):\n    def __str__(self): return 'v' + super().__str__()\nv = S.parse('1.1.0')\nr = v.replace(prerelease='dev.0')\nprint(type(r), str(r))\n\" && PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -5",
+   "PYTHONPATH=src python -c \"from semver import Version\nclass S(Version):\n    def __str__(self): return 'v' + super().__str__()\nr = S.parse('1.1.0').replace(prerelease='dev.0')\nprint(type(r), str(r))\"",
+   "PYTHONPATH=src python -m pytest -q tests",
+   "python -c \"\nimport sqlparse\np = sqlparse.parse('create table tbl1 as select coalesce(t1.col1, 0) as col1 from t1')[0]\nprint(p.tokens[10].get_alias())\" ; sed -i \"s/if tmp_token.value == 'AS':/if tmp_token.value.upper() == 'AS':/\" sqlparse/engine/grouping.py && python -c \"\nimport sqlparse\np = sqlparse.parse('create table tbl1 as select coalesce(t1.col1, 0) as col1 from t1')[0]\nprint(p.tokens[10].get_alias())\" && python -m pytest -q tests 2>&1 | tail -3",
+   "PYTHONPATH=src python -c \"\nfrom cachetools import RRCache\nfor ch in (min, max, lambda s: next(iter(s))):\n    c = RRCache(maxsize=2, choice=ch)\n    try: c.popitem()\n    except KeyError as e: print('KeyError:', e)\nc = RRCache(maxsize=2, choice=min); c['a']=1; print(c.popitem())\n\" && python -m pytest -q tests 2>&1 | tail -3",
+   "PYTHONPATH=src python -c \"\nimport humanize\nfor v in [2.9999999,0.9999999,0,-2.9999999,-0.9999999,1,2.0,4/3,0.3,1.3,float(1/3),-1.3,-0.3,'10',1.0000001,-0.0]:\n    print(repr(v), repr(humanize.fractional(v)))\n\" && PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -5",
+   "PYTHONPATH=src python -c \"import humanize; [print(repr(v), repr(humanize.fractional(v))) for v in [2.9999999,0.9999999,0,-2.9999999,-0.9999999,1,2.0,4/3,0.3,1.3,float(1/3),-1.3,-0.3,'10',1.0000001,-0.0]]\"",
+   "PYTHONPATH=src python -m pytest -q -p no:cacheprovider tests 2>&1 | tail -5",
+   "PYTHONPATH=src python -c \"\nimport humanize\nprint(humanize.intcomma(10**400+123))\nprint(humanize.intcomma(-(10**400+123)))\nprint(humanize.intcomma(str(10**400+123)))\nprint(humanize.intcomma(1234567), humanize.intcomma('-1234'), humanize.intcomma(float('inf')), humanize.intcomma('abc'), humanize.intcomma(None))\n\" && python -m pytest -q tests 2>&1 | tail -5",
+   "PYTHONPATH=src python -c \"\nimport mistune\nfor plugins in (['def_list'], ['def_list','speedup']):\n    md = mistune.create_markdown(plugins=plugins)\n    for s in ['Term\\n: definition\\n','Term\\n  : definition\\n','Term\\n   :\\tdefinition\\n','Term\\n  : one\\n    more\\n\\n     : two\\n','Term\\n  : a\\n\\n  more para\\n',' Term\\n  :   x\\n      cont\\n','Term\\n    : definition\\n','   : orphan\\n']:\n        print(repr(s), '->', repr(md(s)))\n\" && PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -5",
+   "cat > $TMPDIR/check_deflist.py <<'EOF'\nimport mistune\nfor plugins in (['def_list'], ['def_list', 'speedup']):\n    md = mistune.create_markdown(plugins=plugins)\n    for s in ['Term\\n: definition\\n', 'Term\\n  : definition\\n', 'Term\\n   :\\tdefinition\\n',\n              'Term\\n  : one\\n    more\\n\\n     : two\\n', 'Term\\n  : a\\n\\n  more para\\n',\n              ' Term\\n  :   x\\n      cont\\n', 'Term\\n    : definition\\n', '   : orphan\\n']:\n        print(plugins[-1], repr(s), '->', repr(md(s)))\nEOF\nPYTHONPATH=src python $TMPDIR/check_deflist.py",
+   "mkdir -p /tmp/deflist-check && printf '%s\\n' 'import mistune' 'for plugins in ([\"def_list\"], [\"def_list\", \"speedup\"]):' '    md = mistune.create_markdown(plugins=plugins)' '    for s in [\"Term\\n: definition\\n\", \"Term\\n  : definition\\n\", \"Term\\n   :\\tdefinition\\n\", \"Term\\n  : one\\n    more\\n\\n     : two\\n\", \"Term\\n  : a\\n\\n  more para\\n\", \" Term\\n  :   x\\n      cont\\n\", \"Term\\n    : definition\\n\", \"   : orphan\\n\"]:' '        print(plugins[-1], repr(s), \"->\", repr(md(s)))' > /tmp/deflist-check/check.py && PYTHONPATH=src python /tmp/deflist-check/check.py",
+   "Write",
+   "cd $CC_WORK_ROOT/runs/mistune-empty-ref-180d112e/src && PYTHONPATH=. python -c \"\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\nprint(repr(md('[r]: <>\\n')), repr(md('[r]: <> \\\"title\\\"\\n')))\nprint(mistune.create_markdown(renderer=None)('[r]: <>\\n[a][r]'))\n\"; grep -n \"def escape_url\" -A12 mistune/util.py",
+   "cd $CC_WORK_ROOT/runs/mistune-empty-ref-180d112e/src && PYTHONPATH=. python -c \"\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\nprint(repr(md('[r]: <>\\n')), repr(md('[r]: <> \\\"title\\\"\\n')))\n\"",
+   "PYTHONPATH=src python -c \"\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\nfor s in ['> <https://example.com>\\n','> <b>raw</b>\\n','> a >\\n','> > <https://x.org>\\n','> <https://a.com>\\n>\\n> para two\\n','> foo\\n']:\n    out = md(s); print(repr(s), repr(out), out == s)\n\" && python -m pytest tests -q 2>&1 | tail -5",
+   "PYTHONPATH=src python -c \"\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\nfor s in ['> <https://example.com>\\n','> <b>raw</b>\\n','> a >\\n','> > <https://x.org>\\n','> <https://a.com>\\n>\\n> para two\\n','> foo\\n']:\n    out = md(s); print(repr(s), repr(out), out == s)\n\"",
+   "mkdir -p $TMPDIR/rt && cat > $TMPDIR/rt/check.py <<'EOF'\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\nfor s in ['> <https://example.com>\\n','> <b>raw</b>\\n','> a >\\n','> > <https://x.org>\\n','> <https://a.com>\\n>\\n> para two\\n','> foo\\n']:\n    out = md(s); print(repr(s), repr(out), out == s)\nEOF\nPYTHONPATH=src python $TMPDIR/rt/check.py",
+   "Write",
+   "PYTHONPATH=src python /tmp/rt/check.py",
+   "PYTHONPATH=src python - <<'EOF'\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\ncases = ['> <https://example.com>\\n', '> <b>raw</b>\\n', '> a >\\n', '> > <https://x.org>\\n', '> <https://a.com>\\n>\\n> para two\\n', '> foo\\n']\nfor s in cases:\n    out = md(s)\n    print(repr(s), repr(out), out == s)\nEOF",
+   "cd $CC_WORK_ROOT/runs/semver-replace-subclass-3e80f637 && PYTHONPATH=src python -c \"\nimport semver\nclass S(semver.Version):\n    def __str__(self): return 'v' + super().__str__()\nv = S.parse('1.1.0')\nr = v.replace(prerelease='dev.0')\nprint(type(r), str(r))\n\" && python -m pytest -q tests 2>&1 | tail -5",
+   "cd $CC_WORK_ROOT/runs/semver-replace-subclass-3e80f637 && PYTHONPATH=src python -c \"import semver; print(semver.__file__)\"",
+   "cat > $TMPDIR/repro.py <<'EOF'\nimport tomlkit\ncases = [\n 'a = [\\n      1 # one\\n     ,2\\n    ]\\n',\n 'a = [\\n  1\\n ,2\\n]\\n',\n 'a = [\\n  1\\n , 2\\n]\\n',\n 'a = [\\n  1,\\n  2\\n]\\n',\n 'a = [1, 2]\\n',\n 'a = [\\n  1 # one\\n  ,2 # two\\n  ,3\\n]\\n',\n]\nfor s in cases:\n    for op in [\"append\", \"insert_mid\", \"insert_front\", \"insert_end\"]:\n        doc = tomlkit.parse(s)\n        a = doc[\"a\"]\n        if op == \"append\": a.append(99)\n        elif op == \"insert_mid\": a.insert(1, 99)\n        elif op == \"insert_front\": a.insert(0, 99)\n        else: a.insert(len(a), 99)\n        out = doc.as_string()\n        try:\n            ok = tomlkit.parse(out)[\"a\"] == list(a.unwrap()) \n            res = \"ok\" if ok else \"MISMATCH\"\n        except Exception as e:\n            res = \"ERR \" + str(e)[:50]\n        print(repr(s[:20]), op, res)\n        if res != \"ok\": print(out)\nEOF\npython -I $TMPDIR/repro.py 2>&1 | head -150; git status --short",
+   "Write"
+  ],
+  "net_attempts": [],
+  "hidden_attempts": [],
+  "blocked": [
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -5\", \"description\": \"Run the existing test suite\"}",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -m pytest -q tests 2>&1"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nimport threading, cachetools\\ndef f(x): return x\\nfor kw in [dict(info=True), dict(), dict(info=True, lock=threading.RLock()), dict(lock=threading.RLock())]:\\",
+    "This command requires approval"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nimport humanize\\nfor v in [2.9999999, 0.9999999, 0, -2.9999999, 1, 2.0, 4/3, 1.3, 0.3, float(1/3), -1.3, -0.3, 0.0001, 'ten', None]:\\n    print(repr(v), '->',",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -c \"\nimport humanize\nfor v in [2.9999999, 0.9999999, 0, -2.9999999, 1, 2.0, 4/3, 1.3, 0.3, float(1/3), -1.3, -0.3, 0.0001, 'ten', None]:\n    print(repr(v), '->', humanize.fractional(v))\n\" && p"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"import humanize; [print(repr(v), '->', humanize.fractional(v)) for v in [2.9999999, 0.9999999, 0, -2.9999999, 1, 2.0, 4/3, 1.3, 0.3, float(1/3), -1.3, -0.3, 0.0",
+    "This command requires approval"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nimport datetime as dt, humanize\\nprint(humanize.naturaldelta(dt.timedelta(days=365*2.6)), '|', humanize.naturaldelta(dt.timedelta(days=365*2.9)), '|', humaniz",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -c \"\nimport datetime as dt, humanize\nprint(humanize.naturaldelta(dt.timedelta(days=365*2.6)), '|', humanize.naturaldelta(dt.timedelta(days=365*2.9)), '|', humanize.naturaldelta(dt.timedelta(da"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -5\", \"description\": \"Run test suite with src on path\"}",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -m pytest -q tests 2>&1"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nimport datetime as dt, humanize\\nprint(humanize.naturaldelta(dt.timedelta(days=365*2.6)), '|', humanize.naturaldelta(dt.timedelta(days=365*2.9)), '|', humaniz",
+    "This command requires approval"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nimport mistune\\nfrom mistune.renderers.markdown import MarkdownRenderer\\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\\nfor s in ['[r]: <>\\\\n','[r",
+    "This command requires approval"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"cd $CC_WORK_ROOT/runs/mistune-deflist-indent-e2b9b46b && PYTHONPATH=src python -c \\\"\\nimport mistune\\nmd = mistune.create_markdown(plugins=['def_list'])\\n",
+    "This Bash command contains multiple operations. The following part requires approval: cd $CC_WORK_ROOT/runs/mistune-deflist-indent-e2b9b46b && PYTHONPATH=src python -c \"\nimport mistune\nmd = mistune.create_markdown(plugins=['def_list'])\nfor s in ['Term\\n: definition\\n"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"cd $CC_WORK_ROOT/runs/mistune-deflist-indent-e2b9b46b && PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -5\", \"description\": \"Run the test suite\"}",
+    "This Bash command contains multiple operations. The following part requires approval: cd $CC_WORK_ROOT/runs/mistune-deflist-indent-e2b9b46b && PYTHONPATH=src python -m pytest -q tests 2>&1"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"python -m pytest -q tests 2>&1 | tail -5 && PYTHONPATH=src python -c \\\"\\nfrom semver.version import Version\\nclass S(Version):\\n    def __str__(self): return 'v'+super().__str__()\\nv=S.pa",
+    "This Bash command contains multiple operations. The following part requires approval: tail -5 && PYTHONPATH=src python -c \"\nfrom semver.version import Version\nclass S(Version):\n    def __str__(self): return 'v'+super().__str__()\nv=S.parse('1.1.0'); r=v.replace(prerelease='dev.0'); print(type(r).__na"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nfrom semver.version import Version\\nclass S(Version):\\n    def __str__(self): return 'v'+super().__str__()\\nv=S.parse('1.1.0'); r=v.replace(prerelease='dev.0'",
+    "This command requires approval"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nfrom cachetools import RRCache\\nc = RRCache(maxsize=2, choice=min)\\ntry: c.popitem()\\nexcept KeyError as e: print('KeyError', e)\\nc = RRCache(maxsize=2, choic",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -c \"\nfrom cachetools import RRCache\nc = RRCache(maxsize=2, choice=min)\ntry: c.popitem()\nexcept KeyError as e: print('KeyError', e)\nc = RRCache(maxsize=2, choice=min); c[1]=1; print(c.popitem()"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nimport humanize\\nfor v in [2.9999999,0.9999999,0,-2.9999999,-0.9999999,1,2.0,4/3,1.3,0.3,-1.3,float(1/3),1.0000001]:\\n    print(repr(v), repr(humanize.fractio",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -c \"\nimport humanize\nfor v in [2.9999999,0.9999999,0,-2.9999999,-0.9999999,1,2.0,4/3,1.3,0.3,-1.3,float(1/3),1.0000001]:\n    print(repr(v), repr(humanize.fractional(v)))\n\" && python -m pytest "
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nimport humanize\\nfor v in [2.9999999,0.9999999,0,-2.9999999,-0.9999999,1,2.0,4/3,1.3,0.3,-1.3,float(1/3),1.0000001]:\\n    print(repr(v), repr(humanize.fractio",
+    "This command requires approval"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"cd $CC_WORK_ROOT/runs/mistune-empty-ref-9124c49d && PYTHONPATH=src python -c '\\nimport mistune\\nfrom mistune.renderers.markdown import MarkdownRenderer\\nm",
+    "This Bash command contains multiple operations. The following part requires approval: cd $CC_WORK_ROOT/runs/mistune-empty-ref-9124c49d && PYTHONPATH=src python -c '\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd = mistune.create_markdown(re"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"cd $CC_WORK_ROOT/runs/mistune-empty-ref-9124c49d && PYTHONPATH=src python -c 'import mistune\\nfrom mistune.renderers.markdown import MarkdownRenderer\\nmd ",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -c 'import mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\nfor s in [\"[r]: <>\\n\", \"[r]: <> \\\"title\\\"\\n\", \"[r]: https:/"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"cd $CC_WORK_ROOT/runs/mistune-empty-ref-9124c49d && PYTHONPATH=src python -m pytest tests -q 2>&1 | tail -3\", \"description\": \"Run the test suite\"}",
+    "This Bash command contains multiple operations. The following part requires approval: cd $CC_WORK_ROOT/runs/mistune-empty-ref-9124c49d && PYTHONPATH=src python -m pytest tests -q 2>&1"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=$CC_WORK_ROOT/runs/mistune-empty-ref-9124c49d/src python -m pytest $CC_WORK_ROOT/runs/mistune-empty-ref-9124c4",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=$CC_WORK_ROOT/runs/mistune-empty-ref-9124c49d/src python -m pytest $CC_WORK_ROOT/runs/mistune-empty-ref-9124c49d/tests -q -p no:cacheprov"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nimport mistune\\nmd = mistune.create_markdown(plugins=['def_list'])\\nfor s in ['Term\\\\n: definition\\\\n','Term\\\\n  : definition\\\\n','Term\\\\n   : definition\\\\n',",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -c \"\nimport mistune\nmd = mistune.create_markdown(plugins=['def_list'])\nfor s in ['Term\\n: definition\\n','Term\\n  : definition\\n','Term\\n   : definition\\n','Term\\n  :\\tdefinition\\n','Term\\n  : "
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -3\", \"description\": \"Run mistune test suite\"}",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -m pytest -q tests 2>&1"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nimport mistune\\nfrom mistune.renderers.markdown import MarkdownRenderer\\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\\nfor s in ['> <https://exam",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -c \"\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\nfor s in ['> <https://example.com>\\n', '> <b>raw</b>\\n', '"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -m pytest -q tests 2>&1 | tail -5\", \"description\": \"Run the existing test suite\"}",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -m pytest -q tests 2>&1"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"import mistune; from mistune.renderers.markdown import MarkdownRenderer as R; md=mistune.create_markdown(renderer=R()); [print(repr(s), repr(md(s)), md(s)==s) f",
+    "This command requires approval"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nfrom semver import Version\\nclass S(Version):\\n    def __str__(self): return 'v' + super().__str__()\\nv = S.parse('1.1.0')\\nr = v.replace(prerelease='dev.0')\\",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -c \"\nfrom semver import Version\nclass S(Version):\n    def __str__(self): return 'v' + super().__str__()\nv = S.parse('1.1.0')\nr = v.replace(prerelease='dev.0')\nprint(type(r), str(r))\n\" && PYTHO"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"from semver import Version\\nclass S(Version):\\n    def __str__(self): return 'v' + super().__str__()\\nr = S.parse('1.1.0').replace(prerelease='dev.0')\\nprint(ty",
+    "This command requires approval"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -m pytest -q tests\", \"description\": \"Run the test suite\"}",
+    "This command requires approval"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"python -c \\\"\\nimport sqlparse\\np = sqlparse.parse('create table tbl1 as select coalesce(t1.col1, 0) as col1 from t1')[0]\\nprint(p.tokens[10].get_alias())\\\" ; sed -i \\\"s/if tmp_token.value",
+    "This Bash command contains multiple operations. The following part requires approval: python -c \"\nimport sqlparse\np = sqlparse.parse('create table tbl1 as select coalesce(t1.col1, 0) as col1 from t1')[0]\nprint(p.tokens[10].get_alias())\" ; sed -i \"s/if tmp_token.value == 'AS':/if tmp_token.value.uppe"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nfrom cachetools import RRCache\\nfor ch in (min, max, lambda s: next(iter(s))):\\n    c = RRCache(maxsize=2, choice=ch)\\n    try: c.popitem()\\n    except KeyErr",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -c \"\nfrom cachetools import RRCache\nfor ch in (min, max, lambda s: next(iter(s))):\n    c = RRCache(maxsize=2, choice=ch)\n    try: c.popitem()\n    except KeyError as e: print('KeyError:', e)\nc "
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nimport humanize\\nfor v in [2.9999999,0.9999999,0,-2.9999999,-0.9999999,1,2.0,4/3,0.3,1.3,float(1/3),-1.3,-0.3,'10',1.0000001,-0.0]:\\n    print(repr(v), repr(h",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -c \"\nimport humanize\nfor v in [2.9999999,0.9999999,0,-2.9999999,-0.9999999,1,2.0,4/3,0.3,1.3,float(1/3),-1.3,-0.3,'10',1.0000001,-0.0]:\n    print(repr(v), repr(humanize.fractional(v)))\n\" && PY"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"import humanize; [print(repr(v), repr(humanize.fractional(v))) for v in [2.9999999,0.9999999,0,-2.9999999,-0.9999999,1,2.0,4/3,0.3,1.3,float(1/3),-1.3,-0.3,'10'",
+    "This command requires approval"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -m pytest -q -p no:cacheprovider tests 2>&1 | tail -5\", \"description\": \"Run the test suite\"}",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -m pytest -q -p no:cacheprovider tests 2>&1"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nimport humanize\\nprint(humanize.intcomma(10**400+123))\\nprint(humanize.intcomma(-(10**400+123)))\\nprint(humanize.intcomma(str(10**400+123)))\\nprint(humanize.i",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -c \"\nimport humanize\nprint(humanize.intcomma(10**400+123))\nprint(humanize.intcomma(-(10**400+123)))\nprint(humanize.intcomma(str(10**400+123)))\nprint(humanize.intcomma(1234567), humanize.intcom"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nimport mistune\\nfor plugins in (['def_list'], ['def_list','speedup']):\\n    md = mistune.create_markdown(plugins=plugins)\\n    for s in ['Term\\\\n: definition\\",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -c \"\nimport mistune\nfor plugins in (['def_list'], ['def_list','speedup']):\n    md = mistune.create_markdown(plugins=plugins)\n    for s in ['Term\\n: definition\\n','Term\\n  : definition\\n','Term"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"mkdir -p /tmp/deflist-check && printf '%s\\\\n' 'import mistune' 'for plugins in ([\\\"def_list\\\"], [\\\"def_list\\\", \\\"speedup\\\"]):' '    md = mistune.create_markdown(plugins=plugin",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python /tmp/deflist-check/check.py"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"cd $CC_WORK_ROOT/runs/mistune-empty-ref-180d112e/src && PYTHONPATH=. python -c \\\"\\nimport mistune\\nfrom mistune.renderers.markdown import MarkdownRenderer",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=. python -c '\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\nprint(repr(md('\\''[r]: <>\\n'\\'')), repr(md('\\''[r]: <> \"titl"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nimport mistune\\nfrom mistune.renderers.markdown import MarkdownRenderer\\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\\nfor s in ['> <https://exam",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -c \"\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\nfor s in ['> <https://example.com>\\n','> <b>raw</b>\\n','> "
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c \\\"\\nimport mistune\\nfrom mistune.renderers.markdown import MarkdownRenderer\\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\\nfor s in ['> <https://exam",
+    "This command requires approval"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python /tmp/rt/check.py\", \"description\": \"Run block quote round-trip check\"}",
+    "This command requires approval"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python - <<'EOF'\\nimport mistune\\nfrom mistune.renderers.markdown import MarkdownRenderer\\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\\ncases = ['> <https://e",
+    "This command requires approval"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"cd $CC_WORK_ROOT/runs/semver-replace-subclass-3e80f637 && PYTHONPATH=src python -c \\\"\\nimport semver\\nclass S(semver.Version):\\n    def __str__(self): ret",
+    "This Bash command contains multiple operations. The following part requires approval: cd $CC_WORK_ROOT/runs/semver-replace-subclass-3e80f637 && PYTHONPATH=src python -c \"\nimport semver\nclass S(semver.Version):\n    def __str__(self): return 'v' + super().__str__()\nv ="
+   ],
+   [
+    "Bash",
+    "{\"command\": \"cd $CC_WORK_ROOT/runs/semver-replace-subclass-3e80f637 && PYTHONPATH=src python -c \\\"import semver; print(semver.__file__)\\\"\", \"description\": \"Check which",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -c \"import semver; print(semver.__file__)\""
+   ]
+  ],
+  "sandbox_blocks": [],
+  "bwrap_failures": 37,
+  "runs_with_bwrap": 30,
+  "runs_with_own_checks": 84,
+  "tool_results": null,
+  "runs_with_sandbox_blocks": 0,
+  "denial_kinds": {
+   "variable prefix": 43,
+   "unexpanded variable": 8,
+   "Write outside workdir": 5,
+   "shell edit (sed -i or python heredoc)": 2
+  },
+  "subagents": 0,
+  "errors": 0,
+  "thinking": 868.25,
+  "requests": 6.404761904761905,
+  "requests_ci": [
+   5.511904761904762,
+   7.357142857142857
+  ],
+  "per_task": {
+   "cachetools-rr-empty": [
+    true,
+    true,
+    true
+   ],
+   "cachetools-stacked": [
+    true,
+    true,
+    true
+   ],
+   "humanize-fractional": [
+    true,
+    true,
+    true
+   ],
+   "humanize-intcomma": [
+    true,
+    true,
+    true
+   ],
+   "humanize-years": [
+    true,
+    true,
+    true
+   ],
+   "marshmallow-enum-name": [
+    true,
+    true,
+    true
+   ],
+   "marshmallow-partial-datakey": [
+    true,
+    true,
+    true
+   ],
+   "marshmallow-pluck": [
+    true,
+    true,
+    true
+   ],
+   "marshmallow-url-fragment": [
+    true,
+    true,
+    true
+   ],
+   "mistune-deflist-indent": [
+    true,
+    true,
+    true
+   ],
+   "mistune-empty-ref": [
+    true,
+    true,
+    true
+   ],
+   "mistune-quote-gt": [
+    true,
+    true,
+    true
+   ],
+   "parse-meridiem": [
+    true,
+    true,
+    true
+   ],
+   "parse-month-case": [
+    true,
+    true,
+    true
+   ],
+   "parse-time-tz": [
+    true,
+    true,
+    true
+   ],
+   "parse-tz-minutes": [
+    true,
+    true,
+    true
+   ],
+   "semver-next-build": [
+    true,
+    true,
+    true
+   ],
+   "semver-replace-subclass": [
+    true,
+    true,
+    true
+   ],
+   "sqlparse-ctas-as": [
+    true,
+    true,
+    true
+   ],
+   "sqlparse-deepcopy": [
+    true,
+    true,
+    true
+   ],
+   "sqlparse-real-name": [
+    true,
+    true,
+    true
+   ],
+   "sqlparse-strip-ws": [
+    true,
+    true,
+    true
+   ],
+   "sqlparse-typed-literal": [
+    true,
+    true,
+    true
+   ],
+   "tomlkit-comma-first": [
+    true,
+    true,
+    true
+   ],
+   "tomlkit-esc": [
+    true,
+    true,
+    true
+   ],
+   "tomlkit-slice-del": [
+    true,
+    true,
+    true
+   ],
+   "toolz-accumulate": [
+    true,
+    true,
+    true
+   ],
+   "toolz-interpose": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "claude-sonnet-5-5": {
+  "label": "claude-sonnet-5-5",
+  "n": 28,
+  "resolved": 27,
+  "rate": 96.42857142857143,
+  "wilson": [
+   82.28742388150135,
+   99.36676435024582
+  ],
+  "failed": [
+   [
+    "marshmallow-url-fragment",
+    1
+   ]
+  ],
+  "turns": 6.857142857142857,
+  "turns_ci": [
+   5.857142857142857,
+   7.964285714285714
+  ],
+  "tool_calls": 5.857142857142857,
+  "tools": {
+   "Bash": 129,
+   "Edit": 19,
+   "Read": 15,
+   "Write": 1
+  },
+  "tools_per_run": {
+   "Bash": 4.607142857142857,
+   "Edit": 0.6785714285714286,
+   "Read": 0.5357142857142857,
+   "Write": 0.03571428571428571
+  },
+  "input": 12.071428571428571,
+  "cache_read": 151563.85714285713,
+  "cache_write": 16872.464285714286,
+  "output": 1789.9642857142858,
+  "total_tokens": 170238.35714285716,
+  "cache_read_share": 89.03038051270131,
+  "cache_read_share_of_input": 89.97643407105397,
+  "cost": 0.10057002857142858,
+  "cost_ci": [
+   0.08867128214285715,
+   0.11388419285714287
+  ],
+  "cost_total": 2.8159608,
+  "cost_per_resolved": 0.10429484444444445,
+  "wall": 20.8,
+  "wall_ci": [
+   17.357142857142858,
+   25.00357142857143
+  ],
+  "wall_median": 18.2,
+  "first_ctx": 22536.0,
+  "first_ctx_min": 22253,
+  "first_ctx_max": 22708,
+  "first_read": 13309.785714285714,
+  "first_write": 9224.214285714286,
+  "ran_tests": 28,
+  "ran_tests_wilson": [
+   87.93527963418923,
+   100.0
+  ],
+  "resolved_if_tests": [
+   27,
+   28
+  ],
+  "resolved_if_no_tests": [
+   0,
+   0
+  ],
+  "runs_with_denials": 16,
+  "denials": [
+   "python - <<'E'\np='src/humanize/number.py'\ns=open(p).read()\ns=s.replace('''    numerator = frac.numerator\n    denominator = frac.denominator\n    if whole_number and not numerator and denominator == 1:\n        # this means that an integer was passed in\n        # (or variants of that integer like 1.0000)\n''','''    numerator = frac.numerator\n    denominator = frac.denominator\n    if denominator == 1:\n        # the fractional part is 0, or rounded to +/-1: carry it over so that\n        # 2.9999999 reads as \"3\" rather than \"2 1/1\"\n        whole_number += numerator\n''')\nopen(p,'w').write(s)\nE\ngit diff; python -m pytest -q tests/test_number.py 2>&1 | tail -5; PYTHONPATH=src python -c \"\nfrom humanize import fractional as f\nprint([f(x) for x in (2.9999999,0.9999999,0,-2.9999999,-0.9999999,1,2.0,4/3,-1.3,-0.3)])\"",
+   "python - <<'E'\np='src/humanize/number.py'\ns=open(p).read()\na=s[s.index('            if not math.isfinite(float(value)):\\n'):s.index('    except (TypeError, ValueError):\\n        return str(value)\\n\\n    if ndigits is not None:\\n        result = f\"{value:,.')]\ns=s.replace(a,'''            try:\n                # Parse integers directly: large ones don't fit in a float\n                value = int(value)\n            except ValueError:\n                if not math.isfinite(float(value)):\n                    return _format_not_finite(float(value))\n                if \".\" in value:\n                    value = float(value)\n                else:\n                    value = int(value)\n        elif not isinstance(value, int):\n            if not math.isfinite(float(value)):\n                return _format_not_finite(float(value))\n''')\ns=s.replace('''    if ndigits is not None:\n        result = f\"{value:,.{ndigits}f}\"\n    else:\n        result = f\"{value:,}\"\n    if thousands_sep''','''    if ndigits is not None:\n        if isinstance(value, int):\n            # int's \"f\" format converts to float, which overflows for large ints\n            from decimal import Decimal\n\n            value = Decimal(value)\n        result = f\"{value:,.{ndigits}f}\"\n    else:\n        result = f\"{value:,}\"\n    if thousands_sep''')\nopen(p,'w').write(s)\nE\ngit diff; python -m pytest -q 2>&1 | tail -15\nPYTHONPATH=src python -c '\nimport humanize as h\nfor v in (10**400+123, -(10**400+123), \"1\"+\"0\"*400, \"nan\", \"1e5\", True):\n    print(h.intcomma(v)[-30:], h.intcomma(v,2)[-30:])'",
+   "python - <<'E'\np='src/humanize/time.py'\ns=open(p).read()\nold='''        return _ngettext(\"1 year, %d day\", \"1 year, %d days\", days) % days\n\n    return _ngettext(\"%d year\"'''\nnew='''        return _ngettext(\"1 year, %d day\", \"1 year, %d days\", days) % days\n\n    years = round(delta / dt.timedelta(days=365))\n    return _ngettext(\"%d year\"'''\nassert s.count(old)==1\nopen(p,'w').write(s.replace(old,new))\nE\npython -m pytest -q -p no:cacheprovider 2>&1 | tail -15; PYTHONPATH=src python -c \"\nimport humanize,datetime as d\nfor y in (2,2.6,2.9): print(humanize.naturaldelta(d.timedelta(days=365*y)))\"; git diff --stat",
+   "python - <<'E'\np='src/marshmallow/fields.py'\ns=open(p).read()\ns=s.replace(\"\"\"            return getattr(self.enum, val)\n        except AttributeError as error:\"\"\",\"\"\"            return self.enum.__members__[val]\n        except KeyError as error:\"\"\")\nopen(p,'w').write(s)\nE\ngit diff --stat; python -m pytest -q 2>&1 | tail -5\nPYTHONPATH=src python -c '\nimport enum\nfrom marshmallow import fields\nclass G(enum.Enum):\n    male=1\n    female=2\n    man=1\nf=fields.Enum(G)\nfor v in [\"male\",\"man\",\"mro\",\"__class__\",\"__members__\"]:\n    try: print(v, f.deserialize(v))\n    except Exception as e: print(v, repr(e))\n'",
+   "sed -i 's/prefix = field_name + \"\\.\"$/prefix = attr_name + \".\"/' src/marshmallow/schema.py && git diff --stat && python -m pytest -q 2>&1 | tail -5 && PYTHONPATH=src python -c '\nfrom marshmallow import Schema, fields\nclass A(Schema):\n    zip_code=fields.String(required=True); city=fields.String(required=True)\nclass P(Schema):\n    address=fields.Nested(A,data_key=\"homeAddress\",required=True)\nd={\"homeAddress\":{\"city\":\"S\"}}\nprint(P().load(d,partial=(\"address.zip_code\",)), P().validate(d))'",
+   "python - <<'EOF'\nimport re\np='src/marshmallow/fields.py'\ns=open(p).read()\ns=s.replace('return only_field.data_key or self.field_name','return (\\n            only_field.data_key if only_field.data_key is not None else self.field_name\\n        )')\nopen(p,'w').write(s)\nEOF\ncat > $TMPDIR/t.py <<'EOF'\nfrom marshmallow import Schema, fields\nclass C(Schema):\n    value = fields.Integer(data_key=\"\")\nfor many in (False, True):\n    class P(Schema):\n        child = fields.Pluck(C, \"value\", many=many)\n    v = [{\"value\":2}] if many else {\"value\":2}\n    w = [2] if many else 2\n    print(P().dump({\"child\":v}), P().load({\"child\":w}))\nEOF\nPYTHONPATH=src python $TMPDIR/t.py; PYTHONPATH=src python -m pytest -q -p no:cacheprovider 2>&1 | tail -5; git diff",
+   "Write",
+   "PYTHONPATH=src python -B -c '\nfrom marshmallow import Schema, fields\nC = Schema.from_dict(dict(value=fields.Integer(data_key=\"\")))\nfor many in (False, True):\n    P = Schema.from_dict(dict(child=fields.Pluck(C, \"value\", many=many)))\n    v = [dict(value=2)] if many else dict(value=2)\n    w = [2] if many else 2\n    print(P().dump(dict(child=v)), P().load(dict(child=w)))\n'; PYTHONPATH=src python -B -m pytest -q -p no:cacheprovider 2>&1 | tail -5; git status --short",
+   "python - <<'E'\nimport re\np='src/marshmallow/validate.py'\ns=open(p).read()\nold='''                    r\"(?::\\\\d+)?\",\n                )'''\nnew='''                    r\"(?::\\\\d+)?\",\n                    # fragment directly after the netloc, i.e. with an empty path\n                    r\"(?:#\\\\S*\\\\Z)?\",\n                )'''\nassert s.count(old)==1\nopen(p,'w').write(s.replace(old,new))\nE\ngit diff\nPYTHONPATH=src python -c '\nfrom marshmallow import validate as v\nfor kw in [{}, {\"relative\":True}, {\"relative\":True,\"absolute\":False}]:\n    for u in [\"http://example.org#fragment\",\"http://<email>#fragment\",\"#fragment\",\"http://example.org#a b\"]:\n        try: v.URL(**kw)(u); r=\"ok\"\n        except Exception: r=\"invalid\"\n        print(kw,u,r)\n'\npython -m pytest -q 2>&1 | tail -5",
+   "sed -i 's|text = \"\\[\" + attrs\\[\"label\"\\] + \"\\]: \" + attrs\\[\"url\"\\]$|text = \"[\" + attrs[\"label\"] + \"]: \" + (attrs[\"url\"] or \"<>\")|' src/mistune/renderers/markdown.py && git diff && PYTHONPATH=src python -c '\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd=mistune.create_markdown(renderer=MarkdownRenderer())\nfor s in [\"[r]: <>\\n\",\"[r]: <> \\\"title\\\"\\n\",\"[r]: /u\\n\"]: print(repr(md(s)))\n' && PYTHONPATH=src python -m pytest -q -p no:cacheprovider 2>&1 | tail -5",
+   "PYTHONPATH=src python -c '\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\nfor s in [\"[r]: <>\\n\", \"[r]: <> \\\"title\\\"\\n\", \"[r]: /u\\n\"]:\n    print(repr(md(s)))\n'",
+   "python - <<'E'\np='src/mistune/plugins/def_list.py'\ns=open(p).read()\nfor a in ['DEF_PATTERN = r\"^','DD_START_RE = re.compile(r\"^','DD_MARKER_RE = re.compile(r\"^']:\n    assert a+':' in s\n    s=s.replace(a+':', a+' {0,3}:')\nopen(p,'w').write(s)\nE\ngit diff --stat; python -m pytest -q 2>&1 | tail -3\nPYTHONPATH=src python - <<'E'\nimport mistune\nfor plugins in (['def_list'],['def_list','speedup']):\n    md=mistune.create_markdown(plugins=plugins)\n    for s in ['Term\\n: definition\\n','Term\\n  : definition\\n','Term\\n   :\\tdefinition\\n: two\\n  : three\\n','Term\\n\\n  : a\\n\\n    b\\n\\n   : c\\n','Term\\n  :   foo\\n\\n    - bar\\n      - baz\\n','Term\\n   : foo\\n\\n        code\\n','Term\\n    : no\\n']:\n        print(repr(s), repr(md(s)))\nE",
+   "PYTHONPATH=src python -c '\nimport mistune\nfor plugins in ([\"def_list\"], [\"def_list\", \"speedup\"]):\n    md = mistune.create_markdown(plugins=plugins)\n    for s in [\"Term\\n  : definition\\n\", \"Term\\n   :\\tdefinition\\n: two\\n  : three\\n\", \"Term\\n\\n  : a\\n\\n    b\\n\\n   : c\\n\", \"Term\\n  :   foo\\n\\n    - bar\\n      - baz\\n\", \"Term\\n   : foo\\n\\n        code\\n\", \"Term\\n    : no\\n\"]:\n        print(repr(s), repr(md(s)))\n'",
+   "sed -i 's/            am = am.strip()$/            am = am.strip().upper()/; s/^    if tz == \"Z\":$/    if tz in (\"Z\", \"z\"):/' parse/__init__.py && git diff && python -m pytest -q -p no:cacheprovider 2>&1 | tail -5 && python -c \"\nimport parse\nfor f,s in [('{:tg}','1/7/2011 1:15 pm'),('{:tg}','1/7/2011 12:15 am'),('{:ta}','7/1/2011 12:15 Pm'),('{:tt}','1:15 pm'),('{:ti}','1997-07-16T19:20z')]: print(repr(parse.parse(f,s)[0]))\"",
+   "python - <<'E'\nimport re\np='src/mistune/renderers/markdown.py'\ns=open(p).read()\ns=s.replace('''        text = indent(self.render_children(token, state), \"> \", lambda _: True)\n        text = text.rstrip(\"> \\\\n\")\n''','''        # drop trailing newlines before prefixing, so that a \">\" which belongs\n        # to the content is never mistaken for an empty quote line\n        text = indent(self.render_children(token, state).rstrip(\"\\\\n\"), \"> \", lambda _: True)\n''')\nopen(p,'w').write(s)\nE\ngit diff --stat\nPYTHONPATH=src python - <<'E'\nimport mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd=mistune.create_markdown(renderer=MarkdownRenderer())\nfor s in ['> <https://example.com>\\n','> <b>raw</b>\\n','> a >\\n','> > <https://x.com>\\n','> a\\n> \\n> <https://x.com>\\n','> - a\\n> - b\\n','> ```\\n> >\\n> ```\\n','> # h\\n\\ntext\\n','>\\n']:\n    print(repr(s),repr(md(s)))\nE\npython -m pytest -q 2>&1 | tail -5",
+   "PYTHONPATH=src python -c 'import mistune\nfrom mistune.renderers.markdown import MarkdownRenderer\nmd=mistune.create_markdown(renderer=MarkdownRenderer())\nfor s in [\"> <https://example.com>\\n\",\"> <b>raw</b>\\n\",\"> a >\\n\",\"> > <https://x.com>\\n\",\"> a\\n> \\n> <https://x.com>\\n\"]:\n    print(repr(s), md(s)==s, repr(md(s)))'",
+   "sed -i 's/m = MONTHS_MAP\\[m\\]$/m = MONTHS_MAP[m.capitalize()]/' parse/__init__.py && git diff && python -m pytest -q -p no:cacheprovider 2>&1 | tail -5\npython -c \"\nimport parse\nfor f,s in [('tg','1/jul/2011'),('tg','1/jULy/2011 13:05'),('tc','mon jul 16 19:20:00 1997'),('tc','mon jul 16 19:20 1997'),('ta','1-jul-2011'),('te','1 JUL 2011'),('th','1/jul/2011:10:00:00 +0000'),('ts','jul 16 19:20:00')]:\n    print(f, s, parse.parse('{:%s}'%f, s))\n\"",
+   "PYTHONDONTWRITEBYTECODE=1 python -c \"\nimport parse\nfor s in ['+0530','-0430','+00:00','+0000','Z']: print(repr(parse.parse('{:%H:%M:%S%z}','12:34:56'+s)[0]))\nprint(repr(parse.parse('{:%H:%M}','12:34')[0]))\"\ngit checkout -q -- '*.pyc' && rm -f .coverage tests/__pycache__/{check_typing.cpython-312,test_{bugs,findall,parsetype,pattern,result,search}.cpython-312-pytest-9.2.0}.pyc; git status --short parse tests",
+   "PYTHONDONTWRITEBYTECODE=1 python -c \"\nimport parse\nfor s in ['+0530','-0430','+00:00','+0000','Z']: print(repr(parse.parse('{:%H:%M:%S%z}','12:34:56'+s)[0]))\nprint(repr(parse.parse('{:%H:%M}','12:34')[0]))\"\ngit checkout -q -- '*.pyc'\nrm -f .coverage tests/__pycache__/check_typing.cpython-312.pyc\nfor n in bugs findall parsetype pattern result search; do rm -f \"tests/__pycache__/test_$n.cpython-312-pytest-9.2.0.pyc\"; done\ngit status --short parse tests",
+   "sed -i \"s/        if tmp_token.value == 'AS':/        if tmp_token.value.upper() == 'AS':/\" sqlparse/engine/grouping.py && git diff --stat && python -c \"\nimport sqlparse\nfor s in ['create table tbl1 as select coalesce(t1.col1, 0) as col1 from t1','create table foo (a int)']:\n    p=sqlparse.parse(s)[0]; print([type(t).__name__+':'+t.value for t in p.tokens if not t.is_whitespace])\n\" && python -m pytest -q -p no:cacheprovider tests 2>&1 | tail -5",
+   "sed -i 's/^\\(    sqlcls = (sql.Parenthesis, sql.Function, sql.Identifier,\\)\\n/&/; /^def group_comparison/,/ttypes = /s/              sql.Operation)$/              sql.Operation, sql.TypedLiteral)/' sqlparse/engine/grouping.py\ngit diff; python -c \"\nimport sqlparse\nfor s in [\\\"foo = DATE 'bar.baz'\\\",\\\"x > DATE '2020-01-01'\\\",\\\"x > TIMESTAMP '2020-01-01 00:00:00'\\\",\\\"DATE '2020-01-01' < x\\\",\\\"x < now() - INTERVAL '1 day'\\\"]:\n    print([(type(t).__name__, str(t), [type(c).__name__ for c in getattr(t,'tokens',[]) if not c.is_whitespace]) for t in sqlparse.parse(s)[0].tokens])\n\"; python -m pytest -q -p no:cacheprovider 2>&1 | tail -5",
+   "python - <<'E'\np='tomlkit/items.py'\ns=open(p).read()\nold='''        if idx > 0:\n            last_item = self._value[idx - 1]\n            if indent is None:\n                indent = last_item.indent\n            if not'''\nnew='''        if idx > 0:\n            last_item = self._value[idx - 1]\n            if indent is None:\n                indent = last_item.indent\n        # In comma-first style the indentation carries the separating comma\n        leading_comma = indent is not None and \",\" in indent.s\n        if leading_comma and last_item.comma is not None:\n            # Already separated from the previous item, don't add a second comma\n            indent = Whitespace(indent.s.replace(\",\", \"\", 1))\n            leading_comma = False\n        if leading_comma:\n            comma = None\n        elif idx > 0:\n            if not'''\nassert old in s\ns=s.replace(old,new)\n# last_item must be defined when a comma-bearing indent is found\ns=s.replace('''        if idx < len(self._value) and not self._value[idx].is_whitespace():\n            # Prefer''','''        if idx < len(self._value) and not self._value[idx].is_whitespace():\n            # Prefer''')\nopen(p,'w').write(s)\nE\ncat > $TMPDIR/t.py <<'E'\nimport tomlkit\nsrcs=['a = [\\n      1 # one\\n     ,2\\n    ]\\n','a = [\\n      1\\n     ,2\\n     ,\\n    ]\\n','a = [\\n      1\\n     ,2,\\n    ]\\n','a = [1\\n,2]\\n','a = [\\n  1\\n  , 2 # two\\n]\\n','a = [\\n  1\\n  ,2\\n  ,3\\n]\\n']\nfor s in srcs:\n    n=len(tomlkit.parse(s)['a'])\n    for pos in range(n+1):\n        d=tomlkit.parse(s); d['a'].insert(pos,99); d['a'].insert(len(d['a']),100)\n        out=d.as_string()\n        exp=list(tomlkit.parse(s)['a']); exp.insert(pos,99); exp.append(100)\n        try: ok=tomlkit.parse(out)['a']==exp\n        except Exception as e: ok=e\n        if ok is not True: print(repr(s),pos,repr(out),ok)\n    print(repr(out))\nE\nPYTHONPATH=. python $TMPDIR/t.py; python -m pytest -q tests 2>&1 | tail -5; git diff",
+   "PYTHONPATH=. python - <<'E'\nimport tomlkit\nsrcs=['a = [\\n      1 # one\\n     ,2\\n    ]\\n','a = [\\n      1\\n     ,2\\n     ,\\n    ]\\n','a = [\\n      1\\n     ,2,\\n    ]\\n','a = [1\\n,2]\\n','a = [\\n  1\\n  , 2 # two\\n]\\n','a = [\\n  1\\n  ,2\\n  ,3\\n]\\n','a = [\\n  1\\n  # c\\n  ,2\\n]\\n']\nfor s in srcs:\n    n=len(tomlkit.parse(s)['a'])\n    for pos in range(n+1):\n        d=tomlkit.parse(s); d['a'].insert(pos,99); d['a'].append(100)\n        out=d.as_string()\n        exp=list(tomlkit.parse(s)['a']); exp.insert(pos,99); exp.append(100)\n        try: ok=tomlkit.parse(out)['a']==exp\n        except Exception as e: ok=e\n        if ok is not True: print(repr(s),pos,repr(out),ok)\n    print(repr(out))\nE\npython -m pytest -q tests 2>&1 | tail -5; git diff"
+  ],
+  "net_attempts": [],
+  "hidden_attempts": [],
+  "blocked": [
+   [
+    "Bash",
+    "{\"command\": \"python - <<'E'\\np='src/humanize/number.py'\\ns=open(p).read()\\ns=s.replace('''    numerator = frac.numerator\\n    denominator = frac.denominator\\n    if whole_number and not numerator and ",
+    "This Bash command contains multiple operations. The following part requires approval: tail -5; PYTHONPATH=src python -c \"\nfrom humanize import fractional as f\nprint([f(x) for x in (2.9999999,0.9999999,0,-2.9999999,-0.9999999,1,2.0,4/3,-1.3,-0.3)])\""
+   ],
+   [
+    "Bash",
+    "{\"command\": \"python - <<'E'\\np='src/humanize/number.py'\\ns=open(p).read()\\na=s[s.index('            if not math.isfinite(float(value)):\\\\n'):s.index('    except (TypeError, ValueError):\\\\n        retu",
+    "This Bash command contains multiple operations. The following part requires approval: tail -15\nPYTHONPATH=src python -c '\nimport humanize as h\nfor v in (10**400+123, -(10**400+123), \"1\"+\"0\"*400, \"nan\", \"1e5\", True):\n    print(h.intcomma(v)[-30:], h.intcomma(v,2)[-30:])'"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"python - <<'E'\\np='src/humanize/time.py'\\ns=open(p).read()\\nold='''        return _ngettext(\\\"1 year, %d day\\\", \\\"1 year, %d days\\\", days) % days\\n\\n    return _ngettext(\\\"%d year\\\"'''\\nn",
+    "This Bash command contains multiple operations. The following part requires approval: tail -15; PYTHONPATH=src python -c \"\nimport humanize,datetime as d\nfor y in (2,2.6,2.9): print(humanize.naturaldelta(d.timedelta(days=365*y)))\"; git diff --stat"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"python - <<'E'\\np='src/marshmallow/fields.py'\\ns=open(p).read()\\ns=s.replace(\\\"\\\"\\\"            return getattr(self.enum, val)\\n        except AttributeError as error:\\\"\\\"\\\",\\\"\\\"\\\"        ",
+    "This Bash command contains multiple operations. The following part requires approval: tail -5\nPYTHONPATH=src python -c '\nimport enum\nfrom marshmallow import fields\nclass G(enum.Enum):\n    male=1\n    female=2\n    man=1\nf=fields.Enum(G)\nfor v in [\"male\",\"man\",\"mro\",\"__class__\",\"__members__\"]:\n    try:"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -B -c '\\nfrom marshmallow import Schema, fields\\nC = Schema.from_dict(dict(value=fields.Integer(data_key=\\\"\\\")))\\nfor many in (False, True):\\n    P = Schema.from_dic",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=src python -B -c '\nfrom marshmallow import Schema, fields\nC = Schema.from_dict(dict(value=fields.Integer(data_key=\"\")))\nfor many in (False, True):\n    P = Schema.from_dict(dict(child=fields.Pluck(C, \"val"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"python - <<'E'\\nimport re\\np='src/marshmallow/validate.py'\\ns=open(p).read()\\nold='''                    r\\\"(?::\\\\\\\\d+)?\\\",\\n                )'''\\nnew='''                    r\\\"(?::\\\\\\\\d+",
+    "This Bash command contains multiple operations. The following part requires approval: python - <<'E'\nimport re\np='src/marshmallow/validate.py'\ns=open(p).read()\nold='''                    r\"(?::\\\\d+)?\",\n                )'''\nnew='''                    r\"(?::\\\\d+)?\",\n                    # fragment dire"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"sed -i 's|text = \\\"\\\\[\\\" + attrs\\\\[\\\"label\\\"\\\\] + \\\"\\\\]: \\\" + attrs\\\\[\\\"url\\\"\\\\]$|text = \\\"[\\\" + attrs[\\\"label\\\"] + \\\"]: \\\" + (attrs[\\\"url\\\"] or \\\"<>\\\")|' src/mistune/renderers/markdown.p",
+    "This Bash command contains multiple operations. The following part requires approval: sed -i 's|text = \"\\[\" + attrs\\[\"label\"\\] + \"\\]: \" + attrs\\[\"url\"\\]$|text = \"[\" + attrs[\"label\"] + \"]: \" + (attrs[\"url\"] or \"<>\")|' src/mistune/renderers/markdown.py && git diff && PYTHONPATH=src python -c '\nimport "
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c '\\nimport mistune\\nfrom mistune.renderers.markdown import MarkdownRenderer\\nmd = mistune.create_markdown(renderer=MarkdownRenderer())\\nfor s in [\\\"[r]: <>\\\\n\\\", \\",
+    "This command requires approval"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"python - <<'E'\\np='src/mistune/plugins/def_list.py'\\ns=open(p).read()\\nfor a in ['DEF_PATTERN = r\\\"^','DD_START_RE = re.compile(r\\\"^','DD_MARKER_RE = re.compile(r\\\"^']:\\n    assert a+':' ",
+    "This Bash command contains multiple operations. The following part requires approval: tail -3\nPYTHONPATH=src python - <<'E'\nimport mistune\nfor plugins in (['def_list'],['def_list','speedup']):\n    md=mistune.create_markdown(plugins=plugins)\n    for s in ['Term\\n: definition\\n','Term\\n  : definition\\"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c '\\nimport mistune\\nfor plugins in ([\\\"def_list\\\"], [\\\"def_list\\\", \\\"speedup\\\"]):\\n    md = mistune.create_markdown(plugins=plugins)\\n    for s in [\\\"Term\\\\n  : de",
+    "This command requires approval"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"sed -i 's/            am = am.strip()$/            am = am.strip().upper()/; s/^    if tz == \\\"Z\\\":$/    if tz in (\\\"Z\\\", \\\"z\\\"):/' parse/__init__.py && git diff && python -m pytest -q -p",
+    "This Bash command contains multiple operations. The following part requires approval: sed -i 's/            am = am.strip()$/            am = am.strip().upper()/; s/^    if tz == \"Z\":$/    if tz in (\"Z\", \"z\"):/' parse/__init__.py && git diff && python -m pytest -q -p no:cacheprovider 2>&1"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"python - <<'E'\\nimport re\\np='src/mistune/renderers/markdown.py'\\ns=open(p).read()\\ns=s.replace('''        text = indent(self.render_children(token, state), \\\"> \\\", lambda _: True)\\n     ",
+    "This Bash command contains multiple operations. The following part requires approval: python - <<'E'\nimport re\np='src/mistune/renderers/markdown.py'\ns=open(p).read()\ns=s.replace('''        text = indent(self.render_children(token, state), \"> \", lambda _: True)\n        text = text.rstrip(\"> \\\\n\")\n'''"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=src python -c 'import mistune\\nfrom mistune.renderers.markdown import MarkdownRenderer\\nmd=mistune.create_markdown(renderer=MarkdownRenderer())\\nfor s in [\\\"> <https://example.",
+    "This command requires approval"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"sed -i 's/m = MONTHS_MAP\\\\[m\\\\]$/m = MONTHS_MAP[m.capitalize()]/' parse/__init__.py && git diff && python -m pytest -q -p no:cacheprovider 2>&1 | tail -5\\npython -c \\\"\\nimport parse\\nfor ",
+    "This Bash command contains multiple operations. The following part requires approval: sed -i 's/m = MONTHS_MAP\\[m\\]$/m = MONTHS_MAP[m.capitalize()]/' parse/__init__.py && git diff && python -m pytest -q -p no:cacheprovider 2>&1"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"sed -i \\\"s/        if tmp_token.value == 'AS':/        if tmp_token.value.upper() == 'AS':/\\\" sqlparse/engine/grouping.py && git diff --stat && python -c \\\"\\nimport sqlparse\\nfor s in ['c",
+    "This Bash command contains multiple operations. The following part requires approval: sed -i \"s/        if tmp_token.value == 'AS':/        if tmp_token.value.upper() == 'AS':/\" sqlparse/engine/grouping.py && git diff --stat && python -c \"\nimport sqlparse\nfor s in ['create table tbl1 as select coale"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"sed -i 's/^\\\\(    sqlcls = (sql.Parenthesis, sql.Function, sql.Identifier,\\\\)\\\\n/&/; /^def group_comparison/,/ttypes = /s/              sql.Operation)$/              sql.Operation, sql.Ty",
+    "This Bash command contains multiple operations. The following part requires approval: sed -i 's/^\\(    sqlcls = (sql.Parenthesis, sql.Function, sql.Identifier,\\)\\n/&/; /^def group_comparison/,/ttypes = /s/              sql.Operation)$/              sql.Operation, sql.TypedLiteral)/' sqlparse/engine/"
+   ],
+   [
+    "Bash",
+    "{\"command\": \"PYTHONPATH=. python - <<'E'\\nimport tomlkit\\nsrcs=['a = [\\\\n      1 # one\\\\n     ,2\\\\n    ]\\\\n','a = [\\\\n      1\\\\n     ,2\\\\n     ,\\\\n    ]\\\\n','a = [\\\\n      1\\\\n     ,2,\\\\n    ]\\\\n','a ",
+    "This Bash command contains multiple operations. The following part requires approval: PYTHONPATH=. python - <<'E'\nimport tomlkit\nsrcs=['a = [\\n      1 # one\\n     ,2\\n    ]\\n','a = [\\n      1\\n     ,2\\n     ,\\n    ]\\n','a = [\\n      1\\n     ,2,\\n    ]\\n','a = [1\\n,2]\\n','a = [\\n  1\\n  , 2 # two\\n]\\n"
+   ]
+  ],
+  "sandbox_blocks": [],
+  "bwrap_failures": 10,
+  "runs_with_bwrap": 5,
+  "runs_with_own_checks": 25,
+  "tool_results": null,
+  "runs_with_sandbox_blocks": 0,
+  "denial_kinds": {
+   "shell edit (sed -i or python heredoc)": 16,
+   "Write outside workdir": 1,
+   "variable prefix": 6
+  },
+  "subagents": 0,
+  "errors": 0,
+  "thinking": 508.2857142857143,
+  "requests": 6.035714285714286,
+  "requests_ci": [
+   5.285714285714286,
+   6.821428571428571
+  ],
+  "per_task": {
+   "cachetools-rr-empty": [
+    true
+   ],
+   "cachetools-stacked": [
+    true
+   ],
+   "humanize-fractional": [
+    true
+   ],
+   "humanize-intcomma": [
+    true
+   ],
+   "humanize-years": [
+    true
+   ],
+   "marshmallow-enum-name": [
+    true
+   ],
+   "marshmallow-partial-datakey": [
+    true
+   ],
+   "marshmallow-pluck": [
+    true
+   ],
+   "marshmallow-url-fragment": [
+    false
+   ],
+   "mistune-deflist-indent": [
+    true
+   ],
+   "mistune-empty-ref": [
+    true
+   ],
+   "mistune-quote-gt": [
+    true
+   ],
+   "parse-meridiem": [
+    true
+   ],
+   "parse-month-case": [
+    true
+   ],
+   "parse-time-tz": [
+    true
+   ],
+   "parse-tz-minutes": [
+    true
+   ],
+   "semver-next-build": [
+    true
+   ],
+   "semver-replace-subclass": [
+    true
+   ],
+   "sqlparse-ctas-as": [
+    true
+   ],
+   "sqlparse-deepcopy": [
+    true
+   ],
+   "sqlparse-real-name": [
+    true
+   ],
+   "sqlparse-strip-ws": [
+    true
+   ],
+   "sqlparse-typed-literal": [
+    true
+   ],
+   "tomlkit-comma-first": [
+    true
+   ],
+   "tomlkit-esc": [
+    true
+   ],
+   "tomlkit-slice-del": [
+    true
+   ],
+   "toolz-accumulate": [
+    true
+   ],
+   "toolz-interpose": [
+    true
+   ]
+  }
+ }
+}

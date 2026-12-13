@@ -1,0 +1,31 @@
+model claude-haiku-5-5: 113 bug runs, 27 compact runs, 28 finished chains
+
+[long] resolved 36/36 = 100.0% (90.4%-100.0%); final 36/36; lost later 0
+  cost/bug incl compaction $0.0042 (95% 0.0036-0.0050); agent-only $0.0042; compaction mean $0.0000 x0
+  turns 6.1±0.9  wall 17.0±2.8s  ctx_first 31936±2110  peak 44847
+  tokens/bug {"input": 10, "cache_read": 165636, "cache_write": 6894, "output": 2427}  cache-read share 96.0%  cw1h 6894 cw5m 0  first-req cw 2767
+  requests>100k 0/188  ran tests 31/36
+
+[fresh] resolved 36/36 = 100.0% (90.4%-100.0%); final 36/36; lost later 0
+  cost/bug incl compaction $0.0065 (95% 0.0059-0.0072); agent-only $0.0065; compaction mean $0.0000 x0
+  turns 8.3±1.0  wall 27.4±10.9s  ctx_first 23167±19  peak 36162
+  tokens/bug {"input": 15, "cache_read": 186622, "cache_write": 15545, "output": 3137}  cache-read share 92.3%  cw1h 15545 cw5m 0  first-req cw 9122
+  requests>100k 0/266  ran tests 36/36
+
+[compact] resolved 36/36 = 100.0% (90.4%-100.0%); final 36/36; lost later 0
+  cost/bug incl compaction $0.0078 (95% 0.0073-0.0085); agent-only $0.0062; compaction mean $0.0022 x27
+  turns 6.6±0.9  wall 18.0±2.9s  ctx_first 26159±599  peak 42402
+  tokens/bug {"input": 11, "cache_read": 142593, "cache_write": 17392, "output": 2579}  cache-read share 89.1%  cw1h 17392 cw5m 0  first-req cw 12114
+  requests>100k 0/198  ran tests 36/36
+
+ctx before bug by step:
+long [(1, 23192, 9), (2, 31285, 9), (3, 35288, 9), (4, 37031, 6), (5, 39869, 3)]
+fresh [(1, 23206, 9), (2, 23140, 9), (3, 23160, 9), (4, 23122, 6), (5, 23244, 3)]
+compact [(1, 23195, 9), (2, 26551, 9), (3, 27141, 9), (4, 27504, 6), (5, 28239, 3)]
+paired long vs fresh: n=36 only long=0 only fresh=0
+paired compact vs fresh: n=36 only compact=0 only fresh=0
+paired long vs compact: n=36 only long=0 only compact=0
+compaction: n=27 pre mean 31499 (max 40777) post mean 7739 cost mean $0.0022
+
+failures:
+interference/earlier-unresolved events: 0

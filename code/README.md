@@ -106,6 +106,20 @@ Not included (rebuildable or too large): the token shards in `data/` (about 2.5B
 
 The API key is read from `~/.config/vidyalai/anthropic.env` and is never stored here. Not included: the cost ledger (`ledger.jsonl`), run transcripts, fetched docs, and third-party source (Part 16 reviews a copy of the python-semver 3.1.0 docs; `build_corpus.py` rebuilds it from a checkout). Scripts use absolute paths from the machine they ran on (`/home/amit/.cache/vidyalai-scratch/...`); adjust them to rerun elsewhere.
 
+## claude-code/ (Coding Agents in Practice: Mastering Claude Code)
+
+Every demo runs the installed, unmodified `claude` binary headless through `lab/cc_run.py`. To reproduce one, sign in with your own account (`claude`, then `/login`) or set your own API key, which is then billed. Never route anyone else's use through your subscription: Claude Code's legal and compliance page says developers, including those using the Agent SDK, should use API key authentication and may not route requests through Free, Pro, Max or Ultra plan credentials on behalf of their users.
+
+| File | Part | What it is |
+|---|---|---|
+| `lab/cc_run.py` | all | The runner: a clean config dir, `--setting-sources project`, `--strict-mcp-config`, auto memory off, the sandbox on (`lab/sandbox-settings.json`: no network, home folder unreadable, web tools denied), work dirs outside `/home` and outside any session-scratchpad-shaped folder; per-run usage log with the CLI's list-price estimate (`model_usage_since_last_result` on resumed sessions), per-part run caps, transcripts with emails redacted, grading through Agentic AI Part 8's `tasklib` |
+| `lab/c01_trace.py`, `c01/` | 1 | The traced run and the 28-task baseline; `analyze.py`, `denials.py`, `trace_table.py`, `probes.py` (`/context` and the isolation probe), `steps.py` (the per-request reader in the article) and their JSON results |
+| `lab/c02_workflow.py`, `c02/` | 2 | Five prompt arms (title or full issue, with or without "reproduce with a failing test first", title in plan mode then `--resume`) on 23 tasks; analysis and a slim per-run results file |
+| `lab/c03_memory.py`, `c03/` | 3 | The `shopbill` repository with six house conventions, 10 tasks with hidden tests, the `/init`, curated and bloated memory files, convention checkers, batch runner, regrade and analysis scripts, summaries |
+| `lab/c04_context.py`, `c04/` | 4 | Multi-bug chains built by reverting several Part 8 fixes in one repo, the long / fresh / compact-between-bugs arms with `--resume` and headless `/compact`, analysis and chart data |
+
+The scripts keep their working data under `~/.cache/vidyalai-scratch` (`CC_LAB_ROOT` moves it; `CC_WORK_ROOT` moves the work dirs). Parts 1, 2 and 4 need the Part 8 tasks built into `~/.cache/vidyalai-scratch/a08` with `agents-lab/experiments/a08`. Not included: run transcripts, work dirs, the built multi-bug chains (`c04/build_chains.py` rebuilds them) and the usage log.
+
 ## ai-frontiers/ (AI Frontiers: What's New in AI, Explained)
 
 | File | Part | What it is |
