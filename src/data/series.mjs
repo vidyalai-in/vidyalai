@@ -102,6 +102,15 @@ export const SERIES = [
     filePrefix: 'a',
   },
   {
+    slug: 'claude-code',
+    name: 'Coding Agents in Practice: Mastering Claude Code',
+    short: 'Claude Code',
+    blurb:
+      'How to get real work out of a coding agent, measured on Claude Code: the agent loop, workflow, CLAUDE.md, context, permissions and sandboxing, skills, subagents, hooks, MCP, plugins, headless CI, parallel work, the Agent SDK in Python, TypeScript and Java, and OpenCode.',
+    total: 16,
+    filePrefix: 'c',
+  },
+  {
     slug: 'ai-frontiers',
     name: "AI Frontiers: What's New in AI, Explained",
     short: 'Frontiers',

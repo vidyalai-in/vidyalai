@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="330" fill="#ffffff"/>
+<line x1="200.0" x2="200.0" y1="20" y2="270" stroke="#dde5f2" stroke-width="1"/>
+<text x="200.0" y="290" fill="#4a5b78" font-size="13" text-anchor="middle">$0.001</text>
+<line x1="286.7" x2="286.7" y1="20" y2="270" stroke="#dde5f2" stroke-width="1"/>
+<text x="286.7" y="290" fill="#4a5b78" font-size="13" text-anchor="middle">$0.003</text>
+<line x1="381.7" x2="381.7" y1="20" y2="270" stroke="#dde5f2" stroke-width="1"/>
+<text x="381.7" y="290" fill="#4a5b78" font-size="13" text-anchor="middle">$0.01</text>
+<line x1="468.3" x2="468.3" y1="20" y2="270" stroke="#dde5f2" stroke-width="1"/>
+<text x="468.3" y="290" fill="#4a5b78" font-size="13" text-anchor="middle">$0.03</text>
+<line x1="563.3" x2="563.3" y1="20" y2="270" stroke="#dde5f2" stroke-width="1"/>
+<text x="563.3" y="290" fill="#4a5b78" font-size="13" text-anchor="middle">$0.1</text>
+<line x1="650.0" x2="650.0" y1="20" y2="270" stroke="#dde5f2" stroke-width="1"/>
+<text x="650.0" y="290" fill="#4a5b78" font-size="13" text-anchor="middle">$0.3</text>
+<text x="190" y="56.2" fill="#0b1a33" font-size="14" text-anchor="end">Part 8 harness, Haiku</text>
+<rect x="200" y="32.5" width="45.0" height="37.5" fill="#2a78d6"/>
+<text x="253.0" y="56.2" fill="#0b1a33" font-size="13" font-weight="bold">$0.0018, 83/84 resolved</text>
+<text x="190" y="118.8" fill="#0b1a33" font-size="14" text-anchor="end">Claude Code, Haiku</text>
+<rect x="200" y="95.0" width="142.3" height="37.5" fill="#eb6834"/>
+<line x1="330.7" x2="353.9" y1="113.8" y2="113.8" stroke="#0b1a33" stroke-width="2"/>
+<line x1="330.7" x2="330.7" y1="106.8" y2="120.8" stroke="#0b1a33" stroke-width="2"/>
+<line x1="353.9" x2="353.9" y1="106.8" y2="120.8" stroke="#0b1a33" stroke-width="2"/>
+<text x="361.9" y="118.8" fill="#0b1a33" font-size="13" font-weight="bold">$0.0061, 84/84 resolved</text>
+<text x="190" y="181.2" fill="#0b1a33" font-size="14" text-anchor="end">Part 8 harness, Sonnet</text>
+<rect x="200" y="157.5" width="214.7" height="37.5" fill="#2a78d6"/>
+<text x="422.7" y="181.2" fill="#0b1a33" font-size="13" font-weight="bold">$0.0152, 81/84 resolved</text>
+<text x="190" y="243.8" fill="#0b1a33" font-size="14" text-anchor="end">Claude Code, Sonnet</text>
+<rect x="200" y="220.0" width="363.8" height="37.5" fill="#eb6834"/>
+<line x1="553.9" x2="573.6" y1="238.8" y2="238.8" stroke="#0b1a33" stroke-width="2"/>
+<line x1="553.9" x2="553.9" y1="231.8" y2="245.8" stroke="#0b1a33" stroke-width="2"/>
+<line x1="573.6" x2="573.6" y1="231.8" y2="245.8" stroke="#0b1a33" stroke-width="2"/>
+<text x="581.6" y="243.8" fill="#0b1a33" font-size="13" font-weight="bold">$0.1006, 27/28 resolved</text>
+<line x1="200" x2="200" y1="20" y2="270" stroke="#4a5b78" stroke-width="1"/>
+<text x="425.0" y="316" fill="#0b1a33" font-size="14" text-anchor="middle">List-price estimate per run (USD, log scale)</text>
+</svg>

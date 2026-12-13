@@ -230,3 +230,44 @@ development per part, explained from primary sources, with a small demo of its o
 | 16 | 12-03 | Dream-RSI: replaying an agent's past searches to improve the next | `dream-rsi-replay-exploration` | arXiv 2609.14858v2 (v1 compared), google-research/dream-rsi, dream-rsi.com | 300 random exploration policies on circle packing: replay score vs fresh runs, easy and hard targets (CPU, $0) | Published |
 
 Backups if a source fails verification: EmbeddingGemma 2 (2610.37364), "A Heart Means Recursion" (2610.36449), Training Foundation Models with a Single Algorithm (2610.40564).
+
+## Coding Agents in Practice: Mastering Claude Code (16 parts)
+
+Series slug `claude-code`, short name "Claude Code", file prefix `c`, category `coding-agents` (new). The 12th
+series, planned 2026-12-13. It covers how to drive and configure a real coding agent, measured: every major Claude Code
+feature, the Agent SDK (Python, TypeScript and the unofficial Java SDK), and opencode. Agent mechanics stay
+in Agentic AI (a05 context, a06 MCP, a07 multi-agent, a08 coding agents, a13 sandboxing, a15 cost): link, do
+not repeat. pubDates run every two days from 2026-12-01 to 2026-12-31. All parts are written first and
+pushed in reviewed batches of four, even when a pubDate is still ahead.
+
+Demos run Claude Code headless (`claude -p --output-format stream-json`) on the user's own subscription
+login, never on an API key (unset `ANTHROPIC_API_KEY`; `--bare` ignores the login, so it is not used).
+They are logged in `code/claude-code/lab/cc_usage.jsonl` with the CLI's list-price `total_cost_usd`
+estimate, labeled "list-price estimate, not a charge". Per-part run caps (about 150 Haiku-scale and 30
+Sonnet runs) keep usage ordinary. Runs that need a key (API-key SDK mode, if shown) use the `claude-code`
+pool in `ledger.py`: $30, $5 of it reserve, Sonnet/Haiku 5.5 only. opencode never uses an Anthropic key. Published lab code tells readers to use their
+own `/login` or API key. Part 1 records the isolation check: demos load none of the user's own CLAUDE.md,
+plugins, hooks or MCP servers.
+
+| # | pubDate | Title (working) | Slug | Features covered | Measured demo | Builds on | Status |
+|---|---|---|---|---|---|---|---|
+| 1 | 12-01 | How Claude Code works: the agent loop in your terminal | `how-claude-code-works` | Install; surfaces (CLI, desktop, web, IDE, mobile and remote control, Slack); built-in tools; a traced session; what the evidence says (METR RCT 2025 and the Feb 2026 update, SWE-Bench Pro, Terminal-Bench 3.0); the series lab | One task traced step by step through stream-json; 28-task baseline pass rate | a01, a08 | Planned |
+| 2 | 12-03 | The workflow that works: explore, plan, code, verify | `claude-code-workflow` | Best practices; plan mode; specific prompts; giving it a way to verify; interrupting; `/rewind` checkpoints; commits and PRs | Vague vs specific prompt × with/without tests × plan mode on/off: pass rate, turns, tokens | a03, a04 | Planned |
+| 3 | 12-05 | CLAUDE.md and memory | `claude-md-memory` | Memory hierarchy, `@` imports, `.claude/rules`, auto memory, `/init`, `/memory`, AGENTS.md | No file vs `/init` vs short curated vs bloated: adherence to 5 repo conventions, tokens | a05 | Planned |
+| 4 | 12-07 | Managing the context window | `claude-code-context` | `/context`, `/compact`, `/clear`, auto-compaction, sessions (continue, resume, fork), prompt caching, large codebases | One long session vs `/clear` between tasks vs compaction: accuracy, tokens, cache-read share | a05, SD06 | Planned |
+| 5 | 12-09 | Permissions, modes and sandboxing | `claude-code-permissions` | Settings hierarchy; allow/ask/deny rules; default, acceptEdits, plan, auto, dontAsk, bypassPermissions; the auto-mode classifier; sandbox; devcontainer | Permission prompts per task by mode; a planted prompt-injection README (defensive, toy) with and without the sandbox | a13, SD17 | Planned |
+| 6 | 12-11 | Skills and slash commands | `claude-code-skills` | Built-in commands; SKILL.md; progressive disclosure; commands merged into skills; bundled and background skills; the open standard | A release-checklist skill: trigger rate by description quality; tokens vs the same text in CLAUDE.md | c03 | Planned |
+| 7 | 12-13 | Subagents and custom agents | `claude-code-subagents` | Built-in Explore, Plan and general-purpose; `.claude/agents/*.md`; context isolation; parallel subagents; agent view | Codebase Q&A with and without Explore: main-context tokens, total tokens, accuracy | a07 | Planned |
+| 8 | 12-15 | Hooks: rules that always run | `claude-code-hooks` | Hook events, matchers, exit codes and JSON output, security | "Format and test" as a CLAUDE.md instruction vs a hook: compliance rate; a dangerous-command block | c03 | Planned |
+| 9 | 12-17 | MCP in Claude Code | `claude-code-mcp` | `claude mcp add` (stdio, HTTP), scopes and `.mcp.json`, tool search, resources and prompts, managed MCP; Chrome and computer use pointers | Tool-definition tokens with 1/5/15 servers, tool search on/off; tool-choice accuracy; a small custom server | a06 | Planned |
+| 10 | 12-19 | Plugins, marketplaces and customization | `claude-code-plugins` | Plugin manifest; bundling skills, agents, hooks and MCP; marketplaces; plugin security; output styles, status line, keybindings, mods | Parts 6-9 packaged as one plugin from a local marketplace; startup context cost per plugin | c06-c09 | Planned |
+| 11 | 12-21 | Headless Claude Code, CI and code review | `claude-code-headless-ci` | `claude -p`, output formats, `--json-schema`, `--max-turns`; GitHub Actions, GitLab; managed Code Review, `/code-review`, ultrareview (explained); approvals, PR Steward, `/ship`; scheduled tasks and routines | Headless reviewer on 20 diffs with planted bugs: detection rate, false positives, tokens; an Actions run on a private throwaway repo only with the user's go | SD15 | Planned |
+| 12 | 12-23 | Working in parallel | `claude-code-parallel` | Worktrees, background tasks, agent teams, workflows, cloud sessions, remote control, cross-session messaging, `/goal` | 4 independent tasks, sequential vs parallel worktrees: wall time, tokens, merge conflicts | a07, a12 | Planned |
+| 13 | 12-25 | Build your own agent with the Claude Agent SDK | `claude-agent-sdk` | Python and TypeScript: `query()` vs client, in-process MCP tools, hooks, `canUseTool`, sessions, subagents, structured output, cost tracking, hosting; the policy on SDK products and API keys | A small repo-maintenance agent in Python with a short TypeScript twin: runs, cost, failure modes | a01, a16 | Planned |
+| 14 | 12-27 | The Agent SDK in Java | `claude-agent-sdk-java` | `in.vidyalai:claude-agent-sdk-java` (unofficial, maintained by VidyalAI): transport and control protocol, sealed types and records, virtual threads, `@Tool`, hooks, permission callbacks, session store, parity with the Python SDK | Part 13's agent ported to Java: same task results, latency and code size side by side | c13 | Planned |
+| 15 | 12-29 | OpenCode: an open-source coding agent | `opencode-coding-agent` | anomalyco/opencode (MIT): client/server, providers, Build/Plan agents and subagents, `opencode.json`, AGENTS.md, permissions, MCP, LSP, plugins, GitHub; Claude access rules | Free models only (opencode's free tier or a local open model on the laptop GPU), never an Anthropic key or the subscription: the 28-task set if they work; if no free model is usable, the part is a walkthrough without a demo (user decision 2026-12-13) | a08 | Planned |
+| 16 | 12-31 | A coding-agent playbook | `coding-agent-playbook` | Finale: model and effort, fast mode, cost and usage, OTel monitoring, managed settings, Bedrock/Vertex/Foundry and gateways, a security checklist; series review | One feature built with the default vs the fully configured setup; Haiku vs Sonnet and effort levels | all | Planned |
+
+Sources: code.claude.com/docs (index at `llms.txt`), the Anthropic Academy courses (Claude Code 101, Claude
+Code in Action, Introduction to subagents, Introduction to agent skills), Anthropic engineering posts, the
+METR study and its 2026 update, official leaderboards only, opencode.ai/docs, and the Java SDK's own docs.

@@ -42,6 +42,12 @@ export const CATEGORIES = [
     icon: 'media',
   },
   {
+    slug: 'coding-agents',
+    name: 'Coding Agents',
+    blurb: 'Using a coding agent well, measured: Claude Code workflows, CLAUDE.md, context, permissions, skills, subagents, hooks, MCP, plugins, CI, the Agent SDK and open-source alternatives.',
+    icon: 'terminal',
+  },
+  {
     slug: 'ai-frontiers',
     name: 'AI Frontiers',
     blurb: 'New papers and model releases, explained from the primary sources: what was done, what the evidence shows, and what is still unproven.',

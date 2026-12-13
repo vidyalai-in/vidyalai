@@ -1,0 +1,10 @@
+flowchart TD
+    S["Startup context: system prompt,<br/>tool definitions, skills list,<br/>CLAUDE.md, environment"] --> P["Your prompt"]
+    P --> M["Model request<br/>(cached prefix + new turns)"]
+    M -- "asks for a tool" --> C{"Permission rules<br/>and sandbox"}
+    C -- "allowed" --> T["Tool runs:<br/>Bash, Read, Edit, Write"]
+    C -- "denied" --> D["Denial message"]
+    T --> R["Result appended<br/>to the conversation"]
+    D --> R
+    R --> M
+    M -- "no more tools" --> A["Final answer"]

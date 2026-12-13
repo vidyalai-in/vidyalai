@@ -1,0 +1,7 @@
+flowchart TD
+    A["System prompt and tools<br/>about 14K tokens<br/>cached across sessions"] --> B["Project context<br/>CLAUDE.md, memory,<br/>environment"]
+    B --> C["Conversation<br/>prompts, file reads,<br/>test output"]
+    C --> D{"Next task"}
+    D -->|"resume"| E["Whole history sent again<br/>cheap if cache is warm"]
+    D -->|"/compact"| F["Summary replaces history<br/>project context rebuilt"]
+    D -->|"/clear"| G["Empty conversation<br/>old session kept on disk"]

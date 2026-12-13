@@ -1,0 +1,12 @@
+flowchart TD
+    E["Explore:<br/>read the code (plan mode)"] --> P["Plan:<br/>approve or edit the plan"]
+    P --> C["Code:<br/>edits in acceptEdits or auto"]
+    C --> V{"Verify:<br/>does the check pass?"}
+    V -- "no: read the failure" --> C
+    V -- "yes" --> M["Commit and open a PR"]
+    C -. "drifting: Esc" .-> S["Steer:<br/>redirect in one message"]
+    S --> C
+    C -. "wrong approach" .-> R["/rewind to a checkpoint"]
+    R --> P
+    S -. "two failed corrections" .-> X["/clear and write<br/>a better prompt"]
+    X --> E

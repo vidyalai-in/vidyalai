@@ -1,0 +1,11 @@
+flowchart TD
+    M["1. Managed policy CLAUDE.md"] --> U["2. ~/.claude/CLAUDE.md"]
+    U --> A["3. Parent folders, top down"]
+    A --> P["4. Project CLAUDE.md, then CLAUDE.local.md"]
+    P --> R["5. .claude/rules/ without paths:"]
+    R --> Q{"Project CLAUDE.md found?"}
+    Q -- "no" --> G["Read AGENTS.md instead"]
+    Q -- "yes" --> S["Session starts"]
+    G --> S
+    S --> D["Subfolder CLAUDE.md: on first touch"]
+    S --> PR["Rules with paths: on matching read"]

@@ -15,6 +15,7 @@ Every post belongs to one series (`src/data/series.mjs`):
 | Measuring LLMs: Evals and Benchmarks | `llm-evals` | `e` | 11 | [Explainer](#explainer-template-fundamentals-and-inference), plus [API experiments](#api-experiments-agentic-ai-and-evals-series) |
 | Agentic AI: How AI Agents Work | `agentic-ai` | `a` | 16 | [Explainer](#explainer-template-fundamentals-and-inference), plus [API experiments](#api-experiments-agentic-ai-and-evals-series) |
 | AI Frontiers: What's New in AI, Explained | `ai-frontiers` | `n` | 16 | [Explainer](#explainer-template-fundamentals-and-inference), plus [AI Frontiers rules](#research-news-ai-frontiers-series) |
+| Coding Agents in Practice: Mastering Claude Code | `claude-code` | `c` | 16 | [Explainer](#explainer-template-fundamentals-and-inference), plus [coding-agent experiments](#coding-agent-experiments-claude-code-series) |
 
 LLM System Design posts are standalone engineering articles, each built from one answer in the
 "LLM System Design Answers" Google Docs. Repo Markdown is the source of truth: the website builds
@@ -67,6 +68,7 @@ Category slugs:
 | `retrieval-rag` | Retrieval & RAG | 1-5 |
 | `cost-latency-serving` | Cost, Latency & Serving | 6, 7, 8, 9, 21 |
 | `agents-tool-use` | Agents & Tool Use | 10, 11, 12, 13; Agentic AI series |
+| `coding-agents` | Coding Agents | Coding Agents in Practice series |
 | `evaluation-reliability` | Evaluation & Reliability | 14, 15, 16 |
 | `security-privacy` | Security & Privacy | 17, 18 |
 | `fine-tuning` | Fine-tuning & Adaptation | 19, 20 |
@@ -237,6 +239,33 @@ from its primary sources, adds a small demo of its own, and says plainly what is
 - Demos are small and cheap (laptop GPU or a few dollars of API), stated with the same rigor as the
   other series: item counts, repeats, 95% confidence intervals, cost from the ledger. Security demos
   stay defensive and toy-scale; no working exploit content.
+
+### Coding-agent experiments (Claude Code series)
+
+Each part teaches one area of Claude Code (or the Agent SDK, or opencode) for daily use, and measures
+what it changes.
+
+- Add three H2s after the how-it-works sections: `## Try it` (the measured demo), `## When to use it and when not`,
+  and `## Setup checklist` (copy-pasteable config: settings JSON, CLAUDE.md lines, SKILL.md, hook
+  scripts, commands).
+- Feature facts (flags, settings keys, event names, defaults) come from the current page at
+  code.claude.com/docs, cited, not from memory. State the Claude Code version every demo ran on.
+  Features change fast: prefer "as of version X".
+- Demos run `claude -p --output-format stream-json` through the lab runner in `code/claude-code/lab/`
+  on a subscription login. State model ID, effort, task set and size, repeats, mean ± 95% CI, tokens,
+  turns and the CLI's `total_cost_usd`, labeled "list-price estimate, not a charge". Runs that need an
+  API key go through `ledger.py` and report real cost.
+- Demos load none of the machine owner's personal settings (user CLAUDE.md, plugins, hooks, MCP): the
+  runner uses `--setting-sources project` and `--strict-mcp-config`, and each run starts from a fresh
+  copy of the task repo.
+- Published code tells readers to sign in with their own subscription or API key. Never present a way
+  to route other people's use through someone's subscription, and never route opencode or another
+  third-party tool through a Claude subscription.
+- Transcripts of every run are saved in scratch; quoted excerpts come from them, never invented.
+- Security demos (prompt injection, sandbox escapes, dangerous commands) are defensive and toy-scale.
+- Effectiveness claims (productivity studies, leaderboards) come from the primary source, with its
+  date and setup; aggregator numbers are not used.
+- Each part ends `## Further reading` with the matching Anthropic Academy lesson where one exists.
 
 ## Voice and tone
 
