@@ -7,6 +7,7 @@ tags: ["agents", "tool-use", "evals", "cost"]
 series: "agentic-ai"
 seriesOrder: 8
 pubDate: 2026-07-07
+updatedDate: 2026-12-13
 ---
 
 ## TL;DR
@@ -137,6 +138,8 @@ conversion then fails:
 ```
 
 The agent's checkout is the repository with the fix undone and the fail-to-pass test functions deleted from the visible test files; agent instruction files (`AGENTS.md`, `CLAUDE.md`) were removed. After the run, the grader copies the original test files back, discarding any edits the agent made to them, and counts the task as resolved only if every fail-to-pass and pass-to-pass test passes. As a check, the untouched checkouts failed all 28 tasks and the checkouts with the real fix applied passed all 28.
+
+Correction, December 2026: under pytest 9 a failing `unittest` subtest is reported as `SUBFAILED` while its parent test can still read `PASSED`, and this grader did not count those as failures. Only the two `mistune` round-trip tasks have subtests in their graded files; this experiment's patches no longer exist to re-grade, but all 13 later runs on those two tasks in the [Claude Code series](/blog/how-claude-code-works/) graded the same with the fix, which is now in `tasklib.py`.
 
 Model-written code ran only in a throwaway copy under the scratch folder, in a new network namespace with no interfaces (`unshare -rn`), with a 2 GB memory limit and 120 seconds of CPU per test run, inside a 3 GB cap for the whole experiment.
 

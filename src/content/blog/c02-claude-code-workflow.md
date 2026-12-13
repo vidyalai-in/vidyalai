@@ -12,7 +12,7 @@ updatedDate: 2026-12-13
 
 ## TL;DR
 
-The workflow Anthropic's docs have taught for Claude Code is explore, plan, code, verify, commit. This part explains the controls for each step as of Claude Code 2.1.346 (plan mode, specific prompts, checks, `Esc`, `/rewind` and checkpoints, commits) and measures three of them on 23 real Python bugs with Haiku 5.5, one run per task in five arms. Every arm resolved 91% to 100%, so the differences in resolved rate are within noise; the ceiling, one model and a small task set are the main caveats. Cost and behavior did move: the full bug report was 16% cheaper than its one-line title, asking for a failing test first added 18% to 26%, plan mode added 62%, and Claude ran the tests in all 115 runs, asked or not. The bugs it missed were ones where the title left a question open that neither a plan nor a self-written test answered.
+The workflow Anthropic's docs have taught for Claude Code is explore, plan, code, verify, commit. This part explains the controls for each step as of Claude Code 2.1.346 (plan mode, specific prompts, checks, `Esc`, `/rewind` and checkpoints, commits) and measures three of them on 23 real Python bugs with Haiku 5.5, one run per task in five arms. Every arm resolved 91% to 100%, so the differences in resolved rate are within noise; the ceiling, one model and a small task set are the main caveats. Cost and behavior did move: the full bug report was 16% cheaper than its one-line title, asking for a failing test first added 18% to 26%, plan mode added 62%, and Claude ran the tests in all 115 runs, asked or not. The bugs it missed were ones where the title left a question open that neither a plan nor a self-written test answered. On a harder follow-up set of 11 real fixes with shorter reports, two runs each, the plain full-issue prompt resolved 77%, a failing test first 73% and plan mode 64%, again within noise, at 2.9 and 1.7 times the plain prompt's cost.
 
 ## Why it matters
 
@@ -176,7 +176,27 @@ On `tomlkit-comma-first`, both direct title-only arms fixed a neighboring bug in
 
 ### What this does and doesn't show
 
-On 23 small Python bugs, Claude Code with Haiku 5.5 resolved 91% to 100% in every arm and tested without being asked; specificity and extra instructions moved cost and behavior more than results. It says nothing about multi-file features or unfamiliar codebases, where the docs say planning pays off, about other models, or about run-to-run variation. A transient sandbox error ("bwrap: Can't get type of source", from concurrent sandboxed runs sharing a parent folder) failed one shell command in 36 of the 143 runs; Claude reran the command each time.
+On 23 small Python bugs, Claude Code with Haiku 5.5 resolved 91% to 100% in every arm and tested without being asked; specificity and extra instructions moved cost and behavior more than results. It says nothing about other models or about features designed from scratch, where the docs say planning pays off; the next section covers larger fixes in larger codebases. A transient sandbox error ("bwrap: Can't get type of source", from concurrent sandboxed runs sharing a parent folder) failed one shell command in 36 of the 143 runs; Claude reran the command each time.
+
+### On a harder task set
+
+Because the main set sat at the ceiling, the three full-issue arms were run again on a harder set: 12 real fixes from 7 libraries, undone in today's code the same way. Five come from sqlglot, a SQL parser and transpiler, and two from SymPy; tomlkit, click, dateutil, toolz and astroid have one each. The real fixes changed 21 to 205 lines in 1 to 4 source files, and the tomlkit task merges three related fixes into one report. An AI agent built the set and calibrated it on 131 Haiku runs. Its first reports listed every case the hidden tests check, and Haiku resolved 40 of 41 runs on them. Rewritten as the shorter reports users file (a symptom, a reproduction, the expected rule, and every name or message the tests pin), they got harder. The missing detail is what makes the set hard, and both the report style and the 12 tasks were chosen after seeing those calibration runs. The numbers below come from fresh runs only.
+
+Each task ran twice per arm with the prompts from the table above: 72 sessions, 96 runs. One task turned out to be unfair: the hidden test for `sqlglot-doris-modify-comment` looks for `exp.CommentColumnConstraint`, a class its report never names, and both verify runs stored the comment another way. The table leaves it out; with it, the arms resolved 19, 14 and 16 of 24.
+
+| Arm (11 tasks, 2 runs each) | Resolved (95% CI) | 5 hardest tasks | Other 6 tasks | Turns | List-price per task | Median wall time | Hit the 20-minute limit |
+|---|---|---|---|---|---|---|---|
+| Full issue | 17/22, 77.3% (56.6-89.9) | 6/10 | 11/12 | 22.0 | $0.0447 | 253 s | 2 |
+| Full issue + verify | 16/22, 72.7% (51.8-86.8) | 5/10 | 11/12 | 32.6 | $0.1281 | 297 s | 4 |
+| Full issue + plan mode | 14/22, 63.6% (43.0-80.3) | 4/10 | 10/12 | 32.8 | $0.0776 | 211 s | 0 |
+
+The 5 hardest are the tasks Haiku failed most in calibration: four from sqlglot and the tomlkit composite.
+
+Neither extra step raised the resolved rate. The plain prompt came out ahead, but the intervals overlap almost completely: plan mode resolved fewer runs than it on 3 tasks and more on 1. Cost separated further than on the main set. The verify sentence cost 2.9 times the plain prompt here, against 1.18 times on the small bugs, and plan mode 1.7 times. Timed-out runs report no cost or turns, so the verify figures are lower bounds.
+
+The verify sentence caused its arm's time-outs. On SymPy, "run the test suite" means a suite that outlasts the runner's 20-minute limit. All four verify time-outs were SymPy runs waiting on long test runs they had started in the background, three of them the full suite, one with `sleep 600`. Three had already left a correct fix in place when the run was stopped. On a large repo, name the tests to run.
+
+As on the main set, the misses were partial fixes that read one detail of the report differently. One `tsql-extract-dow-doy` run reported the time-zone warning for a value the query had already converted with `AT TIME ZONE`. A `clickhouse-array-join-exprs` run dropped `INNER` from `INNER ARRAY JOIN`, though the report says statements must round-trip unchanged. A `dollar-param-vs-heredoc` run still failed to tokenize `SELECT $1, ''`, which the report's tag rule reads as a parameter and an empty string. The two plan runs on the tomlkit composite each missed one of its 22 checks: one swapped two comments when re-emitting an array, the other couldn't parse a badly formatted one. Sonnet 5.5, run once per task with Part 1's prompt during calibration, resolved all 12. All 98 runs, the pilot included, came to $6.25 at list price.
 
 ## When to use it and when not
 
@@ -184,7 +204,7 @@ Use plan mode when you can't describe the diff in one sentence: several files, u
 
 Write the full report whenever you have it. Symptom, expected result and a reproduction take a minute, made runs cheaper here, and answer questions Claude would otherwise guess at. A one-line prompt is fine for exploring.
 
-Ask for a failing test first when the bug's behavior is the hard part, and read that test before the fix: it is Claude's statement of the bug. Don't expect it to make Claude test more on a repo with an obvious suite. For unattended jobs, move the check into a `Stop` hook (Part 8) or `/goal`.
+Ask for a failing test first when the bug's behavior is the hard part, and read that test before the fix: it is Claude's statement of the bug. Don't expect it to make Claude test more on a repo with an obvious suite. On a large repo, name the test files: "run the test suite" sent SymPy runs past a 20-minute limit. For unattended jobs, move the check into a `Stop` hook (Part 8) or `/goal`.
 
 Press `Esc` early rather than correcting late, use `/rewind` to undo Claude's edits, and commit before formatters, generators or migrations run, because checkpoints won't restore their changes.
 
@@ -245,7 +265,7 @@ The plan run writes no source files through Claude's file tools, but its shell c
 
 ## Common misconceptions
 
-- **"Plan mode makes Claude smarter."** It changes what Claude may do, not how well it reasons; effort controls that. Its value is a plan you can read and correct. In the demo it cost 62% more and kept the prompt's ambiguity intact.
+- **"Plan mode makes Claude smarter."** It changes what Claude may do, not how well it reasons; effort controls that. Its value is a plan you can read and correct. In the demo it cost 62% more and kept the prompt's ambiguity intact; on the harder set it cost 74% more and resolved 14 of 22 runs, against 17 for the plain prompt.
 - **"Plan mode is read-only."** File-tool edits are blocked, but "a shell command that runs during planning can change your files". None of the 23 planning runs here changed a tracked file; nothing in the mode guarantees that.
 - **"If Claude wrote a failing test and made it pass, the bug is fixed."** The test encodes Claude's reading of the bug. On `tomlkit-comma-first` that reading was wrong, the test passed, and the real bug stayed.
 - **"You have to tell Claude to run the tests."** On Claude Code 2.1.346 it ran them in 115 of 115 sessions here, prompted or not. Tell it which command to run and what passing means; enforce it with a hook if it must always happen.
@@ -257,8 +277,8 @@ The plan run writes no source files through Claude's file tools, but its shell c
 - The workflow is explore, plan, code, verify, commit. Plan mode, a specific prompt, a check to run, and `Esc` or `/rewind` are the controls for each step.
 - On 23 small real bugs, every arm resolved 91% to 100%. At that ceiling, prompts and modes changed cost and behavior more than results.
 - The full bug report was the cheapest prompt, 16% below its title alone. Missing details cost exploration, and sometimes a fix for the wrong bug.
-- Claude ran the tests in every run without being asked. Asking for a failing test first made it reproduce before editing every time, for 18% to 26% more.
-- Plan mode added 62% and changed one outcome in 23. It pays when you read the plan, on changes too big to describe in one sentence.
+- Claude ran the tests in every run without being asked. Asking for a failing test first made it reproduce before editing every time, for 18% to 26% more on small bugs and 2.9 times on larger ones.
+- Plan mode added 62% and changed one outcome in 23; on harder tasks neither it nor a failing test first resolved more. It pays when you read the plan, on changes too big to describe in one sentence.
 - Checkpoints undo Claude's file edits, not shell side effects. Commit often, and `/clear` after two failed corrections.
 
 ## What's next
