@@ -1,0 +1,2218 @@
+{
+ "qa_haiku_targeted": {
+  "default": {
+   "n": 24,
+   "correct": 24,
+   "acc": 1.0,
+   "ci": [
+    86.2,
+    100.0
+   ],
+   "delegated": 0,
+   "agent_types": [],
+   "main_tokens": {
+    "mean": 66574.75,
+    "lo": 57291.416666666664,
+    "hi": 77339.83333333333,
+    "n": 24
+   },
+   "total_tokens": {
+    "mean": 66574.75,
+    "lo": 57291.416666666664,
+    "hi": 77339.83333333333,
+    "n": 24
+   },
+   "sub_tokens": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 24
+   },
+   "main_peak": {
+    "mean": 24544.5,
+    "lo": 24020.083333333332,
+    "hi": 25152.208333333332,
+    "n": 24
+   },
+   "main_input": {
+    "mean": 65629.95833333333,
+    "lo": 56591.791666666664,
+    "hi": 76233.66666666667,
+    "n": 24
+   },
+   "main_output": {
+    "mean": 944.7916666666666,
+    "lo": 748.4166666666666,
+    "hi": 1183.9166666666667,
+    "n": 24
+   },
+   "total": {
+    "input": 5.5,
+    "cache_read": 55124.958333333336,
+    "cache_write": 10499.5,
+    "output": 944.7916666666666
+   },
+   "main": {
+    "input": 5.5,
+    "cache_read": 55124.958333333336,
+    "cache_write": 10499.5,
+    "output": 944.7916666666666
+   },
+   "cost": {
+    "mean": 0.003124095416666667,
+    "lo": 0.00285290625,
+    "hi": 0.0034479275,
+    "n": 24
+   },
+   "wall": {
+    "mean": 7.9375,
+    "lo": 6.8875,
+    "hi": 9.220833333333333,
+    "n": 24
+   },
+   "main_requests": {
+    "mean": 2.75,
+    "lo": 2.4166666666666665,
+    "hi": 3.1666666666666665,
+    "n": 24
+   },
+   "sub_requests": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 24
+   },
+   "main_tool_calls": {
+    "mean": 1.7916666666666667,
+    "lo": 1.4583333333333333,
+    "hi": 2.1666666666666665,
+    "n": 24
+   },
+   "sub_tool_calls": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 24
+   },
+   "brief_chars": null,
+   "report_chars": null,
+   "sub_first_write": null,
+   "sub_first_read": null,
+   "jaccard": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 12
+   },
+   "wrong": []
+  },
+  "explore": {
+   "n": 24,
+   "correct": 24,
+   "acc": 1.0,
+   "ci": [
+    86.2,
+    100.0
+   ],
+   "delegated": 24,
+   "agent_types": [
+    "Explore"
+   ],
+   "main_tokens": {
+    "mean": 74476.45833333333,
+    "lo": 69102,
+    "hi": 79950.75,
+    "n": 24
+   },
+   "total_tokens": {
+    "mean": 149872.83333333334,
+    "lo": 133472,
+    "hi": 168271.45833333334,
+    "n": 24
+   },
+   "sub_tokens": {
+    "mean": 75396.375,
+    "lo": 60057.208333333336,
+    "hi": 93233.41666666667,
+    "n": 24
+   },
+   "main_peak": {
+    "mean": 25415.5,
+    "lo": 25143.375,
+    "hi": 25700.916666666668,
+    "n": 24
+   },
+   "main_input": {
+    "mean": 73341.08333333333,
+    "lo": 68005.20833333333,
+    "hi": 78785.95833333333,
+    "n": 24
+   },
+   "main_output": {
+    "mean": 1135.375,
+    "lo": 1026,
+    "hi": 1241.8333333333333,
+    "n": 24
+   },
+   "total": {
+    "input": 16.333333333333332,
+    "cache_read": 120532.41666666667,
+    "cache_write": 25376.208333333332,
+    "output": 3947.875
+   },
+   "main": {
+    "input": 7.833333333333333,
+    "cache_read": 61964.166666666664,
+    "cache_write": 11369.083333333334,
+    "output": 1135.375
+   },
+   "cost": {
+    "mean": 0.007205602291666667,
+    "lo": 0.006580510208333334,
+    "hi": 0.00786554625,
+    "n": 24
+   },
+   "wall": {
+    "mean": 21.916666666666668,
+    "lo": 19.1,
+    "hi": 24.791666666666668,
+    "n": 24
+   },
+   "main_requests": {
+    "mean": 3.0416666666666665,
+    "lo": 2.8333333333333335,
+    "hi": 3.25,
+    "n": 24
+   },
+   "sub_requests": {
+    "mean": 4.125,
+    "lo": 3.4583333333333335,
+    "hi": 4.875,
+    "n": 24
+   },
+   "main_tool_calls": {
+    "mean": 1.1666666666666667,
+    "lo": 1.0416666666666667,
+    "hi": 1.3333333333333333,
+    "n": 24
+   },
+   "sub_tool_calls": {
+    "mean": 3.7083333333333335,
+    "lo": 2.9166666666666665,
+    "hi": 4.583333333333333,
+    "n": 24
+   },
+   "brief_chars": {
+    "mean": 1030.8333333333333,
+    "lo": 913.3333333333334,
+    "hi": 1154.4166666666667,
+    "n": 24
+   },
+   "report_chars": {
+    "mean": 1645.875,
+    "lo": 1318.2916666666667,
+    "hi": 1967.625,
+    "n": 24
+   },
+   "sub_first_write": {
+    "mean": 8323.791666666666,
+    "lo": 8005.5,
+    "hi": 8917.583333333334,
+    "n": 24
+   },
+   "sub_first_read": {
+    "mean": 5057.166666666667,
+    "lo": 4499.25,
+    "hi": 5400.833333333333,
+    "n": 24
+   },
+   "jaccard": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 12
+   },
+   "wrong": []
+  },
+  "nosub": {
+   "n": 24,
+   "correct": 23,
+   "acc": 0.9583333333333334,
+   "ci": [
+    79.8,
+    99.3
+   ],
+   "delegated": 0,
+   "agent_types": [],
+   "main_tokens": {
+    "mean": 60990.916666666664,
+    "lo": 52356.375,
+    "hi": 70518.54166666667,
+    "n": 24
+   },
+   "total_tokens": {
+    "mean": 60990.916666666664,
+    "lo": 52356.375,
+    "hi": 70518.54166666667,
+    "n": 24
+   },
+   "sub_tokens": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 24
+   },
+   "main_peak": {
+    "mean": 22212.125,
+    "lo": 21731.125,
+    "hi": 22761.708333333332,
+    "n": 24
+   },
+   "main_input": {
+    "mean": 60039.166666666664,
+    "lo": 51489.625,
+    "hi": 69415.16666666667,
+    "n": 24
+   },
+   "main_output": {
+    "mean": 951.75,
+    "lo": 776.4583333333334,
+    "hi": 1152.2916666666667,
+    "n": 24
+   },
+   "total": {
+    "input": 5.583333333333333,
+    "cache_read": 50092.458333333336,
+    "cache_write": 9941.125,
+    "output": 951.75
+   },
+   "main": {
+    "input": 5.583333333333333,
+    "cache_read": 50092.458333333336,
+    "cache_write": 9941.125,
+    "output": 951.75
+   },
+   "cost": {
+    "mean": 0.0029655829166666666,
+    "lo": 0.002723046666666667,
+    "hi": 0.0032412037500000003,
+    "n": 24
+   },
+   "wall": {
+    "mean": 7.8125,
+    "lo": 6.725,
+    "hi": 9.070833333333333,
+    "n": 24
+   },
+   "main_requests": {
+    "mean": 2.7916666666666665,
+    "lo": 2.4166666666666665,
+    "hi": 3.2083333333333335,
+    "n": 24
+   },
+   "sub_requests": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 24
+   },
+   "main_tool_calls": {
+    "mean": 1.7916666666666667,
+    "lo": 1.4166666666666667,
+    "hi": 2.2083333333333335,
+    "n": 24
+   },
+   "sub_tool_calls": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 24
+   },
+   "brief_chars": null,
+   "report_chars": null,
+   "sub_first_write": null,
+   "sub_first_read": null,
+   "jaccard": {
+    "mean": 0.9860833333333333,
+    "lo": 0.95825,
+    "hi": 1.0,
+    "n": 12
+   },
+   "wrong": [
+    [
+     "S4-case-sensitive",
+     1,
+     "clickhouse, doris, fabric, mysql, starrocks",
+     [
+      "singlestore"
+     ],
+     [],
+     null
+    ]
+   ]
+  },
+  "ratios": {
+   "explore/default cost": [
+    2.306,
+    2.069,
+    2.608
+   ],
+   "explore/default wall": [
+    2.761,
+    2.378,
+    3.271
+   ],
+   "explore/default total_tokens": [
+    2.251,
+    1.917,
+    2.693
+   ],
+   "explore/default main_tokens": [
+    1.119,
+    0.96,
+    1.307
+   ],
+   "nosub/default cost": [
+    0.949,
+    0.878,
+    1.019
+   ],
+   "nosub/default wall": [
+    0.984,
+    0.861,
+    1.115
+   ],
+   "nosub/default total_tokens": [
+    0.916,
+    0.774,
+    1.076
+   ],
+   "nosub/default main_tokens": [
+    0.916,
+    0.774,
+    1.076
+   ]
+  },
+  "per_question": {
+   "Y1-simplify-defaults": {
+    "default": [
+     1,
+     1
+    ],
+    "nosub": [
+     1,
+     1
+    ],
+    "explore": [
+     1,
+     1
+    ]
+   },
+   "Y5-inverse": {
+    "nosub": [
+     1,
+     1
+    ],
+    "default": [
+     1,
+     1
+    ],
+    "explore": [
+     1,
+     1
+    ]
+   },
+   "S3-can-quote": {
+    "default": [
+     1,
+     1
+    ],
+    "explore": [
+     1,
+     1
+    ],
+    "nosub": [
+     1,
+     1
+    ]
+   },
+   "Y2-isprime-bases": {
+    "nosub": [
+     1,
+     1
+    ],
+    "default": [
+     1,
+     1
+    ],
+    "explore": [
+     1,
+     1
+    ]
+   },
+   "S1-safe-division": {
+    "default": [
+     1,
+     1
+    ],
+    "nosub": [
+     1,
+     1
+    ],
+    "explore": [
+     1,
+     1
+    ]
+   },
+   "Y3-eval-is-integer": {
+    "default": [
+     1,
+     1
+    ],
+    "nosub": [
+     1,
+     1
+    ],
+    "explore": [
+     1,
+     1
+    ]
+   },
+   "S6-transpile": {
+    "explore": [
+     1,
+     1
+    ],
+    "nosub": [
+     1,
+     1
+    ],
+    "default": [
+     1,
+     1
+    ]
+   },
+   "S4-case-sensitive": {
+    "nosub": [
+     0,
+     1
+    ],
+    "explore": [
+     1,
+     1
+    ],
+    "default": [
+     1,
+     1
+    ]
+   },
+   "S5-least-greatest": {
+    "explore": [
+     1,
+     1
+    ],
+    "default": [
+     1,
+     1
+    ],
+    "nosub": [
+     1,
+     1
+    ]
+   },
+   "Y4-classify-ode": {
+    "explore": [
+     1,
+     1
+    ],
+    "nosub": [
+     1,
+     1
+    ],
+    "default": [
+     1,
+     1
+    ]
+   },
+   "S2-hash-comments": {
+    "default": [
+     1,
+     1
+    ],
+    "explore": [
+     1,
+     1
+    ],
+    "nosub": [
+     1,
+     1
+    ]
+   },
+   "Y6-allhints": {
+    "default": [
+     1,
+     1
+    ],
+    "explore": [
+     1,
+     1
+    ],
+    "nosub": [
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "qa_haiku_broad": {
+  "default": {
+   "n": 8,
+   "correct": 8,
+   "acc": 1.0,
+   "ci": [
+    67.6,
+    100.0
+   ],
+   "delegated": 0,
+   "agent_types": [],
+   "main_tokens": {
+    "mean": 55210.25,
+    "lo": 48533.125,
+    "hi": 64789.75,
+    "n": 8
+   },
+   "total_tokens": {
+    "mean": 55210.25,
+    "lo": 48533.125,
+    "hi": 64789.75,
+    "n": 8
+   },
+   "sub_tokens": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 8
+   },
+   "main_peak": {
+    "mean": 24653,
+    "lo": 24144.375,
+    "hi": 25320.5,
+    "n": 8
+   },
+   "main_input": {
+    "mean": 53629.125,
+    "lo": 47006,
+    "hi": 63256.5,
+    "n": 8
+   },
+   "main_output": {
+    "mean": 1581.125,
+    "lo": 1373.375,
+    "hi": 1816,
+    "n": 8
+   },
+   "total": {
+    "input": 4.5,
+    "cache_read": 43016.625,
+    "cache_write": 10608,
+    "output": 1581.125
+   },
+   "main": {
+    "input": 4.5,
+    "cache_read": 43016.625,
+    "cache_write": 10608,
+    "output": 1581.125
+   },
+   "cost": {
+    "mean": 0.0033427787500000003,
+    "lo": 0.003134195,
+    "hi": 0.00356888875,
+    "n": 8
+   },
+   "wall": {
+    "mean": 9.325,
+    "lo": 8.5375,
+    "hi": 10.05,
+    "n": 8
+   },
+   "main_requests": {
+    "mean": 2.25,
+    "lo": 2,
+    "hi": 2.625,
+    "n": 8
+   },
+   "sub_requests": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 8
+   },
+   "main_tool_calls": {
+    "mean": 1.25,
+    "lo": 1,
+    "hi": 1.625,
+    "n": 8
+   },
+   "sub_tool_calls": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 8
+   },
+   "brief_chars": null,
+   "report_chars": null,
+   "sub_first_write": null,
+   "sub_first_read": null,
+   "jaccard": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 8
+   },
+   "wrong": []
+  },
+  "explore": {
+   "n": 8,
+   "correct": 8,
+   "acc": 1.0,
+   "ci": [
+    67.6,
+    100.0
+   ],
+   "delegated": 8,
+   "agent_types": [
+    "Explore"
+   ],
+   "main_tokens": {
+    "mean": 75116.25,
+    "lo": 74213.75,
+    "hi": 76088.25,
+    "n": 8
+   },
+   "total_tokens": {
+    "mean": 141442.125,
+    "lo": 129849.75,
+    "hi": 155972.125,
+    "n": 8
+   },
+   "sub_tokens": {
+    "mean": 66325.875,
+    "lo": 54746.25,
+    "hi": 80205.5,
+    "n": 8
+   },
+   "main_peak": {
+    "mean": 26546.375,
+    "lo": 25881.5,
+    "hi": 27283.875,
+    "n": 8
+   },
+   "main_input": {
+    "mean": 73436.25,
+    "lo": 72757.375,
+    "hi": 74183.125,
+    "n": 8
+   },
+   "main_output": {
+    "mean": 1680,
+    "lo": 1443,
+    "hi": 1932,
+    "n": 8
+   },
+   "total": {
+    "input": 15,
+    "cache_read": 108420,
+    "cache_write": 26975.25,
+    "output": 6031.875
+   },
+   "main": {
+    "input": 7.75,
+    "cache_read": 60928.875,
+    "cache_write": 12499.625,
+    "output": 1680
+   },
+   "cost": {
+    "mean": 0.008411015624999999,
+    "lo": 0.007685448125,
+    "hi": 0.00917751125,
+    "n": 8
+   },
+   "wall": {
+    "mean": 28.15,
+    "lo": 25.35,
+    "hi": 31.1375,
+    "n": 8
+   },
+   "main_requests": {
+    "mean": 3,
+    "lo": 3,
+    "hi": 3,
+    "n": 8
+   },
+   "sub_requests": {
+    "mean": 3.5,
+    "lo": 3,
+    "hi": 4.25,
+    "n": 8
+   },
+   "main_tool_calls": {
+    "mean": 1.125,
+    "lo": 1,
+    "hi": 1.375,
+    "n": 8
+   },
+   "sub_tool_calls": {
+    "mean": 2.875,
+    "lo": 2.375,
+    "hi": 3.375,
+    "n": 8
+   },
+   "brief_chars": {
+    "mean": 1240.125,
+    "lo": 931.625,
+    "hi": 1543.625,
+    "n": 8
+   },
+   "report_chars": {
+    "mean": 3621,
+    "lo": 2171.5,
+    "hi": 5007.625,
+    "n": 8
+   },
+   "sub_first_write": {
+    "mean": 8102.625,
+    "lo": 7983.375,
+    "hi": 8219.875,
+    "n": 8
+   },
+   "sub_first_read": {
+    "mean": 5336.125,
+    "lo": 5142,
+    "hi": 5724.375,
+    "n": 8
+   },
+   "jaccard": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 8
+   },
+   "wrong": []
+  },
+  "nosub": {
+   "n": 8,
+   "correct": 8,
+   "acc": 1.0,
+   "ci": [
+    67.6,
+    100.0
+   ],
+   "delegated": 0,
+   "agent_types": [],
+   "main_tokens": {
+    "mean": 47336.5,
+    "lo": 43720.25,
+    "hi": 54131.75,
+    "n": 8
+   },
+   "total_tokens": {
+    "mean": 47336.5,
+    "lo": 43720.25,
+    "hi": 54131.75,
+    "n": 8
+   },
+   "sub_tokens": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 8
+   },
+   "main_peak": {
+    "mean": 22281.25,
+    "lo": 21801,
+    "hi": 22941.75,
+    "n": 8
+   },
+   "main_input": {
+    "mean": 45744.375,
+    "lo": 42320.875,
+    "hi": 52304.625,
+    "n": 8
+   },
+   "main_output": {
+    "mean": 1592.125,
+    "lo": 1335.75,
+    "hi": 1870.75,
+    "n": 8
+   },
+   "total": {
+    "input": 4.25,
+    "cache_read": 35729.875,
+    "cache_write": 10010.25,
+    "output": 1592.125
+   },
+   "main": {
+    "input": 4.25,
+    "cache_read": 35729.875,
+    "cache_write": 10010.25,
+    "output": 1592.125
+   },
+   "cost": {
+    "mean": 0.0031558362500000003,
+    "lo": 0.0029229662500000002,
+    "hi": 0.0034703575,
+    "n": 8
+   },
+   "wall": {
+    "mean": 9.5,
+    "lo": 8.4875,
+    "hi": 10.7,
+    "n": 8
+   },
+   "main_requests": {
+    "mean": 2.125,
+    "lo": 2,
+    "hi": 2.375,
+    "n": 8
+   },
+   "sub_requests": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 8
+   },
+   "main_tool_calls": {
+    "mean": 1.25,
+    "lo": 1,
+    "hi": 1.75,
+    "n": 8
+   },
+   "sub_tool_calls": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 8
+   },
+   "brief_chars": null,
+   "report_chars": null,
+   "sub_first_write": null,
+   "sub_first_read": null,
+   "jaccard": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 8
+   },
+   "wrong": []
+  },
+  "ratios": {
+   "explore/default cost": [
+    2.516,
+    2.28,
+    2.799
+   ],
+   "explore/default wall": [
+    3.019,
+    2.561,
+    3.545
+   ],
+   "explore/default total_tokens": [
+    2.562,
+    2.145,
+    3.059
+   ],
+   "explore/default main_tokens": [
+    1.361,
+    1.16,
+    1.552
+   ],
+   "nosub/default cost": [
+    0.944,
+    0.883,
+    1.014
+   ],
+   "nosub/default wall": [
+    1.019,
+    0.886,
+    1.168
+   ],
+   "nosub/default total_tokens": [
+    0.857,
+    0.751,
+    0.925
+   ],
+   "nosub/default main_tokens": [
+    0.857,
+    0.751,
+    0.925
+   ]
+  },
+  "per_question": {
+   "B2-eval-conjugate": {
+    "nosub": [
+     1,
+     1
+    ],
+    "default": [
+     1,
+     1
+    ],
+    "explore": [
+     1,
+     1
+    ]
+   },
+   "B3-dialect-parents": {
+    "default": [
+     1,
+     1
+    ],
+    "explore": [
+     1,
+     1
+    ],
+    "nosub": [
+     1,
+     1
+    ]
+   },
+   "B4-eval-is-extended-real": {
+    "explore": [
+     1,
+     1
+    ],
+    "default": [
+     1,
+     1
+    ],
+    "nosub": [
+     1,
+     1
+    ]
+   },
+   "B1-normalization-map": {
+    "nosub": [
+     1,
+     1
+    ],
+    "explore": [
+     1,
+     1
+    ],
+    "default": [
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "qa_sonnet_targeted": {
+  "default": {
+   "n": 12,
+   "correct": 11,
+   "acc": 0.9166666666666666,
+   "ci": [
+    64.6,
+    98.5
+   ],
+   "delegated": 0,
+   "agent_types": [],
+   "main_tokens": {
+    "mean": 58593.916666666664,
+    "lo": 50187.333333333336,
+    "hi": 68532,
+    "n": 12
+   },
+   "total_tokens": {
+    "mean": 58593.916666666664,
+    "lo": 50187.333333333336,
+    "hi": 68532,
+    "n": 12
+   },
+   "sub_tokens": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 12
+   },
+   "main_peak": {
+    "mean": 23912.833333333332,
+    "lo": 23281.25,
+    "hi": 24612.583333333332,
+    "n": 12
+   },
+   "main_input": {
+    "mean": 57875.833333333336,
+    "lo": 49645.666666666664,
+    "hi": 67670,
+    "n": 12
+   },
+   "main_output": {
+    "mean": 718.0833333333334,
+    "lo": 521.3333333333334,
+    "hi": 921.75,
+    "n": 12
+   },
+   "total": {
+    "input": 5,
+    "cache_read": 47454,
+    "cache_write": 10416.833333333334,
+    "output": 718.0833333333334
+   },
+   "main": {
+    "input": 5,
+    "cache_read": 47454,
+    "cache_write": 10416.833333333334,
+    "output": 718.0833333333334
+   },
+   "cost": {
+    "mean": 0.053603566666666665,
+    "lo": 0.048809649999999996,
+    "hi": 0.05839070833333333,
+    "n": 12
+   },
+   "wall": {
+    "mean": 8.058333333333334,
+    "lo": 6.541666666666667,
+    "hi": 9.708333333333334,
+    "n": 12
+   },
+   "main_requests": {
+    "mean": 2.5,
+    "lo": 2.1666666666666665,
+    "hi": 2.9166666666666665,
+    "n": 12
+   },
+   "sub_requests": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 12
+   },
+   "main_tool_calls": {
+    "mean": 1.5,
+    "lo": 1.1666666666666667,
+    "hi": 1.9166666666666667,
+    "n": 12
+   },
+   "sub_tool_calls": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 12
+   },
+   "brief_chars": null,
+   "report_chars": null,
+   "sub_first_write": null,
+   "sub_first_read": null,
+   "jaccard": {
+    "mean": 0.9833333333333334,
+    "lo": 0.95,
+    "hi": 1.0,
+    "n": 6
+   },
+   "wrong": [
+    [
+     "S5-least-greatest",
+     0,
+     "athena, bigquery, doris, dune, mysql, presto, snowflake, starrocks, trino",
+     [
+      "singlestore"
+     ],
+     [],
+     null
+    ]
+   ]
+  },
+  "explore": {
+   "n": 12,
+   "correct": 11,
+   "acc": 0.9166666666666666,
+   "ci": [
+    64.6,
+    98.5
+   ],
+   "delegated": 12,
+   "agent_types": [
+    "Explore"
+   ],
+   "main_tokens": {
+    "mean": 46732.916666666664,
+    "lo": 46458,
+    "hi": 46998.416666666664,
+    "n": 12
+   },
+   "total_tokens": {
+    "mean": 131681.08333333334,
+    "lo": 108780.16666666667,
+    "hi": 161020.25,
+    "n": 12
+   },
+   "sub_tokens": {
+    "mean": 84948.16666666667,
+    "lo": 62227.916666666664,
+    "hi": 114213.25,
+    "n": 12
+   },
+   "main_peak": {
+    "mean": 23745.666666666668,
+    "lo": 23543.083333333332,
+    "hi": 23950.166666666668,
+    "n": 12
+   },
+   "main_input": {
+    "mean": 46034.75,
+    "lo": 45823,
+    "hi": 46246.416666666664,
+    "n": 12
+   },
+   "main_output": {
+    "mean": 698.1666666666666,
+    "lo": 623.5,
+    "hi": 763.25,
+    "n": 12
+   },
+   "total": {
+    "input": 11.666666666666666,
+    "cache_read": 98209.16666666667,
+    "cache_write": 30401.166666666668,
+    "output": 3059.0833333333335
+   },
+   "main": {
+    "input": 4,
+    "cache_read": 34656.583333333336,
+    "cache_write": 11374.166666666666,
+    "output": 698.1666666666666
+   },
+   "cost": {
+    "mean": 0.13349925,
+    "lo": 0.11080484166666667,
+    "hi": 0.159733975,
+    "n": 12
+   },
+   "wall": {
+    "mean": 25.625,
+    "lo": 21.066666666666666,
+    "hi": 30.5,
+    "n": 12
+   },
+   "main_requests": {
+    "mean": 2,
+    "lo": 2,
+    "hi": 2,
+    "n": 12
+   },
+   "sub_requests": {
+    "mean": 2.8333333333333335,
+    "lo": 2.25,
+    "hi": 3.4166666666666665,
+    "n": 12
+   },
+   "main_tool_calls": {
+    "mean": 1,
+    "lo": 1,
+    "hi": 1,
+    "n": 12
+   },
+   "sub_tool_calls": {
+    "mean": 3.5,
+    "lo": 2.6666666666666665,
+    "hi": 4.416666666666667,
+    "n": 12
+   },
+   "brief_chars": {
+    "mean": 578.1666666666666,
+    "lo": 516.1666666666666,
+    "hi": 635.5833333333334,
+    "n": 12
+   },
+   "report_chars": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 12
+   },
+   "sub_first_write": {
+    "mean": 8467,
+    "lo": 7889.75,
+    "hi": 9591.083333333334,
+    "n": 12
+   },
+   "sub_first_read": {
+    "mean": 6115.083333333333,
+    "lo": 5003.25,
+    "hi": 6671,
+    "n": 12
+   },
+   "jaccard": {
+    "mean": 0.9833333333333334,
+    "lo": 0.95,
+    "hi": 1.0,
+    "n": 6
+   },
+   "wrong": [
+    [
+     "S5-least-greatest",
+     0,
+     "athena, bigquery, doris, dune, mysql, presto, snowflake, starrocks, trino",
+     [
+      "singlestore"
+     ],
+     [],
+     null
+    ]
+   ]
+  },
+  "ratios": {
+   "explore/default cost": [
+    2.49,
+    2.189,
+    2.823
+   ],
+   "explore/default wall": [
+    3.18,
+    2.843,
+    3.576
+   ],
+   "explore/default total_tokens": [
+    2.247,
+    1.845,
+    2.715
+   ],
+   "explore/default main_tokens": [
+    0.798,
+    0.695,
+    0.929
+   ]
+  },
+  "per_question": {
+   "Y4-classify-ode": {
+    "default": [
+     1
+    ],
+    "explore": [
+     1
+    ]
+   },
+   "Y6-allhints": {
+    "default": [
+     1
+    ],
+    "explore": [
+     1
+    ]
+   },
+   "S3-can-quote": {
+    "explore": [
+     1
+    ],
+    "default": [
+     1
+    ]
+   },
+   "Y2-isprime-bases": {
+    "explore": [
+     1
+    ],
+    "default": [
+     1
+    ]
+   },
+   "S4-case-sensitive": {
+    "explore": [
+     1
+    ],
+    "default": [
+     1
+    ]
+   },
+   "Y5-inverse": {
+    "explore": [
+     1
+    ],
+    "default": [
+     1
+    ]
+   },
+   "Y1-simplify-defaults": {
+    "explore": [
+     1
+    ],
+    "default": [
+     1
+    ]
+   },
+   "S5-least-greatest": {
+    "default": [
+     0
+    ],
+    "explore": [
+     0
+    ]
+   },
+   "Y3-eval-is-integer": {
+    "default": [
+     1
+    ],
+    "explore": [
+     1
+    ]
+   },
+   "S1-safe-division": {
+    "default": [
+     1
+    ],
+    "explore": [
+     1
+    ]
+   },
+   "S6-transpile": {
+    "explore": [
+     1
+    ],
+    "default": [
+     1
+    ]
+   },
+   "S2-hash-comments": {
+    "default": [
+     1
+    ],
+    "explore": [
+     1
+    ]
+   }
+  }
+ },
+ "qa_sonnet_broad": {
+  "per_question": {}
+ },
+ "qa_haiku_read": {
+  "default": {
+   "n": 6,
+   "correct": 6,
+   "acc": 1.0,
+   "ci": [
+    61.0,
+    100.0
+   ],
+   "delegated": 0,
+   "agent_types": [],
+   "main_tokens": {
+    "mean": 103936.16666666667,
+    "lo": 79322.66666666667,
+    "hi": 126505.33333333333,
+    "n": 6
+   },
+   "total_tokens": {
+    "mean": 103936.16666666667,
+    "lo": 79322.66666666667,
+    "hi": 126505.33333333333,
+    "n": 6
+   },
+   "sub_tokens": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 6
+   },
+   "main_peak": {
+    "mean": 33689.333333333336,
+    "lo": 29709.333333333332,
+    "hi": 37669.333333333336,
+    "n": 6
+   },
+   "main_input": {
+    "mean": 100873.16666666667,
+    "lo": 76702.33333333333,
+    "hi": 123140.16666666667,
+    "n": 6
+   },
+   "main_output": {
+    "mean": 3063,
+    "lo": 2550.8333333333335,
+    "hi": 3467,
+    "n": 6
+   },
+   "total": {
+    "input": 7.333333333333333,
+    "cache_read": 81221.5,
+    "cache_write": 19644.333333333332,
+    "output": 3063
+   },
+   "main": {
+    "input": 7.333333333333333,
+    "cache_read": 81221.5,
+    "cache_write": 19644.333333333332,
+    "output": 3063
+   },
+   "cost": {
+    "mean": 0.006273315,
+    "lo": 0.005197498333333333,
+    "hi": 0.00722163,
+    "n": 6
+   },
+   "wall": {
+    "mean": 16.05,
+    "lo": 14.55,
+    "hi": 17.166666666666668,
+    "n": 6
+   },
+   "main_requests": {
+    "mean": 3.6666666666666665,
+    "lo": 2.8333333333333335,
+    "hi": 4.5,
+    "n": 6
+   },
+   "sub_requests": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 6
+   },
+   "main_tool_calls": {
+    "mean": 3.1666666666666665,
+    "lo": 1.8333333333333333,
+    "hi": 4.666666666666667,
+    "n": 6
+   },
+   "sub_tool_calls": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 6
+   },
+   "brief_chars": null,
+   "report_chars": null,
+   "sub_first_write": null,
+   "sub_first_read": null,
+   "jaccard": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 2
+   },
+   "wrong": []
+  },
+  "explore": {
+   "n": 6,
+   "correct": 6,
+   "acc": 1.0,
+   "ci": [
+    61.0,
+    100.0
+   ],
+   "delegated": 6,
+   "agent_types": [
+    "Explore"
+   ],
+   "main_tokens": {
+    "mean": 71395,
+    "lo": 62921.333333333336,
+    "hi": 76108,
+    "n": 6
+   },
+   "total_tokens": {
+    "mean": 161365.5,
+    "lo": 121308.66666666667,
+    "hi": 209375.16666666666,
+    "n": 6
+   },
+   "sub_tokens": {
+    "mean": 89970.5,
+    "lo": 53820.166666666664,
+    "hi": 136428.16666666666,
+    "n": 6
+   },
+   "main_peak": {
+    "mean": 26367.833333333332,
+    "lo": 25731,
+    "hi": 26984.333333333332,
+    "n": 6
+   },
+   "main_input": {
+    "mean": 69307,
+    "lo": 60896.833333333336,
+    "hi": 73757.33333333333,
+    "n": 6
+   },
+   "main_output": {
+    "mean": 2088,
+    "lo": 1829.5,
+    "hi": 2405.5,
+    "n": 6
+   },
+   "total": {
+    "input": 13.666666666666666,
+    "cache_read": 107774.33333333333,
+    "cache_write": 45956.166666666664,
+    "output": 7621.333333333333
+   },
+   "main": {
+    "input": 7,
+    "cache_read": 56978.5,
+    "cache_write": 12321.5,
+    "output": 2088
+   },
+   "cost": {
+    "mean": 0.011558410000000002,
+    "lo": 0.009324654166666667,
+    "hi": 0.014556097500000002,
+    "n": 6
+   },
+   "wall": {
+    "mean": 33.35,
+    "lo": 28.1,
+    "hi": 38.05,
+    "n": 6
+   },
+   "main_requests": {
+    "mean": 2.8333333333333335,
+    "lo": 2.5,
+    "hi": 3,
+    "n": 6
+   },
+   "sub_requests": {
+    "mean": 3,
+    "lo": 1.8333333333333333,
+    "hi": 4,
+    "n": 6
+   },
+   "main_tool_calls": {
+    "mean": 1.1666666666666667,
+    "lo": 1,
+    "hi": 1.5,
+    "n": 6
+   },
+   "sub_tool_calls": {
+    "mean": 7.5,
+    "lo": 3.6666666666666665,
+    "hi": 11.833333333333334,
+    "n": 6
+   },
+   "brief_chars": {
+    "mean": 1050.1666666666667,
+    "lo": 921.5,
+    "hi": 1161,
+    "n": 6
+   },
+   "report_chars": {
+    "mean": 3576.3333333333335,
+    "lo": 1583.3333333333333,
+    "hi": 5533.333333333333,
+    "n": 6
+   },
+   "sub_first_write": {
+    "mean": 10003.5,
+    "lo": 8029.333333333333,
+    "hi": 12456.333333333334,
+    "n": 6
+   },
+   "sub_first_read": {
+    "mean": 3686.8333333333335,
+    "lo": 1714,
+    "hi": 5659.666666666667,
+    "n": 6
+   },
+   "jaccard": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 2
+   },
+   "wrong": []
+  },
+  "ratios": {
+   "explore/default cost": [
+    1.842,
+    1.43,
+    2.732
+   ],
+   "explore/default wall": [
+    2.078,
+    1.728,
+    2.424
+   ],
+   "explore/default total_tokens": [
+    1.553,
+    1.138,
+    2.277
+   ],
+   "explore/default main_tokens": [
+    0.687,
+    0.583,
+    0.839
+   ]
+  },
+  "per_question": {
+   "R1-optimizer-rules-read": {
+    "explore": [
+     1,
+     1
+    ],
+    "default": [
+     1,
+     1
+    ]
+   },
+   "R3-solveset-read": {
+    "explore": [
+     1,
+     1
+    ],
+    "default": [
+     1,
+     1
+    ]
+   },
+   "R2-primetest-read": {
+    "explore": [
+     1,
+     1
+    ],
+    "default": [
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "qa_sonnet_read": {
+  "default": {
+   "n": 2,
+   "correct": 2,
+   "acc": 1.0,
+   "ci": [
+    34.2,
+    100.0
+   ],
+   "delegated": 0,
+   "agent_types": [],
+   "main_tokens": {
+    "mean": 236079,
+    "lo": 142226,
+    "hi": 329932,
+    "n": 2
+   },
+   "total_tokens": {
+    "mean": 236079,
+    "lo": 142226,
+    "hi": 329932,
+    "n": 2
+   },
+   "sub_tokens": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 2
+   },
+   "main_peak": {
+    "mean": 102925,
+    "lo": 94948,
+    "hi": 110902,
+    "n": 2
+   },
+   "main_input": {
+    "mean": 233039,
+    "lo": 140718,
+    "hi": 325360,
+    "n": 2
+   },
+   "main_output": {
+    "mean": 3040,
+    "lo": 1508,
+    "hi": 4572,
+    "n": 2
+   },
+   "total": {
+    "input": 8,
+    "cache_read": 143602,
+    "cache_write": 89429,
+    "output": 3040
+   },
+   "main": {
+    "input": 8,
+    "cache_read": 143602,
+    "cache_write": 89429,
+    "output": 3040
+   },
+   "cost": {
+    "mean": 0.4024922,
+    "lo": 0.346826,
+    "hi": 0.4581584,
+    "n": 2
+   },
+   "wall": {
+    "mean": 22.65,
+    "lo": 11.7,
+    "hi": 33.6,
+    "n": 2
+   },
+   "main_requests": {
+    "mean": 4,
+    "lo": 3,
+    "hi": 5,
+    "n": 2
+   },
+   "sub_requests": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 2
+   },
+   "main_tool_calls": {
+    "mean": 11,
+    "lo": 4,
+    "hi": 18,
+    "n": 2
+   },
+   "sub_tool_calls": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 2
+   },
+   "brief_chars": null,
+   "report_chars": null,
+   "sub_first_write": null,
+   "sub_first_read": null,
+   "jaccard": null,
+   "wrong": []
+  },
+  "explore": {
+   "n": 2,
+   "correct": 2,
+   "acc": 1.0,
+   "ci": [
+    34.2,
+    100.0
+   ],
+   "delegated": 2,
+   "agent_types": [
+    "Explore"
+   ],
+   "main_tokens": {
+    "mean": 49367.5,
+    "lo": 47696,
+    "hi": 51039,
+    "n": 2
+   },
+   "total_tokens": {
+    "mean": 493813,
+    "lo": 258744,
+    "hi": 728882,
+    "n": 2
+   },
+   "sub_tokens": {
+    "mean": 444445.5,
+    "lo": 211048,
+    "hi": 677843,
+    "n": 2
+   },
+   "main_peak": {
+    "mean": 25780,
+    "lo": 24511,
+    "hi": 27049,
+    "n": 2
+   },
+   "main_input": {
+    "mean": 48077.5,
+    "lo": 46783,
+    "hi": 49372,
+    "n": 2
+   },
+   "main_output": {
+    "mean": 1290,
+    "lo": 913,
+    "hi": 1667,
+    "n": 2
+   },
+   "total": {
+    "input": 14,
+    "cache_read": 342392.5,
+    "cache_write": 141945.5,
+    "output": 9461
+   },
+   "main": {
+    "input": 4,
+    "cache_read": 35789.5,
+    "cache_write": 12284,
+    "output": 1290
+   },
+   "cost": {
+    "mean": 0.502167,
+    "lo": 0.30738329999999997,
+    "hi": 0.6969507,
+    "n": 2
+   },
+   "wall": {
+    "mean": 65.65,
+    "lo": 30.3,
+    "hi": 101.0,
+    "n": 2
+   },
+   "main_requests": {
+    "mean": 2,
+    "lo": 2,
+    "hi": 2,
+    "n": 2
+   },
+   "sub_requests": {
+    "mean": 4,
+    "lo": 3,
+    "hi": 5,
+    "n": 2
+   },
+   "main_tool_calls": {
+    "mean": 1,
+    "lo": 1,
+    "hi": 1,
+    "n": 2
+   },
+   "sub_tool_calls": {
+    "mean": 15.5,
+    "lo": 6,
+    "hi": 25,
+    "n": 2
+   },
+   "brief_chars": {
+    "mean": 671,
+    "lo": 627,
+    "hi": 715,
+    "n": 2
+   },
+   "report_chars": {
+    "mean": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 2
+   },
+   "sub_first_write": {
+    "mean": 7926.5,
+    "lo": 7898,
+    "hi": 7955,
+    "n": 2
+   },
+   "sub_first_read": {
+    "mean": 6671,
+    "lo": 6671,
+    "hi": 6671,
+    "n": 2
+   },
+   "jaccard": null,
+   "wrong": []
+  },
+  "ratios": {
+   "explore/default cost": [
+    1.248,
+    0.886,
+    1.521
+   ],
+   "explore/default wall": [
+    2.898,
+    2.59,
+    3.006
+   ],
+   "explore/default total_tokens": [
+    2.092,
+    1.819,
+    2.209
+   ],
+   "explore/default main_tokens": [
+    0.209,
+    0.155,
+    0.335
+   ]
+  },
+  "per_question": {
+   "R3-solveset-read": {
+    "explore": [
+     1
+    ],
+    "default": [
+     1
+    ]
+   },
+   "R1-optimizer-rules-read": {
+    "default": [
+     1
+    ],
+    "explore": [
+     1
+    ]
+   }
+  }
+ },
+ "fix": {
+  "plain": {
+   "all12": {
+    "n": 24,
+    "resolved": 19,
+    "ci": [
+     59.5,
+     90.8
+    ]
+   },
+   "excl_doris": {
+    "n": 22,
+    "resolved": 17,
+    "ci": [
+     56.6,
+     89.9
+    ]
+   },
+   "hard5": {
+    "n": 10,
+    "resolved": 6,
+    "ci": [
+     31.3,
+     83.2
+    ]
+   },
+   "other": {
+    "n": 12,
+    "resolved": 11,
+    "ci": [
+     64.6,
+     98.5
+    ]
+   },
+   "doris": {
+    "n": 2,
+    "resolved": 2,
+    "ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "cost": {
+    "mean": 0.04913126500000001,
+    "lo": 0.029100599,
+    "hi": 0.08295920150000001,
+    "n": 20
+   },
+   "cost_all": {
+    "mean": 0.05736179,
+    "lo": 0.03385191863636364,
+    "hi": 0.08881195772727274,
+    "n": 22
+   },
+   "turns": {
+    "mean": 24.2,
+    "lo": 20.25,
+    "hi": 28.2,
+    "n": 20
+   },
+   "wall_median": 253.0,
+   "timeouts": 2,
+   "n_runs": 24,
+   "used_agent": 0,
+   "agent_types": []
+  },
+  "reviewer": {
+   "all12": {
+    "n": 24,
+    "resolved": 19,
+    "ci": [
+     59.5,
+     90.8
+    ]
+   },
+   "excl_doris": {
+    "n": 22,
+    "resolved": 17,
+    "ci": [
+     56.6,
+     89.9
+    ]
+   },
+   "hard5": {
+    "n": 10,
+    "resolved": 6,
+    "ci": [
+     31.3,
+     83.2
+    ]
+   },
+   "other": {
+    "n": 12,
+    "resolved": 11,
+    "ci": [
+     64.6,
+     98.5
+    ]
+   },
+   "doris": {
+    "n": 2,
+    "resolved": 2,
+    "ci": [
+     34.2,
+     100.0
+    ]
+   },
+   "cost": {
+    "mean": 0.1338497614285714,
+    "lo": 0.055110746428571424,
+    "hi": 0.24636465499999996,
+    "n": 21
+   },
+   "cost_all": {
+    "mean": 0.1377517965217391,
+    "lo": 0.06368327086956521,
+    "hi": 0.23935289608695648,
+    "n": 23
+   },
+   "turns": {
+    "mean": 32.80952380952381,
+    "lo": 26.714285714285715,
+    "hi": 39.80952380952381,
+    "n": 21
+   },
+   "wall_median": 449.25,
+   "timeouts": 1,
+   "n_runs": 24,
+   "used_agent": 24,
+   "agent_types": [
+    "reviewer"
+   ],
+   "verdicts": {
+    "approve": 10,
+    "changes needed": 14
+   },
+   "edits_after_review": 10,
+   "changes_needed_then_edited": 6,
+   "reviewer_tokens": {
+    "mean": 120200.41666666667,
+    "lo": 91955.66666666667,
+    "hi": 150807.41666666666,
+    "n": 24
+   },
+   "reviewer_share": 0.056862949629081276,
+   "reviewer_cost_share": null
+  },
+  "per_task": {
+   "sqlglot-snowflake-show-semantic": {
+    "reviewer": [
+     1,
+     1
+    ],
+    "plain": [
+     1,
+     1
+    ]
+   },
+   "sqlglot-clickhouse-array-join-exprs": {
+    "reviewer": [
+     1,
+     0
+    ],
+    "plain": [
+     1,
+     0
+    ]
+   },
+   "tomlkit-arrays-edit-composite": {
+    "reviewer": [
+     0,
+     1
+    ],
+    "plain": [
+     1,
+     1
+    ]
+   },
+   "sqlglot-tsql-extract-dow-doy": {
+    "reviewer": [
+     0,
+     0
+    ],
+    "plain": [
+     1,
+     0
+    ]
+   },
+   "toolz-dissoc-factory": {
+    "reviewer": [
+     1,
+     1
+    ],
+    "plain": [
+     1,
+     1
+    ]
+   },
+   "dateutil-isoparse-strict-digits": {
+    "reviewer": [
+     1,
+     1
+    ],
+    "plain": [
+     1,
+     1
+    ]
+   },
+   "sympy-rsolve-hyper-divisors": {
+    "reviewer": [
+     1,
+     1
+    ],
+    "plain": [
+     1,
+     0
+    ]
+   },
+   "click-pager-params-less-detect": {
+    "reviewer": [
+     1,
+     1
+    ],
+    "plain": [
+     1,
+     1
+    ]
+   },
+   "sympy-cse-bound-scopes": {
+    "reviewer": [
+     1,
+     0
+    ],
+    "plain": [
+     1,
+     1
+    ]
+   },
+   "sqlglot-dollar-param-vs-heredoc": {
+    "reviewer": [
+     1,
+     1
+    ],
+    "plain": [
+     0,
+     0
+    ]
+   },
+   "astroid-callable-narrowing": {
+    "reviewer": [
+     1,
+     1
+    ],
+    "plain": [
+     1,
+     1
+    ]
+   },
+   "sqlglot-doris-modify-comment": {
+    "reviewer": [
+     1,
+     1
+    ],
+    "plain": [
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "n_qa_rows": 136,
+ "rebuilt": 6
+}

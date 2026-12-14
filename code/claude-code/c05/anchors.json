@@ -1,0 +1,27 @@
+{
+ "cachetools-rr-empty": {
+  "path": "src/cachetools/__init__.py",
+  "line": 358,
+  "text": "def popitem(self):"
+ },
+ "marshmallow-url-fragment": {
+  "path": "src/marshmallow/validate.py",
+  "line": 104,
+  "text": "def _regex_generator("
+ },
+ "semver-next-build": {
+  "path": "src/semver/version.py",
+  "line": 506,
+  "text": "def next_version(self, part: str, prerelease_token: str = \"rc\") -> \"Version\":"
+ },
+ "sqlparse-deepcopy": {
+  "path": "sqlparse/tokens.py",
+  "line": 21,
+  "text": "def __getattr__(self, name):"
+ },
+ "tomlkit-comma-first": {
+  "path": "tomlkit/items.py",
+  "line": 1646,
+  "text": "def insert(self, pos: int, value: Any) -> None:  # type: ignore[override]"
+ }
+}

@@ -1,0 +1,158 @@
+[
+ {
+  "task": "astroid-callable-narrowing",
+  "files_reformatted": 100,
+  "visible_before": "635 passed in 3.21s",
+  "visible_after": "635 passed in 3.49s",
+  "visible_secs": 4.6,
+  "grade_formatted": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 10,
+   "p2p_fail": 0
+  }
+ },
+ {
+  "task": "click-pager-params-less-detect",
+  "files_reformatted": 13,
+  "visible_before": "246 passed, 23 skipped in 1.12s",
+  "visible_after": "246 passed, 23 skipped in 1.01s",
+  "visible_secs": 3.5,
+  "grade_formatted": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 8,
+   "p2p_fail": 0
+  }
+ },
+ {
+  "task": "dateutil-isoparse-strict-digits",
+  "files_reformatted": 35,
+  "visible_before": "1 failed, 978 passed, 43 skipped, 2 xfailed in 3.06s",
+  "visible_after": "1 failed, 978 passed, 43 skipped, 2 xfailed in 3.10s",
+  "visible_secs": 3.7,
+  "grade_formatted": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 23,
+   "p2p_fail": 0
+  }
+ },
+ {
+  "task": "sqlglot-clickhouse-array-join-exprs",
+  "files_reformatted": 4,
+  "visible_before": "47 passed, 529 subtests passed in 1.38s",
+  "visible_after": "47 passed, 529 subtests passed in 1.46s",
+  "visible_secs": 2.0,
+  "grade_formatted": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 1,
+   "p2p_fail": 0
+  }
+ },
+ {
+  "task": "sqlglot-dollar-param-vs-heredoc",
+  "files_reformatted": 6,
+  "visible_before": "157 passed, 1866 subtests passed in 2.83s",
+  "visible_after": "157 passed, 1866 subtests passed in 2.72s",
+  "visible_secs": 3.4,
+  "grade_formatted": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 3,
+   "p2p_fail": 0
+  }
+ },
+ {
+  "task": "sqlglot-doris-modify-comment",
+  "files_reformatted": 4,
+  "visible_before": "31 passed, 185 subtests passed in 0.86s",
+  "visible_after": "31 passed, 185 subtests passed in 0.73s",
+  "visible_secs": 1.3,
+  "grade_formatted": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 1,
+   "p2p_fail": 0
+  }
+ },
+ {
+  "task": "sqlglot-snowflake-show-semantic",
+  "files_reformatted": 4,
+  "visible_before": "118 passed, 1946 subtests passed in 2.72s",
+  "visible_after": "118 passed, 1946 subtests passed in 2.35s",
+  "visible_secs": 2.9,
+  "grade_formatted": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 3,
+   "p2p_fail": 0
+  }
+ },
+ {
+  "task": "sqlglot-tsql-extract-dow-doy",
+  "files_reformatted": 4,
+  "visible_before": "65 passed, 927 subtests passed in 0.94s",
+  "visible_after": "65 passed, 927 subtests passed in 0.96s",
+  "visible_secs": 1.3,
+  "grade_formatted": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 2,
+   "p2p_fail": 0
+  }
+ },
+ {
+  "task": "sympy-cse-bound-scopes",
+  "files_reformatted": 1470,
+  "visible_before": "157 passed, 66 skipped, 8 xfailed in 2.11s",
+  "visible_after": "157 passed, 66 skipped, 8 xfailed in 2.37s",
+  "visible_secs": 6.5,
+  "grade_formatted": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 4,
+   "p2p_fail": 0
+  }
+ },
+ {
+  "task": "sympy-rsolve-hyper-divisors",
+  "files_reformatted": 1470,
+  "visible_before": "15 passed, 3 xfailed in 21.34s",
+  "visible_after": "15 passed, 3 xfailed in 20.81s",
+  "visible_secs": 25.0,
+  "grade_formatted": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 1,
+   "p2p_fail": 0
+  }
+ },
+ {
+  "task": "tomlkit-arrays-edit-composite",
+  "files_reformatted": 2,
+  "visible_before": "176 passed in 0.59s",
+  "visible_after": "176 passed in 0.52s",
+  "visible_secs": 0.8,
+  "grade_formatted": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 22,
+   "p2p_fail": 0
+  }
+ },
+ {
+  "task": "toolz-dissoc-factory",
+  "files_reformatted": 31,
+  "visible_before": "2 failed, 49 passed in 0.16s",
+  "visible_after": "2 failed, 49 passed in 0.23s",
+  "visible_secs": 0.5,
+  "grade_formatted": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 2,
+   "p2p_fail": 0
+  }
+ }
+]

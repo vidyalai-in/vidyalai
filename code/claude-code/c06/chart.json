@@ -1,0 +1,56 @@
+{
+ "maxtok": 800,
+ "tickstep": 200,
+ "arms": [
+  {
+   "label": "Skill, precise description",
+   "sub": "triggered 20 of 20",
+   "adherence": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tokens": 89.5
+  },
+  {
+   "label": "Skill, vague description",
+   "sub": "triggered 20 of 20",
+   "adherence": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tokens": 24.2
+  },
+  {
+   "label": "Vague name and description",
+   "sub": "triggered 8 of 10",
+   "adherence": [
+    0.95,
+    0.85,
+    1.0
+   ],
+   "tokens": 34.4
+  },
+  {
+   "label": "Same steps in CLAUDE.md",
+   "sub": "always loaded",
+   "adherence": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tokens": 594.65
+  },
+  {
+   "label": "No instructions",
+   "sub": "baseline",
+   "adherence": [
+    0.69375,
+    0.6375,
+    0.74375
+   ],
+   "tokens": 0
+  }
+ ]
+}
