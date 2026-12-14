@@ -1,0 +1,11 @@
+flowchart TD
+    MK["marketplace.json:<br/>plugin name + source"] -- "claude plugin install" --> EN["enabledPlugins<br/>in a settings file"]
+    DEV["--plugin-dir flag<br/>(one session)"] --> SES
+    EN --> SES["Session starts:<br/>plugin loads as one unit"]
+    SES --> SK["Skill and agent<br/>names, descriptions"]
+    SES --> MC["MCP server starts;<br/>tool name listed"]
+    SES --> HK["Hooks registered:<br/>guard, Stop check"]
+    SK --> CTX["In the model's context<br/>on every request"]
+    MC --> CTX
+    MC --> RUN["Runs as you,<br/>outside the sandbox"]
+    HK --> RUN

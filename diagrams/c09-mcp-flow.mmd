@@ -1,0 +1,10 @@
+flowchart TD
+    C["--mcp-config,<br/>.mcp.json or<br/>~/.claude.json"] --> S["Claude Code<br/>starts servers"]
+    S --> X["Stdio server<br/>runs as you,<br/>outside sandbox"]
+    S --> D{"Tool search<br/>on? (default)"}
+    D -- "yes" --> N["Model sees<br/>names only"]
+    N --> TS["ToolSearch<br/>select:name"]
+    TS --> F["Full schema<br/>joins context"]
+    D -- "no" --> U["All schemas<br/>on every request"]
+    F --> K["Permission rules,<br/>then the call"]
+    U --> K

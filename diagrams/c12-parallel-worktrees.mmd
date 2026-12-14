@@ -1,0 +1,8 @@
+flowchart TD
+    M["Main checkout<br/>branch master"] --> S["Four sessions at once<br/>claude -p -w t1 ... t4<br/>each in .claude/worktrees/tN"]
+    S -.->|"all commit into"| G[("One shared .git<br/>objects, refs, config")]
+    S --> B["Four branches<br/>worktree-t1 ... worktree-t4"]
+    B --> X{"git merge into master,<br/>one branch at a time"}
+    X -->|"clean"| T["Hidden tests run on<br/>the merged master"]
+    X -->|"conflict"| R["Follow-up Claude session<br/>resolves and commits"]
+    R --> T

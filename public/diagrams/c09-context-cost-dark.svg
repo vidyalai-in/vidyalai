@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 460" width="780" height="460" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="460" fill="#0b162d"/>
+<line x1="78" x2="756" y1="392.0" y2="392.0" stroke="#22355a" stroke-width="1"/>
+<text x="70" y="396.0" fill="#9fb0cf" font-size="13" text-anchor="end">0K</text>
+<line x1="78" x2="756" y1="330.7" y2="330.7" stroke="#22355a" stroke-width="1"/>
+<text x="70" y="334.7" fill="#9fb0cf" font-size="13" text-anchor="end">10K</text>
+<line x1="78" x2="756" y1="269.3" y2="269.3" stroke="#22355a" stroke-width="1"/>
+<text x="70" y="273.3" fill="#9fb0cf" font-size="13" text-anchor="end">20K</text>
+<line x1="78" x2="756" y1="208.0" y2="208.0" stroke="#22355a" stroke-width="1"/>
+<text x="70" y="212.0" fill="#9fb0cf" font-size="13" text-anchor="end">30K</text>
+<line x1="78" x2="756" y1="146.7" y2="146.7" stroke="#22355a" stroke-width="1"/>
+<text x="70" y="150.7" fill="#9fb0cf" font-size="13" text-anchor="end">40K</text>
+<line x1="78" x2="756" y1="85.3" y2="85.3" stroke="#22355a" stroke-width="1"/>
+<text x="70" y="89.3" fill="#9fb0cf" font-size="13" text-anchor="end">50K</text>
+<line x1="78" x2="756" y1="24.0" y2="24.0" stroke="#22355a" stroke-width="1"/>
+<text x="70" y="28.0" fill="#9fb0cf" font-size="13" text-anchor="end">60K</text>
+<text transform="translate(20,208.0) rotate(-90)" fill="#e8eefc" font-size="14" text-anchor="middle">Tokens in the first request</text>
+<rect x="96.8" y="252.7" width="62" height="139.3" fill="#3987e5"/>
+<text x="127.8" y="245.7" fill="#e8eefc" font-size="13" text-anchor="middle">22.7K</text>
+<rect x="166.8" y="148.6" width="62" height="243.4" fill="#d95926"/>
+<text x="197.8" y="141.6" fill="#e8eefc" font-size="13" text-anchor="middle">39.7K</text>
+<text x="162.8" y="412" fill="#e8eefc" font-size="13" text-anchor="middle">0 servers</text>
+<text x="162.8" y="429" fill="#9fb0cf" font-size="13" text-anchor="middle">0 tools</text>
+<rect x="266.2" y="251.2" width="62" height="140.8" fill="#3987e5"/>
+<text x="297.2" y="244.2" fill="#e8eefc" font-size="13" text-anchor="middle">23.0K</text>
+<rect x="336.2" y="129.9" width="62" height="262.1" fill="#d95926"/>
+<text x="367.2" y="122.9" fill="#e8eefc" font-size="13" text-anchor="middle">42.7K</text>
+<text x="332.2" y="412" fill="#e8eefc" font-size="13" text-anchor="middle">1 server</text>
+<text x="332.2" y="429" fill="#9fb0cf" font-size="13" text-anchor="middle">10 tools</text>
+<rect x="435.8" y="248.1" width="62" height="143.9" fill="#3987e5"/>
+<text x="466.8" y="241.1" fill="#e8eefc" font-size="13" text-anchor="middle">23.5K</text>
+<rect x="505.8" y="99.4" width="62" height="292.6" fill="#d95926"/>
+<text x="536.8" y="92.4" fill="#e8eefc" font-size="13" text-anchor="middle">47.7K</text>
+<text x="501.8" y="412" fill="#e8eefc" font-size="13" text-anchor="middle">5 servers</text>
+<text x="501.8" y="429" fill="#9fb0cf" font-size="13" text-anchor="middle">37 tools</text>
+<rect x="605.2" y="242.1" width="62" height="149.9" fill="#3987e5"/>
+<text x="636.2" y="235.1" fill="#e8eefc" font-size="13" text-anchor="middle">24.4K</text>
+<rect x="675.2" y="45.2" width="62" height="346.8" fill="#d95926"/>
+<text x="706.2" y="38.2" fill="#e8eefc" font-size="13" text-anchor="middle">56.5K</text>
+<text x="671.2" y="412" fill="#e8eefc" font-size="13" text-anchor="middle">15 servers</text>
+<text x="671.2" y="429" fill="#9fb0cf" font-size="13" text-anchor="middle">93 tools</text>
+<rect x="92" y="29" width="16" height="16" fill="#3987e5"/>
+<text x="116" y="42" fill="#e8eefc" font-size="13">Tool search on (the default)</text>
+<rect x="92" y="51" width="16" height="16" fill="#d95926"/>
+<text x="116" y="64" fill="#e8eefc" font-size="13">Tool search off (ENABLE_TOOL_SEARCH=false)</text>
+</svg>

@@ -1,0 +1,10 @@
+flowchart TD
+    PR["Pull request<br/>opened or updated"] --> WF["Actions job:<br/>Claude Code action"]
+    WF --> CO["Checkout; .claude<br/>from base branch"]
+    CO --> CL["claude -p with<br/>Read, Grep, Glob;<br/>turn and budget caps"]
+    CL --> SO{"Structured<br/>output present?"}
+    SO -- "no" --> F["Job fails:<br/>no review happened"]
+    SO -- "yes" --> C["Post findings<br/>as a PR comment"]
+    C --> G{"Any high<br/>severity finding?"}
+    G -- "yes" --> X["Check fails:<br/>a person decides"]
+    G -- "no" --> OK["Check passes"]
