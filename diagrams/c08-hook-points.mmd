@@ -1,0 +1,10 @@
+flowchart TD
+    U["Prompt submitted<br/>(UserPromptSubmit)"] --> M["Claude picks the next step"]
+    M -- "tool call" --> P{"PreToolUse hook"}
+    P -- "exit 2 or deny:<br/>reason goes to Claude" --> M
+    P -- "exit 0, no decision" --> R["Permission rules,<br/>sandbox, tool runs"]
+    R --> Q["PostToolUse hook<br/>(format, lint, notes)"]
+    Q --> M
+    M -- "no tool call: done" --> S{"Stop hook"}
+    S -- "exit 2: stderr<br/>sent back as feedback" --> M
+    S -- "exit 0" --> E["Turn ends"]

@@ -12,7 +12,7 @@ updatedDate: 2026-12-13
 
 ## TL;DR
 
-Claude Code starts every session with no memory of the last one; CLAUDE.md is the file it reads at startup to learn what the code can't tell it. This article covers where Claude Code looks for that file, `.claude/rules/`, AGENTS.md and auto memory, then measures what a memory file changes. On one small Python library with six house conventions (10 tasks, 2 repeats), Claude Haiku 5.5 passed 55% of the convention checks with no file, 65% with the file `/init` wrote, and 100% with a 28-line hand-written CLAUDE.md that added 722 tokens per request. The same rules buried in 584 lines scored 96% and cost 48% more per run than no file. All 130 runs, Haiku and Sonnet, passed their hidden functional tests in every arm, so this measures house style, not correctness.
+Claude Code starts every session with no memory of the last one; CLAUDE.md is the file it reads at startup to learn what the code can't tell it. This article covers where Claude Code looks for that file, `.claude/rules/`, AGENTS.md and auto memory, then measures what a memory file changes. On one small Python library with six house conventions (10 tasks, 2 repeats), Claude Haiku 5.5 passed 55% of the convention checks with no file, 65% with the file `/init` wrote, and 100% with a 28-line curated CLAUDE.md that added 722 tokens per request. The same rules buried in 584 lines scored 96% and cost 48% more per run than no file. All 130 runs, Haiku and Sonnet, passed their hidden functional tests in every arm, so this measures house style, not correctness.
 
 ## Why it matters
 

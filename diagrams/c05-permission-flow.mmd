@@ -1,0 +1,15 @@
+flowchart TD
+    A["Claude asks for a tool call"] --> D{"Deny rule?"}
+    D -- "yes" --> X["Refused;<br/>Claude sees why"]
+    D -- "no" --> K{"Ask rule?"}
+    K -- "yes" --> Q["Prompt you<br/>(-p, dontAsk: refused)"]
+    K -- "no" --> W{"Allow rule?"}
+    W -- "yes" --> S["Runs (shell commands<br/>in the sandbox if on)"]
+    W -- "no" --> M{"Mode?"}
+    M -- "bypassPermissions" --> S
+    M -- "auto" --> C{"Classifier OK?"}
+    C -- "yes" --> S
+    C -- "no" --> X
+    M -- "default, acceptEdits,<br/>plan, dontAsk" --> N{"Mode or sandbox<br/>auto-allow approves?"}
+    N -- "yes" --> S
+    N -- "no" --> Q

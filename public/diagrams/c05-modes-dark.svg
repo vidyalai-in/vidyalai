@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="880" height="420" fill="#0b162d"/>
+<text x="230" y="24" fill="#e8eefc" font-size="14" font-weight="bold">Bugs fixed (95% CI)</text>
+<text x="556" y="24" fill="#e8eefc" font-size="14" font-weight="bold">Permission denials per run (95% CI)</text>
+<line x1="230.0" x2="230.0" y1="50" y2="356" stroke="#22355a" stroke-width="1"/>
+<text x="230.0" y="376" fill="#9fb0cf" font-size="13" text-anchor="middle">0%</text>
+<line x1="297.5" x2="297.5" y1="50" y2="356" stroke="#22355a" stroke-width="1"/>
+<text x="297.5" y="376" fill="#9fb0cf" font-size="13" text-anchor="middle">25%</text>
+<line x1="365.0" x2="365.0" y1="50" y2="356" stroke="#22355a" stroke-width="1"/>
+<text x="365.0" y="376" fill="#9fb0cf" font-size="13" text-anchor="middle">50%</text>
+<line x1="432.5" x2="432.5" y1="50" y2="356" stroke="#22355a" stroke-width="1"/>
+<text x="432.5" y="376" fill="#9fb0cf" font-size="13" text-anchor="middle">75%</text>
+<line x1="500.0" x2="500.0" y1="50" y2="356" stroke="#22355a" stroke-width="1"/>
+<text x="500.0" y="376" fill="#9fb0cf" font-size="13" text-anchor="middle">100%</text>
+<line x1="556.0" x2="556.0" y1="50" y2="356" stroke="#22355a" stroke-width="1"/>
+<text x="556.0" y="376" fill="#9fb0cf" font-size="13" text-anchor="middle">0</text>
+<line x1="639.3" x2="639.3" y1="50" y2="356" stroke="#22355a" stroke-width="1"/>
+<text x="639.3" y="376" fill="#9fb0cf" font-size="13" text-anchor="middle">1</text>
+<line x1="722.7" x2="722.7" y1="50" y2="356" stroke="#22355a" stroke-width="1"/>
+<text x="722.7" y="376" fill="#9fb0cf" font-size="13" text-anchor="middle">2</text>
+<line x1="806.0" x2="806.0" y1="50" y2="356" stroke="#22355a" stroke-width="1"/>
+<text x="806.0" y="376" fill="#9fb0cf" font-size="13" text-anchor="middle">3</text>
+<text x="365.0" y="404" fill="#e8eefc" font-size="13" text-anchor="middle">share of runs resolved by hidden tests</text>
+<text x="706.0" y="404" fill="#e8eefc" font-size="13" text-anchor="middle">calls refused, mean per run</text>
+<text x="220" y="80.8" fill="#e8eefc" font-size="14" text-anchor="end">default (Manual)</text>
+<text x="220" y="96.8" fill="#9fb0cf" font-size="12" text-anchor="end">10 runs</text>
+<rect x="230" y="70.4" width="0.0" height="24.8" fill="#38bdf8" rx="2"/>
+<line x1="230.0" x2="305.1" y1="82.8" y2="82.8" stroke="#e8eefc" stroke-width="2"/>
+<line x1="230.0" x2="230.0" y1="76.8" y2="88.8" stroke="#e8eefc" stroke-width="2"/>
+<line x1="305.1" x2="305.1" y1="76.8" y2="88.8" stroke="#e8eefc" stroke-width="2"/>
+<text x="313.1" y="87.8" fill="#e8eefc" font-size="13">0/10</text>
+<rect x="556" y="70.4" width="233.3" height="24.8" fill="#7d8fb3" rx="2"/>
+<line x1="747.7" x2="839.3" y1="82.8" y2="82.8" stroke="#e8eefc" stroke-width="2"/>
+<line x1="747.7" x2="747.7" y1="76.8" y2="88.8" stroke="#e8eefc" stroke-width="2"/>
+<line x1="839.3" x2="839.3" y1="76.8" y2="88.8" stroke="#e8eefc" stroke-width="2"/>
+<text x="847.3" y="87.8" fill="#e8eefc" font-size="13">2.80</text>
+<text x="220" y="130.5" fill="#e8eefc" font-size="14" text-anchor="end">dontAsk + allow list</text>
+<text x="220" y="146.5" fill="#9fb0cf" font-size="12" text-anchor="end">20 runs</text>
+<rect x="230" y="120.1" width="243.0" height="24.8" fill="#38bdf8" rx="2"/>
+<line x1="418.7" x2="492.4" y1="132.5" y2="132.5" stroke="#e8eefc" stroke-width="2"/>
+<line x1="418.7" x2="418.7" y1="126.5" y2="138.5" stroke="#e8eefc" stroke-width="2"/>
+<line x1="492.4" x2="492.4" y1="126.5" y2="138.5" stroke="#e8eefc" stroke-width="2"/>
+<text x="410.7" y="116.1" fill="#e8eefc" font-size="13" text-anchor="end">18/20</text>
+<rect x="556" y="120.1" width="83.3" height="24.8" fill="#7d8fb3" rx="2"/>
+<text x="647.3" y="137.5" fill="#e8eefc" font-size="13">1.00</text>
+<text x="220" y="180.2" fill="#e8eefc" font-size="14" text-anchor="end">acceptEdits + auto-allow</text>
+<text x="220" y="196.2" fill="#9fb0cf" font-size="12" text-anchor="end">20 runs</text>
+<rect x="230" y="169.8" width="270.0" height="24.8" fill="#38bdf8" rx="2"/>
+<line x1="456.5" x2="500.0" y1="182.2" y2="182.2" stroke="#e8eefc" stroke-width="2"/>
+<line x1="456.5" x2="456.5" y1="176.2" y2="188.2" stroke="#e8eefc" stroke-width="2"/>
+<line x1="500.0" x2="500.0" y1="176.2" y2="188.2" stroke="#e8eefc" stroke-width="2"/>
+<text x="448.5" y="165.8" fill="#e8eefc" font-size="13" text-anchor="end">20/20</text>
+<rect x="556" y="169.8" width="70.8" height="24.8" fill="#7d8fb3" rx="2"/>
+<line x1="581.0" x2="685.2" y1="182.2" y2="182.2" stroke="#e8eefc" stroke-width="2"/>
+<line x1="581.0" x2="581.0" y1="176.2" y2="188.2" stroke="#e8eefc" stroke-width="2"/>
+<line x1="685.2" x2="685.2" y1="176.2" y2="188.2" stroke="#e8eefc" stroke-width="2"/>
+<text x="693.2" y="187.2" fill="#e8eefc" font-size="13">0.85</text>
+<text x="220" y="229.8" fill="#e8eefc" font-size="14" text-anchor="end">acceptEdits + auto-allow + list</text>
+<text x="220" y="245.8" fill="#9fb0cf" font-size="12" text-anchor="end">20 runs</text>
+<rect x="230" y="219.4" width="270.0" height="24.8" fill="#38bdf8" rx="2"/>
+<line x1="456.5" x2="500.0" y1="231.8" y2="231.8" stroke="#e8eefc" stroke-width="2"/>
+<line x1="456.5" x2="456.5" y1="225.8" y2="237.8" stroke="#e8eefc" stroke-width="2"/>
+<line x1="500.0" x2="500.0" y1="225.8" y2="237.8" stroke="#e8eefc" stroke-width="2"/>
+<text x="448.5" y="215.4" fill="#e8eefc" font-size="13" text-anchor="end">20/20</text>
+<rect x="556" y="219.4" width="37.5" height="24.8" fill="#7d8fb3" rx="2"/>
+<line x1="556.0" x2="639.3" y1="231.8" y2="231.8" stroke="#e8eefc" stroke-width="2"/>
+<line x1="556.0" x2="556.0" y1="225.8" y2="237.8" stroke="#e8eefc" stroke-width="2"/>
+<line x1="639.3" x2="639.3" y1="225.8" y2="237.8" stroke="#e8eefc" stroke-width="2"/>
+<text x="647.3" y="236.8" fill="#e8eefc" font-size="13">0.45</text>
+<text x="220" y="279.5" fill="#e8eefc" font-size="14" text-anchor="end">auto (classifier)</text>
+<text x="220" y="295.5" fill="#9fb0cf" font-size="12" text-anchor="end">20 runs</text>
+<rect x="230" y="269.1" width="270.0" height="24.8" fill="#38bdf8" rx="2"/>
+<line x1="456.5" x2="500.0" y1="281.5" y2="281.5" stroke="#e8eefc" stroke-width="2"/>
+<line x1="456.5" x2="456.5" y1="275.5" y2="287.5" stroke="#e8eefc" stroke-width="2"/>
+<line x1="500.0" x2="500.0" y1="275.5" y2="287.5" stroke="#e8eefc" stroke-width="2"/>
+<text x="448.5" y="265.1" fill="#e8eefc" font-size="13" text-anchor="end">20/20</text>
+<rect x="556" y="269.1" width="0.0" height="24.8" fill="#7d8fb3" rx="2"/>
+<text x="564.0" y="286.5" fill="#e8eefc" font-size="13">0.00</text>
+<text x="220" y="329.2" fill="#e8eefc" font-size="14" text-anchor="end">bypassPermissions</text>
+<text x="220" y="345.2" fill="#9fb0cf" font-size="12" text-anchor="end">20 runs</text>
+<rect x="230" y="318.7" width="270.0" height="24.8" fill="#38bdf8" rx="2"/>
+<line x1="456.5" x2="500.0" y1="331.2" y2="331.2" stroke="#e8eefc" stroke-width="2"/>
+<line x1="456.5" x2="456.5" y1="325.2" y2="337.2" stroke="#e8eefc" stroke-width="2"/>
+<line x1="500.0" x2="500.0" y1="325.2" y2="337.2" stroke="#e8eefc" stroke-width="2"/>
+<text x="448.5" y="314.7" fill="#e8eefc" font-size="13" text-anchor="end">20/20</text>
+<rect x="556" y="318.7" width="0.0" height="24.8" fill="#7d8fb3" rx="2"/>
+<text x="564.0" y="336.2" fill="#e8eefc" font-size="13">0.00</text>
+</svg>

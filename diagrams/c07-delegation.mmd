@@ -1,0 +1,7 @@
+flowchart TD
+    P["Your prompt"] --> M["Main conversation<br/>Claude Code system prompt,<br/>CLAUDE.md, history"]
+    M -->|"Agent tool call:<br/>a brief Claude writes"| S["Subagent, fresh window<br/>its own system prompt<br/>and tool set"]
+    S -->|"searches, reads,<br/>runs commands"| W["Tool results stay<br/>in the subagent's window"]
+    W --> S
+    S -->|"final report only"| M
+    M --> A["Answer to you"]

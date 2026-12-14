@@ -1,0 +1,10 @@
+flowchart TD
+    S["Session starts"] --> L["Skill listing:<br/>names and descriptions"]
+    L --> P["Your prompt"]
+    P --> Q{"Description<br/>matches the task?"}
+    Q -- "no" --> N["Claude works<br/>without it"]
+    Q -- "yes" --> T["Claude calls<br/>the Skill tool"]
+    U["You type<br/>/name"] --> B
+    T --> B["Skill body joins<br/>the conversation"]
+    B --> F["Bundled files<br/>read if needed"]
+    B --> W["Claude follows<br/>the steps"]
