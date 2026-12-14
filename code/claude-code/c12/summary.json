@@ -1,0 +1,1322 @@
+{
+ "long/goal": {
+  "reps": 3,
+  "wall_s": {
+   "mean": 743.9344878196716,
+   "lo": 566.4872198701931,
+   "hi": 921.3817557691501,
+   "n": 3,
+   "sd": 71.42637317052875,
+   "min": 661.7698137760162,
+   "max": 791.217755317688
+  },
+  "cost": {
+   "mean": 0.3723373816666667,
+   "lo": -0.018446402429100617,
+   "hi": 0.7631211657624339,
+   "n": 3,
+   "sd": 0.15729894697371496,
+   "min": 0.2509567100000001,
+   "max": 0.550044845
+  },
+  "turns": {
+   "mean": 67.66666666666667,
+   "lo": 34.12043402009699,
+   "hi": 101.21289931323636,
+   "n": 3,
+   "sd": 13.503086067019396,
+   "min": 54,
+   "max": 81
+  },
+  "tokens_total": {
+   "mean": 5766122.666666667,
+   "lo": 1184926.870675956,
+   "hi": 10347318.462657377,
+   "n": 3,
+   "sd": 1844030.647937917,
+   "min": 4040171,
+   "max": 7709037
+  },
+  "cache_read": {
+   "mean": 5461362.333333333,
+   "lo": 983261.7196694678,
+   "hi": 9939462.9469972,
+   "n": 3,
+   "sd": 1802532.6015038767,
+   "min": 3770904,
+   "max": 7358203
+  },
+  "tokens_nocache": {
+   "mean": 304760.3333333333,
+   "lo": 200914.65560024278,
+   "hi": 408606.01106642385,
+   "n": 3,
+   "sd": 41800.137109025534,
+   "min": 269267,
+   "max": 350834
+  },
+  "output": {
+   "mean": 79377.66666666667,
+   "lo": 44501.410367888966,
+   "hi": 114253.92296544438,
+   "n": 3,
+   "sd": 14038.449427673035,
+   "min": 66911,
+   "max": 94584
+  },
+  "resolved": {
+   "k": 4,
+   "n": 12,
+   "pct": 33.3,
+   "ci95": [
+    13.8,
+    60.9
+   ]
+  },
+  "resolved_per_batch": [
+   2,
+   1,
+   1
+  ],
+  "per_task": {
+   "sqlglot-clickhouse-array-join-exprs": "1/3",
+   "sqlglot-dollar-param-vs-heredoc": "0/3",
+   "sqlglot-snowflake-show-semantic": "3/3",
+   "sqlglot-tsql-extract-dow-doy": "0/3"
+  },
+  "harness_commits": 0,
+  "bwrap_failures": 0,
+  "sessions": 3,
+  "timeouts": 0,
+  "n_result_events": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "long/one": {
+  "reps": 5,
+  "wall_s": {
+   "mean": 771.466346693039,
+   "lo": 531.5291075736842,
+   "hi": 1011.4035858123938,
+   "n": 5,
+   "sd": 193.26944416588586,
+   "min": 551.1569123268127,
+   "max": 1020.7711935043335
+  },
+  "cost": {
+   "mean": 0.510973112,
+   "lo": 0.3584236248732243,
+   "hi": 0.6635225991267756,
+   "n": 5,
+   "sd": 0.12287861064416407,
+   "min": 0.32050204,
+   "max": 0.6109896800000001
+  },
+  "turns": {
+   "mean": 71.4,
+   "lo": 58.54019685376173,
+   "hi": 84.25980314623828,
+   "n": 5,
+   "sd": 10.358571330062848,
+   "min": 57,
+   "max": 84
+  },
+  "tokens_total": {
+   "mean": 7132593.4,
+   "lo": 5124099.058046238,
+   "hi": 9141087.741953764,
+   "n": 5,
+   "sd": 1617842.176164381,
+   "min": 4746687,
+   "max": 8499335
+  },
+  "cache_read": {
+   "mean": 6872340.4,
+   "lo": 4899143.222285305,
+   "hi": 8845537.577714697,
+   "n": 5,
+   "sd": 1589410.310655905,
+   "min": 4533258,
+   "max": 8212028
+  },
+  "tokens_nocache": {
+   "mean": 260253,
+   "lo": 221750.99847204908,
+   "hi": 298755.0015279509,
+   "n": 5,
+   "sd": 31013.361918695624,
+   "min": 213429,
+   "max": 287818
+  },
+  "output": {
+   "mean": 96661,
+   "lo": 80495.19747217618,
+   "hi": 112826.80252782382,
+   "n": 5,
+   "sd": 13021.55380513401,
+   "min": 76323,
+   "max": 108602
+  },
+  "resolved": {
+   "k": 8,
+   "n": 20,
+   "pct": 40.0,
+   "ci95": [
+    21.9,
+    61.3
+   ]
+  },
+  "resolved_per_batch": [
+   2,
+   3,
+   1,
+   1,
+   1
+  ],
+  "per_task": {
+   "sqlglot-clickhouse-array-join-exprs": "2/5",
+   "sqlglot-dollar-param-vs-heredoc": "1/5",
+   "sqlglot-snowflake-show-semantic": "5/5",
+   "sqlglot-tsql-extract-dow-doy": "0/5"
+  },
+  "harness_commits": 0,
+  "bwrap_failures": 0,
+  "sessions": 5,
+  "timeouts": 0,
+  "n_result_events": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "long/par": {
+  "reps": 5,
+  "wall_s": {
+   "mean": 233.82905311584472,
+   "lo": 147.23154634005812,
+   "hi": 320.4265598916313,
+   "n": 5,
+   "sd": 69.75429100600054,
+   "min": 177.9342589378357,
+   "max": 350.8452889919281
+  },
+  "cost": {
+   "mean": 0.117844592,
+   "lo": 0.102023435348068,
+   "hi": 0.133665748651932,
+   "n": 5,
+   "sd": 0.012743941554896592,
+   "min": 0.10662287999999999,
+   "max": 0.13638795
+  },
+  "turns": {
+   "mean": 92,
+   "lo": 75.00054118508474,
+   "hi": 108.99945881491526,
+   "n": 5,
+   "sd": 13.693063937629153,
+   "min": 80,
+   "max": 111
+  },
+  "tokens_total": {
+   "mean": 4121285.6,
+   "lo": 3367370.7899922584,
+   "hi": 4875200.410007742,
+   "n": 5,
+   "sd": 607278.3733505582,
+   "min": 3619608,
+   "max": 4812877
+  },
+  "cache_read": {
+   "mean": 3846117.2,
+   "lo": 3115438.5815061647,
+   "hi": 4576795.818493836,
+   "n": 5,
+   "sd": 588561.6212744423,
+   "min": 3363608,
+   "max": 4501535
+  },
+  "tokens_nocache": {
+   "mean": 275168.4,
+   "lo": 247747.72508158963,
+   "hi": 302589.07491841045,
+   "n": 5,
+   "sd": 22087.353424527802,
+   "min": 256000,
+   "max": 311342
+  },
+  "output": {
+   "mean": 81225.4,
+   "lo": 68844.11741557464,
+   "hi": 93606.68258442535,
+   "n": 5,
+   "sd": 9973.12302140107,
+   "min": 72676,
+   "max": 97080
+  },
+  "resolved": {
+   "k": 5,
+   "n": 20,
+   "pct": 25.0,
+   "ci95": [
+    11.2,
+    46.9
+   ]
+  },
+  "resolved_per_batch": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "per_task": {
+   "sqlglot-clickhouse-array-join-exprs": "0/5",
+   "sqlglot-dollar-param-vs-heredoc": "0/5",
+   "sqlglot-snowflake-show-semantic": "5/5",
+   "sqlglot-tsql-extract-dow-doy": "0/5"
+  },
+  "harness_commits": 0,
+  "bwrap_failures": 16,
+  "sessions": 20,
+  "timeouts": 0,
+  "n_result_events": [
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "wall_sessions_only": {
+   "mean": 233.6959743976593,
+   "lo": 147.10398550472397,
+   "hi": 320.2879632905947,
+   "n": 5,
+   "sd": 69.74984635140858,
+   "min": 177.82875084877014,
+   "max": 350.71482586860657
+  },
+  "slowest_session": {
+   "mean": 230.3,
+   "lo": 142.02594985415027,
+   "hi": 318.57405014584975,
+   "n": 5,
+   "sd": 71.10474667699758,
+   "min": 170.8,
+   "max": 348.7
+  },
+  "pre_merge_resolved": {
+   "k": 5,
+   "n": 20,
+   "ci95": [
+    11.2,
+    46.9
+   ]
+  },
+  "lost_in_merge": 0,
+  "gained_in_merge": 0,
+  "merges": {
+   "total": 20,
+   "conflicts": 0,
+   "batches_with_conflict": 0,
+   "conflict_files": [],
+   "claude_finished": 0,
+   "markers_left": 0
+  },
+  "resolution_sessions": 0,
+  "files_per_branch": [
+   {
+    "sqlglot-clickhouse-array-join-exprs": [
+     "sqlglot/parser.py",
+     "sqlglot/parsers/clickhouse.py"
+    ],
+    "sqlglot-dollar-param-vs-heredoc": [
+     "sqlglot/dialects/materialize.py",
+     "sqlglot/dialects/risingwave.py",
+     "sqlglot/tokenizer_core.py",
+     "sqlglot/tokens.py"
+    ],
+    "sqlglot-snowflake-show-semantic": [
+     "sqlglot/expressions/ddl.py",
+     "sqlglot/generators/snowflake.py",
+     "sqlglot/parsers/snowflake.py"
+    ],
+    "sqlglot-tsql-extract-dow-doy": [
+     "sqlglot/generators/tsql.py"
+    ]
+   },
+   {
+    "sqlglot-clickhouse-array-join-exprs": [
+     "sqlglot/parser.py",
+     "sqlglot/parsers/clickhouse.py"
+    ],
+    "sqlglot-dollar-param-vs-heredoc": [
+     "sqlglot/dialects/materialize.py",
+     "sqlglot/dialects/risingwave.py",
+     "sqlglot/tokenizer_core.py",
+     "sqlglot/tokens.py"
+    ],
+    "sqlglot-snowflake-show-semantic": [
+     "sqlglot/expressions/ddl.py",
+     "sqlglot/generators/snowflake.py",
+     "sqlglot/parsers/snowflake.py"
+    ],
+    "sqlglot-tsql-extract-dow-doy": [
+     "sqlglot/generators/tsql.py"
+    ]
+   },
+   {
+    "sqlglot-clickhouse-array-join-exprs": [
+     "sqlglot/parser.py",
+     "sqlglot/parsers/clickhouse.py",
+     "tests/dialects/test_clickhouse.py"
+    ],
+    "sqlglot-dollar-param-vs-heredoc": [
+     "sqlglot/dialects/clickhouse.py",
+     "sqlglot/dialects/materialize.py",
+     "sqlglot/dialects/risingwave.py",
+     "sqlglot/tokenizer_core.py",
+     "sqlglot/tokens.py"
+    ],
+    "sqlglot-snowflake-show-semantic": [
+     "sqlglot/expressions/ddl.py",
+     "sqlglot/generators/snowflake.py",
+     "sqlglot/parsers/snowflake.py"
+    ],
+    "sqlglot-tsql-extract-dow-doy": [
+     "sqlglot/generators/tsql.py"
+    ]
+   },
+   {
+    "sqlglot-clickhouse-array-join-exprs": [
+     "sqlglot/parser.py",
+     "sqlglot/parsers/clickhouse.py"
+    ],
+    "sqlglot-dollar-param-vs-heredoc": [
+     "sqlglot/dialects/duckdb.py",
+     "sqlglot/dialects/materialize.py",
+     "sqlglot/dialects/postgres.py",
+     "sqlglot/dialects/risingwave.py",
+     "sqlglot/tokenizer_core.py",
+     "sqlglot/tokens.py"
+    ],
+    "sqlglot-snowflake-show-semantic": [
+     "sqlglot/expressions/ddl.py",
+     "sqlglot/generators/snowflake.py",
+     "sqlglot/parsers/snowflake.py"
+    ],
+    "sqlglot-tsql-extract-dow-doy": [
+     "sqlglot/generators/tsql.py",
+     "tests/dialects/test_tsql.py"
+    ]
+   },
+   {
+    "sqlglot-clickhouse-array-join-exprs": [
+     "sqlglot/parser.py",
+     "sqlglot/parsers/clickhouse.py"
+    ],
+    "sqlglot-dollar-param-vs-heredoc": [
+     "sqlglot/dialects/duckdb.py",
+     "sqlglot/dialects/materialize.py",
+     "sqlglot/dialects/postgres.py",
+     "sqlglot/dialects/risingwave.py",
+     "sqlglot/tokenizer_core.py",
+     "sqlglot/tokens.py"
+    ],
+    "sqlglot-snowflake-show-semantic": [
+     "sqlglot/expressions/ddl.py",
+     "sqlglot/generators/snowflake.py",
+     "sqlglot/parsers/snowflake.py"
+    ],
+    "sqlglot-tsql-extract-dow-doy": [
+     "sqlglot/generators/tsql.py"
+    ]
+   }
+  ]
+ },
+ "long/seq": {
+  "reps": 5,
+  "wall_s": {
+   "mean": 767.1406869888306,
+   "lo": 621.109490142052,
+   "hi": 913.1718838356092,
+   "n": 5,
+   "sd": 117.62812787645893,
+   "min": 644.9424817562103,
+   "max": 943.8630337715149
+  },
+  "cost": {
+   "mean": 0.117178768,
+   "lo": 0.10399400396419788,
+   "hi": 0.13036353203580214,
+   "n": 5,
+   "sd": 0.010620327323972637,
+   "min": 0.10810825,
+   "max": 0.13441193999999998
+  },
+  "turns": {
+   "mean": 85.8,
+   "lo": 73.28027077609104,
+   "hi": 98.31972922390895,
+   "n": 5,
+   "sd": 10.084641788382967,
+   "min": 72,
+   "max": 97
+  },
+  "tokens_total": {
+   "mean": 3865881.4,
+   "lo": 3146428.1288036224,
+   "hi": 4585334.671196377,
+   "n": 5,
+   "sd": 579519.6041173241,
+   "min": 3318799,
+   "max": 4661025
+  },
+  "cache_read": {
+   "mean": 3584786.8,
+   "lo": 2881168.7853494817,
+   "hi": 4288404.814650518,
+   "n": 5,
+   "sd": 566764.3050979833,
+   "min": 3049675,
+   "max": 4352404
+  },
+  "tokens_nocache": {
+   "mean": 281094.6,
+   "lo": 257636.22995996408,
+   "hi": 304552.9700400359,
+   "n": 5,
+   "sd": 18895.716877112653,
+   "min": 258864,
+   "max": 308621
+  },
+  "output": {
+   "mean": 83761.4,
+   "lo": 73412.54431922264,
+   "hi": 94110.25568077735,
+   "n": 5,
+   "sd": 8336.003166985962,
+   "min": 77685,
+   "max": 97273
+  },
+  "resolved": {
+   "k": 4,
+   "n": 20,
+   "pct": 20.0,
+   "ci95": [
+    8.1,
+    41.6
+   ]
+  },
+  "resolved_per_batch": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "per_task": {
+   "sqlglot-clickhouse-array-join-exprs": "0/5",
+   "sqlglot-dollar-param-vs-heredoc": "0/5",
+   "sqlglot-snowflake-show-semantic": "4/5",
+   "sqlglot-tsql-extract-dow-doy": "0/5"
+  },
+  "harness_commits": 0,
+  "bwrap_failures": 0,
+  "sessions": 20,
+  "timeouts": 0,
+  "n_result_events": [
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "sum_session_wall": {
+   "mean": 766.98,
+   "lo": 621.0223549095205,
+   "hi": 912.9376450904796,
+   "n": 5,
+   "sd": 117.56888193735621,
+   "min": 644.8,
+   "max": 943.6
+  }
+ },
+ "long/sub": {
+  "reps": 5,
+  "wall_s": {
+   "mean": 284.9869459152222,
+   "lo": 224.94186946163828,
+   "hi": 345.03202236880605,
+   "n": 5,
+   "sd": 48.366308596680696,
+   "min": 247.96050834655762,
+   "max": 368.4711525440216
+  },
+  "cost": {
+   "mean": 0.14038917500000003,
+   "lo": 0.13612371756761044,
+   "hi": 0.14465463243238963,
+   "n": 5,
+   "sd": 0.0034358259272171546,
+   "min": 0.13674903000000002,
+   "max": 0.14570947500000006
+  },
+  "turns": {
+   "mean": 8.6,
+   "lo": 4.7136,
+   "hi": 12.4864,
+   "n": 5,
+   "sd": 3.1304951684997055,
+   "min": 6,
+   "max": 14
+  },
+  "tokens_total": {
+   "mean": 5180627.4,
+   "lo": 4869312.09830171,
+   "hi": 5491942.701698291,
+   "n": 5,
+   "sd": 250764.4729946808,
+   "min": 4851448,
+   "max": 5478264
+  },
+  "cache_read": {
+   "mean": 4762528,
+   "lo": 4438726.309865493,
+   "hi": 5086329.690134507,
+   "n": 5,
+   "sd": 260822.25877884732,
+   "min": 4430368,
+   "max": 5084050
+  },
+  "tokens_nocache": {
+   "mean": 418099.4,
+   "lo": 399710.6291981542,
+   "hi": 436488.17080184584,
+   "n": 5,
+   "sd": 14812.154731841008,
+   "min": 394214,
+   "max": 435098
+  },
+  "output": {
+   "mean": 99834.8,
+   "lo": 90150.8418165917,
+   "hi": 109518.75818340831,
+   "n": 5,
+   "sd": 7800.42823824436,
+   "min": 94518,
+   "max": 113225
+  },
+  "resolved": {
+   "k": 4,
+   "n": 20,
+   "pct": 20.0,
+   "ci95": [
+    8.1,
+    41.6
+   ]
+  },
+  "resolved_per_batch": [
+   1,
+   1,
+   0,
+   2,
+   0
+  ],
+  "per_task": {
+   "sqlglot-clickhouse-array-join-exprs": "1/5",
+   "sqlglot-dollar-param-vs-heredoc": "0/5",
+   "sqlglot-snowflake-show-semantic": "3/5",
+   "sqlglot-tsql-extract-dow-doy": "0/5"
+  },
+  "harness_commits": 0,
+  "bwrap_failures": 0,
+  "sessions": 5,
+  "timeouts": 0,
+  "n_result_events": [
+   [
+    1
+   ],
+   [
+    5
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    5
+   ]
+  ],
+  "agent_calls": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "agent_isolated": [
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "left_mid_merge": 0,
+  "branches": [
+   [
+    "master",
+    "worktree-agent-a0feb6657fea13c91",
+    "worktree-agent-a1cd5b608acae1cc9",
+    "worktree-agent-a69c40b672e3b3e3d",
+    "worktree-agent-a84934f1c05d389d8"
+   ],
+   [
+    "master",
+    "worktree-agent-a137b49d9b9d2a06a",
+    "worktree-agent-a403a39c6f266902b",
+    "worktree-agent-a856644eeb92b9a5a",
+    "worktree-agent-aaf6ed1fdf7ee7f9a"
+   ],
+   [
+    "master",
+    "worktree-agent-a6b84ce8ff1b04b1f",
+    "worktree-agent-adebc65eca23fd206",
+    "worktree-agent-afb73cd3b2bea1887",
+    "worktree-agent-afb9c7eeac21a8e8d"
+   ],
+   [
+    "master",
+    "worktree-agent-a6814890e3c58cfce",
+    "worktree-agent-a816ad2e4de6b50ff",
+    "worktree-agent-aaab2199da9d54f5c",
+    "worktree-agent-ab44d7f8ec69928fd"
+   ],
+   [
+    "master",
+    "worktree-agent-a4f2818406a6b6bc4",
+    "worktree-agent-a89d3ea8e1027b8b3",
+    "worktree-agent-acb629bba9426a139",
+    "worktree-agent-acc2ad4122b933073"
+   ]
+  ]
+ },
+ "short/one": {
+  "reps": 3,
+  "wall_s": {
+   "mean": 57.90507562955221,
+   "lo": 47.215158624953894,
+   "hi": 68.59499263415051,
+   "n": 3,
+   "sd": 4.302923397782659,
+   "min": 52.96082663536072,
+   "max": 60.80258369445801
+  },
+  "cost": {
+   "mean": 0.014927273333333334,
+   "lo": 0.013603706647379908,
+   "hi": 0.016250840019286762,
+   "n": 3,
+   "sd": 0.0005327642917213326,
+   "min": 0.0145468,
+   "max": 0.01553616
+  },
+  "turns": {
+   "mean": 20,
+   "lo": 17.51566179167704,
+   "hi": 22.48433820832296,
+   "n": 3,
+   "sd": 1.0,
+   "min": 19,
+   "max": 21
+  },
+  "tokens_total": {
+   "mean": 493353,
+   "lo": 441179.02557269955,
+   "hi": 545526.9744273005,
+   "n": 3,
+   "sd": 21001.156063417082,
+   "min": 469159,
+   "max": 506877
+  },
+  "cache_read": {
+   "mean": 456010.6666666667,
+   "lo": 405816.50671444397,
+   "hi": 506204.8266188894,
+   "n": 3,
+   "sd": 20204.237806295325,
+   "min": 432910,
+   "max": 470386
+  },
+  "tokens_nocache": {
+   "mean": 37342.333333333336,
+   "lo": 33147.59809596061,
+   "hi": 41537.06857070606,
+   "n": 3,
+   "sd": 1688.471892965155,
+   "min": 36249,
+   "max": 39287
+  },
+  "output": {
+   "mean": 9672.333333333334,
+   "lo": 8202.255018353444,
+   "hi": 11142.411648313224,
+   "n": 3,
+   "sd": 591.7383994074859,
+   "min": 9000,
+   "max": 10114
+  },
+  "resolved": {
+   "k": 12,
+   "n": 12,
+   "pct": 100.0,
+   "ci95": [
+    75.7,
+    100.0
+   ]
+  },
+  "resolved_per_batch": [
+   4,
+   4,
+   4
+  ],
+  "per_task": {
+   "sqlparse-ctas-as": "3/3",
+   "sqlparse-typed-literal": "3/3",
+   "sqlparse-real-name": "3/3",
+   "sqlparse-strip-ws": "3/3"
+  },
+  "harness_commits": 0,
+  "bwrap_failures": 0,
+  "sessions": 3,
+  "timeouts": 0,
+  "n_result_events": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ "short/par": {
+  "reps": 3,
+  "wall_s": {
+   "mean": 31.446776469548542,
+   "lo": 30.09216803555036,
+   "hi": 32.801384903546726,
+   "n": 3,
+   "sd": 0.5452592684281126,
+   "min": 30.849459171295166,
+   "max": 31.9178204536438
+  },
+  "cost": {
+   "mean": 0.02347656,
+   "lo": 0.021762078800514725,
+   "hi": 0.025191041199485276,
+   "n": 3,
+   "sd": 0.0006901158601278472,
+   "min": 0.02295174,
+   "max": 0.02425828
+  },
+  "turns": {
+   "mean": 26.333333333333332,
+   "lo": 22.53844403616302,
+   "hi": 30.128222630503643,
+   "n": 3,
+   "sd": 1.5275252316519468,
+   "min": 25,
+   "max": 28
+  },
+  "tokens_total": {
+   "mean": 630942.6666666666,
+   "lo": 500869.51181734644,
+   "hi": 761015.8215159868,
+   "n": 3,
+   "sd": 52357.26537294832,
+   "min": 589348,
+   "max": 689736
+  },
+  "cache_read": {
+   "mean": 558766,
+   "lo": 428917.0441255276,
+   "hi": 688614.9558744724,
+   "n": 3,
+   "sd": 52267.0204239729,
+   "min": 516526,
+   "max": 617218
+  },
+  "tokens_nocache": {
+   "mean": 72176.66666666667,
+   "lo": 70020.52825153116,
+   "hi": 74332.80508180219,
+   "n": 3,
+   "sd": 867.8924664572987,
+   "min": 71190,
+   "max": 72822
+  },
+  "output": {
+   "mean": 11527.666666666666,
+   "lo": 10279.46945075561,
+   "hi": 12775.863882577722,
+   "n": 3,
+   "sd": 502.42644569462436,
+   "min": 10976,
+   "max": 11959
+  },
+  "resolved": {
+   "k": 12,
+   "n": 12,
+   "pct": 100.0,
+   "ci95": [
+    75.7,
+    100.0
+   ]
+  },
+  "resolved_per_batch": [
+   4,
+   4,
+   4
+  ],
+  "per_task": {
+   "sqlparse-ctas-as": "3/3",
+   "sqlparse-typed-literal": "3/3",
+   "sqlparse-real-name": "3/3",
+   "sqlparse-strip-ws": "3/3"
+  },
+  "harness_commits": 0,
+  "bwrap_failures": 0,
+  "sessions": 12,
+  "timeouts": 0,
+  "n_result_events": [
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "wall_sessions_only": {
+   "mean": 31.36749800046285,
+   "lo": 30.02062138286991,
+   "hi": 32.714374618055786,
+   "n": 3,
+   "sd": 0.542147044665928,
+   "min": 30.772080659866333,
+   "max": 31.832634449005127
+  },
+  "slowest_session": {
+   "mean": 24.166666666666668,
+   "lo": 20.479007103414595,
+   "hi": 27.85432622991874,
+   "n": 3,
+   "sd": 1.4843629385474888,
+   "min": 22.9,
+   "max": 25.8
+  },
+  "pre_merge_resolved": {
+   "k": 12,
+   "n": 12,
+   "ci95": [
+    75.7,
+    100.0
+   ]
+  },
+  "lost_in_merge": 0,
+  "gained_in_merge": 0,
+  "merges": {
+   "total": 12,
+   "conflicts": 0,
+   "batches_with_conflict": 0,
+   "conflict_files": [],
+   "claude_finished": 0,
+   "markers_left": 0
+  },
+  "resolution_sessions": 0,
+  "files_per_branch": [
+   {
+    "sqlparse-ctas-as": [
+     "sqlparse/engine/grouping.py"
+    ],
+    "sqlparse-typed-literal": [
+     "sqlparse/engine/grouping.py"
+    ],
+    "sqlparse-real-name": [
+     "sqlparse/sql.py"
+    ],
+    "sqlparse-strip-ws": [
+     "sqlparse/filters/others.py"
+    ]
+   },
+   {
+    "sqlparse-ctas-as": [
+     "sqlparse/engine/grouping.py"
+    ],
+    "sqlparse-typed-literal": [
+     "sqlparse/engine/grouping.py"
+    ],
+    "sqlparse-real-name": [
+     "sqlparse/sql.py"
+    ],
+    "sqlparse-strip-ws": [
+     "sqlparse/filters/others.py"
+    ]
+   },
+   {
+    "sqlparse-ctas-as": [
+     "sqlparse/engine/grouping.py"
+    ],
+    "sqlparse-typed-literal": [
+     "sqlparse/engine/grouping.py"
+    ],
+    "sqlparse-real-name": [
+     "sqlparse/sql.py"
+    ],
+    "sqlparse-strip-ws": [
+     "sqlparse/filters/others.py"
+    ]
+   }
+  ]
+ },
+ "short/seq": {
+  "reps": 3,
+  "wall_s": {
+   "mean": 74.6520763238271,
+   "lo": 61.27473299619027,
+   "hi": 88.02941965146394,
+   "n": 3,
+   "sd": 5.384670767780506,
+   "min": 71.47865438461304,
+   "max": 80.86930823326111
+  },
+  "cost": {
+   "mean": 0.02226395,
+   "lo": 0.019919861536649652,
+   "hi": 0.02460803846335035,
+   "n": 3,
+   "sd": 0.0009435464364301325,
+   "min": 0.02127651,
+   "max": 0.02315642
+  },
+  "turns": {
+   "mean": 27,
+   "lo": 24.51566179167704,
+   "hi": 29.48433820832296,
+   "n": 3,
+   "sd": 1.0,
+   "min": 26,
+   "max": 28
+  },
+  "tokens_total": {
+   "mean": 629076,
+   "lo": 522191.40057457495,
+   "hi": 735960.599425425,
+   "n": 3,
+   "sd": 43023.36898709816,
+   "min": 586673,
+   "max": 672694
+  },
+  "cache_read": {
+   "mean": 561948.3333333334,
+   "lo": 459051.0058367995,
+   "hi": 664845.6608298672,
+   "n": 3,
+   "sd": 41418.405574494696,
+   "min": 521661,
+   "max": 604412
+  },
+  "tokens_nocache": {
+   "mean": 67127.66666666667,
+   "lo": 62569.5008902514,
+   "hi": 71685.83244308195,
+   "n": 3,
+   "sd": 1834.7605656688104,
+   "min": 65012,
+   "max": 68282
+  },
+  "output": {
+   "mean": 10746,
+   "lo": 9007.2241292529,
+   "hi": 12484.7758707471,
+   "n": 3,
+   "sd": 699.8949921238185,
+   "min": 10207,
+   "max": 11537
+  },
+  "resolved": {
+   "k": 12,
+   "n": 12,
+   "pct": 100.0,
+   "ci95": [
+    75.7,
+    100.0
+   ]
+  },
+  "resolved_per_batch": [
+   4,
+   4,
+   4
+  ],
+  "per_task": {
+   "sqlparse-ctas-as": "3/3",
+   "sqlparse-typed-literal": "3/3",
+   "sqlparse-real-name": "3/3",
+   "sqlparse-strip-ws": "3/3"
+  },
+  "harness_commits": 0,
+  "bwrap_failures": 0,
+  "sessions": 12,
+  "timeouts": 0,
+  "n_result_events": [
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "sum_session_wall": {
+   "mean": 74.56666666666666,
+   "lo": 61.370799999999996,
+   "hi": 87.76253333333334,
+   "n": 3,
+   "sd": 5.311622476544558,
+   "min": 71.5,
+   "max": 80.7
+  }
+ },
+ "short/sub": {
+  "reps": 3,
+  "wall_s": {
+   "mean": 57.28511643409729,
+   "lo": 48.75381117501097,
+   "hi": 65.8164216931836,
+   "n": 3,
+   "sd": 3.4340353622163753,
+   "min": 54.98518633842468,
+   "max": 61.23246240615845
+  },
+  "cost": {
+   "mean": 0.038839901666666676,
+   "lo": 0.03046302027095229,
+   "hi": 0.047216783062381064,
+   "n": 3,
+   "sd": 0.0033718764086348623,
+   "min": 0.03503546500000001,
+   "max": 0.041459230000000014
+  },
+  "turns": {
+   "mean": 7.333333333333333,
+   "lo": 2.161770953892818,
+   "hi": 12.504895712773848,
+   "n": 3,
+   "sd": 2.0816659994661326,
+   "min": 5,
+   "max": 9
+  },
+  "tokens_total": {
+   "mean": 935100.6666666666,
+   "lo": 709372.7182497212,
+   "hi": 1160828.615083612,
+   "n": 3,
+   "sd": 90860.39399173511,
+   "min": 846635,
+   "max": 1028180
+  },
+  "cache_read": {
+   "mean": 764657.6666666666,
+   "lo": 570212.539895626,
+   "hi": 959102.7934377072,
+   "n": 3,
+   "sd": 78268.37993298017,
+   "min": 694009,
+   "max": 848793
+  },
+  "tokens_nocache": {
+   "mean": 170443,
+   "lo": 132109.62304542342,
+   "hi": 208776.37695457658,
+   "n": 3,
+   "sd": 15430.015456894396,
+   "min": 152626,
+   "max": 179387
+  },
+  "output": {
+   "mean": 20024.666666666668,
+   "lo": 16459.892954374758,
+   "hi": 23589.440378958578,
+   "n": 3,
+   "sd": 1434.8987188416238,
+   "min": 19118,
+   "max": 21679
+  },
+  "resolved": {
+   "k": 12,
+   "n": 12,
+   "pct": 100.0,
+   "ci95": [
+    75.7,
+    100.0
+   ]
+  },
+  "resolved_per_batch": [
+   4,
+   4,
+   4
+  ],
+  "per_task": {
+   "sqlparse-ctas-as": "3/3",
+   "sqlparse-typed-literal": "3/3",
+   "sqlparse-real-name": "3/3",
+   "sqlparse-strip-ws": "3/3"
+  },
+  "harness_commits": 0,
+  "bwrap_failures": 0,
+  "sessions": 3,
+  "timeouts": 0,
+  "n_result_events": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    5
+   ]
+  ],
+  "agent_calls": [
+   4,
+   4,
+   4
+  ],
+  "agent_isolated": [
+   4,
+   4,
+   4
+  ],
+  "left_mid_merge": 0,
+  "branches": [
+   [
+    "master",
+    "worktree-agent-a12f5ba0d0bba371c",
+    "worktree-agent-a965850c21bd9df23",
+    "worktree-agent-aed520264f6ba9711",
+    "worktree-agent-afd42c125de539936"
+   ],
+   [
+    "master",
+    "worktree-agent-a33a920b85417d195",
+    "worktree-agent-a8c320b10aecf4019",
+    "worktree-agent-abac7be967f8b44e0",
+    "worktree-agent-ad575e887d710f628"
+   ],
+   [
+    "master",
+    "worktree-agent-a18d52698829bef2e",
+    "worktree-agent-a560298acd682a1c9",
+    "worktree-agent-abf15fd03770a3204",
+    "worktree-agent-aed25c2b80623976c"
+   ]
+  ]
+ }
+}

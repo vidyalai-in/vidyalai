@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "changelog": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/changelog_mcp.py"]
+    }
+  }
+}

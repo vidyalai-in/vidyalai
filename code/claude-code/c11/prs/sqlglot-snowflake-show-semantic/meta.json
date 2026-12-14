@@ -1,0 +1,14 @@
+{
+ "id": "sqlglot-snowflake-show-semantic",
+ "set": "hard",
+ "repo": "sqlglot",
+ "title": "fix(snowflake): parse SHOW SEMANTIC commands (#9591)",
+ "src_files": [
+  "sqlglot/expressions/ddl.py",
+  "sqlglot/generators/snowflake.py",
+  "sqlglot/parsers/snowflake.py"
+ ],
+ "test_files": [
+  "tests/dialects/test_snowflake.py"
+ ]
+}

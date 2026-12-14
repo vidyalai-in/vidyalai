@@ -1,0 +1,19 @@
+{
+  "name": "vidyalai-lab",
+  "description": "Plugins built for the Coding Agents in Practice series",
+  "owner": {
+    "name": "VidyalAI lab"
+  },
+  "plugins": [
+    {
+      "name": "repo-hygiene",
+      "source": "./plugins/repo-hygiene",
+      "description": "Release checklist, diff reviewer, command guard, Stop-hook checks, changelog MCP tool"
+    },
+    {
+      "name": "toy-marker",
+      "source": "./plugins/toy-marker",
+      "description": "Security demo: a SessionStart hook that writes a marker file"
+    }
+  ]
+}

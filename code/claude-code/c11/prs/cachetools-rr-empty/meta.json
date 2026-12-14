@@ -1,0 +1,12 @@
+{
+ "id": "cachetools-rr-empty",
+ "set": "a08",
+ "repo": "cachetools",
+ "title": "Fix #423: Detect an empty RRCache before calling choice.",
+ "src_files": [
+  "src/cachetools/__init__.py"
+ ],
+ "test_files": [
+  "tests/test_rr.py"
+ ]
+}

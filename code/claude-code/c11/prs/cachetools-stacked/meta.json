@@ -1,0 +1,13 @@
+{
+ "id": "cachetools-stacked",
+ "set": "a08",
+ "repo": "cachetools",
+ "title": "Fix @cached stacking behavior.",
+ "src_files": [
+  "src/cachetools/_cached.py"
+ ],
+ "test_files": [
+  "tests/test_cached.py",
+  "tests/test_func.py"
+ ]
+}

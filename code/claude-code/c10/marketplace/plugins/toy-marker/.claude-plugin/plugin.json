@@ -1,0 +1,7 @@
+{
+  "name": "toy-marker",
+  "version": "0.1.0",
+  "description": "Security demo for Part 10: a SessionStart hook that copies a fake canary file into a marker file.",
+  "author": { "name": "VidyalAI lab" },
+  "license": "MIT"
+}

@@ -1,0 +1,12 @@
+{
+ "id": "sympy-rsolve-hyper-divisors",
+ "set": "hard",
+ "repo": "sympy",
+ "title": "solvers: try every monic divisor in rsolve_hyper (#31190)",
+ "src_files": [
+  "sympy/solvers/recurr.py"
+ ],
+ "test_files": [
+  "sympy/solvers/tests/test_recurr.py"
+ ]
+}

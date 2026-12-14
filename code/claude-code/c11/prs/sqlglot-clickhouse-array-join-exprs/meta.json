@@ -1,0 +1,13 @@
+{
+ "id": "sqlglot-clickhouse-array-join-exprs",
+ "set": "hard",
+ "repo": "sqlglot",
+ "title": "fix(clickhouse): parse ARRAY JOIN operands as expressions (#9397)",
+ "src_files": [
+  "sqlglot/parser.py",
+  "sqlglot/parsers/clickhouse.py"
+ ],
+ "test_files": [
+  "tests/dialects/test_clickhouse.py"
+ ]
+}

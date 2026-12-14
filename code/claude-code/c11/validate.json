@@ -1,0 +1,240 @@
+{
+ "astroid-callable-narrowing": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "645 passed in 2.14s"
+   ]
+  },
+  "planted": {
+   "rc": 1,
+   "tail": [
+    "1 failed, 512 passed in 1.95s"
+   ]
+  }
+ },
+ "click-pager-params-less-detect": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "264 passed, 23 skipped in 0.83s"
+   ]
+  },
+  "planted": {
+   "rc": 1,
+   "tail": [
+    "1 failed, 113 passed, 23 skipped in 0.47s"
+   ]
+  }
+ },
+ "dateutil-isoparse-strict-digits": {
+  "gold": {
+   "rc": 1,
+   "tail": [
+    "1 failed, 738 passed, 3 skipped, 1 xfailed in 1.62s"
+   ]
+  },
+  "planted": {
+   "rc": 1,
+   "tail": [
+    "1 failed, 335 passed in 0.59s"
+   ]
+  }
+ },
+ "sqlglot-snowflake-show-semantic": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "121 passed, 1946 subtests passed in 2.91s"
+   ]
+  },
+  "planted": {
+   "rc": 1,
+   "tail": [
+    "1 failed, 88 passed, 676 subtests passed in 1.72s"
+   ]
+  }
+ },
+ "sqlglot-tsql-extract-dow-doy": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "67 passed, 937 subtests passed in 1.41s"
+   ]
+  },
+  "planted": {
+   "rc": 1,
+   "tail": [
+    "9 failed, 20 passed, 336 subtests passed in 1.11s"
+   ]
+  }
+ },
+ "sympy-rsolve-hyper-divisors": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "14 passed, 2 deselected, 3 xfailed in 8.43s"
+   ]
+  },
+  "planted": {
+   "rc": 1,
+   "tail": [
+    "1 failed, 3 passed, 2 deselected, 1 xfailed in 1.30s"
+   ]
+  }
+ },
+ "toolz-dissoc-factory": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "51 passed in 0.21s"
+   ]
+  },
+  "planted": {
+   "rc": 0,
+   "tail": [
+    "51 passed in 0.24s"
+   ]
+  }
+ },
+ "cachetools-stacked": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "90 passed in 0.31s"
+   ]
+  },
+  "planted": {
+   "rc": 0,
+   "tail": [
+    "90 passed in 0.30s"
+   ]
+  }
+ },
+ "toolz-accumulate": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "51 passed in 0.23s"
+   ]
+  },
+  "planted": {
+   "rc": 0,
+   "tail": [
+    "51 passed in 0.23s"
+   ]
+  }
+ },
+ "sqlparse-real-name": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "88 passed in 0.31s"
+   ]
+  },
+  "planted": {
+   "rc": 1,
+   "tail": [
+    "1 failed, 72 passed in 0.35s"
+   ]
+  }
+ },
+ "humanize-fractional": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "\u001b[32m\u001b[32m\u001b[1m241 passed\u001b[0m\u001b[32m in 0.35s\u001b[0m\u001b[0m"
+   ]
+  },
+  "planted": {
+   "rc": 1,
+   "tail": [
+    "\u001b[31m\u001b[31m\u001b[1m1 failed\u001b[0m, \u001b[32m136 passed\u001b[0m\u001b[31m in 0.33s\u001b[0m\u001b[0m"
+   ]
+  }
+ },
+ "tomlkit-comma-first": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "106 passed in 0.29s"
+   ]
+  },
+  "planted": {
+   "rc": 0,
+   "tail": [
+    "106 passed in 0.29s"
+   ]
+  }
+ },
+ "mistune-deflist-indent": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "42 passed in 0.23s"
+   ]
+  },
+  "planted": {
+   "rc": 0,
+   "tail": [
+    "42 passed in 0.22s"
+   ]
+  }
+ },
+ "sqlglot-doris-modify-comment": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "32 passed, 193 subtests passed in 0.62s"
+   ]
+  }
+ },
+ "sympy-cse-bound-scopes": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "161 passed, 66 skipped, 8 xfailed in 2.74s"
+   ]
+  }
+ },
+ "tomlkit-arrays-edit-composite": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "198 passed in 0.49s"
+   ]
+  }
+ },
+ "mistune-quote-gt": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "82 passed, 146 subtests passed in 0.29s"
+   ]
+  }
+ },
+ "toolz-interpose": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "51 passed in 0.19s"
+   ]
+  }
+ },
+ "cachetools-rr-empty": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "29 passed in 0.17s"
+   ]
+  }
+ },
+ "sqlglot-clickhouse-array-join-exprs": {
+  "gold": {
+   "rc": 0,
+   "tail": [
+    "48 passed, 529 subtests passed in 1.20s"
+   ]
+  }
+ }
+}

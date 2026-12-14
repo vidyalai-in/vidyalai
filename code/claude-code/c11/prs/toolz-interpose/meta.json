@@ -1,0 +1,12 @@
+{
+ "id": "toolz-interpose",
+ "set": "a08",
+ "repo": "toolz",
+ "title": "Fix interpose([]) raising StopIteration (#635)",
+ "src_files": [
+  "toolz/itertoolz.py"
+ ],
+ "test_files": [
+  "toolz/tests/test_itertoolz.py"
+ ]
+}

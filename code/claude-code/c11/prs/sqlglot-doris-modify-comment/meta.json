@@ -1,0 +1,13 @@
+{
+ "id": "sqlglot-doris-modify-comment",
+ "set": "hard",
+ "repo": "sqlglot",
+ "title": "fix(doris): parse and generate ALTER TABLE comments (#9525)",
+ "src_files": [
+  "sqlglot/generators/doris.py",
+  "sqlglot/parsers/doris.py"
+ ],
+ "test_files": [
+  "tests/dialects/test_doris.py"
+ ]
+}

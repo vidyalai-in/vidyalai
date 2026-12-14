@@ -1,0 +1,304 @@
+--- a/tomlkit/container.py
++++ b/tomlkit/container.py
+@@ -30,6 +30,76 @@
+ 
+ 
+ _NOT_SET = object()
++
++
++def _is_empty_aot(item: Item) -> bool:
++    """Whether ``item`` is an array of tables with no elements left."""
++    return isinstance(item, AoT) and not item.body
++
++
++def _emits_header(key: Key, table: Table) -> bool:
++    """Whether rendering ``table`` under ``key`` emits a ``[header]`` line.
++
++    A super table normally renders as nothing but the path prefix of its
++    children, so it opens no scope of its own.
++    """
++    return (
++        not table.is_super_table()
++        or (
++            any(
++                not isinstance(v, (Table, AoT, Whitespace, Null))
++                for _, v in table.value.body
++            )
++            and not key.is_dotted()
++        )
++        or (
++            any(
++                k is not None and k.is_dotted()
++                for k, v in table.value.body
++                if isinstance(v, Table)
++            )
++            and not key.is_dotted()
++        )
++    )
++
++
++def _header_less_aots(
++    body: list[tuple[Key | None, Item]], prefix: str = ""
++) -> list[tuple[str, AoT]]:
++    """Every emptied array of tables reachable without crossing a header.
++
++    An emptied array of tables has no ``[[key]]`` header left to render, so it
++    falls back to the inline ``key = []`` form -- and TOML reads a bare
++    key/value pair into whichever table the closest preceding header opened.
++    So the fallbacks of a scope have to be written at the top of that scope,
++    with a key relative to it, and that includes the ones sitting inside super
++    tables, which emit no header to separate them.
++
++    Returns ``(dotted key, aot)`` pairs, keyed relative to the scope ``body``
++    belongs to.
++    """
++    found: list[tuple[str, AoT]] = []
++    for k, v in body:
++        if k is None:
++            continue
++        path = f"{prefix}.{k.as_string()}" if prefix else k.as_string()
++        if _is_empty_aot(v):
++            found.append((path, v))
++        elif isinstance(v, Table) and not _emits_header(k, v):
++            found.extend(_header_less_aots(v.value.body, path))
++    return found
++
++
++def _render_empty_aot(key: str, aot: AoT) -> str:
++    """Render an emptied array of tables as an inline empty array."""
++    return (
++        f"{aot.trivia.indent}"
++        f"{decode(key)}"
++        f" = []"
++        f"{aot.trivia.comment_ws}"
++        f"{decode(aot.trivia.comment)}"
++        f"{aot.trivia.trail or chr(10)}"
++    )
+ 
+ 
+ class Container(_CustomDict):  # type: ignore[type-arg]
+@@ -639,8 +709,12 @@
+     def as_string(self) -> str:
+         """Render as TOML string."""
+         s = ""
++        for path, aot in _header_less_aots(self._body):
++            s += _render_empty_aot(path, aot)
+         for k, v in self._body:
+             if k is not None:
++                if _is_empty_aot(v):
++                    continue
+                 if isinstance(v, Table):
+                     if (
+                         s.strip(" ")
+@@ -675,24 +749,8 @@
+             if prefix is not None:
+                 _key = prefix + "." + _key
+ 
+-        if (
+-            not table.is_super_table()
+-            or (
+-                any(
+-                    not isinstance(v, (Table, AoT, Whitespace, Null))
+-                    for _, v in table.value.body
+-                )
+-                and not key.is_dotted()
+-            )
+-            or (
+-                any(
+-                    k is not None and k.is_dotted()
+-                    for k, v in table.value.body
+-                    if isinstance(v, Table)
+-                )
+-                and not key.is_dotted()
+-            )
+-        ):
++        header_emitted = _emits_header(key, table)
++        if header_emitted:
+             open_, close = "[", "]"
+             if table.is_aot_element():
+                 open_, close = "[[", "]]"
+@@ -713,8 +771,15 @@
+         elif table.trivia.indent == "\n":
+             cur += table.trivia.indent
+ 
++        if header_emitted:
++            # A super table opens no scope, so its fallbacks belong to -- and
++            # were already written by -- the nearest enclosing header instead.
++            for path, aot in _header_less_aots(table.value.body):
++                cur += _render_empty_aot(path, aot)
+         for k, v in table.value.body:
+-            if isinstance(v, Table):
++            if k is not None and _is_empty_aot(v):
++                continue
++            elif isinstance(v, Table):
+                 if (
+                     cur.strip(" ")
+                     and not cur.strip(" ").endswith("\n")
+@@ -773,8 +838,12 @@
+             f"{table.trivia.trail}"
+         )
+ 
++        for path, aot in _header_less_aots(table.value.body):
++            cur += _render_empty_aot(path, aot)
+         for k, v in table.value.body:
+-            if isinstance(v, Table):
++            if k is not None and _is_empty_aot(v):
++                continue
++            elif isinstance(v, Table):
+                 assert k is not None
+                 if v.is_super_table():
+                     if k.is_dotted():
+@@ -1102,7 +1171,11 @@
+                 self._tables.append(_item)
+                 table_idx = len(self._tables) - 1
+                 for k, v in _item.value.body:
+-                    self._internal_container._raw_append(k, v)
++                    merged = self._merge_aot_fragment(k, v)
++                    if merged is None:
++                        self._internal_container._raw_append(k, v)
++                    else:
++                        v = merged
+                     key_indices = self._tables_map.setdefault(k, [])  # type: ignore[arg-type]
+                     if table_idx not in key_indices:
+                         key_indices.append(table_idx)
+@@ -1110,6 +1183,39 @@
+                         dict.__setitem__(self, k.key, v)
+ 
+         self._internal_container._validate_out_of_order_table()
++
++    def _merge_aot_fragment(self, key: Key | None, item: Item) -> AoT | None:
++        """
++        Merge an array-of-tables fragment from a later out-of-order table part.
++
++        An AoT whose elements are split across out-of-order parts of the same
++        table arrives here once per part; ``_raw_append`` only knows how to
++        chain duplicate ``Table`` parts and would raise ``KeyAlreadyPresent``.
++        The fragments are presented as a new merged ``AoT`` referencing the
++        live element tables, without mutating either fragment (the parts keep
++        rendering their own elements).
++
++        Returns the merged ``AoT``, or ``None`` if this is not such a fragment.
++        """
++        internal = self._internal_container
++        if key is None or not isinstance(item, AoT) or key not in internal._map:
++            return None
++        idx = internal._map[key]
++        if isinstance(idx, tuple):
++            # A tuple index means the key already resolved to several body
++            # positions, which here only happens for a degenerate collision
++            # (e.g. a non-AoT part sharing the key). Three or more genuine AoT
++            # fragments do not reach this branch: each later fragment merges
++            # into the single growing AoT below, so ``idx`` stays an int.
++            return None
++        existing = internal._body[idx][1]
++        if not isinstance(existing, AoT):
++            return None
++
++        merged = AoT([*existing.body, *item.body], parsed=True)
++        internal._body[idx] = (internal._body[idx][0], merged)
++        dict.__setitem__(internal, key.key, merged.value)
++        return merged
+ 
+     def unwrap(self) -> dict[str, Any]:
+         return self._internal_container.unwrap()
+--- a/tomlkit/items.py
++++ b/tomlkit/items.py
+@@ -1440,11 +1440,13 @@
+         """Group the values into (indent, value, comma, comment) tuples"""
+         groups = []
+         this_group = _ArrayItemGroup()
++        start_new_group = False
+         for item in value:
+             if isinstance(item, Whitespace):
+-                if "," not in item.s:
++                if "," not in item.s or start_new_group:
+                     groups.append(this_group)
+                     this_group = _ArrayItemGroup(indent=item)
++                    start_new_group = False
+                 else:
+                     if this_group.value is None:
+                         # when comma is met and no value is provided, add a dummy Null
+@@ -1454,6 +1456,8 @@
+                 if this_group.value is None:
+                     this_group.value = Null()
+                 this_group.comment = item
++                # Comments are the last item in a group.
++                start_new_group = True
+             elif this_group.value is None:
+                 this_group.value = item
+             else:
+@@ -1714,6 +1718,7 @@
+                 if not isinstance(key, slice):
+                     raise IndexError("list index out of range") from e
+             else:
++                group_rm = self._value[idx]
+                 del self._value[idx]
+                 if (
+                     idx == 0
+@@ -1723,6 +1728,44 @@
+                 ):
+                     # Remove the indentation of the first item if not newline
+                     self._value[idx].indent = None
++                comma_in_indent = (
++                    group_rm.indent is not None and "," in group_rm.indent.s
++                )
++                comma_in_comma = group_rm.comma is not None and "," in group_rm.comma.s
++                if comma_in_indent and comma_in_comma:
++                    # Removed group had both commas. Add one to the next group.
++                    group = self._value[idx] if len(self._value) > idx else None
++                    if group is not None:
++                        if group.indent is None:
++                            group.indent = Whitespace(",")
++                        elif "," not in group.indent.s:
++                            # Insert the comma after the newline
++                            try:
++                                newline_index = group.indent.s.index("\n")
++                                group.indent._s = (
++                                    group.indent.s[: newline_index + 1]
++                                    + ","
++                                    + group.indent.s[newline_index + 1 :]
++                                )
++                            except ValueError:
++                                group.indent._s = "," + group.indent.s
++                elif not comma_in_indent and not comma_in_comma:
++                    # Removed group had no commas. Remove the next comma found.
++                    for j in range(idx, len(self._value)):
++                        group = self._value[j]
++                        if group.indent is not None and "," in group.indent.s:
++                            group.indent._s = group.indent.s.replace(",", "", 1)
++                            break
++                if group_rm.indent is not None and "\n" in group_rm.indent.s:
++                    # Restore the removed group's newline onto the next group
++                    # if the next group does not have a newline.
++                    # i.e. the two were on the same line
++                    group = self._value[idx] if len(self._value) > idx else None
++                    if group is not None and (
++                        group.indent is None or "\n" not in group.indent.s
++                    ):
++                        group.indent = group_rm.indent
++
+         if len(self._value) > 0:
+             v = self._value[-1]
+             if not v.is_whitespace():
+--- a/tomlkit/parser.py
++++ b/tomlkit/parser.py
+@@ -672,15 +672,11 @@
+             # consume comma
+             if prev_value and self._current == ",":
+                 self.inc(exception=UnexpectedEofError)
+-                # Check if the previous item is Whitespace
+-                if isinstance(elems[-1], Whitespace) and " " in elems[-1].s:
+-                    # Preserve the previous whitespace
+-                    comma = Whitespace(elems[-1].s + ",")
+-                    # Remove the replaced item
+-                    del elems[-1]
++                # If the previous item is Whitespace, add to it
++                if isinstance(elems[-1], Whitespace):
++                    elems[-1]._s = elems[-1].s + ","
+                 else:
+-                    comma = Whitespace(",")
+-                elems.append(comma)
++                    elems.append(Whitespace(","))
+                 prev_value = False
+                 continue
+ 

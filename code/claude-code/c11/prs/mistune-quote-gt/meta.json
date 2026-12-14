@@ -1,0 +1,12 @@
+{
+ "id": "mistune-quote-gt",
+ "set": "a08",
+ "repo": "mistune",
+ "title": "Merge pull request #460 from sarathfrancis90/fix/markdown-block-quote-trailing-gt",
+ "src_files": [
+  "src/mistune/renderers/markdown.py"
+ ],
+ "test_files": [
+  "tests/test_renderers.py"
+ ]
+}

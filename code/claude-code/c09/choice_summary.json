@@ -1,0 +1,338 @@
+[
+ {
+  "arm": "all-default",
+  "kind": "tool",
+  "n": 36,
+  "correct_first": [
+   33,
+   91.7,
+   78.2,
+   97.1
+  ],
+  "target_ok": [
+   36,
+   100.0,
+   90.4,
+   100.0
+  ],
+  "wrong_server_runs": 0,
+  "wrong_server_calls": 0,
+  "same_server_extra": 3,
+  "finished": 36,
+  "turns": [
+   3.14,
+   0.12
+  ],
+  "n_search": [
+   1.0,
+   0.0
+  ],
+  "cost": [
+   0.00327,
+   5e-05
+  ],
+  "wall_s": [
+   8.78,
+   0.45
+  ],
+  "output": [
+   496.89,
+   38.4
+  ],
+  "prompt_tokens_total": [
+   78576,
+   2501
+  ],
+  "input": 6,
+  "cache_read": 66826,
+  "cache_write": 11745
+ },
+ {
+  "arm": "all-default",
+  "kind": "none",
+  "n": 8,
+  "correct_first": [
+   8,
+   100.0,
+   67.6,
+   100.0
+  ],
+  "answer_ok": [
+   8,
+   100.0,
+   67.6,
+   100.0
+  ],
+  "wrong_server_runs": 0,
+  "wrong_server_calls": 0,
+  "same_server_extra": 0,
+  "finished": 8,
+  "turns": [
+   2.0,
+   0.0
+  ],
+  "n_search": [
+   0.0,
+   0.0
+  ],
+  "cost": [
+   0.00273,
+   2e-05
+  ],
+  "wall_s": [
+   6.81,
+   0.76
+  ],
+  "output": [
+   169.38,
+   23.14
+  ],
+  "prompt_tokens_total": [
+   50362,
+   51
+  ],
+  "input": 4,
+  "cache_read": 39103,
+  "cache_write": 11255
+ },
+ {
+  "arm": "all-off",
+  "kind": "tool",
+  "n": 36,
+  "correct_first": [
+   35,
+   97.2,
+   85.8,
+   99.5
+  ],
+  "target_ok": [
+   36,
+   100.0,
+   90.4,
+   100.0
+  ],
+  "wrong_server_runs": 0,
+  "wrong_server_calls": 0,
+  "same_server_extra": 1,
+  "finished": 36,
+  "turns": [
+   2.11,
+   0.11
+  ],
+  "n_search": [
+   0.0,
+   0.0
+  ],
+  "cost": [
+   0.00325,
+   5e-05
+  ],
+  "wall_s": [
+   8.22,
+   0.49
+  ],
+  "output": [
+   415.81,
+   41.49
+  ],
+  "prompt_tokens_total": [
+   116286,
+   3217
+  ],
+  "input": 4,
+  "cache_read": 106407,
+  "cache_write": 9875
+ },
+ {
+  "arm": "all-off",
+  "kind": "none",
+  "n": 8,
+  "correct_first": [
+   8,
+   100.0,
+   67.6,
+   100.0
+  ],
+  "answer_ok": [
+   8,
+   100.0,
+   67.6,
+   100.0
+  ],
+  "wrong_server_runs": 0,
+  "wrong_server_calls": 0,
+  "same_server_extra": 0,
+  "finished": 8,
+  "turns": [
+   2.0,
+   0.0
+  ],
+  "n_search": [
+   0.0,
+   0.0
+  ],
+  "cost": [
+   0.00311,
+   3e-05
+  ],
+  "wall_s": [
+   7.16,
+   0.98
+  ],
+  "output": [
+   181.75,
+   22.58
+  ],
+  "prompt_tokens_total": [
+   114669,
+   131
+  ],
+  "input": 4,
+  "cache_read": 104805,
+  "cache_write": 9861
+ },
+ {
+  "arm": "nomap-default-sonnet",
+  "kind": "tool",
+  "n": 13,
+  "correct_first": [
+   13,
+   100.0,
+   77.2,
+   100.0
+  ],
+  "target_ok": [
+   13,
+   100.0,
+   77.2,
+   100.0
+  ],
+  "wrong_server_runs": 0,
+  "wrong_server_calls": 0,
+  "same_server_extra": 0,
+  "finished": 13,
+  "turns": [
+   3.0,
+   0.0
+  ],
+  "n_search": [
+   1.0,
+   0.0
+  ],
+  "cost": [
+   0.05824,
+   0.00795
+  ],
+  "wall_s": [
+   7.14,
+   0.57
+  ],
+  "output": [
+   272.77,
+   31.9
+  ],
+  "prompt_tokens_total": [
+   73581,
+   223
+  ],
+  "input": 8,
+  "cache_read": 61229,
+  "cache_write": 12344
+ },
+ {
+  "arm": "nomap-off-sonnet",
+  "kind": "tool",
+  "n": 13,
+  "correct_first": [
+   13,
+   100.0,
+   77.2,
+   100.0
+  ],
+  "target_ok": [
+   13,
+   100.0,
+   77.2,
+   100.0
+  ],
+  "wrong_server_runs": 0,
+  "wrong_server_calls": 0,
+  "same_server_extra": 0,
+  "finished": 13,
+  "turns": [
+   2.0,
+   0.0
+  ],
+  "n_search": [
+   0.0,
+   0.0
+  ],
+  "cost": [
+   0.0638,
+   0.02811
+  ],
+  "wall_s": [
+   6.21,
+   0.38
+  ],
+  "output": [
+   188.0,
+   31.98
+  ],
+  "prompt_tokens_total": [
+   112724,
+   43
+  ],
+  "input": 4,
+  "cache_read": 99735,
+  "cache_write": 12985
+ },
+ {
+  "arm": "one-default",
+  "kind": "tool",
+  "n": 18,
+  "correct_first": [
+   17,
+   94.4,
+   74.2,
+   99.0
+  ],
+  "target_ok": [
+   17,
+   94.4,
+   74.2,
+   99.0
+  ],
+  "wrong_server_runs": 0,
+  "wrong_server_calls": 0,
+  "same_server_extra": 0,
+  "finished": 18,
+  "turns": [
+   2.94,
+   0.25
+  ],
+  "n_search": [
+   0.94,
+   0.11
+  ],
+  "cost": [
+   0.00287,
+   7e-05
+  ],
+  "wall_s": [
+   6.43,
+   0.41
+  ],
+  "output": [
+   497.67,
+   55.31
+  ],
+  "prompt_tokens_total": [
+   69071,
+   5360
+  ],
+  "input": 6,
+  "cache_read": 58930,
+  "cache_write": 10135
+ }
+]

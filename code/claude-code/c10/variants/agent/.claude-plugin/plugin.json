@@ -1,0 +1,17 @@
+{
+  "name": "repo-hygiene",
+  "version": "1.0.0",
+  "description": "Release checklist, a diff reviewer, a dangerous-command guard, a format-and-test Stop hook and a changelog MCP server.",
+  "author": {
+    "name": "VidyalAI lab"
+  },
+  "license": "MIT",
+  "userConfig": {
+    "test_paths": {
+      "type": "string",
+      "title": "Test paths",
+      "description": "Test files or folders the Stop hook runs, separated by spaces. Never the whole suite of a big project.",
+      "default": "tests"
+    }
+  }
+}

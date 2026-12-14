@@ -1,0 +1,12 @@
+{
+ "id": "humanize-fractional",
+ "set": "a08",
+ "repo": "humanize",
+ "title": "Fix fractional() emitting degenerate output when the fraction rounds to a whole (#354)",
+ "src_files": [
+  "src/humanize/number.py"
+ ],
+ "test_files": [
+  "tests/test_number.py"
+ ]
+}

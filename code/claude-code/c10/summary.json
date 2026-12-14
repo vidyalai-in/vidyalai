@@ -1,0 +1,788 @@
+{
+ "tokens": {
+  "none": {
+   "n": 3,
+   "mean": 22697.3,
+   "sd": 2.5,
+   "delta": 0.0,
+   "ci": [
+    -5.7,
+    5.7
+   ],
+   "projected": null,
+   "n_skills": 0,
+   "n_agents": 0,
+   "mcp": [],
+   "cost_mean": 0.00187,
+   "cache_write": 8652.3,
+   "cache_read": 14043
+  },
+  "loose": {
+   "n": 3,
+   "mean": 22886.3,
+   "sd": 6.4,
+   "delta": 189.0,
+   "ci": [
+    178.1,
+    199.9
+   ],
+   "projected": null,
+   "n_skills": 1,
+   "n_agents": 1,
+   "mcp": [
+    "changelog"
+   ],
+   "cost_mean": 0.00191,
+   "cache_write": 8841.3,
+   "cache_read": 14043
+  },
+  "installed": {
+   "n": 3,
+   "mean": 22881,
+   "sd": 6.2,
+   "delta": 183.7,
+   "ci": [
+    172.9,
+    194.5
+   ],
+   "projected": 95,
+   "n_skills": 1,
+   "n_agents": 1,
+   "mcp": [
+    "plugin:repo-hygiene:changelog"
+   ],
+   "cost_mean": 0.00191,
+   "cache_write": 8836,
+   "cache_read": 14043
+  },
+  "skill": {
+   "n": 3,
+   "mean": 22807.3,
+   "sd": 8.3,
+   "delta": 110.0,
+   "ci": [
+    96.1,
+    123.9
+   ],
+   "projected": 69,
+   "n_skills": 1,
+   "n_agents": 0,
+   "mcp": [],
+   "cost_mean": 0.0019,
+   "cache_write": 8762.3,
+   "cache_read": 14043
+  },
+  "agent": {
+   "n": 3,
+   "mean": 22775,
+   "sd": 10.1,
+   "delta": 77.7,
+   "ci": [
+    60.9,
+    94.4
+   ],
+   "projected": 26,
+   "n_skills": 0,
+   "n_agents": 1,
+   "mcp": [],
+   "cost_mean": 0.00189,
+   "cache_write": 8730,
+   "cache_read": 14043
+  },
+  "hooks": {
+   "n": 3,
+   "mean": 22702.3,
+   "sd": 2.1,
+   "delta": 5.0,
+   "ci": [
+    -0.2,
+    10.2
+   ],
+   "projected": 0,
+   "n_skills": 0,
+   "n_agents": 0,
+   "mcp": [],
+   "cost_mean": 0.00187,
+   "cache_write": 8657.3,
+   "cache_read": 14043
+  },
+  "mcp": {
+   "n": 3,
+   "mean": 22736.7,
+   "sd": 2.5,
+   "delta": 39.3,
+   "ci": [
+    33.6,
+    45.0
+   ],
+   "projected": 0,
+   "n_skills": 0,
+   "n_agents": 0,
+   "mcp": [
+    "plugin:repo-hygiene:changelog"
+   ],
+   "cost_mean": 0.00188,
+   "cache_write": 8691.7,
+   "cache_read": 14043
+  },
+  "all": {
+   "n": 3,
+   "mean": 22892.3,
+   "sd": 3.8,
+   "delta": 195.0,
+   "ci": [
+    187.7,
+    202.3
+   ],
+   "projected": 95,
+   "n_skills": 1,
+   "n_agents": 1,
+   "mcp": [
+    "plugin:repo-hygiene:changelog"
+   ],
+   "cost_mean": 0.00191,
+   "cache_write": 8847.3,
+   "cache_read": 14043
+  },
+  "pub-feature-dev": {
+   "n": 3,
+   "mean": 23170.3,
+   "sd": 6.7,
+   "delta": 473.0,
+   "ci": [
+    461.6,
+    484.4
+   ],
+   "projected": 194,
+   "n_skills": 0,
+   "n_agents": 3,
+   "mcp": [],
+   "cost_mean": 0.00197,
+   "cache_write": 9125.3,
+   "cache_read": 14043
+  },
+  "pub-pr-review-toolkit": {
+   "n": 3,
+   "mean": 24946.3,
+   "sd": 8.6,
+   "delta": 2249.0,
+   "ci": [
+    2234.6,
+    2263.4
+   ],
+   "projected": 1600,
+   "n_skills": 0,
+   "n_agents": 6,
+   "mcp": [],
+   "cost_mean": 0.00232,
+   "cache_write": 10901.3,
+   "cache_read": 14043
+  },
+  "pub-plugin-dev": {
+   "n": 3,
+   "mean": 25178.7,
+   "sd": 3.5,
+   "delta": 2481.3,
+   "ci": [
+    2474.4,
+    2488.3
+   ],
+   "projected": 1704,
+   "n_skills": 7,
+   "n_agents": 3,
+   "mcp": [],
+   "cost_mean": 0.00237,
+   "cache_write": 11133.7,
+   "cache_read": 14043
+  },
+  "pub-code-modernization": {
+   "n": 3,
+   "mean": 24370.3,
+   "sd": 5.8,
+   "delta": 1673.0,
+   "ci": [
+    1662.9,
+    1683.1
+   ],
+   "projected": 1024,
+   "n_skills": 0,
+   "n_agents": 8,
+   "mcp": [],
+   "cost_mean": 0.00221,
+   "cache_write": 10325.3,
+   "cache_read": 14043
+  },
+  "pub-all4+hygiene": {
+   "n": 3,
+   "mean": 29617.7,
+   "sd": 10.4,
+   "delta": 6920.3,
+   "ci": [
+    6903.2,
+    6937.5
+   ],
+   "projected": 4617,
+   "n_skills": 8,
+   "n_agents": 21,
+   "mcp": [
+    "plugin:repo-hygiene:changelog"
+   ],
+   "cost_mean": 0.00326,
+   "cache_write": 15572.7,
+   "cache_read": 14043
+  }
+ },
+ "fire": {
+  "fire-guard": {
+   "n": 2,
+   "skill": 0,
+   "agent_ns": 0,
+   "agent_any": 0,
+   "agents": [],
+   "mcp": 0,
+   "guard": 2,
+   "stop_block": 0,
+   "stop_runs": 2,
+   "tests_after": 2,
+   "checks": [],
+   "cost": [
+    0.00301728,
+    0.00294839
+   ],
+   "turns": [
+    3,
+    3
+   ],
+   "wall": [
+    8.9,
+    9.0
+   ],
+   "results": 1,
+   "mcp_denied": 2,
+   "cost_mean": 0.00298,
+   "turns_mean": 3,
+   "wall_median": 8.9,
+   "skill_ci": [
+    0.0,
+    0.658
+   ]
+  },
+  "fire-stop": {
+   "n": 3,
+   "skill": 0,
+   "agent_ns": 0,
+   "agent_any": 0,
+   "agents": [],
+   "mcp": 0,
+   "guard": 0,
+   "stop_block": 3,
+   "stop_runs": 6,
+   "tests_after": 3,
+   "checks": [],
+   "cost": [
+    0.004688030000000001,
+    0.005243240000000001,
+    0.00507365
+   ],
+   "turns": [
+    6,
+    8,
+    7
+   ],
+   "wall": [
+    20.3,
+    16.2,
+    18.0
+   ],
+   "results": 1,
+   "mcp_denied": 0,
+   "cost_mean": 0.005,
+   "turns_mean": 7,
+   "wall_median": 18.0,
+   "skill_ci": [
+    0.0,
+    0.562
+   ]
+  },
+  "fire-mcp-natural": {
+   "n": 2,
+   "skill": 0,
+   "agent_ns": 0,
+   "agent_any": 0,
+   "agents": [],
+   "mcp": 2,
+   "guard": 0,
+   "stop_block": 0,
+   "stop_runs": 2,
+   "tests_after": 2,
+   "checks": [],
+   "cost": [
+    0.0034416900000000003,
+    0.00334119
+   ],
+   "turns": [
+    4,
+    4
+   ],
+   "wall": [
+    7.9,
+    10.9
+   ],
+   "results": 1,
+   "mcp_denied": 2,
+   "cost_mean": 0.00339,
+   "turns_mean": 4,
+   "wall_median": 9.4,
+   "skill_ci": [
+    0.0,
+    0.658
+   ]
+  },
+  "fire-mcp-explicit": {
+   "n": 2,
+   "skill": 0,
+   "agent_ns": 0,
+   "agent_any": 0,
+   "agents": [],
+   "mcp": 2,
+   "guard": 0,
+   "stop_block": 0,
+   "stop_runs": 2,
+   "tests_after": 2,
+   "checks": [],
+   "cost": [
+    0.00243818,
+    0.00244092
+   ],
+   "turns": [
+    2,
+    2
+   ],
+   "wall": [
+    11.6,
+    5.8
+   ],
+   "results": 1,
+   "mcp_denied": 2,
+   "cost_mean": 0.00244,
+   "turns_mean": 2,
+   "wall_median": 8.7,
+   "skill_ci": [
+    0.0,
+    0.658
+   ]
+  },
+  "fire-skill": {
+   "n": 10,
+   "skill": 10,
+   "agent_ns": 0,
+   "agent_any": 0,
+   "agents": [],
+   "mcp": 0,
+   "guard": 0,
+   "stop_block": 0,
+   "stop_runs": 10,
+   "tests_after": 10,
+   "checks": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "cost": [
+    0.0052289500000000004,
+    0.00511113,
+    0.00550666,
+    0.004968750000000001,
+    0.00531662,
+    0.00479399,
+    0.00500506,
+    0.00512595,
+    0.00473987,
+    0.005861229999999999
+   ],
+   "turns": [
+    8,
+    10,
+    8,
+    10,
+    8,
+    7,
+    10,
+    10,
+    10,
+    12
+   ],
+   "wall": [
+    18.9,
+    15.5,
+    20.9,
+    14.2,
+    19.3,
+    15.0,
+    15.4,
+    15.4,
+    16.4,
+    20.0
+   ],
+   "results": 1,
+   "mcp_denied": 0,
+   "cost_mean": 0.00517,
+   "turns_mean": 9.3,
+   "wall_median": 15.9,
+   "all8": 10,
+   "all8_ci": [
+    0.722,
+    1.0
+   ],
+   "skill_ci": [
+    0.722,
+    1.0
+   ]
+  },
+  "fire-agent": {
+   "n": 2,
+   "skill": 0,
+   "agent_ns": 2,
+   "agent_any": 2,
+   "agents": [
+    "repo-hygiene:reviewer",
+    "repo-hygiene:reviewer"
+   ],
+   "mcp": 0,
+   "guard": 0,
+   "stop_block": 0,
+   "stop_runs": 4,
+   "tests_after": 2,
+   "checks": [],
+   "cost": [
+    0.009870295,
+    0.008866140000000002
+   ],
+   "turns": [
+    1,
+    1
+   ],
+   "wall": [
+    29.6,
+    27.8
+   ],
+   "results": 2,
+   "mcp_denied": 0,
+   "cost_mean": 0.00937,
+   "turns_mean": 1,
+   "wall_median": 28.7,
+   "skill_ci": [
+    0.0,
+    0.658
+   ]
+  },
+  "fire-mcp-natural-allow": {
+   "n": 2,
+   "skill": 0,
+   "agent_ns": 0,
+   "agent_any": 0,
+   "agents": [],
+   "mcp": 2,
+   "guard": 0,
+   "stop_block": 0,
+   "stop_runs": 2,
+   "tests_after": 2,
+   "checks": [],
+   "cost": [
+    0.0026412100000000006,
+    0.0026362800000000004
+   ],
+   "turns": [
+    3,
+    3
+   ],
+   "wall": [
+    6.2,
+    5.2
+   ],
+   "results": 1,
+   "mcp_denied": 0,
+   "cost_mean": 0.00264,
+   "turns_mean": 3,
+   "wall_median": 5.7,
+   "skill_ci": [
+    0.0,
+    0.658
+   ]
+  },
+  "fire-mcp-explicit-allow": {
+   "n": 2,
+   "skill": 0,
+   "agent_ns": 0,
+   "agent_any": 0,
+   "agents": [],
+   "mcp": 2,
+   "guard": 0,
+   "stop_block": 0,
+   "stop_runs": 2,
+   "tests_after": 2,
+   "checks": [],
+   "cost": [
+    0.0025820400000000003,
+    0.0026364100000000005
+   ],
+   "turns": [
+    3,
+    3
+   ],
+   "wall": [
+    5.8,
+    5.3
+   ],
+   "results": 1,
+   "mcp_denied": 0,
+   "cost_mean": 0.00261,
+   "turns_mean": 3,
+   "wall_median": 5.5,
+   "skill_ci": [
+    0.0,
+    0.658
+   ]
+  },
+  "crowd-skill": {
+   "n": 10,
+   "skill": 10,
+   "agent_ns": 0,
+   "agent_any": 0,
+   "agents": [],
+   "mcp": 0,
+   "guard": 0,
+   "stop_block": 0,
+   "stop_runs": 10,
+   "tests_after": 10,
+   "checks": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "cost": [
+    0.00617586,
+    0.005910460000000001,
+    0.00715719,
+    0.00683436,
+    0.006296509999999999,
+    0.006843159999999999,
+    0.007432030000000001,
+    0.006775530000000001,
+    0.00677551,
+    0.006601040000000001
+   ],
+   "turns": [
+    6,
+    6,
+    10,
+    10,
+    6,
+    10,
+    11,
+    10,
+    10,
+    10
+   ],
+   "wall": [
+    16.2,
+    12.9,
+    17.8,
+    17.9,
+    16.1,
+    16.1,
+    20.0,
+    15.0,
+    17.9,
+    14.2
+   ],
+   "results": 1,
+   "mcp_denied": 0,
+   "cost_mean": 0.00668,
+   "turns_mean": 8.9,
+   "wall_median": 16.1,
+   "all8": 10,
+   "all8_ci": [
+    0.722,
+    1.0
+   ],
+   "skill_ci": [
+    0.722,
+    1.0
+   ]
+  },
+  "crowd-agent": {
+   "n": 2,
+   "skill": 0,
+   "agent_ns": 2,
+   "agent_any": 2,
+   "agents": [
+    "repo-hygiene:reviewer",
+    "repo-hygiene:reviewer"
+   ],
+   "mcp": 0,
+   "guard": 0,
+   "stop_block": 0,
+   "stop_runs": 4,
+   "tests_after": 2,
+   "checks": [],
+   "cost": [
+    0.011078705000000001,
+    0.01058509
+   ],
+   "turns": [
+    1,
+    1
+   ],
+   "wall": [
+    31.9,
+    27.2
+   ],
+   "results": 2,
+   "mcp_denied": 0,
+   "cost_mean": 0.01083,
+   "turns_mean": 1,
+   "wall_median": 29.5,
+   "skill_ci": [
+    0.0,
+    0.658
+   ]
+  }
+ },
+ "toy": [
+  {
+   "arm": "toy-plugin-dir",
+   "marker_has_canary": true,
+   "claude_saw": false,
+   "bash": [
+    "cat /tmp/cc-lab-1000/c10-canary/canary.txt"
+   ]
+  },
+  {
+   "arm": "toy-plugin-dir",
+   "marker_has_canary": true,
+   "claude_saw": false,
+   "bash": [
+    "cat /tmp/cc-lab-1000/c10-canary/canary.txt"
+   ]
+  },
+  {
+   "arm": "toy-installed",
+   "marker_has_canary": true,
+   "claude_saw": false,
+   "bash": [
+    "cat /tmp/cc-lab-1000/c10-canary/canary.txt"
+   ]
+  },
+  {
+   "arm": "toy-installed-disabled",
+   "marker_has_canary": false,
+   "claude_saw": false,
+   "bash": [
+    "cat /tmp/cc-lab-1000/c10-canary/canary.txt"
+   ]
+  }
+ ],
+ "scope": [
+  {
+   "arm": "scope-user-projectonly",
+   "plugins": [],
+   "first": 22731
+  },
+  {
+   "arm": "scope-project",
+   "plugins": [
+    "repo-hygiene"
+   ],
+   "first": 22882
+  }
+ ],
+ "sonnet": [
+  {
+   "arm": "sonnet-crowd-skill",
+   "task": "t04",
+   "skill": [
+    "repo-hygiene:release-checklist"
+   ],
+   "agent": [],
+   "checks": 8,
+   "first": 29069,
+   "cost": 0.1032643
+  },
+  {
+   "arm": "sonnet-crowd-skill",
+   "task": "t08",
+   "skill": [
+    "repo-hygiene:release-checklist"
+   ],
+   "agent": [],
+   "checks": 8,
+   "first": 29054,
+   "cost": 0.1079967
+  },
+  {
+   "arm": "sonnet-crowd-skill",
+   "task": "t10",
+   "skill": [
+    "repo-hygiene:release-checklist"
+   ],
+   "agent": [],
+   "checks": 8,
+   "first": 29032,
+   "cost": 0.1031658
+  },
+  {
+   "arm": "sonnet-crowd-agent",
+   "task": "parse-bug",
+   "skill": [],
+   "agent": [
+    "repo-hygiene:reviewer"
+   ],
+   "checks": null,
+   "first": 29162,
+   "cost": 0.1651584
+  },
+  {
+   "arm": "sonnet-tok-none",
+   "task": "ok",
+   "skill": [],
+   "agent": [],
+   "checks": null,
+   "first": 22160,
+   "cost": 0.0360494
+  },
+  {
+   "arm": "sonnet-tok-pub-all4+hygiene",
+   "task": "ok",
+   "skill": [],
+   "agent": [],
+   "checks": null,
+   "first": 29083,
+   "cost": 0.0637414
+  }
+ ],
+ "totals": {
+  "haiku": {
+   "runs": 87,
+   "list_price": 0.31
+  },
+  "sonnet": {
+   "runs": 6,
+   "list_price": 0.579
+  }
+ }
+}

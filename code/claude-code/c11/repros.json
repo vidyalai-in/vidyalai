@@ -1,0 +1,57 @@
+{
+ "toolz-dissoc-factory": {
+  "code": "from toolz import dissoc\nd = {i: i for i in range(10)}\nassert dissoc(d, 'missing') == d\n",
+  "gold": {
+   "rc": 0,
+   "out": ""
+  },
+  "planted": {
+   "rc": 1,
+   "out": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"/tmp/cc-lab-1000/runs/c11-toolz-dissoc-factory-planted-383ccec4/toolz/dicttoolz.py\", line 220, in dissoc\n    del d2[key]\n        ~~^^^^^\nKeyError: 'missing'"
+  }
+ },
+ "cachetools-stacked": {
+  "code": "import threading\nfrom cachetools import cached, LRUCache\n@cached(LRUCache(10), lock=threading.Lock())\ndef answer():\n    'doc'\n    return 42\nassert answer.__name__ == 'answer', answer.__name__\nassert answer.__wrapped__ is not None\n",
+  "gold": {
+   "rc": 0,
+   "out": ""
+  },
+  "planted": {
+   "rc": 1,
+   "out": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\nAssertionError: wrapper"
+  }
+ },
+ "toolz-accumulate": {
+  "code": "from operator import add\nfrom toolz import accumulate\nassert list(accumulate(add, [1, 2], initial=0)) == [0, 1, 3], list(accumulate(add, [1, 2], initial=0))\n",
+  "gold": {
+   "rc": 0,
+   "out": ""
+  },
+  "planted": {
+   "rc": 1,
+   "out": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nAssertionError: [1, 3]"
+  }
+ },
+ "tomlkit-comma-first": {
+  "code": "import tomlkit\ndoc = tomlkit.parse('a = [1, 2]\\n')\ndoc['a'].insert(0, 9)\ns = tomlkit.dumps(doc)\nprint(repr(s))\nassert tomlkit.parse(s)['a'] == [9, 1, 2]\n",
+  "gold": {
+   "rc": 0,
+   "out": "'a = [9,1, 2]\\n'"
+  },
+  "planted": {
+   "rc": 1,
+   "out": "'a = [91, 2]\\n'\nTraceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nAssertionError"
+  }
+ },
+ "mistune-deflist-indent": {
+  "code": "import mistune\nmd = mistune.create_markdown(plugins=['def_list'])\nhtml = md('Term\\n: a\\n    : b\\n')\nprint(repr(html))\nassert html.count('<dd>') == 1\n",
+  "gold": {
+   "rc": 0,
+   "out": "'<dl>\\n<dt>Term</dt>\\n<dd>a\\n: b</dd>\\n</dl>\\n'"
+  },
+  "planted": {
+   "rc": 1,
+   "out": "'<dl>\\n<dt>Term</dt>\\n<dd>a</dd>\\n<dd>: b</dd>\\n</dl>\\n'\nTraceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAssertionError"
+  }
+ }
+}

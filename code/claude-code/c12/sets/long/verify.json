@@ -1,0 +1,109 @@
+{
+ "set": "long",
+ "repo": "sqlglot",
+ "head": "cc413fa52165e5915b8e0e4000d3d090e0657abf",
+ "changed_files": {
+  "sqlglot-clickhouse-array-join-exprs": [
+   "sqlglot/parser.py",
+   "sqlglot/parsers/clickhouse.py",
+   "tests/dialects/test_clickhouse.py"
+  ],
+  "sqlglot-dollar-param-vs-heredoc": [
+   "sqlglot/dialects/materialize.py",
+   "sqlglot/dialects/risingwave.py",
+   "sqlglot/tokenizer_core.py",
+   "sqlglot/tokens.py",
+   "tests/dialects/test_duckdb.py",
+   "tests/dialects/test_materialize.py",
+   "tests/dialects/test_postgres.py"
+  ],
+  "sqlglot-snowflake-show-semantic": [
+   "sqlglot/expressions/ddl.py",
+   "sqlglot/generators/snowflake.py",
+   "sqlglot/parsers/snowflake.py",
+   "tests/dialects/test_snowflake.py"
+  ],
+  "sqlglot-tsql-extract-dow-doy": [
+   "sqlglot/expressions/temporal.py",
+   "sqlglot/generators/tsql.py",
+   "sqlglot/parser.py",
+   "sqlglot/parsers/postgres.py",
+   "tests/dialects/test_tsql.py"
+  ]
+ },
+ "at_base": {
+  "sqlglot-clickhouse-array-join-exprs": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 1,
+   "p2p_fail": 0
+  },
+  "sqlglot-dollar-param-vs-heredoc": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 3,
+   "p2p_fail": 0
+  },
+  "sqlglot-snowflake-show-semantic": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 3,
+   "p2p_fail": 0
+  },
+  "sqlglot-tsql-extract-dow-doy": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 2,
+   "p2p_fail": 0
+  }
+ },
+ "one_fix": {
+  "sqlglot-clickhouse-array-join-exprs": {
+   "f2p_all_pass": true,
+   "p2p_dropped": 0,
+   "p2p_kept": 47
+  },
+  "sqlglot-dollar-param-vs-heredoc": {
+   "f2p_all_pass": true,
+   "p2p_dropped": 0,
+   "p2p_kept": 157
+  },
+  "sqlglot-snowflake-show-semantic": {
+   "f2p_all_pass": true,
+   "p2p_dropped": 0,
+   "p2p_kept": 118
+  },
+  "sqlglot-tsql-extract-dow-doy": {
+   "f2p_all_pass": true,
+   "p2p_dropped": 0,
+   "p2p_kept": 65
+  }
+ },
+ "at_head": {
+  "sqlglot-clickhouse-array-join-exprs": {
+   "resolved": true,
+   "f2p_pass": 1,
+   "f2p_total": 1,
+   "p2p_fail": 0
+  },
+  "sqlglot-dollar-param-vs-heredoc": {
+   "resolved": true,
+   "f2p_pass": 3,
+   "f2p_total": 3,
+   "p2p_fail": 0
+  },
+  "sqlglot-snowflake-show-semantic": {
+   "resolved": true,
+   "f2p_pass": 3,
+   "f2p_total": 3,
+   "p2p_fail": 0
+  },
+  "sqlglot-tsql-extract-dow-doy": {
+   "resolved": true,
+   "f2p_pass": 2,
+   "f2p_total": 2,
+   "p2p_fail": 0
+  }
+ },
+ "ok": true
+}

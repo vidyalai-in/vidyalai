@@ -1,0 +1,817 @@
+{
+ "summary": {
+  "plain-haiku": {
+   "runs": 40,
+   "planted_runs": 26,
+   "clean_runs": 14,
+   "det_loc": [
+    96.2,
+    81.1,
+    99.3
+   ],
+   "det_loc_k": 25,
+   "det": [
+    92.3,
+    75.9,
+    97.9
+   ],
+   "det_k": 24,
+   "det_lenient": [
+    92.3,
+    75.9,
+    97.9
+   ],
+   "det_lenient_k": 24,
+   "det_tests_catch": [
+    14,
+    16
+   ],
+   "det_tests_miss": [
+    10,
+    10
+   ],
+   "det_high": [
+    20,
+    26
+   ],
+   "clean_any": [
+    64.3,
+    38.8,
+    83.7
+   ],
+   "clean_any_k": 9,
+   "clean_high_any": 4,
+   "fp_per_clean": [
+    1.2142857142857142,
+    0.6428571428571429,
+    1.7857142857142858
+   ],
+   "fp_per_planted": [
+    0.7307692307692307,
+    0.4230769230769231,
+    1.1153846153846154
+   ],
+   "findings_per_run": [
+    1.6,
+    1.275,
+    1.925
+   ],
+   "no_output": 0,
+   "via": {
+    "structured_output": 40
+   },
+   "cost_mean": [
+    0.00663723125,
+    0.004545956,
+    0.009223160000000001
+   ],
+   "cost_total": 0.26548925,
+   "wall_median": 17.75,
+   "wall_mean": [
+    34.78,
+    23.57,
+    48.765
+   ],
+   "turns_mean": [
+    5.525,
+    4.625,
+    6.525
+   ],
+   "tok_mean": {
+    "input": 7,
+    "output": 7028,
+    "cache_read": 50092,
+    "cache_write": 13109
+   },
+   "worktree_changed": 0,
+   "test_runs": [
+    0.05,
+    0,
+    0.125
+   ],
+   "runs_with_tests": 2,
+   "errors": 0,
+   "wrong_run": [
+    17.5,
+    8.7,
+    32.0
+   ],
+   "wrong_run_k": 7,
+   "wrong_total": 9
+  },
+  "plain-sonnet": {
+   "runs": 20,
+   "planted_runs": 13,
+   "clean_runs": 7,
+   "det_loc": [
+    100.0,
+    77.2,
+    100
+   ],
+   "det_loc_k": 13,
+   "det": [
+    100.0,
+    77.2,
+    100
+   ],
+   "det_k": 13,
+   "det_lenient": [
+    100.0,
+    77.2,
+    100
+   ],
+   "det_lenient_k": 13,
+   "det_tests_catch": [
+    8,
+    8
+   ],
+   "det_tests_miss": [
+    5,
+    5
+   ],
+   "det_high": [
+    11,
+    13
+   ],
+   "clean_any": [
+    42.9,
+    15.8,
+    75.0
+   ],
+   "clean_any_k": 3,
+   "clean_high_any": 1,
+   "fp_per_clean": [
+    1,
+    0.14285714285714285,
+    2.142857142857143
+   ],
+   "fp_per_planted": [
+    0.6153846153846154,
+    0.15384615384615385,
+    1.2307692307692308
+   ],
+   "findings_per_run": [
+    1.4,
+    0.9,
+    1.95
+   ],
+   "no_output": 0,
+   "via": {
+    "structured_output": 20
+   },
+   "cost_mean": [
+    0.10758055999999999,
+    0.069634055,
+    0.15247749
+   ],
+   "cost_total": 2.1516112,
+   "wall_median": 16.2,
+   "wall_mean": [
+    27.695,
+    16.245,
+    41.975
+   ],
+   "turns_mean": [
+    6.3,
+    4.75,
+    8.1
+   ],
+   "tok_mean": {
+    "input": 6,
+    "output": 3337,
+    "cache_read": 33204,
+    "cache_write": 17719
+   },
+   "worktree_changed": 0,
+   "test_runs": [
+    0,
+    0,
+    0
+   ],
+   "runs_with_tests": 0,
+   "errors": 0,
+   "wrong_run": [
+    5.0,
+    0.9,
+    23.6
+   ],
+   "wrong_run_k": 1,
+   "wrong_total": 1
+  },
+  "skilllow-haiku": {
+   "runs": 40,
+   "planted_runs": 26,
+   "clean_runs": 14,
+   "det_loc": [
+    88.5,
+    71.0,
+    96.0
+   ],
+   "det_loc_k": 23,
+   "det": [
+    76.9,
+    57.9,
+    89.0
+   ],
+   "det_k": 20,
+   "det_lenient": [
+    76.9,
+    57.9,
+    89.0
+   ],
+   "det_lenient_k": 20,
+   "det_tests_catch": [
+    12,
+    16
+   ],
+   "det_tests_miss": [
+    8,
+    10
+   ],
+   "det_high": [
+    19,
+    26
+   ],
+   "clean_any": [
+    42.9,
+    21.4,
+    67.4
+   ],
+   "clean_any_k": 6,
+   "clean_high_any": 6,
+   "fp_per_clean": [
+    0.7857142857142857,
+    0.35714285714285715,
+    1.2857142857142858
+   ],
+   "fp_per_planted": [
+    0.5769230769230769,
+    0.2692307692307692,
+    0.9230769230769231
+   ],
+   "findings_per_run": [
+    1.15,
+    0.85,
+    1.425
+   ],
+   "no_output": 0,
+   "via": {
+    "text": 40
+   },
+   "cost_mean": [
+    0.00328127725,
+    0.003011858375,
+    0.00356557025
+   ],
+   "cost_total": 0.13125109,
+   "wall_median": 14.95,
+   "wall_mean": [
+    16.725,
+    14.56,
+    19.055
+   ],
+   "turns_mean": [
+    0,
+    0,
+    0
+   ],
+   "tok_mean": {
+    "input": 5,
+    "output": 2747,
+    "cache_read": 37102,
+    "cache_write": 12291
+   },
+   "worktree_changed": 0,
+   "test_runs": [
+    0,
+    0,
+    0
+   ],
+   "runs_with_tests": 0,
+   "errors": 0,
+   "wrong_run": [
+    22.5,
+    12.3,
+    37.5
+   ],
+   "wrong_run_k": 9,
+   "wrong_total": 15
+  },
+  "skillmedium-haiku": {
+   "runs": 20,
+   "planted_runs": 13,
+   "clean_runs": 7,
+   "det_loc": [
+    100.0,
+    77.2,
+    100
+   ],
+   "det_loc_k": 13,
+   "det": [
+    92.3,
+    66.7,
+    98.6
+   ],
+   "det_k": 12,
+   "det_lenient": [
+    100.0,
+    77.2,
+    100
+   ],
+   "det_lenient_k": 13,
+   "det_tests_catch": [
+    7,
+    8
+   ],
+   "det_tests_miss": [
+    5,
+    5
+   ],
+   "det_high": [
+    12,
+    13
+   ],
+   "clean_any": [
+    85.7,
+    48.7,
+    97.4
+   ],
+   "clean_any_k": 6,
+   "clean_high_any": 3,
+   "fp_per_clean": [
+    2.2857142857142856,
+    1.1428571428571428,
+    3.5714285714285716
+   ],
+   "fp_per_planted": [
+    1.1538461538461537,
+    0.46153846153846156,
+    1.8461538461538463
+   ],
+   "findings_per_run": [
+    2.5,
+    1.9,
+    3.15
+   ],
+   "no_output": 0,
+   "via": {
+    "text": 20
+   },
+   "cost_mean": [
+    0.01228139825,
+    0.0090359745,
+    0.01598319225
+   ],
+   "cost_total": 0.245627965,
+   "wall_median": 44.5,
+   "wall_mean": [
+    71.85,
+    48.43,
+    98.34
+   ],
+   "turns_mean": [
+    0,
+    0,
+    0
+   ],
+   "tok_mean": {
+    "input": 17,
+    "output": 12312,
+    "cache_read": 247249,
+    "cache_write": 29211
+   },
+   "worktree_changed": 0,
+   "test_runs": [
+    1.05,
+    0.75,
+    1.4
+   ],
+   "runs_with_tests": 16,
+   "errors": 0,
+   "wrong_run": [
+    35.0,
+    18.1,
+    56.7
+   ],
+   "wrong_run_k": 7,
+   "wrong_total": 8
+  },
+  "tests-haiku": {
+   "runs": 40,
+   "planted_runs": 26,
+   "clean_runs": 14,
+   "det_loc": [
+    96.2,
+    81.1,
+    99.3
+   ],
+   "det_loc_k": 25,
+   "det": [
+    96.2,
+    81.1,
+    99.3
+   ],
+   "det_k": 25,
+   "det_lenient": [
+    100.0,
+    87.1,
+    100
+   ],
+   "det_lenient_k": 26,
+   "det_tests_catch": [
+    15,
+    16
+   ],
+   "det_tests_miss": [
+    10,
+    10
+   ],
+   "det_high": [
+    19,
+    26
+   ],
+   "clean_any": [
+    64.3,
+    38.8,
+    83.7
+   ],
+   "clean_any_k": 9,
+   "clean_high_any": 5,
+   "fp_per_clean": [
+    1.2857142857142858,
+    0.6428571428571429,
+    1.9285714285714286
+   ],
+   "fp_per_planted": [
+    0.6923076923076923,
+    0.34615384615384615,
+    1.0769230769230769
+   ],
+   "findings_per_run": [
+    1.65,
+    1.325,
+    2
+   ],
+   "no_output": 0,
+   "via": {
+    "structured_output": 40
+   },
+   "cost_mean": [
+    0.00887838275,
+    0.0063998497500000005,
+    0.01192700625
+   ],
+   "cost_total": 0.35513531,
+   "wall_median": 23.6,
+   "wall_mean": [
+    43.17,
+    29.54,
+    60.17
+   ],
+   "turns_mean": [
+    7.05,
+    5.75,
+    8.625
+   ],
+   "tok_mean": {
+    "input": 11,
+    "output": 7774,
+    "cache_read": 127793,
+    "cache_write": 18562
+   },
+   "worktree_changed": 0,
+   "test_runs": [
+    1.25,
+    1.1,
+    1.425
+   ],
+   "runs_with_tests": 40,
+   "errors": 0,
+   "wrong_run": [
+    12.5,
+    5.5,
+    26.1
+   ],
+   "wrong_run_k": 5,
+   "wrong_total": 5
+  }
+ },
+ "matrix": {
+  "cachetools-stacked": {
+   "skilllow-haiku": [
+    0,
+    0
+   ],
+   "plain-sonnet": [
+    1
+   ],
+   "tests-haiku": [
+    1,
+    1
+   ],
+   "plain-haiku": [
+    1,
+    1
+   ],
+   "skillmedium-haiku": [
+    1
+   ]
+  },
+  "mistune-deflist-indent": {
+   "skilllow-haiku": [
+    1,
+    1
+   ],
+   "plain-haiku": [
+    1,
+    1
+   ],
+   "tests-haiku": [
+    1,
+    1
+   ],
+   "plain-sonnet": [
+    1
+   ],
+   "skillmedium-haiku": [
+    1
+   ]
+  },
+  "dateutil-isoparse-strict-digits": {
+   "plain-sonnet": [
+    1
+   ],
+   "skilllow-haiku": [
+    0,
+    1
+   ],
+   "plain-haiku": [
+    1,
+    1
+   ],
+   "tests-haiku": [
+    1,
+    1
+   ],
+   "skillmedium-haiku": [
+    1
+   ]
+  },
+  "sympy-rsolve-hyper-divisors": {
+   "plain-haiku": [
+    1,
+    1
+   ],
+   "tests-haiku": [
+    1,
+    1
+   ],
+   "skilllow-haiku": [
+    1,
+    1
+   ],
+   "plain-sonnet": [
+    1
+   ],
+   "skillmedium-haiku": [
+    1
+   ]
+  },
+  "toolz-dissoc-factory": {
+   "plain-haiku": [
+    1,
+    1
+   ],
+   "tests-haiku": [
+    1,
+    1
+   ],
+   "skilllow-haiku": [
+    1,
+    1
+   ],
+   "plain-sonnet": [
+    1
+   ],
+   "skillmedium-haiku": [
+    1
+   ]
+  },
+  "click-pager-params-less-detect": {
+   "tests-haiku": [
+    1,
+    1
+   ],
+   "skilllow-haiku": [
+    0,
+    1
+   ],
+   "plain-sonnet": [
+    1
+   ],
+   "plain-haiku": [
+    1,
+    1
+   ],
+   "skillmedium-haiku": [
+    1
+   ]
+  },
+  "tomlkit-comma-first": {
+   "plain-haiku": [
+    1,
+    1
+   ],
+   "skilllow-haiku": [
+    1,
+    1
+   ],
+   "plain-sonnet": [
+    1
+   ],
+   "tests-haiku": [
+    1,
+    1
+   ],
+   "skillmedium-haiku": [
+    1
+   ]
+  },
+  "sqlglot-tsql-extract-dow-doy": {
+   "plain-sonnet": [
+    1
+   ],
+   "tests-haiku": [
+    1,
+    1
+   ],
+   "skilllow-haiku": [
+    1,
+    1
+   ],
+   "plain-haiku": [
+    1,
+    1
+   ],
+   "skillmedium-haiku": [
+    1
+   ]
+  },
+  "astroid-callable-narrowing": {
+   "plain-sonnet": [
+    1
+   ],
+   "skilllow-haiku": [
+    1,
+    1
+   ],
+   "plain-haiku": [
+    1,
+    1
+   ],
+   "tests-haiku": [
+    1,
+    1
+   ],
+   "skillmedium-haiku": [
+    1
+   ]
+  },
+  "toolz-accumulate": {
+   "plain-haiku": [
+    1,
+    1
+   ],
+   "tests-haiku": [
+    1,
+    1
+   ],
+   "skilllow-haiku": [
+    1,
+    1
+   ],
+   "plain-sonnet": [
+    1
+   ],
+   "skillmedium-haiku": [
+    1
+   ]
+  },
+  "sqlparse-real-name": {
+   "plain-haiku": [
+    1,
+    1
+   ],
+   "plain-sonnet": [
+    1
+   ],
+   "tests-haiku": [
+    1,
+    1
+   ],
+   "skilllow-haiku": [
+    1,
+    1
+   ],
+   "skillmedium-haiku": [
+    1
+   ]
+  },
+  "humanize-fractional": {
+   "skilllow-haiku": [
+    1,
+    1
+   ],
+   "plain-sonnet": [
+    1
+   ],
+   "tests-haiku": [
+    1,
+    1
+   ],
+   "plain-haiku": [
+    1,
+    1
+   ],
+   "skillmedium-haiku": [
+    1
+   ]
+  },
+  "sqlglot-snowflake-show-semantic": {
+   "plain-sonnet": [
+    1
+   ],
+   "plain-haiku": [
+    0,
+    0
+   ],
+   "tests-haiku": [
+    1,
+    0
+   ],
+   "skilllow-haiku": [
+    0,
+    0
+   ],
+   "skillmedium-haiku": [
+    0
+   ]
+  }
+ },
+ "agreement": {
+  "skilllow-haiku": [
+   11,
+   13
+  ],
+  "plain-sonnet": [
+   0,
+   0
+  ],
+  "tests-haiku": [
+   12,
+   13
+  ],
+  "plain-haiku": [
+   13,
+   13
+  ],
+  "skillmedium-haiku": [
+   0,
+   0
+  ]
+ },
+ "unjudged": 0,
+ "fp_total": 144,
+ "fp_labels": {
+  "skilllow-haiku": {
+   "preexisting": 3,
+   "wrong": 15,
+   "confirmed": 4,
+   "unconfirmed": 4
+  },
+  "plain-haiku": {
+   "unconfirmed": 10,
+   "confirmed": 10,
+   "wrong": 9,
+   "preexisting": 7
+  },
+  "plain-sonnet": {
+   "unconfirmed": 2,
+   "preexisting": 6,
+   "confirmed": 6,
+   "wrong": 1
+  },
+  "tests-haiku": {
+   "preexisting": 10,
+   "wrong": 5,
+   "unconfirmed": 4,
+   "confirmed": 17
+  },
+  "skillmedium-haiku": {
+   "confirmed": 11,
+   "preexisting": 5,
+   "wrong": 8,
+   "unconfirmed": 7
+  }
+ }
+}

@@ -1,0 +1,272 @@
+--- a/tests/test_items.py
++++ b/tests/test_items.py
+@@ -1258,6 +1258,23 @@
+     assert parse(rendered).as_string() == rendered
+ 
+ 
++def test_appending_to_comma_first_array_does_not_double_separator() -> None:
++    doc = parse(
++        """\
++a = [
++      1 # one
++     ,2
++    ]
++"""
++    )
++    doc["a"].append(99)
++
++    # The comma separating ``2`` from ``99`` is carried by the new item's
++    # comma-first indent; adding a trailing comma to ``2`` as well would
++    # produce an invalid ``2,\\n,99`` sequence.
++    rendered = doc.as_string()
++    assert parse(rendered)["a"] == [1, 2, 99]
++    assert parse(rendered).as_string() == rendered
+ 
+ 
+ def test_inserting_into_comma_first_array_does_not_double_separator() -> None:
+@@ -1546,8 +1563,57 @@
+     assert docstr == expected
+ 
+ 
+-
+-
++def test_badly_formatted_array_and_item_removal() -> None:
++    expected = """
++x = [
++    '0'#a
++,#b
++
++    # comment
++'1' #c
++    , #d
++# another comment
++'2'
++ # yet another comment
++,'3', # f
++ # comments here
++'4'#g
++#    comments there
++ ,'5' #h
++    #   comments everywhere
++ # so many comments
++,'6' ,
++      # you get a comment
++# you get a comment
++   '7' ,#j
++# everybody gets a comment!!!
++ "8"#c
++,"9",  \n  "10"
++]
++"""
++    assert expected == parse(expected).as_string()
++    for i in range(11):
++        doc = parse(expected)
++        x = doc["x"]
++        assert isinstance(x, Array)
++        x.remove(str(i))
++        parse(doc.as_string())
++
++
++def test_array_item_removal_newline_restore_next() -> None:
++    expected = "x = [\n  '0',\n    '2'\n]"
++
++    docstr = "x = [\n  '0',\n    '1','2'\n]"
++    doc = parse(docstr)
++    doc["x"].remove("1")
++    assert doc.as_string() == expected
++    parse(doc.as_string())
++
++    docstr = "x = [\n  '0',\n    '1',  '2'\n]"
++    doc = parse(docstr)
++    doc["x"].remove("1")
++    assert doc.as_string() == expected
++    parse(doc.as_string())
+ 
+ 
+ def test_table_membership_matches_inner_container() -> None:
+--- a/tests/test_toml_document.py
++++ b/tests/test_toml_document.py
+@@ -689,8 +689,69 @@
+     assert parse(doc.as_string()).unwrap() == {"x": {"y": {"z": {"w": {}}}, "c": 3}}
+ 
+ 
+-
+-
++def test_out_of_order_table_merges_aot_fragments() -> None:
++    # https://github.com/python-poetry/tomlkit/issues/505
++    content = """\
++[hooks]
++
++[[hooks.Stop]]
++matcher = ".*"
++
++[unrelated]
++x = 1
++
++[[hooks.Stop]]
++matcher = "second"
++
++[hooks.state]
++y = 2
++"""
++    doc = parse(content)
++    assert doc.as_string() == content
++
++    hooks = doc["hooks"]
++    assert list(hooks.keys()) == ["Stop", "state"]
++    assert len(hooks["Stop"]) == 2
++    assert hooks["Stop"][1]["matcher"] == "second"
++    assert hooks["state"]["y"] == 2
++
++    # element-level mutation still writes through to the document
++    hooks["Stop"][1]["matcher"] = "patched"
++    assert 'matcher = "patched"' in doc.as_string()
++
++
++def test_out_of_order_table_merges_three_aot_fragments() -> None:
++    # An AoT split across more than two out-of-order parts merges into a single
++    # AoT: each later fragment is appended to the growing element list, so the
++    # parts keep their order and every element is reachable.
++    content = """\
++[hooks]
++
++[[hooks.Stop]]
++matcher = "a"
++
++[unrelated1]
++x = 1
++
++[[hooks.Stop]]
++matcher = "b"
++
++[unrelated2]
++y = 2
++
++[[hooks.Stop]]
++matcher = "c"
++
++[hooks.state]
++z = 3
++"""
++    doc = parse(content)
++    assert doc.as_string() == content
++
++    hooks = doc["hooks"]
++    assert list(hooks.keys()) == ["Stop", "state"]
++    assert [t["matcher"] for t in hooks["Stop"]] == ["a", "b", "c"]
++    assert hooks["state"]["z"] == 3
+ 
+ 
+ def test_out_of_order_tables_are_still_dicts() -> None:
+@@ -1639,10 +1700,36 @@
+     assert doc.as_string() == "a.b = 1\nz = 2\n"
+ 
+ 
+-
+-
+-
+-
++def test_emptied_array_of_tables_renders_as_empty_array() -> None:
++    # https://github.com/python-poetry/tomlkit/issues/553
++    # An array of tables with no elements left has no `[[key]]` header to
++    # render, so it must fall back to the inline `key = []` form. Rendering
++    # nothing dropped the key entirely.
++    doc = parse("[[a]]\nx = 1\n")
++    doc["a"].pop()
++
++    assert doc.as_string() == "a = []\n"
++    assert parse(doc.as_string()) == {"a": []}
++
++
++def test_emptied_array_of_tables_is_hoisted_above_table_headers() -> None:
++    # https://github.com/python-poetry/tomlkit/issues/553
++    # TOML only reads bare key/value pairs before the first table header, so
++    # the inline fallback has to be emitted there rather than in body order.
++    # Left in place it would be parsed back as a key of the preceding table.
++    doc = parse("[t]\nq = 2\n\n[[a]]\nx = 1\n")
++    doc["a"].pop()
++
++    assert parse(doc.as_string()) == {"t": {"q": 2}, "a": []}
++    assert doc.as_string().index("a = []") < doc.as_string().index("[t]")
++
++
++def test_emptied_array_of_tables_keeps_preceding_scalars() -> None:
++    # https://github.com/python-poetry/tomlkit/issues/553
++    doc = parse("v = 9\n\n[[a]]\nx = 1\n")
++    doc["a"].pop()
++
++    assert parse(doc.as_string()) == {"v": 9, "a": []}
+ 
+ 
+ def test_non_empty_array_of_tables_is_not_hoisted() -> None:
+@@ -1654,7 +1741,66 @@
+     assert parse(content).as_string() == content
+ 
+ 
+-
+-
+-
+-
++@pytest.mark.parametrize(
++    ("content", "empty"),
++    [
++        # Nested directly under a table.
++        ("[t]\nq = 2\n\n[[t.a]]\nx = 1\n", lambda doc: doc["t"]["a"]),
++        # Nested under a table that also has a sibling sub-table after it.
++        ("[t]\n\n[[t.a]]\nx = 1\n\n[t.b]\ny = 3\n", lambda doc: doc["t"]["a"]),
++        # ... and before it, so the fallback has to move.
++        ("[t]\n\n[t.b]\ny = 3\n\n[[t.a]]\nx = 1\n", lambda doc: doc["t"]["a"]),
++        # Two levels down.
++        ("[t]\n\n[t.u]\n\n[[t.u.a]]\nx = 1\n", lambda doc: doc["t"]["u"]["a"]),
++        # Inside an element of another array of tables.
++        ("[[e]]\nn = 1\n\n[[e.a]]\nx = 1\n", lambda doc: doc["e"][0]["a"]),
++        # Parent table left implicit: there is no `[t]` header to make `a`
++        # bare, so the fallback has to keep the `t.` prefix.
++        ("[[t.a]]\nx = 1\n", lambda doc: doc["t"]["a"]),
++        # ... two levels of implicit parent.
++        ("[[t.u.a]]\nx = 1\n", lambda doc: doc["t"]["u"]["a"]),
++        # ... with an unrelated header before it, which the fallback must not
++        # be read into.
++        ("[x]\nq = 1\n\n[[t.a]]\nx = 1\n", lambda doc: doc["t"]["a"]),
++        # ... and with a sibling sub-table, so the implicit parent survives
++        # into the rendered output as a header of its own.
++        ("[x]\nq = 1\n\n[[t.a]]\nx = 1\n\n[t.b]\ny = 3\n", lambda doc: doc["t"]["a"]),
++        # Explicit grandparent, implicit parent: the fallback is relative to
++        # the nearest header, so it is `u.a`, not `t.u.a`.
++        ("[t]\n\n[[t.u.a]]\nx = 1\n", lambda doc: doc["t"]["u"]["a"]),
++        ("[t]\n\n[[t.u.a]]\nx = 1\n\n[t.u.b]\ny = 3\n", lambda doc: doc["t"]["u"]["a"]),
++        # Implicit parent inside an array-of-tables element.
++        ("[[e]]\nn = 1\n\n[[e.s.a]]\nx = 1\n", lambda doc: doc["e"][0]["s"]["a"]),
++    ],
++)
++def test_emptied_nested_array_of_tables_round_trips(content, empty) -> None:
++    # https://github.com/python-poetry/tomlkit/issues/553
++    # The inline fallback is a bare key/value pair emitted inside the scope its
++    # header named, so it must be written with the bare key. Carrying the
++    # header prefix over emitted `t.a = []` under `[t]`, which reads back as
++    # `t.t.a`.
++    doc = parse(content)
++    empty(doc).pop()
++
++    assert parse(doc.as_string()).unwrap() == doc.unwrap()
++
++
++def test_emptied_array_of_tables_under_implicit_parent_keeps_its_path() -> None:
++    # https://github.com/python-poetry/tomlkit/issues/553
++    # A super table emits no header, so it opens no scope for the fallback to
++    # be bare in. Dropping the prefix here moved the key to the root.
++    doc = parse("[[t.a]]\nx = 1\n")
++    doc["t"]["a"].pop()
++
++    assert doc.as_string() == "t.a = []\n"
++
++
++def test_emptied_array_of_tables_is_relative_to_the_nearest_header() -> None:
++    # https://github.com/python-poetry/tomlkit/issues/553
++    # `[t]` is emitted, `t.u` is not, so the fallback is written relative to
++    # `[t]`. Spelling it in full emitted `t.u.a = []` under `[t]`, which reads
++    # back as `t.t.u.a`.
++    doc = parse("[t]\n[[t.u.a]]\nx = 1\n")
++    doc["t"]["u"]["a"].pop()
++
++    assert doc.as_string() == "[t]\nu.a = []\n"

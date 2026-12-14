@@ -1,0 +1,3 @@
+github-actions: Claude review: 1 finding(s)
+- `dictutils.py:18` [high] The few-keys branch runs `del d2[key]` with no membership check, unlike the original `if key in d2` guard. When len(keys) < len(d) * 0.6, a missing key raises KeyError (e.g. dissoc({'a':1,'b':2,'c':3,'d':4,'e':5}, 'z')), and duplicate keys (e.g. 'a', 'a') also raise on the second delete. Found by reading the diff; not run, because Bash execution was denied.
+

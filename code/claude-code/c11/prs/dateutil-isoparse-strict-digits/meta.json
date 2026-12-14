@@ -1,0 +1,14 @@
+{
+ "id": "dateutil-isoparse-strict-digits",
+ "set": "hard",
+ "repo": "dateutil",
+ "title": "Reject non-digit characters in isoparse and tzical numeric fields",
+ "src_files": [
+  "src/dateutil/parser/isoparser.py",
+  "src/dateutil/tz/tz.py"
+ ],
+ "test_files": [
+  "tests/test_isoparser.py",
+  "tests/test_tz.py"
+ ]
+}

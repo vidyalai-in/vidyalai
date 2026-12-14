@@ -1,0 +1,12 @@
+{
+ "id": "sqlparse-real-name",
+ "set": "a08",
+ "repo": "sqlparse",
+ "title": "Fix get_real_name for names with more than two dotted parts (#332)",
+ "src_files": [
+  "sqlparse/sql.py"
+ ],
+ "test_files": [
+  "tests/test_parse.py"
+ ]
+}

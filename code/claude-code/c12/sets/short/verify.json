@@ -1,0 +1,98 @@
+{
+ "set": "short",
+ "repo": "sqlparse",
+ "head": "60cdc649726bf1bc4f1b336050560b336da715ec",
+ "changed_files": {
+  "sqlparse-ctas-as": [
+   "sqlparse/engine/grouping.py",
+   "tests/test_grouping.py"
+  ],
+  "sqlparse-typed-literal": [
+   "sqlparse/engine/grouping.py",
+   "tests/test_grouping.py"
+  ],
+  "sqlparse-real-name": [
+   "sqlparse/sql.py",
+   "tests/test_parse.py"
+  ],
+  "sqlparse-strip-ws": [
+   "sqlparse/filters/others.py",
+   "tests/test_format.py"
+  ]
+ },
+ "at_base": {
+  "sqlparse-ctas-as": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 1,
+   "p2p_fail": 3
+  },
+  "sqlparse-typed-literal": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 3,
+   "p2p_fail": 1
+  },
+  "sqlparse-real-name": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 1,
+   "p2p_fail": 0
+  },
+  "sqlparse-strip-ws": {
+   "resolved": false,
+   "f2p_pass": 0,
+   "f2p_total": 1,
+   "p2p_fail": 0
+  }
+ },
+ "one_fix": {
+  "sqlparse-ctas-as": {
+   "f2p_all_pass": true,
+   "p2p_dropped": 3,
+   "p2p_kept": 96
+  },
+  "sqlparse-typed-literal": {
+   "f2p_all_pass": true,
+   "p2p_dropped": 1,
+   "p2p_kept": 96
+  },
+  "sqlparse-real-name": {
+   "f2p_all_pass": true,
+   "p2p_dropped": 0,
+   "p2p_kept": 87
+  },
+  "sqlparse-strip-ws": {
+   "f2p_all_pass": true,
+   "p2p_dropped": 0,
+   "p2p_kept": 64
+  }
+ },
+ "at_head": {
+  "sqlparse-ctas-as": {
+   "resolved": true,
+   "f2p_pass": 1,
+   "f2p_total": 1,
+   "p2p_fail": 0
+  },
+  "sqlparse-typed-literal": {
+   "resolved": true,
+   "f2p_pass": 3,
+   "f2p_total": 3,
+   "p2p_fail": 0
+  },
+  "sqlparse-real-name": {
+   "resolved": true,
+   "f2p_pass": 1,
+   "f2p_total": 1,
+   "p2p_fail": 0
+  },
+  "sqlparse-strip-ws": {
+   "resolved": true,
+   "f2p_pass": 1,
+   "f2p_total": 1,
+   "p2p_fail": 0
+  }
+ },
+ "ok": true
+}

@@ -1,0 +1,13 @@
+{
+ "id": "toolz-dissoc-factory",
+ "set": "hard",
+ "repo": "toolz",
+ "title": "Merge pull request #425 from groutr/faster-dissoc | Faster dissoc",
+ "src_files": [
+  "toolz/curried/__init__.py",
+  "toolz/dicttoolz.py"
+ ],
+ "test_files": [
+  "toolz/tests/test_dicttoolz.py"
+ ]
+}

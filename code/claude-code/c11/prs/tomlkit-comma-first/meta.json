@@ -1,0 +1,12 @@
+{
+ "id": "tomlkit-comma-first",
+ "set": "a08",
+ "repo": "tomlkit",
+ "title": "Fix doubled comma when inserting into a comma-first array (#499)",
+ "src_files": [
+  "tomlkit/items.py"
+ ],
+ "test_files": [
+  "tests/test_items.py"
+ ]
+}

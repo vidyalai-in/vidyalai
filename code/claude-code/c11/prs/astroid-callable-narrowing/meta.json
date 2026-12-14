@@ -1,0 +1,12 @@
+{
+ "id": "astroid-callable-narrowing",
+ "set": "hard",
+ "repo": "astroid",
+ "title": "Narrow inferred values with callable() conditions",
+ "src_files": [
+  "astroid/constraint.py"
+ ],
+ "test_files": [
+  "tests/test_constraint.py"
+ ]
+}

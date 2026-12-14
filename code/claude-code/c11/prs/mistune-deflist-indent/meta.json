@@ -1,0 +1,12 @@
+{
+ "id": "mistune-deflist-indent",
+ "set": "a08",
+ "repo": "mistune",
+ "title": "Merge pull request #506 from AryanRG/fix/indented-def-list-markers",
+ "src_files": [
+  "src/mistune/plugins/def_list.py"
+ ],
+ "test_files": [
+  "tests/test_def_list.py"
+ ]
+}

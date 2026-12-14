@@ -1,0 +1,114 @@
+{
+ "cachetools-rr-empty": [
+  "cachetools",
+  "ISS-101"
+ ],
+ "cachetools-stacked": [
+  "cachetools",
+  "ISS-102"
+ ],
+ "humanize-fractional": [
+  "humanize",
+  "ISS-101"
+ ],
+ "humanize-intcomma": [
+  "humanize",
+  "ISS-102"
+ ],
+ "humanize-years": [
+  "humanize",
+  "ISS-103"
+ ],
+ "marshmallow-enum-name": [
+  "marshmallow",
+  "ISS-101"
+ ],
+ "marshmallow-partial-datakey": [
+  "marshmallow",
+  "ISS-102"
+ ],
+ "marshmallow-pluck": [
+  "marshmallow",
+  "ISS-103"
+ ],
+ "marshmallow-url-fragment": [
+  "marshmallow",
+  "ISS-104"
+ ],
+ "mistune-deflist-indent": [
+  "mistune",
+  "ISS-101"
+ ],
+ "mistune-empty-ref": [
+  "mistune",
+  "ISS-102"
+ ],
+ "mistune-quote-gt": [
+  "mistune",
+  "ISS-103"
+ ],
+ "parse-meridiem": [
+  "parse",
+  "ISS-101"
+ ],
+ "parse-month-case": [
+  "parse",
+  "ISS-102"
+ ],
+ "parse-time-tz": [
+  "parse",
+  "ISS-103"
+ ],
+ "parse-tz-minutes": [
+  "parse",
+  "ISS-104"
+ ],
+ "semver-next-build": [
+  "python-semver",
+  "ISS-101"
+ ],
+ "semver-replace-subclass": [
+  "python-semver",
+  "ISS-102"
+ ],
+ "sqlparse-ctas-as": [
+  "sqlparse",
+  "ISS-101"
+ ],
+ "sqlparse-deepcopy": [
+  "sqlparse",
+  "ISS-102"
+ ],
+ "sqlparse-real-name": [
+  "sqlparse",
+  "ISS-103"
+ ],
+ "sqlparse-strip-ws": [
+  "sqlparse",
+  "ISS-104"
+ ],
+ "sqlparse-typed-literal": [
+  "sqlparse",
+  "ISS-105"
+ ],
+ "tomlkit-comma-first": [
+  "tomlkit",
+  "ISS-101"
+ ],
+ "tomlkit-esc": [
+  "tomlkit",
+  "ISS-102"
+ ],
+ "tomlkit-slice-del": [
+  "tomlkit",
+  "ISS-103"
+ ],
+ "toolz-accumulate": [
+  "toolz",
+  "ISS-101"
+ ],
+ "toolz-interpose": [
+  "toolz",
+  "ISS-102"
+ ]
+}

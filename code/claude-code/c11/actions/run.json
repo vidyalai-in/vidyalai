@@ -1,0 +1,29 @@
+[
+ {
+  "n": 5,
+  "run_id": 49211355090,
+  "run_attempt": 1,
+  "workflow": "Claude review",
+  "trigger": "pull_request synchronize (push merging the OAuth-token workflow change into the PR branch)",
+  "auth": "claude_code_oauth_token (subscription; apiKeySource none)",
+  "model": "claude-haiku-5-5",
+  "claude_code_version": "2.1.345",
+  "result": "success: 1 finding, dictutils.py:18 high, the planted missing membership check (KeyError on a missing key); a python3 repro attempt via Bash was denied by dontAsk (only git diff allowed); PR comment posted; gate step exited 1 on the high finding, so the check failed as designed",
+  "is_error": false,
+  "turns": 5,
+  "tokens": {
+   "input": 1306,
+   "output": 2570,
+   "cache_read": 67091,
+   "cache_write": 24364
+  },
+  "thinking_tokens": 1656,
+  "cost_usd_action_reported": 0.00695931,
+  "cost_usd_ledger_prices": 0.005132,
+  "cost_note": "subscription run: list-price estimate, not a charge; the action's figure prices the 1-hour cache write higher than ledger.py's cache_write rate",
+  "claude_duration_ms": 13168,
+  "claude_step_ms": 26654,
+  "run_duration_s": 45,
+  "created": "2026-12-14T04:18:23Z"
+ }
+]

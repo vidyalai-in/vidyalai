@@ -1,0 +1,15 @@
+{
+ "id": "tomlkit-arrays-edit-composite",
+ "set": "hard",
+ "repo": "tomlkit",
+ "title": "Render an emptied array of tables as an empty array (#567) + Merge AoT fragments when building an out-of-order table proxy (#507) + Fix array item removal (#409)",
+ "src_files": [
+  "tomlkit/container.py",
+  "tomlkit/items.py",
+  "tomlkit/parser.py"
+ ],
+ "test_files": [
+  "tests/test_items.py",
+  "tests/test_toml_document.py"
+ ]
+}

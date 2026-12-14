@@ -1,0 +1,12 @@
+{
+ "id": "click-pager-params-less-detect",
+ "set": "hard",
+ "repo": "click",
+ "title": "Forward all user's parameters set in `PAGER` and improve flag detection (#3777) | ",
+ "src_files": [
+  "src/click/_termui_impl.py"
+ ],
+ "test_files": [
+  "tests/test_termui.py"
+ ]
+}

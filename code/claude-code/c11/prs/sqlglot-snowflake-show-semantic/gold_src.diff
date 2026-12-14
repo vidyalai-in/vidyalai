@@ -1,0 +1,125 @@
+--- a/sqlglot/expressions/ddl.py
++++ b/sqlglot/expressions/ddl.py
+@@ -221,6 +221,7 @@
+         "position": False,
+         "types": False,
+         "privileges": False,
++        "for_metric": False,
+         "for_table": False,
+         "for_group": False,
+         "for_user": False,
+--- a/sqlglot/generators/snowflake.py
++++ b/sqlglot/generators/snowflake.py
+@@ -28,7 +28,7 @@
+     var_map_sql,
+ )
+ from sqlglot.generator import unsupported_args
+-from sqlglot.helper import find_new_name, flatten, seq_get
++from sqlglot.helper import csv, find_new_name, flatten, seq_get
+ from sqlglot.optimizer.scope import build_scope, find_all_in_scope
+ from sqlglot.parsers.snowflake import (
+     RANKING_WINDOW_FUNCTIONS_WITH_FRAME,
+@@ -866,12 +866,11 @@
+         like = self.sql(expression, "like")
+         like = f" LIKE {like}" if like else ""
+ 
+-        scope = self.sql(expression, "scope")
+-        scope = f" {scope}" if scope else ""
+-
+-        scope_kind = self.sql(expression, "scope_kind")
+-        if scope_kind:
+-            scope_kind = f" IN {scope_kind}"
++        scope = csv(self.sql(expression, "scope_kind"), self.sql(expression, "scope"), sep=" ")
++        scope = f" IN {scope}" if scope else ""
++
++        for_metric = self.sql(expression, "for_metric")
++        for_metric = f" FOR METRIC {for_metric}" if for_metric else ""
+ 
+         starts_with = self.sql(expression, "starts_with")
+         if starts_with:
+@@ -886,7 +885,7 @@
+         privileges = self.expressions(expression, key="privileges", flat=True)
+         privileges = f" WITH PRIVILEGES {privileges}" if privileges else ""
+ 
+-        return f"SHOW {terse}{iceberg}{expression.name}{history}{like}{scope_kind}{scope}{starts_with}{limit}{from_}{privileges}"
++        return f"SHOW {terse}{iceberg}{expression.name}{history}{like}{scope}{for_metric}{starts_with}{limit}{from_}{privileges}"
+ 
+     def rowaccessproperty_sql(self, expression: exp.RowAccessProperty) -> str:
+         if not expression.this:
+--- a/sqlglot/parsers/snowflake.py
++++ b/sqlglot/parsers/snowflake.py
+@@ -877,6 +877,10 @@
+         "OBJECTS": _show_parser("OBJECTS"),
+         "TABLES": _show_parser("TABLES"),
+         "VIEWS": _show_parser("VIEWS"),
++        "SEMANTIC VIEWS": _show_parser("SEMANTIC VIEWS"),
++        "SEMANTIC DIMENSIONS": _show_parser("SEMANTIC DIMENSIONS"),
++        "SEMANTIC METRICS": _show_parser("SEMANTIC METRICS"),
++        "SEMANTIC FACTS": _show_parser("SEMANTIC FACTS"),
+         "INDEXES": _show_parser("INDEXES"),
+         "PRIMARY KEYS": _show_parser("PRIMARY KEYS"),
+         "IMPORTED KEYS": _show_parser("IMPORTED KEYS"),
+@@ -896,6 +900,7 @@
+         "TERSE OBJECTS": _show_parser("OBJECTS", terse=True),
+         "TERSE TABLES": _show_parser("TABLES", terse=True),
+         "TERSE VIEWS": _show_parser("VIEWS", terse=True),
++        "TERSE SEMANTIC VIEWS": _show_parser("SEMANTIC VIEWS", terse=True),
+         "TERSE INDEXES": _show_parser("INDEXES", terse=True),
+         "TERSE SEQUENCES": _show_parser("SEQUENCES", terse=True),
+         "TERSE USERS": _show_parser("USERS", terse=True),
+@@ -929,9 +934,17 @@
+         "OBJECTS",
+         "TABLES",
+         "VIEWS",
++        "SEMANTIC VIEWS",
+         "SEQUENCES",
+         "UNIQUE KEYS",
+         "IMPORTED KEYS",
++    }
++
++    SEMANTIC_KINDS: t.ClassVar = {
++        "SEMANTIC VIEWS",
++        "SEMANTIC DIMENSIONS",
++        "SEMANTIC METRICS",
++        "SEMANTIC FACTS",
+     }
+ 
+     NON_TABLE_CREATABLES: t.ClassVar = {"STORAGE INTEGRATION", "TAG", "WAREHOUSE", "STREAMLIT"}
+@@ -1279,6 +1292,15 @@
+ 
+         return super()._parse_id_var(any_token=any_token, tokens=tokens)
+ 
++    def _parse_show(self) -> exp.Expr | None:
++        start = self._prev
++        show = self._try_parse(super()._parse_show)
++
++        if not show or self._curr:
++            return self._parse_as_command(start)
++
++        return show
++
+     def _parse_show_snowflake(
+         self, this: str, terse: bool = False, iceberg: bool = False
+     ) -> exp.Show:
+@@ -1299,6 +1321,13 @@
+                 scope_kind = "APPLICATION"
+                 if self._match_text_seq("PACKAGE"):
+                     scope_kind += " PACKAGE"
++                scope = self._parse_table_parts()
++            elif this in self.SEMANTIC_KINDS and self._curr.token_type not in (
++                TokenType.DATABASE,
++                TokenType.SCHEMA,
++            ):
++                if this in self.SCHEMA_KINDS:
++                    scope_kind = "SCHEMA"
+                 scope = self._parse_table_parts()
+             elif self._match_set(self.DB_CREATABLES):
+                 scope_kind = self._prev.text.upper()
+@@ -1321,6 +1350,7 @@
+                 like=like,
+                 scope=scope,
+                 scope_kind=scope_kind,
++                for_metric=self._match_text_seq("FOR", "METRIC") and self._parse_column(),
+                 starts_with=self._match_text_seq("STARTS", "WITH") and self._parse_string(),
+                 limit=self._parse_limit(),
+                 from_=self._parse_string() if self._match(TokenType.FROM) else None,

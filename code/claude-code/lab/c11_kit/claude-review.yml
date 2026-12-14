@@ -1,0 +1,53 @@
+name: Claude review
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - id: review
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Review this pull request: the changes are `git diff origin/${{ github.base_ref }}...HEAD`.
+            Report only correctness bugs the change introduces, not style. Do not modify files.
+            For each finding give file, line (in the new file), severity (high, medium or low)
+            and a one- or two-sentence description. Return an empty list if there are none.
+          claude_args: |
+            --model claude-haiku-5-5
+            --max-turns 8
+            --max-budget-usd 0.50
+            --permission-mode dontAsk
+            --allowedTools "Read,Grep,Glob,Bash(git diff *)"
+            --json-schema '{"type":"object","properties":{"findings":{"type":"array","items":{"type":"object","properties":{"file":{"type":"string"},"line":{"type":"integer"},"severity":{"type":"string","enum":["high","medium","low"]},"description":{"type":"string"}},"required":["file","line","severity","description"]}}},"required":["findings"]}'
+      - name: Post findings and fail on high severity
+        if: steps.review.outputs.structured_output != ''
+        env:
+          OUTPUT: ${{ steps.review.outputs.structured_output }}
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          {
+            echo "Claude review: $(jq '.findings | length' <<<"$OUTPUT") finding(s)"
+            jq -r '.findings[] | "- `\(.file):\(.line)` [\(.severity)] \(.description)"' <<<"$OUTPUT"
+          } > review.md
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file review.md
+          jq -e '[.findings[] | select(.severity == "high")] | length == 0' <<<"$OUTPUT"
+      - if: always() && steps.review.outputs.execution_file != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude-execution
+          path: ${{ steps.review.outputs.execution_file }}

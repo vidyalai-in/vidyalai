@@ -1,0 +1,12 @@
+{
+ "id": "toolz-accumulate",
+ "set": "a08",
+ "repo": "toolz",
+ "title": "Merge pull request #410 from groutr/fix-accumulate-3.7",
+ "src_files": [
+  "toolz/itertoolz.py"
+ ],
+ "test_files": [
+  "toolz/tests/test_itertoolz.py"
+ ]
+}

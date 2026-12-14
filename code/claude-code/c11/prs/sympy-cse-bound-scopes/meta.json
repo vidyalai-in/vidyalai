@@ -1,0 +1,13 @@
+{
+ "id": "sympy-cse-bound-scopes",
+ "set": "hard",
+ "repo": "sympy",
+ "title": "simplify: preserve binding scopes during CSE (#31614)",
+ "src_files": [
+  "sympy/simplify/cse_main.py"
+ ],
+ "test_files": [
+  "sympy/simplify/tests/test_cse.py",
+  "sympy/utilities/tests/test_lambdify.py"
+ ]
+}

@@ -1,0 +1,45 @@
+--- a/tests/dialects/test_clickhouse.py
++++ b/tests/dialects/test_clickhouse.py
+@@ -2246,6 +2246,42 @@
+         self.validate_identity("REVOKE SELECT(x, y) ON db.table FROM john")
+         self.validate_identity("REVOKE INSERT(x, y) ON db.table FROM john")
+ 
++    def test_array_join(self):
++        expr = self.validate_identity(
++            "SELECT * FROM arrays_test ARRAY JOIN arr1, arrays_test.arr2 AS foo, ['a', 'b', 'c'] AS elem"
++        )
++        joins = expr.args["joins"]
++        self.assertEqual(len(joins), 1)
++
++        join = joins[0]
++        self.assertEqual(join.kind, "ARRAY")
++        self.assertIsInstance(join.this, exp.Column)
++
++        self.assertEqual(len(join.expressions), 2)
++        self.assertIsInstance(join.expressions[0], exp.Alias)
++        self.assertIsInstance(join.expressions[0].this, exp.Column)
++
++        self.assertIsInstance(join.expressions[1], exp.Alias)
++        self.assertIsInstance(join.expressions[1].this, exp.Array)
++
++        self.validate_identity("SELECT s, arr FROM arrays_test ARRAY JOIN arr")
++        self.validate_identity("SELECT s, arr, a FROM arrays_test LEFT ARRAY JOIN arr AS a")
++        self.validate_identity(
++            "SELECT s, arr_external FROM arrays_test ARRAY JOIN [1, 2, 3] AS arr_external"
++        )
++        self.validate_identity(
++            "SELECT * FROM arrays_test ARRAY JOIN [1, 2, 3] AS arr_external1, ['a', 'b', 'c'] AS arr_external2, splitByString(',', 'asd,qwerty,zxc') AS arr_external3"
++        )
++        self.validate_identity(
++            "CREATE MATERIALIZED VIEW mv TO dst AS SELECT x FROM t "
++            "ARRAY JOIN (JSONExtractKeysAndValuesRaw(s)).2 AS x"
++        ).assert_is(exp.Create)
++        self.validate_identity("SELECT x FROM t ARRAY JOIN JSONExtractKeysAndValuesRaw(s).2 AS x")
++        self.validate_identity("SELECT x, y FROM t LEFT ARRAY JOIN tup.2 AS x, arr[1] AS y")
++        self.validate_identity(
++            "SELECT x, y FROM t INNER ARRAY JOIN (identity(arr))[1] AS x, identity(tup).a AS y"
++        )
++        self.validate_identity("SELECT x FROM t ARRAY JOIN arr ARRAY JOIN arr AS x")
+ 
+     def test_traverse_scope(self):
+         sql = "SELECT * FROM t FINAL"

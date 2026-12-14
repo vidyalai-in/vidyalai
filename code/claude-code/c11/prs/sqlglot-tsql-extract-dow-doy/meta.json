@@ -1,0 +1,15 @@
+{
+ "id": "sqlglot-tsql-extract-dow-doy",
+ "set": "hard",
+ "repo": "sqlglot",
+ "title": "fix(tsql): translate PostgreSQL DOW and DOY extraction [CODEX] (#9376)",
+ "src_files": [
+  "sqlglot/expressions/temporal.py",
+  "sqlglot/generators/tsql.py",
+  "sqlglot/parser.py",
+  "sqlglot/parsers/postgres.py"
+ ],
+ "test_files": [
+  "tests/dialects/test_tsql.py"
+ ]
+}
