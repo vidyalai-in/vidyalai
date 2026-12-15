@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {"type": "string", "enum": ["fixed", "not_fixed", "gave_up"]},
+    "files_changed": {"type": "array", "items": {"type": "string"}},
+    "tests_run": {"type": "array", "items": {"type": "string"}},
+    "summary": {"type": "string"}
+  },
+  "required": ["status", "files_changed", "tests_run", "summary"],
+  "additionalProperties": false
+}

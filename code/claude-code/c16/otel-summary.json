@@ -1,0 +1,371 @@
+{
+ "metrics": {
+  "claude_code.session.count": [
+   [
+    1,
+    {}
+   ]
+  ],
+  "claude_code.cost.usage": [
+   [
+    0.0037314,
+    {
+     "model": "claude-haiku-5-5"
+    }
+   ],
+   [
+    0.00233147,
+    {
+     "model": "claude-haiku-5-5"
+    }
+   ],
+   [
+    0.0017861,
+    {
+     "model": "claude-haiku-5-5"
+    }
+   ]
+  ],
+  "claude_code.token.usage": [
+   [
+    4,
+    {
+     "model": "claude-haiku-5-5",
+     "type": "input"
+    }
+   ],
+   [
+    1039,
+    {
+     "model": "claude-haiku-5-5",
+     "type": "output"
+    }
+   ],
+   [
+    37250,
+    {
+     "model": "claude-haiku-5-5",
+     "type": "cacheRead"
+    }
+   ],
+   [
+    14195,
+    {
+     "model": "claude-haiku-5-5",
+     "type": "cacheCreation"
+    }
+   ],
+   [
+    4,
+    {
+     "model": "claude-haiku-5-5",
+     "type": "input"
+    }
+   ],
+   [
+    1939,
+    {
+     "model": "claude-haiku-5-5",
+     "type": "output"
+    }
+   ],
+   [
+    58177,
+    {
+     "model": "claude-haiku-5-5",
+     "type": "cacheRead"
+    }
+   ],
+   [
+    3899,
+    {
+     "model": "claude-haiku-5-5",
+     "type": "cacheCreation"
+    }
+   ],
+   [
+    4,
+    {
+     "model": "claude-haiku-5-5",
+     "type": "input"
+    }
+   ],
+   [
+    1571,
+    {
+     "model": "claude-haiku-5-5",
+     "type": "output"
+    }
+   ],
+   [
+    64640,
+    {
+     "model": "claude-haiku-5-5",
+     "type": "cacheRead"
+    }
+   ],
+   [
+    1769,
+    {
+     "model": "claude-haiku-5-5",
+     "type": "cacheCreation"
+    }
+   ]
+  ],
+  "claude_code.lines_of_code.count": [
+   [
+    5,
+    {
+     "type": "added",
+     "model": "claude-haiku-5-5"
+    }
+   ],
+   [
+    2,
+    {
+     "type": "removed",
+     "model": "claude-haiku-5-5"
+    }
+   ]
+  ],
+  "claude_code.code_edit_tool.decision": [
+   [
+    2,
+    {
+     "decision": "accept",
+     "source": "config",
+     "tool_name": "Edit",
+     "model": "claude-haiku-5-5",
+     "language": "Python"
+    }
+   ]
+  ],
+  "claude_code.active_time.total": [
+   [
+    26.151,
+    {
+     "type": "cli"
+    }
+   ]
+  ]
+ },
+ "events": {
+  "managed_settings_resolved": 1,
+  "plugin_loaded": 5,
+  "user_prompt": 1,
+  "tool_decision": 7,
+  "api_request": 6,
+  "tool_result": 7,
+  "retention_sweep": 1,
+  "assistant_response": 5
+ },
+ "metric_attr_keys": [
+  "anthropic.custom_base_url",
+  "anthropic.plan",
+  "anthropic.provider",
+  "canonical_model",
+  "decision",
+  "effort",
+  "language",
+  "model",
+  "organization.id",
+  "query_source",
+  "session.id",
+  "source",
+  "start_type",
+  "terminal.type",
+  "tool_name",
+  "type",
+  "user.email",
+  "user.id"
+ ],
+ "resource_attr_keys": [
+  "host.arch",
+  "os.type",
+  "os.version",
+  "service.name",
+  "service.version",
+  "wsl.version"
+ ],
+ "event_attr_keys": {
+  "managed_settings_resolved": [
+   "anthropic.custom_base_url",
+   "anthropic.plan",
+   "anthropic.provider",
+   "event.name",
+   "event.sequence",
+   "event.timestamp",
+   "managed_settings.helper.applied",
+   "managed_settings.helper.state",
+   "managed_settings.source_behavior",
+   "managed_settings.sources",
+   "managed_settings.trigger",
+   "organization.id",
+   "session.id",
+   "terminal.type",
+   "user.email",
+   "user.id"
+  ],
+  "plugin_loaded": [
+   "agent_path_count",
+   "anthropic.custom_base_url",
+   "anthropic.plan",
+   "anthropic.provider",
+   "command_path_count",
+   "enabled_via",
+   "event.name",
+   "event.sequence",
+   "event.timestamp",
+   "has_hooks",
+   "has_mcp",
+   "host_owned_mcp",
+   "marketplace.name",
+   "organization.id",
+   "plugin.name",
+   "plugin.scope",
+   "plugin_id_hash",
+   "safe_mode",
+   "session.id",
+   "skill_path_count",
+   "terminal.type",
+   "user.email",
+   "user.id"
+  ],
+  "user_prompt": [
+   "anthropic.custom_base_url",
+   "anthropic.plan",
+   "anthropic.provider",
+   "event.name",
+   "event.sequence",
+   "event.timestamp",
+   "message.uuid",
+   "organization.id",
+   "prompt",
+   "prompt.id",
+   "prompt_length",
+   "prompt_text",
+   "session.id",
+   "terminal.type",
+   "user.email",
+   "user.id"
+  ],
+  "tool_decision": [
+   "anthropic.custom_base_url",
+   "anthropic.plan",
+   "anthropic.provider",
+   "canonical_model",
+   "decision",
+   "event.name",
+   "event.sequence",
+   "event.timestamp",
+   "model",
+   "organization.id",
+   "permission_mode",
+   "prompt.id",
+   "request_id",
+   "session.id",
+   "source",
+   "terminal.type",
+   "tool_name",
+   "tool_source",
+   "tool_use_id",
+   "user.email",
+   "user.id"
+  ],
+  "api_request": [
+   "anthropic.custom_base_url",
+   "anthropic.plan",
+   "anthropic.provider",
+   "cache_creation_1h_tokens",
+   "cache_creation_5m_tokens",
+   "cache_creation_tokens",
+   "cache_outcome",
+   "cache_read_tokens",
+   "cache_ttl",
+   "canonical_model",
+   "client_request_id",
+   "context_window_size",
+   "cost_usd",
+   "cost_usd_micros",
+   "duration_ms",
+   "effort",
+   "event.name",
+   "event.sequence",
+   "event.timestamp",
+   "input_tokens",
+   "model",
+   "organization.id",
+   "output_tokens",
+   "prompt.id",
+   "query_source",
+   "request_id",
+   "session.id",
+   "speed",
+   "terminal.type",
+   "ttft_ms",
+   "user.email",
+   "user.id"
+  ],
+  "tool_result": [
+   "anthropic.custom_base_url",
+   "anthropic.plan",
+   "anthropic.provider",
+   "duration_ms",
+   "error_type",
+   "event.name",
+   "event.sequence",
+   "event.timestamp",
+   "organization.id",
+   "prompt.id",
+   "request_id",
+   "session.id",
+   "success",
+   "terminal.type",
+   "tool_input_size_bytes",
+   "tool_name",
+   "tool_result_size_bytes",
+   "tool_use_id",
+   "user.email",
+   "user.id"
+  ],
+  "retention_sweep": [
+   "anthropic.custom_base_url",
+   "anthropic.plan",
+   "anthropic.provider",
+   "event.name",
+   "event.sequence",
+   "event.timestamp",
+   "organization.id",
+   "period_days",
+   "prompt.id",
+   "result",
+   "session.id",
+   "skip_reason",
+   "terminal.type",
+   "used_default",
+   "user.email",
+   "user.id"
+  ],
+  "assistant_response": [
+   "anthropic.custom_base_url",
+   "anthropic.plan",
+   "anthropic.provider",
+   "canonical_model",
+   "event.name",
+   "event.sequence",
+   "event.timestamp",
+   "message.uuid",
+   "model",
+   "organization.id",
+   "prompt.id",
+   "query_source",
+   "request_id",
+   "response",
+   "response_length",
+   "session.id",
+   "terminal.type",
+   "user.email",
+   "user.id"
+  ]
+ }
+}

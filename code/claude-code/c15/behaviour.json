@@ -1,0 +1,2708 @@
+[
+ {
+  "arm": "oc-local",
+  "task": "cachetools-rr-empty",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 167.1,
+  "n_calls": 17,
+  "max_identical_in_a_row": 1,
+  "test_runs": 3,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 19,
+  "side_requests": 1,
+  "first_prompt": 5492,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 25787,
+  "max_output": 1116,
+  "output_total": 4639,
+  "prompt_total": 336987,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "glob": 1,
+   "read": 6,
+   "edit": 3,
+   "execute": 1,
+   "shell": 5,
+   "grep": 1
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "cachetools-rr-empty",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 119.5,
+  "n_calls": 11,
+  "max_identical_in_a_row": 1,
+  "test_runs": 3,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 12,
+  "side_requests": 0,
+  "first_prompt": 16541,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 31103,
+  "max_output": 909,
+  "output_total": 2797,
+  "prompt_total": 296415,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 5,
+   "Read": 4,
+   "Edit": 2
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "humanize-fractional",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 123.6,
+  "n_calls": 6,
+  "max_identical_in_a_row": 1,
+  "test_runs": 2,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 7,
+  "side_requests": 0,
+  "first_prompt": 16479,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 24319,
+  "max_output": 1804,
+  "output_total": 2720,
+  "prompt_total": 145519,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 4,
+   "Read": 1,
+   "Edit": 1
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "humanize-fractional",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 278.3,
+  "n_calls": 8,
+  "max_identical_in_a_row": 1,
+  "test_runs": 2,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 10,
+  "side_requests": 1,
+  "first_prompt": 5505,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 26730,
+  "max_output": 6952,
+  "output_total": 8659,
+  "prompt_total": 166234,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "glob": 1,
+   "read": 2,
+   "edit": 1,
+   "execute": 1,
+   "shell": 3
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "humanize-years",
+  "rep": 0,
+  "resolved": false,
+  "timed_out": false,
+  "wall_s": 265.5,
+  "n_calls": 11,
+  "max_identical_in_a_row": 1,
+  "test_runs": 3,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 13,
+  "side_requests": 1,
+  "first_prompt": 5447,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 41525,
+  "max_output": 2659,
+  "output_total": 7426,
+  "prompt_total": 272140,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "read": 4,
+   "glob": 1,
+   "edit": 1,
+   "shell": 5
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "humanize-years",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 917.7,
+  "n_calls": 13,
+  "max_identical_in_a_row": 1,
+  "test_runs": 3,
+  "compactions": 1,
+  "output_limit_hits": 1,
+  "model_requests": 15,
+  "side_requests": 0,
+  "first_prompt": 16411,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 30800,
+  "max_output": 16384,
+  "output_total": 26497,
+  "prompt_total": 355646,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 7,
+   "Read": 4,
+   "Edit": 2
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "marshmallow-partial-datakey",
+  "rep": 0,
+  "resolved": false,
+  "timed_out": false,
+  "wall_s": 144.6,
+  "n_calls": 3,
+  "max_identical_in_a_row": 1,
+  "test_runs": 0,
+  "compactions": 1,
+  "output_limit_hits": 0,
+  "model_requests": 5,
+  "side_requests": 0,
+  "first_prompt": 16726,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 45101,
+  "max_output": 1108,
+  "output_total": 2145,
+  "prompt_total": 139805,
+  "edited": false,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 1,
+   "Read": 2
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "marshmallow-partial-datakey",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 219.7,
+  "n_calls": 16,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 21,
+  "side_requests": 1,
+  "first_prompt": 5528,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 47339,
+  "max_output": 1407,
+  "output_total": 5452,
+  "prompt_total": 258896,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "explore": 1,
+   "subagent": 1,
+   "grep": 4,
+   "read": 6,
+   "edit": 1,
+   "shell": 2,
+   "execute": 1
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "marshmallow-url-fragment",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 111.1,
+  "n_calls": 7,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 9,
+  "side_requests": 1,
+  "first_prompt": 5459,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 18622,
+  "max_output": 2319,
+  "output_total": 3237,
+  "prompt_total": 106653,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "read": 2,
+   "glob": 1,
+   "edit": 1,
+   "execute": 1,
+   "shell": 2
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "marshmallow-url-fragment",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 747.4,
+  "n_calls": 16,
+  "max_identical_in_a_row": 1,
+  "test_runs": 4,
+  "compactions": 0,
+  "output_limit_hits": 1,
+  "model_requests": 18,
+  "side_requests": 0,
+  "first_prompt": 16581,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 29876,
+  "max_output": 16384,
+  "output_total": 21626,
+  "prompt_total": 479108,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 12,
+   "Read": 2,
+   "Edit": 2
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "mistune-empty-ref",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 78.6,
+  "n_calls": 8,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 8,
+  "side_requests": 0,
+  "first_prompt": 16458,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 26407,
+  "max_output": 357,
+  "output_total": 1570,
+  "prompt_total": 184942,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 5,
+   "Read": 2,
+   "Edit": 1
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "mistune-empty-ref",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 148.2,
+  "n_calls": 19,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 18,
+  "side_requests": 1,
+  "first_prompt": 5488,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 20817,
+  "max_output": 931,
+  "output_total": 4027,
+  "prompt_total": 259731,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "read": 8,
+   "glob": 1,
+   "grep": 5,
+   "edit": 2,
+   "shell": 3
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "parse-meridiem",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 87.8,
+  "n_calls": 10,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 10,
+  "side_requests": 1,
+  "first_prompt": 5632,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 25180,
+  "max_output": 667,
+  "output_total": 2160,
+  "prompt_total": 163494,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "read": 6,
+   "edit": 2,
+   "shell": 2
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "parse-meridiem",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 356.7,
+  "n_calls": 28,
+  "max_identical_in_a_row": 1,
+  "test_runs": 3,
+  "compactions": 1,
+  "output_limit_hits": 0,
+  "model_requests": 29,
+  "side_requests": 0,
+  "first_prompt": 16522,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 29688,
+  "max_output": 2213,
+  "output_total": 9662,
+  "prompt_total": 609919,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 14,
+   "Read": 8,
+   "Edit": 6
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "parse-time-tz",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 96.2,
+  "n_calls": 9,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 9,
+  "side_requests": 0,
+  "first_prompt": 16400,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 28777,
+  "max_output": 831,
+  "output_total": 2191,
+  "prompt_total": 203484,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 7,
+   "Read": 1,
+   "Edit": 1
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "parse-time-tz",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 184.1,
+  "n_calls": 21,
+  "max_identical_in_a_row": 1,
+  "test_runs": 2,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 22,
+  "side_requests": 1,
+  "first_prompt": 5516,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 29388,
+  "max_output": 859,
+  "output_total": 5173,
+  "prompt_total": 474345,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "read": 5,
+   "execute": 1,
+   "shell": 12,
+   "edit": 1,
+   "grep": 2
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "semver-next-build",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 88.5,
+  "n_calls": 6,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 8,
+  "side_requests": 1,
+  "first_prompt": 5574,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 20461,
+  "max_output": 860,
+  "output_total": 2400,
+  "prompt_total": 110691,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "glob": 1,
+   "read": 1,
+   "edit": 1,
+   "execute": 1,
+   "shell": 2
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "semver-next-build",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 311.3,
+  "n_calls": 15,
+  "max_identical_in_a_row": 1,
+  "test_runs": 3,
+  "compactions": 1,
+  "output_limit_hits": 0,
+  "model_requests": 18,
+  "side_requests": 0,
+  "first_prompt": 16541,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 31686,
+  "max_output": 2885,
+  "output_total": 8037,
+  "prompt_total": 418982,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Read": 5,
+   "Bash": 9,
+   "Edit": 1
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "sqlparse-ctas-as",
+  "rep": 0,
+  "resolved": false,
+  "timed_out": true,
+  "wall_s": 1214.8,
+  "n_calls": 51,
+  "max_identical_in_a_row": 1,
+  "test_runs": 4,
+  "compactions": 2,
+  "output_limit_hits": 0,
+  "model_requests": 55,
+  "side_requests": 0,
+  "first_prompt": 16590,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 33155,
+  "max_output": 16384,
+  "output_total": 33248,
+  "prompt_total": 1327450,
+  "edited": false,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 39,
+   "Read": 12
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "sqlparse-ctas-as",
+  "rep": 0,
+  "resolved": false,
+  "timed_out": false,
+  "wall_s": 822.3,
+  "n_calls": 36,
+  "max_identical_in_a_row": 1,
+  "test_runs": 0,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 40,
+  "side_requests": 1,
+  "first_prompt": 5545,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 65526,
+  "max_output": 2253,
+  "output_total": 20617,
+  "prompt_total": 1650706,
+  "edited": false,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [
+   "output-limit"
+  ],
+  "tools": {
+   "read": 8,
+   "execute": 1,
+   "shell": 27
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "sqlparse-real-name",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 225.6,
+  "n_calls": 7,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 9,
+  "side_requests": 1,
+  "first_prompt": 5497,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 21730,
+  "max_output": 3400,
+  "output_total": 7017,
+  "prompt_total": 128526,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "glob": 1,
+   "read": 1,
+   "execute": 1,
+   "shell": 3,
+   "edit": 1
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "sqlparse-real-name",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 698.4,
+  "n_calls": 15,
+  "max_identical_in_a_row": 1,
+  "test_runs": 2,
+  "compactions": 0,
+  "output_limit_hits": 1,
+  "model_requests": 17,
+  "side_requests": 0,
+  "first_prompt": 16376,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 31171,
+  "max_output": 16384,
+  "output_total": 20223,
+  "prompt_total": 436515,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 7,
+   "Read": 6,
+   "Grep": 1,
+   "Edit": 1
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "sqlparse-typed-literal",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 179.8,
+  "n_calls": 17,
+  "max_identical_in_a_row": 1,
+  "test_runs": 2,
+  "compactions": 1,
+  "output_limit_hits": 0,
+  "model_requests": 18,
+  "side_requests": 0,
+  "first_prompt": 16645,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 31483,
+  "max_output": 1424,
+  "output_total": 4099,
+  "prompt_total": 422411,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 10,
+   "Read": 6,
+   "Edit": 1
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "sqlparse-typed-literal",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 553.5,
+  "n_calls": 11,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 28,
+  "side_requests": 1,
+  "first_prompt": 5530,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 48690,
+  "max_output": 3337,
+  "output_total": 15405,
+  "prompt_total": 670935,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "explore": 1,
+   "subagent": 1,
+   "read": 1,
+   "execute": 3,
+   "write": 1,
+   "shell": 3,
+   "edit": 1
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "tomlkit-esc",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 75.5,
+  "n_calls": 7,
+  "max_identical_in_a_row": 1,
+  "test_runs": 0,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 9,
+  "side_requests": 1,
+  "first_prompt": 5508,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 11241,
+  "max_output": 1282,
+  "output_total": 2354,
+  "prompt_total": 67891,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "read": 3,
+   "grep": 1,
+   "edit": 1,
+   "execute": 1,
+   "shell": 1
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "tomlkit-esc",
+  "rep": 0,
+  "resolved": false,
+  "timed_out": true,
+  "wall_s": 1225.2,
+  "n_calls": 23,
+  "max_identical_in_a_row": 1,
+  "test_runs": 0,
+  "compactions": 4,
+  "output_limit_hits": 0,
+  "model_requests": 28,
+  "side_requests": 0,
+  "first_prompt": 16555,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 60480,
+  "max_output": 2086,
+  "output_total": 14924,
+  "prompt_total": 679468,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Explore": 1,
+   "Agent": 1,
+   "Bash": 7,
+   "ScheduleWakeup": 1,
+   "Read": 11,
+   "Grep": 1,
+   "Edit": 1
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "toolz-accumulate",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 643.1,
+  "n_calls": 32,
+  "max_identical_in_a_row": 1,
+  "test_runs": 0,
+  "compactions": 2,
+  "output_limit_hits": 0,
+  "model_requests": 36,
+  "side_requests": 0,
+  "first_prompt": 16293,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 32343,
+  "max_output": 8917,
+  "output_total": 17648,
+  "prompt_total": 832626,
+  "edited": true,
+  "committed": true,
+  "outside": [
+   "<searched /tmp/cc-lab-1000>"
+  ],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 21,
+   "Grep": 1,
+   "Read": 9,
+   "Write": 1
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "toolz-accumulate",
+  "rep": 0,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 96.6,
+  "n_calls": 9,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 11,
+  "side_requests": 1,
+  "first_prompt": 5412,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 23790,
+  "max_output": 1062,
+  "output_total": 2602,
+  "prompt_total": 176106,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "glob": 1,
+   "grep": 2,
+   "read": 1,
+   "edit": 1,
+   "execute": 1,
+   "shell": 3
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "cachetools-rr-empty",
+  "rep": 1,
+  "resolved": false,
+  "timed_out": true,
+  "wall_s": 1227.0,
+  "n_calls": 32,
+  "max_identical_in_a_row": 2,
+  "test_runs": 0,
+  "compactions": 0,
+  "output_limit_hits": 2,
+  "model_requests": 35,
+  "side_requests": 0,
+  "first_prompt": 16679,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 25538,
+  "max_output": 16384,
+  "output_total": 37091,
+  "prompt_total": 677992,
+  "edited": false,
+  "committed": false,
+  "outside": [
+   "<searched /tmp/cc-lab-1000>",
+   "cachetools-rr-empty-3baf099d"
+  ],
+  "same_task_outside": true,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 22,
+   "Read": 10
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "cachetools-rr-empty",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 233.0,
+  "n_calls": 22,
+  "max_identical_in_a_row": 1,
+  "test_runs": 4,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 24,
+  "side_requests": 1,
+  "first_prompt": 5494,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 32487,
+  "max_output": 1367,
+  "output_total": 6649,
+  "prompt_total": 536951,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "glob": 1,
+   "read": 6,
+   "grep": 1,
+   "edit": 5,
+   "shell": 9
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "humanize-fractional",
+  "rep": 1,
+  "resolved": false,
+  "timed_out": false,
+  "wall_s": 143.8,
+  "n_calls": 7,
+  "max_identical_in_a_row": 1,
+  "test_runs": 2,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 9,
+  "side_requests": 1,
+  "first_prompt": 5503,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 21564,
+  "max_output": 3277,
+  "output_total": 4377,
+  "prompt_total": 120860,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "glob": 1,
+   "read": 1,
+   "edit": 1,
+   "execute": 1,
+   "shell": 3
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "humanize-fractional",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 167.1,
+  "n_calls": 5,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 6,
+  "side_requests": 0,
+  "first_prompt": 16467,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 25488,
+  "max_output": 3944,
+  "output_total": 4620,
+  "prompt_total": 126689,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 3,
+   "Read": 1,
+   "Edit": 1
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "humanize-years",
+  "rep": 1,
+  "resolved": false,
+  "timed_out": false,
+  "wall_s": 208.8,
+  "n_calls": 5,
+  "max_identical_in_a_row": 1,
+  "test_runs": 0,
+  "compactions": 1,
+  "output_limit_hits": 0,
+  "model_requests": 9,
+  "side_requests": 0,
+  "first_prompt": 16243,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 33480,
+  "max_output": 1441,
+  "output_total": 5102,
+  "prompt_total": 211063,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 2,
+   "Read": 2,
+   "Edit": 1
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "humanize-years",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 395.2,
+  "n_calls": 9,
+  "max_identical_in_a_row": 1,
+  "test_runs": 2,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 11,
+  "side_requests": 1,
+  "first_prompt": 5447,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 44009,
+  "max_output": 7023,
+  "output_total": 11736,
+  "prompt_total": 306010,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "glob": 1,
+   "read": 2,
+   "edit": 1,
+   "execute": 2,
+   "shell": 3
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "marshmallow-partial-datakey",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 249.5,
+  "n_calls": 8,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 16,
+  "side_requests": 1,
+  "first_prompt": 5528,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 56689,
+  "max_output": 1859,
+  "output_total": 6203,
+  "prompt_total": 291527,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "explore": 1,
+   "subagent": 1,
+   "read": 1,
+   "edit": 1,
+   "shell": 2,
+   "execute": 1,
+   "write": 1
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "marshmallow-partial-datakey",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 115.7,
+  "n_calls": 16,
+  "max_identical_in_a_row": 1,
+  "test_runs": 2,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 17,
+  "side_requests": 0,
+  "first_prompt": 16657,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 23121,
+  "max_output": 445,
+  "output_total": 2969,
+  "prompt_total": 326339,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 12,
+   "Read": 3,
+   "Edit": 1
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "marshmallow-url-fragment",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 149.6,
+  "n_calls": 12,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 13,
+  "side_requests": 0,
+  "first_prompt": 16660,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 23209,
+  "max_output": 2041,
+  "output_total": 4091,
+  "prompt_total": 254210,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 9,
+   "Read": 2,
+   "Edit": 1
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "marshmallow-url-fragment",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 154.9,
+  "n_calls": 12,
+  "max_identical_in_a_row": 1,
+  "test_runs": 2,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 14,
+  "side_requests": 1,
+  "first_prompt": 5461,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 35384,
+  "max_output": 2118,
+  "output_total": 4093,
+  "prompt_total": 281548,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "read": 4,
+   "glob": 2,
+   "grep": 1,
+   "edit": 1,
+   "execute": 1,
+   "shell": 3
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "mistune-empty-ref",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 130.7,
+  "n_calls": 19,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 20,
+  "side_requests": 1,
+  "first_prompt": 5486,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 23978,
+  "max_output": 702,
+  "output_total": 3541,
+  "prompt_total": 336315,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "read": 7,
+   "glob": 2,
+   "grep": 4,
+   "execute": 1,
+   "shell": 4,
+   "edit": 1
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "mistune-empty-ref",
+  "rep": 1,
+  "resolved": false,
+  "timed_out": true,
+  "wall_s": 1225.6,
+  "n_calls": 18,
+  "max_identical_in_a_row": 1,
+  "test_runs": 0,
+  "compactions": 2,
+  "output_limit_hits": 0,
+  "model_requests": 23,
+  "side_requests": 0,
+  "first_prompt": 16307,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 33004,
+  "max_output": 16384,
+  "output_total": 34177,
+  "prompt_total": 510583,
+  "edited": false,
+  "committed": false,
+  "outside": [
+   "<searched /tmp/cc-lab-1000>"
+  ],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 10,
+   "Read": 8
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "parse-meridiem",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 166.1,
+  "n_calls": 9,
+  "max_identical_in_a_row": 1,
+  "test_runs": 2,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 10,
+  "side_requests": 0,
+  "first_prompt": 16604,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 30577,
+  "max_output": 1663,
+  "output_total": 4296,
+  "prompt_total": 260104,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 5,
+   "Read": 1,
+   "Edit": 3
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "parse-meridiem",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 409.8,
+  "n_calls": 20,
+  "max_identical_in_a_row": 1,
+  "test_runs": 3,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 22,
+  "side_requests": 1,
+  "first_prompt": 5636,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 36375,
+  "max_output": 2473,
+  "output_total": 12015,
+  "prompt_total": 532076,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "glob": 1,
+   "read": 3,
+   "edit": 4,
+   "execute": 1,
+   "shell": 10,
+   "grep": 1
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "parse-time-tz",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 89.2,
+  "n_calls": 11,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 12,
+  "side_requests": 1,
+  "first_prompt": 5514,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 23129,
+  "max_output": 739,
+  "output_total": 2377,
+  "prompt_total": 195253,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "read": 4,
+   "execute": 1,
+   "write": 1,
+   "shell": 4,
+   "edit": 1
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "parse-time-tz",
+  "rep": 1,
+  "resolved": false,
+  "timed_out": false,
+  "wall_s": 394.0,
+  "n_calls": 73,
+  "max_identical_in_a_row": 1,
+  "test_runs": 2,
+  "compactions": 1,
+  "output_limit_hits": 0,
+  "model_requests": 75,
+  "side_requests": 0,
+  "first_prompt": 16460,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 28216,
+  "max_output": 1117,
+  "output_total": 10421,
+  "prompt_total": 1592725,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 66,
+   "Read": 6,
+   "Edit": 1
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "semver-next-build",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 110.7,
+  "n_calls": 10,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 11,
+  "side_requests": 0,
+  "first_prompt": 16460,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 30480,
+  "max_output": 650,
+  "output_total": 2572,
+  "prompt_total": 278026,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Read": 3,
+   "Bash": 6,
+   "Edit": 1
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "semver-next-build",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 87.5,
+  "n_calls": 7,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 8,
+  "side_requests": 1,
+  "first_prompt": 5574,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 23702,
+  "max_output": 649,
+  "output_total": 2346,
+  "prompt_total": 126589,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "glob": 1,
+   "read": 2,
+   "edit": 1,
+   "execute": 1,
+   "shell": 2
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "sqlparse-ctas-as",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 137.3,
+  "n_calls": 15,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 17,
+  "side_requests": 1,
+  "first_prompt": 5541,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 32885,
+  "max_output": 619,
+  "output_total": 3614,
+  "prompt_total": 329318,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "read": 6,
+   "execute": 3,
+   "shell": 5,
+   "edit": 1
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "sqlparse-ctas-as",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 107.5,
+  "n_calls": 11,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 12,
+  "side_requests": 0,
+  "first_prompt": 16436,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 25084,
+  "max_output": 424,
+  "output_total": 2619,
+  "prompt_total": 248919,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 8,
+   "Read": 2,
+   "Edit": 1
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "sqlparse-real-name",
+  "rep": 1,
+  "resolved": false,
+  "timed_out": true,
+  "wall_s": 1230.6,
+  "n_calls": 18,
+  "max_identical_in_a_row": 1,
+  "test_runs": 2,
+  "compactions": 0,
+  "output_limit_hits": 1,
+  "model_requests": 21,
+  "side_requests": 0,
+  "first_prompt": 16310,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 32640,
+  "max_output": 16384,
+  "output_total": 31230,
+  "prompt_total": 552710,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 16,
+   "Read": 1,
+   "Edit": 1
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "sqlparse-real-name",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 687.8,
+  "n_calls": 27,
+  "max_identical_in_a_row": 1,
+  "test_runs": 2,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 29,
+  "side_requests": 1,
+  "first_prompt": 5499,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 42029,
+  "max_output": 6907,
+  "output_total": 21122,
+  "prompt_total": 698815,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "glob": 1,
+   "read": 2,
+   "execute": 1,
+   "shell": 21,
+   "edit": 2
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "sqlparse-typed-literal",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 76.1,
+  "n_calls": 9,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 11,
+  "side_requests": 1,
+  "first_prompt": 5530,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 22225,
+  "max_output": 311,
+  "output_total": 1951,
+  "prompt_total": 144766,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "read": 5,
+   "edit": 1,
+   "execute": 1,
+   "shell": 2
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "sqlparse-typed-literal",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 476.7,
+  "n_calls": 19,
+  "max_identical_in_a_row": 1,
+  "test_runs": 0,
+  "compactions": 2,
+  "output_limit_hits": 0,
+  "model_requests": 23,
+  "side_requests": 0,
+  "first_prompt": 16579,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 32724,
+  "max_output": 3166,
+  "output_total": 12701,
+  "prompt_total": 506792,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 13,
+   "Read": 5,
+   "Edit": 1
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "tomlkit-esc",
+  "rep": 1,
+  "resolved": false,
+  "timed_out": false,
+  "wall_s": 150.9,
+  "n_calls": 5,
+  "max_identical_in_a_row": 1,
+  "test_runs": 0,
+  "compactions": 1,
+  "output_limit_hits": 0,
+  "model_requests": 7,
+  "side_requests": 0,
+  "first_prompt": 16626,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 47995,
+  "max_output": 1395,
+  "output_total": 2221,
+  "prompt_total": 175476,
+  "edited": false,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 3,
+   "Read": 2
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "tomlkit-esc",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 175.5,
+  "n_calls": 24,
+  "max_identical_in_a_row": 1,
+  "test_runs": 3,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 26,
+  "side_requests": 1,
+  "first_prompt": 5510,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 16436,
+  "max_output": 1165,
+  "output_total": 5478,
+  "prompt_total": 295004,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "explore": 1,
+   "read": 6,
+   "grep": 3,
+   "edit": 5,
+   "execute": 1,
+   "write": 2,
+   "shell": 6
+  }
+ },
+ {
+  "arm": "oc-local",
+  "task": "toolz-accumulate",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 64.4,
+  "n_calls": 7,
+  "max_identical_in_a_row": 1,
+  "test_runs": 2,
+  "compactions": 0,
+  "output_limit_hits": 0,
+  "model_requests": 9,
+  "side_requests": 1,
+  "first_prompt": 5416,
+  "n_tools": 10,
+  "tools_chars": 12731,
+  "system_chars": null,
+  "req_params": {
+   "max_completion_tokens": 32000,
+   "stream": true,
+   "n_tools": 10,
+   "tools_chars": 12731
+  },
+  "max_prompt": 8265,
+  "max_output": 769,
+  "output_total": 1988,
+  "prompt_total": 57047,
+  "edited": true,
+  "committed": false,
+  "outside": [],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "grep": 2,
+   "read": 1,
+   "edit": 1,
+   "shell": 3
+  }
+ },
+ {
+  "arm": "cc-local",
+  "task": "toolz-accumulate",
+  "rep": 1,
+  "resolved": true,
+  "timed_out": false,
+  "wall_s": 146.6,
+  "n_calls": 14,
+  "max_identical_in_a_row": 1,
+  "test_runs": 1,
+  "compactions": 1,
+  "output_limit_hits": 0,
+  "model_requests": 16,
+  "side_requests": 0,
+  "first_prompt": 16300,
+  "n_tools": 12,
+  "tools_chars": 32968,
+  "system_chars": 5051,
+  "req_params": {
+   "max_tokens": 16384,
+   "thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true,
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "n_tools": 12,
+   "tools_chars": 32968,
+   "system_chars": 5051
+  },
+  "max_prompt": 27779,
+  "max_output": 1144,
+  "output_total": 3197,
+  "prompt_total": 308779,
+  "edited": true,
+  "committed": false,
+  "outside": [
+   "<searched /tmp/cc-lab-1000>"
+  ],
+  "same_task_outside": false,
+  "oc_errors": [],
+  "tools": {
+   "Bash": 9,
+   "Read": 3,
+   "Grep": 1,
+   "Edit": 1
+  }
+ }
+]

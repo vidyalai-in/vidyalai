@@ -69,9 +69,9 @@
      98.5
     ]
    },
-   "mean_cost_usd": 0.1281,
-   "total_cost_usd": 2.819,
-   "mean_turns": 32.6,
+   "mean_cost_usd": 0.1313,
+   "total_cost_usd": 2.889,
+   "mean_turns": 34.2,
    "median_wall_s": 296.7,
    "timeouts": 4,
    "timeouts_resolved": 3,
@@ -106,9 +106,9 @@
      95.3
     ]
    },
-   "mean_cost_usd": 0.0776,
-   "total_cost_usd": 1.707,
-   "mean_turns": 32.8,
+   "mean_cost_usd": 0.084,
+   "total_cost_usd": 1.849,
+   "mean_turns": 35.4,
    "median_wall_s": 210.5,
    "timeouts": 0,
    "timeouts_resolved": 0,

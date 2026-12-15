@@ -1,0 +1,195 @@
+{
+ "cc-haiku": {
+  "arm": "cc-haiku",
+  "n": 28,
+  "resolved": 28,
+  "rate": 1.0,
+  "wilson": [
+   0.8793527963418923,
+   1
+  ],
+  "wall_mean": 19.360714285714288,
+  "wall_median": 20.05,
+  "wall_ci": [
+   17.560714285714287,
+   21.114285714285714
+  ],
+  "timeouts": 0,
+  "turns": 6.428571428571429,
+  "cost": 0.004972480357142857,
+  "cost_ci": [
+   0.004652753928571429,
+   0.005317476071428572
+  ],
+  "cache_read": 122135.17857142857,
+  "cache_write": 13773.357142857143,
+  "input": 10.642857142857142,
+  "output": 1990.7857142857142,
+  "tool_calls": 5.428571428571429,
+  "per_task": {
+   "humanize-fractional:r0": true,
+   "cachetools-rr-empty:r0": true,
+   "marshmallow-partial-datakey:r0": true,
+   "humanize-years:r0": true,
+   "marshmallow-url-fragment:r0": true,
+   "mistune-empty-ref:r0": true,
+   "parse-meridiem:r0": true,
+   "parse-time-tz:r0": true,
+   "semver-next-build:r0": true,
+   "sqlparse-ctas-as:r0": true,
+   "sqlparse-real-name:r0": true,
+   "sqlparse-typed-literal:r0": true,
+   "tomlkit-esc:r0": true,
+   "toolz-accumulate:r0": true,
+   "cachetools-rr-empty:r1": true,
+   "humanize-fractional:r1": true,
+   "marshmallow-partial-datakey:r1": true,
+   "humanize-years:r1": true,
+   "marshmallow-url-fragment:r1": true,
+   "mistune-empty-ref:r1": true,
+   "parse-meridiem:r1": true,
+   "parse-time-tz:r1": true,
+   "semver-next-build:r1": true,
+   "sqlparse-ctas-as:r1": true,
+   "sqlparse-typed-literal:r1": true,
+   "sqlparse-real-name:r1": true,
+   "toolz-accumulate:r1": true,
+   "tomlkit-esc:r1": true
+  }
+ },
+ "oc-local": {
+  "arm": "oc-local",
+  "n": 28,
+  "resolved": 25,
+  "rate": 0.8928571428571429,
+  "wilson": [
+   0.7280377463234293,
+   0.9628823079452005
+  ],
+  "wall_mean": 227.08928571428572,
+  "wall_median": 161.0,
+  "wall_ci": [
+   164.85,
+   302.6535714285714
+  ],
+  "timeouts": 0,
+  "model_requests": 17.25,
+  "prompt_tokens": 324836.21428571426,
+  "output_tokens": 6380.642857142857,
+  "creds": [
+   "authorization=dummy"
+  ],
+  "models": [
+   "ornith:9b"
+  ],
+  "paths": [
+   "/api/show",
+   "/api/tags",
+   "/v1/chat/completions"
+  ],
+  "steps": 14.392857142857142,
+  "tool_calls": 13.642857142857142,
+  "per_task": {
+   "cachetools-rr-empty:r0": true,
+   "humanize-fractional:r0": true,
+   "humanize-years:r0": false,
+   "marshmallow-partial-datakey:r0": true,
+   "marshmallow-url-fragment:r0": true,
+   "mistune-empty-ref:r0": true,
+   "parse-meridiem:r0": true,
+   "parse-time-tz:r0": true,
+   "semver-next-build:r0": true,
+   "sqlparse-ctas-as:r0": false,
+   "sqlparse-real-name:r0": true,
+   "sqlparse-typed-literal:r0": true,
+   "tomlkit-esc:r0": true,
+   "toolz-accumulate:r0": true,
+   "cachetools-rr-empty:r1": true,
+   "humanize-fractional:r1": false,
+   "humanize-years:r1": true,
+   "marshmallow-partial-datakey:r1": true,
+   "marshmallow-url-fragment:r1": true,
+   "mistune-empty-ref:r1": true,
+   "parse-meridiem:r1": true,
+   "parse-time-tz:r1": true,
+   "semver-next-build:r1": true,
+   "sqlparse-ctas-as:r1": true,
+   "sqlparse-real-name:r1": true,
+   "sqlparse-typed-literal:r1": true,
+   "tomlkit-esc:r1": true,
+   "toolz-accumulate:r1": true
+  }
+ },
+ "cc-local": {
+  "arm": "cc-local",
+  "n": 28,
+  "resolved": 19,
+  "rate": 0.6785714285714286,
+  "wilson": [
+   0.4933850455563118,
+   0.8206695245657927
+  ],
+  "wall_mean": 454.7785714285714,
+  "wall_median": 194.3,
+  "wall_ci": [
+   309.1535714285714,
+   617.275
+  ],
+  "timeouts": 5,
+  "model_requests": 20.25,
+  "prompt_tokens": 448667.75,
+  "output_tokens": 11596.214285714286,
+  "creds": [
+   "authorization=dummy"
+  ],
+  "models": [
+   "ornith:9b"
+  ],
+  "paths": [
+   "/v1/messages",
+   "/v1/messages/count_tokens"
+  ],
+  "turns": 13.964285714285714,
+  "subtypes": {
+   "null": 5,
+   "success": 23
+  },
+  "api_key_source": [
+   "none"
+  ],
+  "sandbox": [
+   "True"
+  ],
+  "tool_calls": 17.642857142857142,
+  "per_task": {
+   "cachetools-rr-empty:r0": true,
+   "humanize-fractional:r0": true,
+   "humanize-years:r0": true,
+   "marshmallow-partial-datakey:r0": false,
+   "marshmallow-url-fragment:r0": true,
+   "mistune-empty-ref:r0": true,
+   "parse-meridiem:r0": true,
+   "parse-time-tz:r0": true,
+   "semver-next-build:r0": true,
+   "sqlparse-ctas-as:r0": false,
+   "sqlparse-real-name:r0": true,
+   "sqlparse-typed-literal:r0": true,
+   "tomlkit-esc:r0": false,
+   "toolz-accumulate:r0": true,
+   "cachetools-rr-empty:r1": false,
+   "humanize-fractional:r1": true,
+   "humanize-years:r1": false,
+   "marshmallow-partial-datakey:r1": true,
+   "marshmallow-url-fragment:r1": true,
+   "mistune-empty-ref:r1": false,
+   "parse-meridiem:r1": true,
+   "parse-time-tz:r1": false,
+   "semver-next-build:r1": true,
+   "sqlparse-ctas-as:r1": true,
+   "sqlparse-real-name:r1": false,
+   "sqlparse-typed-literal:r1": true,
+   "tomlkit-esc:r1": false,
+   "toolz-accumulate:r1": true
+  }
+ }
+}

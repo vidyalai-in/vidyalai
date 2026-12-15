@@ -1,0 +1,423 @@
+{
+ "n_rows": 48,
+ "arms": {
+  "fixbot": {
+   "n": 24,
+   "resolved": 14,
+   "pct": 58.3,
+   "ci": [
+    38.8,
+    75.5
+   ],
+   "hard5": "2/10",
+   "hard5_ci": [
+    5.7,
+    51.0
+   ],
+   "other7": "12/14",
+   "other7_ci": [
+    60.1,
+    96.0
+   ],
+   "cost_mean": 0.0459,
+   "cost_ci": [
+    0.0259,
+    0.0732
+   ],
+   "cost_total": 1.102,
+   "n_cost": 24,
+   "turns_mean": 23.1,
+   "turns_ci": [
+    19.8,
+    26.8
+   ],
+   "wall_median": 153.3,
+   "wall_mean": 156.1,
+   "wall_ci": [
+    116.8,
+    199.3
+   ],
+   "tokens_mean": 1087577,
+   "input_mean": 41,
+   "cache_read_mean": 1010487,
+   "cache_write_mean": 51173,
+   "output_mean": 25876,
+   "timeouts": 0,
+   "subtypes": {
+    "success": 23,
+    "error_max_turns": 1
+   },
+   "runs_with_run_tests": 23,
+   "run_tests_calls": 45,
+   "runs_with_bash_pytest": 1,
+   "bash_pytest_calls": 1,
+   "runs_tested_at_all": 24,
+   "hook_denials": 0,
+   "hook_denied_cmds": [],
+   "tool_mix": {
+    "Bash": 281,
+    "Edit": 130,
+    "mcp__lab__run_tests": 45,
+    "ToolSearch": 23,
+    "StructuredOutput": 23,
+    "Read": 9
+   }
+  },
+  "cli": {
+   "n": 24,
+   "resolved": 18,
+   "pct": 75.0,
+   "ci": [
+    55.1,
+    88.0
+   ],
+   "hard5": "4/10",
+   "hard5_ci": [
+    16.8,
+    68.7
+   ],
+   "other7": "14/14",
+   "other7_ci": [
+    78.5,
+    100.0
+   ],
+   "cost_mean": 0.0431,
+   "cost_ci": [
+    0.0226,
+    0.0758
+   ],
+   "cost_total": 1.034,
+   "n_cost": 24,
+   "turns_mean": 18.5,
+   "turns_ci": [
+    15.4,
+    22.2
+   ],
+   "wall_median": 128.4,
+   "wall_mean": 182.9,
+   "wall_ci": [
+    118.7,
+    263.7
+   ],
+   "tokens_mean": 939542,
+   "input_mean": 35,
+   "cache_read_mean": 865123,
+   "cache_write_mean": 49353,
+   "output_mean": 25032,
+   "timeouts": 0,
+   "subtypes": {
+    "success": 22,
+    "error_max_turns": 2
+   },
+   "runs_with_run_tests": 0,
+   "run_tests_calls": 0,
+   "runs_with_bash_pytest": 24,
+   "bash_pytest_calls": 58,
+   "runs_tested_at_all": 24,
+   "hook_denials": 0,
+   "hook_denied_cmds": [],
+   "tool_mix": {
+    "Bash": 348,
+    "Edit": 66,
+    "Read": 5
+   }
+  }
+ },
+ "per_task": {
+  "astroid-callable-narrowing": {
+   "fixbot": "2/2",
+   "cli": "2/2",
+   "hard5": false
+  },
+  "click-pager-params-less-detect": {
+   "fixbot": "2/2",
+   "cli": "2/2",
+   "hard5": false
+  },
+  "dateutil-isoparse-strict-digits": {
+   "fixbot": "2/2",
+   "cli": "2/2",
+   "hard5": false
+  },
+  "sqlglot-clickhouse-array-join-exprs": {
+   "fixbot": "1/2",
+   "cli": "0/2",
+   "hard5": true
+  },
+  "sqlglot-dollar-param-vs-heredoc": {
+   "fixbot": "0/2",
+   "cli": "0/2",
+   "hard5": true
+  },
+  "sqlglot-doris-modify-comment": {
+   "fixbot": "2/2",
+   "cli": "2/2",
+   "hard5": false
+  },
+  "sqlglot-snowflake-show-semantic": {
+   "fixbot": "0/2",
+   "cli": "2/2",
+   "hard5": true
+  },
+  "sqlglot-tsql-extract-dow-doy": {
+   "fixbot": "0/2",
+   "cli": "0/2",
+   "hard5": true
+  },
+  "sympy-cse-bound-scopes": {
+   "fixbot": "1/2",
+   "cli": "2/2",
+   "hard5": false
+  },
+  "sympy-rsolve-hyper-divisors": {
+   "fixbot": "1/2",
+   "cli": "2/2",
+   "hard5": false
+  },
+  "tomlkit-arrays-edit-composite": {
+   "fixbot": "1/2",
+   "cli": "2/2",
+   "hard5": true
+  },
+  "toolz-dissoc-factory": {
+   "fixbot": "2/2",
+   "cli": "2/2",
+   "hard5": false
+  }
+ },
+ "win_loss_tie_fixbot_vs_cli": {
+  "tie": 7,
+  "win": 1,
+  "loss": 4
+ },
+ "fixbot_sdk": {
+  "n_structured": 23,
+  "missing_structured": 1,
+  "status": {
+   "fixed": 23
+  },
+  "claimed_fixed_but_unresolved": 10,
+  "claimed_fixed_but_unresolved_tasks": [
+   "sqlglot-dollar-param-vs-heredoc",
+   "sqlglot-clickhouse-array-join-exprs",
+   "sqlglot-snowflake-show-semantic",
+   "sqlglot-tsql-extract-dow-doy",
+   "sqlglot-snowflake-show-semantic",
+   "sympy-rsolve-hyper-divisors",
+   "sqlglot-dollar-param-vs-heredoc",
+   "tomlkit-arrays-edit-composite",
+   "sympy-cse-bound-scopes",
+   "sqlglot-tsql-extract-dow-doy"
+  ],
+  "not_fixed_but_resolved": [],
+  "structured_retries": 0,
+  "runs_with_structured_retry": 0,
+  "can_use_tool_calls": 45,
+  "can_use_tool_tools": {
+   "mcp__lab__run_tests": 45
+  },
+  "audit_events_mean": 23.1,
+  "t_init_median": 0.77,
+  "t_init_first": [
+   5.72,
+   0.82,
+   5.43
+  ],
+  "t_first_assistant_median": 3.04,
+  "teardown_median": 0.02,
+  "run_tests_errors": [],
+  "run_tests_exit_codes": {
+   "0": 34,
+   "1": 8,
+   "2": 3
+  },
+  "sdk_errors": [
+   [
+    "tomlkit-arrays-edit-composite",
+    "ResultError: Claude Code returned an error result: Reached maximum number of turns (40) (exit code: 1)"
+   ]
+  ],
+  "terminal_reasons": {
+   "completed": 23,
+   "max_turns": 1
+  }
+ },
+ "ts": {
+  "n": 3,
+  "resolved": 3,
+  "pct": 100.0,
+  "ci": [
+   43.8,
+   100.0
+  ],
+  "hard5": "0/0",
+  "hard5_ci": [
+   0,
+   0
+  ],
+  "other7": "3/3",
+  "other7_ci": [
+   43.8,
+   100.0
+  ],
+  "cost_mean": 0.0148,
+  "cost_ci": [
+   0.0112,
+   0.018
+  ],
+  "cost_total": 0.044,
+  "n_cost": 3,
+  "turns_mean": 18,
+  "turns_ci": [
+   15,
+   22
+  ],
+  "wall_median": 55.4,
+  "wall_mean": 52.6,
+  "wall_ci": [
+   39.3,
+   63.0
+  ],
+  "tokens_mean": 461107,
+  "input_mean": 26,
+  "cache_read_mean": 423309,
+  "cache_write_mean": 28681,
+  "output_mean": 9091,
+  "timeouts": 0,
+  "subtypes": {
+   "success": 3
+  },
+  "runs_with_run_tests": 3,
+  "run_tests_calls": 5,
+  "runs_with_bash_pytest": 0,
+  "bash_pytest_calls": 0,
+  "runs_tested_at_all": 3,
+  "hook_denials": 0,
+  "hook_denied_cmds": [],
+  "tool_mix": {
+   "Bash": 23,
+   "Edit": 12,
+   "mcp__lab__run_tests": 5,
+   "ToolSearch": 3,
+   "StructuredOutput": 3,
+   "Read": 2
+  },
+  "n_structured": 3,
+  "missing_structured": 0,
+  "status": {
+   "fixed": 3
+  },
+  "claimed_fixed_but_unresolved": 0,
+  "claimed_fixed_but_unresolved_tasks": [],
+  "not_fixed_but_resolved": [],
+  "structured_retries": 0,
+  "runs_with_structured_retry": 0,
+  "can_use_tool_calls": 5,
+  "can_use_tool_tools": {
+   "mcp__lab__run_tests": 5
+  },
+  "audit_events_mean": 17.7,
+  "t_init_median": 0.64,
+  "t_init_first": [
+   0.81,
+   0.64,
+   0.63
+  ],
+  "t_first_assistant_median": 2.28,
+  "teardown_median": 0.31,
+  "run_tests_errors": [],
+  "run_tests_exit_codes": {},
+  "sdk_errors": [],
+  "terminal_reasons": {
+   "completed": 3
+  },
+  "runs": [
+   {
+    "task": "toolz-dissoc-factory",
+    "resolved": true,
+    "num_turns": 17,
+    "run_cost_usd": 0.01116033,
+    "wall_s": 39.3,
+    "t_init_s": 0.810220378,
+    "t_first_assistant_s": 2.2834791290000003,
+    "sdk_wall_s": 38.818334171000004,
+    "run_tests": 2,
+    "bash_pytest": 0,
+    "can_use_tool": [
+     "mcp__lab__run_tests",
+     "mcp__lab__run_tests"
+    ],
+    "subtype": "success"
+   },
+   {
+    "task": "dateutil-isoparse-strict-digits",
+    "resolved": true,
+    "num_turns": 22,
+    "run_cost_usd": 0.01512113,
+    "wall_s": 55.4,
+    "t_init_s": 0.6373980309999999,
+    "t_first_assistant_s": 2.0347146560000002,
+    "sdk_wall_s": 55.116953398999996,
+    "run_tests": 1,
+    "bash_pytest": 0,
+    "can_use_tool": [
+     "mcp__lab__run_tests"
+    ],
+    "subtype": "success"
+   },
+   {
+    "task": "astroid-callable-narrowing",
+    "resolved": true,
+    "num_turns": 15,
+    "run_cost_usd": 0.017983520000000003,
+    "wall_s": 63.0,
+    "t_init_s": 0.63295944,
+    "t_first_assistant_s": 2.990578038,
+    "sdk_wall_s": 62.69454793,
+    "run_tests": 2,
+    "bash_pytest": 0,
+    "can_use_tool": [
+     "mcp__lab__run_tests",
+     "mcp__lab__run_tests"
+    ],
+    "subtype": "success"
+   }
+  ]
+ },
+ "py_same_tasks": {
+  "t_init_median": 3.1816362330282573,
+  "t_first_median": 5.350861912505934
+ },
+ "pilots": [
+  {
+   "task": "toolz-dissoc-factory",
+   "arm": "fixbot",
+   "rep": 0,
+   "resolved": true,
+   "num_turns": 16,
+   "run_cost_usd": 0.01564955,
+   "wall_s": 55.4,
+   "note": "pilot"
+  },
+  {
+   "task": "toolz-dissoc-factory",
+   "arm": "cli",
+   "rep": 9,
+   "resolved": true,
+   "num_turns": 8,
+   "run_cost_usd": 0.006952560000000002,
+   "wall_s": 27.3,
+   "note": ""
+  },
+  {
+   "task": "sqlglot-dollar-param-vs-heredoc",
+   "arm": "fixbot",
+   "rep": 0,
+   "resolved": false,
+   "num_turns": 26,
+   "run_cost_usd": 0.041735919999999996,
+   "wall_s": 172.8,
+   "note": "pilot"
+  }
+ ]
+}

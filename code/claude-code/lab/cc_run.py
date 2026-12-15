@@ -59,6 +59,29 @@ def run_cost(res):
     return res.get("total_cost_usd")
 
 
+def run_totals(results):
+    """Per-run cost, turns and tokens summed over every result event in one run's stream.
+    A run emits more than one result event when a background task (a subagent, a background
+    shell) wakes it after it first finished. Each event's num_turns, usage and
+    model_usage_since_last_result cover only its own segment, while total_cost_usd is the
+    session's running total (including any earlier session it resumed). Summing the segments
+    gives this run alone in both cases; with one result event it equals run_cost()."""
+    if not results:
+        return {}
+    if any("model_usage_since_last_result" in r for r in results):
+        cost = sum(sum((v or {}).get("costUSD") or 0 for v in (r.get("model_usage_since_last_result") or {}).values())
+                   for r in results)
+        if len(results) == 1:
+            cost = run_cost(results[0])
+    else:
+        cost = results[-1].get("total_cost_usd")
+    tok = lambda k: sum((r.get("usage") or {}).get(k) or 0 for r in results)
+    return dict(run_cost_usd=cost, num_turns=sum(r.get("num_turns") or 0 for r in results),
+                input_tokens=tok("input_tokens"), output_tokens=tok("output_tokens"),
+                cache_read=tok("cache_read_input_tokens"), cache_write=tok("cache_creation_input_tokens"),
+                n_results=len(results))
+
+
 def cost_of(rec):
     c = rec.get("run_cost_usd")
     return (c if c is not None else rec.get("total_cost_usd")) or 0
@@ -218,6 +241,10 @@ def run(prompt, workdir, part, arm, model="claude-haiku-5-5", task=None, rep=0, 
                model_usage=res.get("modelUsage"), n_tool_calls=len(tool_calls), tool_calls=tool_calls,
                permission_denials=len(res.get("permission_denials") or []),
                subagents=(res.get("subagent_stats") or {}).get("spawned"), note=note)
+    results = [e for e in events if e.get("type") == "result"]
+    if len(results) > 1:
+        rec.update(run_totals(results))
+    rec["n_results"] = len(results)
     if rec["api_key_source"] not in (None, "none"):
         raise RuntimeError(f"run used an API key source ({rec['api_key_source']}); expected subscription login")
     if save:

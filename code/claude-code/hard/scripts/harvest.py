@@ -45,6 +45,11 @@ CFG = {  # repo -> (source prefix, tests prefix)
     "click": ("src/click/", "tests/"), "pyparsing": ("pyparsing/", "tests/"), "sqlglot": ("sqlglot/", "tests/"),
     "dateutil": ("src/dateutil/", "tests/"), "attrs": ("src/", "tests/"), "rich": ("rich/", "tests/"),
     "astroid": ("astroid/", "tests/"), "sympy": ("sympy/", "sympy/*/tests/"),
+    # added for the v2 extension (cal2)
+    "parso": ("parso/", "test/"), "lark": ("lark/", "tests/"), "packaging": ("src/packaging/", "tests/"),
+    "jinja": ("src/jinja2/", "tests/"),
+    "icalendar": ("src/icalendar/", "src/icalendar/tests/"), "mpmath": ("mpmath/", "mpmath/tests/"),
+    "networkx": ("networkx/", "networkx/*/tests/"), "arrow": ("arrow/", "tests/"), "pyflakes": ("pyflakes/", "pyflakes/test/"),
 }
 
 
@@ -144,7 +149,7 @@ def harvest(name, max_commits=3000):
             if len(parts) != 3 or parts[0] == "-":
                 continue
             a, r, path = parts
-            is_test = ("/tests/" in path and path.rsplit("/", 1)[-1].startswith("test_")) if tst.startswith("sympy/*") \
+            is_test = ("/tests/" in path and path.rsplit("/", 1)[-1].startswith("test_")) if tst.startswith(("sympy/*", "networkx/*")) \
                 else path.startswith(tst)
             if is_test and path.endswith(".py"):
                 tfiles.append(path)

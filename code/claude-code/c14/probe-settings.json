@@ -1,0 +1,1 @@
+{"sandbox": {"enabled": true, "autoAllowBashIfSandboxed": true, "allowUnsandboxedCommands": false, "filesystem": {"denyRead": ["~"]}, "network": {"allowedDomains": []}}, "permissions": {"deny": ["WebFetch", "WebSearch", "Read(/~/**)"], "allow": ["Bash"]}, "env": {"C14_RUN_ID": "3c330fc006ed"}}

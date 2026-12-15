@@ -10,6 +10,9 @@ Usage:
     python hard_tasks.py calib MODEL REPS [ID ...]    # every task (or the IDs) x REPS, 3 at a time
     python hard_tasks.py trace TRANSCRIPT.jsonl       # tool calls and text of one transcript
 
+Task set: load_tasks(spec="v2") or env HARD_SPEC=v2 loads hard/tasks_spec_v2.json (the 12 originals plus
+the cal2 extension); the default (neither given) is the original 12-task set in hard/tasks_spec.json.
+
 Every run goes through cc_run.run() (subscription login, isolated config, sandbox on, no network).
 """
 
@@ -23,7 +26,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '.'))
 import cc_run  # noqa: E402
 
 HARD = Path(os.path.expanduser("~/.cache/vidyalai-scratch/hard"))
@@ -49,10 +52,16 @@ The existing tests live under {tests}; pytest is installed.
 </issue>"""
 
 
-def load_tasks(ids=None):
+SPECS = {"v1": "tasks_spec.json", "v2": "tasks_spec_v2.json"}   # v2 = the 12 originals + the cal2 extension
+
+
+def load_tasks(ids=None, spec=None):
+    """Tasks of the set named by `spec` ("v1", "v2" or a file name under hard/), else env HARD_SPEC, else v1.
+    The default (no argument, HARD_SPEC unset) is the original 12-task set."""
     ts = [json.loads((d / "task.json").read_text()) for d in sorted(TASKS.iterdir())
           if (d / "task.json").exists()]
-    spec = HARD / "tasks_spec.json"
+    name = spec or os.environ.get("HARD_SPEC") or "v1"
+    spec = HARD / SPECS.get(name, name)
     spec = spec if spec.exists() else HARD / "spec_all.json"   # the final set, else every candidate with an issue
     keep = {s["id"] for s in json.loads(spec.read_text())}
     ts = [t for t in ts if t.get("valid") and t["id"] in keep]

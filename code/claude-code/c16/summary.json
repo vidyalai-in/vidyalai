@@ -1,0 +1,1089 @@
+{
+ "arms": {
+  "default": {
+   "all": {
+    "n": 45,
+    "resolved": 27,
+    "rate": 60.0,
+    "ci": [
+     45.5,
+     73.0
+    ],
+    "cost_mean": 0.07384493355555556,
+    "cost_ci": [
+     0.040916237555555554,
+     0.11740203866666667
+    ],
+    "cost_median": 0.029587749999999996,
+    "cost_total": 3.3230220100000003,
+    "cost_per_resolved": 0.12307488925925927,
+    "turns_mean": 27.244444444444444,
+    "turns_median": 25,
+    "wall_mean": 274.90222222222224,
+    "wall_ci": [
+     205.64,
+     357.5933333333333
+    ],
+    "wall_median": 215.1,
+    "input_mean": 49.77777777777778,
+    "cache_read_mean": 1552122.4222222222,
+    "cache_write_mean": 55326.6,
+    "output_mean": 29233.37777777778,
+    "timeouts": 2,
+    "grader_timeouts": 0,
+    "denials_mean": 3.5555555555555554,
+    "runs_with_denial": 39,
+    "test_cmds_mean": 5.044444444444444,
+    "whole_runs_runs": 35,
+    "tmp_runs": 40,
+    "scratch_runs": 0,
+    "first_req_median": 23693,
+    "versions": [
+     "2.1.347"
+    ],
+    "sandbox_all": true,
+    "key_none_all": true
+   },
+   "hard": {
+    "n": 24,
+    "resolved": 7,
+    "rate": 29.2,
+    "ci": [
+     14.9,
+     49.2
+    ],
+    "cost_mean": 0.10774555291666667,
+    "cost_ci": [
+     0.04949139708333333,
+     0.181686715
+    ],
+    "cost_median": 0.03185029,
+    "cost_total": 2.58589327,
+    "cost_per_resolved": 0.36941332428571433,
+    "turns_mean": 32.375,
+    "turns_median": 26.5,
+    "wall_mean": 362.54583333333335,
+    "wall_ci": [
+     249.075,
+     497.0958333333333
+    ],
+    "wall_median": 233.1,
+    "input_mean": 60.5,
+    "cache_read_mean": 2052863.125,
+    "cache_write_mean": 62992.583333333336,
+    "output_mean": 34252.416666666664,
+    "timeouts": 2,
+    "grader_timeouts": 0,
+    "denials_mean": 3.9583333333333335,
+    "runs_with_denial": 21,
+    "test_cmds_mean": 5.625,
+    "whole_runs_runs": 21,
+    "tmp_runs": 21,
+    "scratch_runs": 0,
+    "first_req_median": 23816.0,
+    "versions": [
+     "2.1.347"
+    ],
+    "sandbox_all": true,
+    "key_none_all": true
+   },
+   "other": {
+    "n": 21,
+    "resolved": 20,
+    "rate": 95.2,
+    "ci": [
+     77.3,
+     99.2
+    ],
+    "cost_mean": 0.03510136857142857,
+    "cost_ci": [
+     0.022470040476190476,
+     0.050182610952380954
+    ],
+    "cost_median": 0.02248034,
+    "cost_total": 0.7371287400000001,
+    "cost_per_resolved": 0.036856437000000006,
+    "turns_mean": 21.38095238095238,
+    "turns_median": 18,
+    "wall_mean": 174.73809523809524,
+    "wall_ci": [
+     119.11428571428571,
+     233.75238095238095
+    ],
+    "wall_median": 119.1,
+    "input_mean": 37.523809523809526,
+    "cache_read_mean": 979847.3333333334,
+    "cache_write_mean": 46565.47619047619,
+    "output_mean": 23497.333333333332,
+    "timeouts": 0,
+    "grader_timeouts": 0,
+    "denials_mean": 3.0952380952380953,
+    "runs_with_denial": 18,
+    "test_cmds_mean": 4.380952380952381,
+    "whole_runs_runs": 14,
+    "tmp_runs": 19,
+    "scratch_runs": 0,
+    "first_req_median": 23500,
+    "versions": [
+     "2.1.347"
+    ],
+    "sandbox_all": true,
+    "key_none_all": true
+   }
+  },
+  "configured": {
+   "all": {
+    "n": 45,
+    "resolved": 28,
+    "rate": 62.2,
+    "ci": [
+     47.6,
+     74.9
+    ],
+    "cost_mean": 0.06615989155555556,
+    "cost_ci": [
+     0.03572278266666667,
+     0.10291161333333333
+    ],
+    "cost_median": 0.024925880000000004,
+    "cost_total": 2.97719512,
+    "cost_per_resolved": 0.10632839714285715,
+    "turns_mean": 20.266666666666666,
+    "turns_median": 17,
+    "wall_mean": 216.36,
+    "wall_ci": [
+     150.5,
+     291.75333333333333
+    ],
+    "wall_median": 134.5,
+    "input_mean": 38.977777777777774,
+    "cache_read_mean": 1163655.7333333334,
+    "cache_write_mean": 52694.15555555555,
+    "output_mean": 27875.555555555555,
+    "timeouts": 1,
+    "grader_timeouts": 0,
+    "denials_mean": 0,
+    "runs_with_denial": 0,
+    "test_cmds_mean": 3.7111111111111112,
+    "whole_runs_runs": 1,
+    "tmp_runs": 31,
+    "scratch_runs": 41,
+    "first_req_median": 24107,
+    "versions": [
+     "2.1.347"
+    ],
+    "sandbox_all": true,
+    "key_none_all": true
+   },
+   "hard": {
+    "n": 24,
+    "resolved": 9,
+    "rate": 37.5,
+    "ci": [
+     21.2,
+     57.3
+    ],
+    "cost_mean": 0.09393128208333333,
+    "cost_ci": [
+     0.0426509625,
+     0.15731495875
+    ],
+    "cost_median": 0.02579307,
+    "cost_total": 2.2543507700000003,
+    "cost_per_resolved": 0.2504834188888889,
+    "turns_mean": 23.25,
+    "turns_median": 18.0,
+    "wall_mean": 279.3958333333333,
+    "wall_ci": [
+     174.6375,
+     413.34583333333336
+    ],
+    "wall_median": 140.2,
+    "input_mean": 44.916666666666664,
+    "cache_read_mean": 1465464.125,
+    "cache_write_mean": 60501.25,
+    "output_mean": 33261.541666666664,
+    "timeouts": 1,
+    "grader_timeouts": 0,
+    "denials_mean": 0,
+    "runs_with_denial": 0,
+    "test_cmds_mean": 3.875,
+    "whole_runs_runs": 1,
+    "tmp_runs": 16,
+    "scratch_runs": 23,
+    "first_req_median": 24188.0,
+    "versions": [
+     "2.1.347"
+    ],
+    "sandbox_all": true,
+    "key_none_all": true
+   },
+   "other": {
+    "n": 21,
+    "resolved": 19,
+    "rate": 90.5,
+    "ci": [
+     71.1,
+     97.3
+    ],
+    "cost_mean": 0.03442115952380952,
+    "cost_ci": [
+     0.01898755523809524,
+     0.05836872666666667
+    ],
+    "cost_median": 0.015750629999999998,
+    "cost_total": 0.72284435,
+    "cost_per_resolved": 0.03804443947368421,
+    "turns_mean": 16.857142857142858,
+    "turns_median": 15,
+    "wall_mean": 144.3190476190476,
+    "wall_ci": [
+     88.93809523809524,
+     205.03809523809525
+    ],
+    "wall_median": 56.6,
+    "input_mean": 32.19047619047619,
+    "cache_read_mean": 818731.8571428572,
+    "cache_write_mean": 43771.76190476191,
+    "output_mean": 21720.14285714286,
+    "timeouts": 0,
+    "grader_timeouts": 0,
+    "denials_mean": 0,
+    "runs_with_denial": 0,
+    "test_cmds_mean": 3.5238095238095237,
+    "whole_runs_runs": 0,
+    "tmp_runs": 15,
+    "scratch_runs": 18,
+    "first_req_median": 23883,
+    "versions": [
+     "2.1.347"
+    ],
+    "sandbox_all": true,
+    "key_none_all": true
+   }
+  },
+  "haiku_high": {
+   "all": {
+    "n": 30,
+    "resolved": 22,
+    "rate": 73.3,
+    "ci": [
+     55.6,
+     85.8
+    ],
+    "cost_mean": 0.20636545100000003,
+    "cost_ci": [
+     0.10245246333333334,
+     0.33610968300000005
+    ],
+    "cost_median": 0.04973229500000001,
+    "cost_total": 6.190963530000001,
+    "cost_per_resolved": 0.2814074331818182,
+    "turns_mean": 39.03333333333333,
+    "turns_median": 31.0,
+    "wall_mean": 430.42,
+    "wall_ci": [
+     314.94666666666666,
+     561.92
+    ],
+    "wall_median": 329.95,
+    "input_mean": 72.73333333333333,
+    "cache_read_mean": 3234886.033333333,
+    "cache_write_mean": 86250.7,
+    "output_mean": 53355.933333333334,
+    "timeouts": 2,
+    "grader_timeouts": 0,
+    "denials_mean": 3.7666666666666666,
+    "runs_with_denial": 25,
+    "test_cmds_mean": 6.366666666666666,
+    "whole_runs_runs": 24,
+    "tmp_runs": 29,
+    "scratch_runs": 0,
+    "first_req_median": 23649.5,
+    "versions": [
+     "2.1.347"
+    ],
+    "sandbox_all": true,
+    "key_none_all": true
+   },
+   "hard": {
+    "n": 16,
+    "resolved": 8,
+    "rate": 50.0,
+    "ci": [
+     28.0,
+     72.0
+    ],
+    "cost_mean": 0.26639134687500005,
+    "cost_ci": [
+     0.08815624437500001,
+     0.49907222750000013
+    ],
+    "cost_median": 0.053679535,
+    "cost_total": 4.262261550000001,
+    "cost_per_resolved": 0.5327826937500001,
+    "turns_mean": 43.8125,
+    "turns_median": 32.0,
+    "wall_mean": 516.0375,
+    "wall_ci": [
+     353.2875,
+     701.3375
+    ],
+    "wall_median": 401.65,
+    "input_mean": 82.5,
+    "cache_read_mean": 4070391.4375,
+    "cache_write_mean": 98050.0625,
+    "output_mean": 61679.25,
+    "timeouts": 1,
+    "grader_timeouts": 0,
+    "denials_mean": 4.1875,
+    "runs_with_denial": 13,
+    "test_cmds_mean": 7,
+    "whole_runs_runs": 13,
+    "tmp_runs": 16,
+    "scratch_runs": 0,
+    "first_req_median": 23752.5,
+    "versions": [
+     "2.1.347"
+    ],
+    "sandbox_all": true,
+    "key_none_all": true
+   },
+   "other": {
+    "n": 14,
+    "resolved": 14,
+    "rate": 100.0,
+    "ci": [
+     78.5,
+     100.0
+    ],
+    "cost_mean": 0.13776442714285714,
+    "cost_ci": [
+     0.06051009428571429,
+     0.22820771214285715
+    ],
+    "cost_median": 0.029092085000000007,
+    "cost_total": 1.92870198,
+    "cost_per_resolved": 0.13776442714285714,
+    "turns_mean": 33.57142857142857,
+    "turns_median": 28.5,
+    "wall_mean": 332.57142857142856,
+    "wall_ci": [
+     184.0857142857143,
+     517.6071428571429
+    ],
+    "wall_median": 164.8,
+    "input_mean": 61.57142857142857,
+    "cache_read_mean": 2280022.714285714,
+    "cache_write_mean": 72765.71428571429,
+    "output_mean": 43843.57142857143,
+    "timeouts": 1,
+    "grader_timeouts": 0,
+    "denials_mean": 3.2857142857142856,
+    "runs_with_denial": 12,
+    "test_cmds_mean": 5.642857142857143,
+    "whole_runs_runs": 11,
+    "tmp_runs": 13,
+    "scratch_runs": 0,
+    "first_req_median": 23479.5,
+    "versions": [
+     "2.1.347"
+    ],
+    "sandbox_all": true,
+    "key_none_all": true
+   }
+  },
+  "sonnet_default": {
+   "all": {
+    "n": 15,
+    "resolved": 13,
+    "rate": 86.7,
+    "ci": [
+     62.1,
+     96.3
+    ],
+    "cost_mean": 0.3939284066666667,
+    "cost_ci": [
+     0.2773407,
+     0.5289516266666666
+    ],
+    "cost_median": 0.2790561000000001,
+    "cost_total": 5.9089261,
+    "cost_per_resolved": 0.454532776923077,
+    "turns_mean": 18.133333333333333,
+    "turns_median": 18,
+    "wall_mean": 183.94,
+    "wall_ci": [
+     104.75333333333333,
+     295.23333333333335
+    ],
+    "wall_median": 114.0,
+    "input_mean": 20.666666666666668,
+    "cache_read_mean": 518329.4,
+    "cache_write_mean": 48043.53333333333,
+    "output_mean": 14988,
+    "timeouts": 0,
+    "grader_timeouts": 0,
+    "denials_mean": 2.7333333333333334,
+    "runs_with_denial": 14,
+    "test_cmds_mean": 3.7333333333333334,
+    "whole_runs_runs": 11,
+    "tmp_runs": 11,
+    "scratch_runs": 0,
+    "first_req_median": 23125,
+    "versions": [
+     "2.1.347"
+    ],
+    "sandbox_all": true,
+    "key_none_all": true
+   },
+   "hard": {
+    "n": 8,
+    "resolved": 7,
+    "rate": 87.5,
+    "ci": [
+     52.9,
+     97.8
+    ],
+    "cost_mean": 0.4801918125,
+    "cost_ci": [
+     0.2937900875,
+     0.701984975
+    ],
+    "cost_median": 0.37284395000000004,
+    "cost_total": 3.8415345,
+    "cost_per_resolved": 0.5487906428571429,
+    "turns_mean": 21.75,
+    "turns_median": 23.0,
+    "wall_mean": 253.5,
+    "wall_ci": [
+     116.8625,
+     443.0875
+    ],
+    "wall_median": 133.5,
+    "input_mean": 24,
+    "cache_read_mean": 676425.625,
+    "cache_write_mean": 55815,
+    "output_mean": 18924.125,
+    "timeouts": 0,
+    "grader_timeouts": 0,
+    "denials_mean": 2.875,
+    "runs_with_denial": 8,
+    "test_cmds_mean": 4.125,
+    "whole_runs_runs": 6,
+    "tmp_runs": 6,
+    "scratch_runs": 0,
+    "first_req_median": 23182.5,
+    "versions": [
+     "2.1.347"
+    ],
+    "sandbox_all": true,
+    "key_none_all": true
+   },
+   "other": {
+    "n": 7,
+    "resolved": 6,
+    "rate": 85.7,
+    "ci": [
+     48.7,
+     97.4
+    ],
+    "cost_mean": 0.29534165714285715,
+    "cost_ci": [
+     0.18343302857142857,
+     0.41953591428571424
+    ],
+    "cost_median": 0.23017420000000002,
+    "cost_total": 2.0673916,
+    "cost_per_resolved": 0.3445652666666667,
+    "turns_mean": 14,
+    "turns_median": 14,
+    "wall_mean": 104.44285714285714,
+    "wall_ci": [
+     61.114285714285714,
+     150.0142857142857
+    ],
+    "wall_median": 84.3,
+    "input_mean": 16.857142857142858,
+    "cache_read_mean": 337648,
+    "cache_write_mean": 39161.857142857145,
+    "output_mean": 10489.57142857143,
+    "timeouts": 0,
+    "grader_timeouts": 0,
+    "denials_mean": 2.5714285714285716,
+    "runs_with_denial": 6,
+    "test_cmds_mean": 3.2857142857142856,
+    "whole_runs_runs": 5,
+    "tmp_runs": 5,
+    "scratch_runs": 0,
+    "first_req_median": 22854,
+    "versions": [
+     "2.1.347"
+    ],
+    "sandbox_all": true,
+    "key_none_all": true
+   }
+  },
+  "sonnet_configured": {
+   "all": {
+    "n": 8,
+    "resolved": 7,
+    "rate": 87.5,
+    "ci": [
+     52.9,
+     97.8
+    ],
+    "cost_mean": 0.33036008749999995,
+    "cost_ci": [
+     0.21682146249999998,
+     0.45465619999999995
+    ],
+    "cost_median": 0.27414479999999997,
+    "cost_total": 2.6428806999999996,
+    "cost_per_resolved": 0.3775543857142857,
+    "turns_mean": 8.25,
+    "turns_median": 9.0,
+    "wall_mean": 163.725,
+    "wall_ci": [
+     82.1875,
+     271.6
+    ],
+    "wall_median": 106.4,
+    "input_mean": 14.25,
+    "cache_read_mean": 277230.875,
+    "cache_write_mean": 43132.125,
+    "output_mean": 13008,
+    "timeouts": 0,
+    "grader_timeouts": 0,
+    "denials_mean": 0,
+    "runs_with_denial": 0,
+    "test_cmds_mean": 2,
+    "whole_runs_runs": 0,
+    "tmp_runs": 4,
+    "scratch_runs": 8,
+    "first_req_median": 23640.5,
+    "versions": [
+     "2.1.347"
+    ],
+    "sandbox_all": true,
+    "key_none_all": true
+   },
+   "hard": {
+    "n": 8,
+    "resolved": 7,
+    "rate": 87.5,
+    "ci": [
+     52.9,
+     97.8
+    ],
+    "cost_mean": 0.33036008749999995,
+    "cost_ci": [
+     0.21682146249999998,
+     0.45465619999999995
+    ],
+    "cost_median": 0.27414479999999997,
+    "cost_total": 2.6428806999999996,
+    "cost_per_resolved": 0.3775543857142857,
+    "turns_mean": 8.25,
+    "turns_median": 9.0,
+    "wall_mean": 163.725,
+    "wall_ci": [
+     82.1875,
+     271.6
+    ],
+    "wall_median": 106.4,
+    "input_mean": 14.25,
+    "cache_read_mean": 277230.875,
+    "cache_write_mean": 43132.125,
+    "output_mean": 13008,
+    "timeouts": 0,
+    "grader_timeouts": 0,
+    "denials_mean": 0,
+    "runs_with_denial": 0,
+    "test_cmds_mean": 2,
+    "whole_runs_runs": 0,
+    "tmp_runs": 4,
+    "scratch_runs": 8,
+    "first_req_median": 23640.5,
+    "versions": [
+     "2.1.347"
+    ],
+    "sandbox_all": true,
+    "key_none_all": true
+   },
+   "other": {
+    "n": 0,
+    "resolved": 0,
+    "rate": 0,
+    "ci": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "per_task": {
+  "astroid-callable-narrowing": {
+   "default": [
+    1,
+    1,
+    1
+   ],
+   "configured": [
+    1,
+    1,
+    1
+   ],
+   "haiku_high": [
+    1,
+    1
+   ],
+   "sonnet_default": [
+    1
+   ],
+   "sonnet_configured": [],
+   "cost": {
+    "default": 0.0215,
+    "configured": 0.0134,
+    "haiku_high": 0.0244,
+    "sonnet_default": 0.1954
+   }
+  },
+  "click-pager-params-less-detect": {
+   "default": [
+    1,
+    1,
+    1
+   ],
+   "configured": [
+    1,
+    1,
+    1
+   ],
+   "haiku_high": [
+    1,
+    1
+   ],
+   "sonnet_default": [
+    1
+   ],
+   "sonnet_configured": [],
+   "cost": {
+    "default": 0.0086,
+    "configured": 0.0126,
+    "haiku_high": 0.0291,
+    "sonnet_default": 0.1519
+   }
+  },
+  "dateutil-isoparse-strict-digits": {
+   "default": [
+    1,
+    1,
+    1
+   ],
+   "configured": [
+    1,
+    1,
+    1
+   ],
+   "haiku_high": [
+    1,
+    1
+   ],
+   "sonnet_default": [
+    1
+   ],
+   "sonnet_configured": [],
+   "cost": {
+    "default": 0.0169,
+    "configured": 0.0124,
+    "haiku_high": 0.0229,
+    "sonnet_default": 0.2302
+   }
+  },
+  "packaging-marker-extras-set": {
+   "default": [
+    0,
+    1,
+    1
+   ],
+   "configured": [
+    0,
+    1,
+    1
+   ],
+   "haiku_high": [
+    1,
+    1
+   ],
+   "sonnet_default": [
+    1
+   ],
+   "sonnet_configured": [
+    1
+   ],
+   "cost": {
+    "default": 0.0222,
+    "configured": 0.016,
+    "haiku_high": 0.0425,
+    "sonnet_default": 0.2791,
+    "sonnet_configured": 0.1606
+   }
+  },
+  "sqlglot-clickhouse-array-join-exprs": {
+   "default": [
+    0,
+    0,
+    0
+   ],
+   "configured": [
+    0,
+    0,
+    1
+   ],
+   "haiku_high": [
+    0,
+    0
+   ],
+   "sonnet_default": [
+    1
+   ],
+   "sonnet_configured": [
+    1
+   ],
+   "cost": {
+    "default": 0.0327,
+    "configured": 0.0266,
+    "haiku_high": 0.0511,
+    "sonnet_default": 0.2238,
+    "sonnet_configured": 0.1871
+   }
+  },
+  "sqlglot-dollar-param-vs-heredoc": {
+   "default": [
+    0,
+    0,
+    0
+   ],
+   "configured": [
+    0,
+    0,
+    0
+   ],
+   "haiku_high": [
+    1,
+    0
+   ],
+   "sonnet_default": [
+    1
+   ],
+   "sonnet_configured": [
+    1
+   ],
+   "cost": {
+    "default": 0.0321,
+    "configured": 0.0282,
+    "haiku_high": 0.2693,
+    "sonnet_default": 0.4666,
+    "sonnet_configured": 0.2551
+   }
+  },
+  "sqlglot-doris-modify-comment": {
+   "default": [
+    1,
+    1,
+    1
+   ],
+   "configured": [
+    1,
+    1,
+    0
+   ],
+   "haiku_high": [
+    1,
+    1
+   ],
+   "sonnet_default": [
+    0
+   ],
+   "sonnet_configured": [],
+   "cost": {
+    "default": 0.0711,
+    "configured": 0.0396,
+    "haiku_high": 0.2603,
+    "sonnet_default": 0.536
+   }
+  },
+  "sqlglot-snowflake-show-semantic": {
+   "default": [
+    1,
+    1,
+    1
+   ],
+   "configured": [
+    1,
+    0,
+    1
+   ],
+   "haiku_high": [
+    1,
+    1
+   ],
+   "sonnet_default": [
+    1
+   ],
+   "sonnet_configured": [
+    1
+   ],
+   "cost": {
+    "default": 0.0425,
+    "configured": 0.0247,
+    "haiku_high": 0.0502,
+    "sonnet_default": 0.2402,
+    "sonnet_configured": 0.2931
+   }
+  },
+  "sqlglot-tsql-extract-dow-doy": {
+   "default": [
+    0,
+    0,
+    0
+   ],
+   "configured": [
+    0,
+    0,
+    0
+   ],
+   "haiku_high": [
+    0,
+    0
+   ],
+   "sonnet_default": [
+    1
+   ],
+   "sonnet_configured": [
+    1
+   ],
+   "cost": {
+    "default": 0.0282,
+    "configured": 0.0297,
+    "haiku_high": 0.0503,
+    "sonnet_default": 0.4892,
+    "sonnet_configured": 0.4098
+   }
+  },
+  "sympy-cse-bound-scopes": {
+   "default": [
+    1,
+    1,
+    0
+   ],
+   "configured": [
+    1,
+    1,
+    0
+   ],
+   "haiku_high": [
+    1,
+    1
+   ],
+   "sonnet_default": [
+    1
+   ],
+   "sonnet_configured": [],
+   "cost": {
+    "default": 0.0736,
+    "configured": 0.045,
+    "haiku_high": 0.1605,
+    "sonnet_default": 0.4848
+   }
+  },
+  "sympy-mod-float-args": {
+   "default": [
+    0,
+    0,
+    1
+   ],
+   "configured": [
+    1,
+    0,
+    0
+   ],
+   "haiku_high": [
+    0,
+    1
+   ],
+   "sonnet_default": [
+    1
+   ],
+   "sonnet_configured": [
+    1
+   ],
+   "cost": {
+    "default": 0.0226,
+    "configured": 0.02,
+    "haiku_high": 0.041,
+    "sonnet_default": 0.2201,
+    "sonnet_configured": 0.1512
+   }
+  },
+  "sympy-rsolve-hyper-divisors": {
+   "default": [
+    1,
+    1,
+    1
+   ],
+   "configured": [
+    1,
+    1,
+    1
+   ],
+   "haiku_high": [
+    1,
+    1
+   ],
+   "sonnet_default": [
+    1
+   ],
+   "sonnet_configured": [],
+   "cost": {
+    "default": 0.0458,
+    "configured": 0.1083,
+    "haiku_high": 0.4494,
+    "sonnet_default": 0.3748
+   }
+  },
+  "sympy-subs-bound-free-2": {
+   "default": [
+    0,
+    0,
+    0
+   ],
+   "configured": [
+    0,
+    0,
+    0
+   ],
+   "haiku_high": [
+    0,
+    0
+   ],
+   "sonnet_default": [
+    0
+   ],
+   "sonnet_configured": [
+    0
+   ],
+   "cost": {
+    "default": 0.3589,
+    "configured": 0.3103,
+    "haiku_high": 0.3269,
+    "sonnet_default": 0.8603,
+    "sonnet_configured": 0.5195
+   }
+  },
+  "tomlkit-arrays-edit-composite": {
+   "default": [
+    0,
+    0,
+    1
+   ],
+   "configured": [
+    1,
+    1,
+    1
+   ],
+   "haiku_high": [
+    1,
+    1
+   ],
+   "sonnet_default": [
+    1
+   ],
+   "sonnet_configured": [
+    1
+   ],
+   "cost": {
+    "default": 0.3228,
+    "configured": 0.296,
+    "haiku_high": 1.2999,
+    "sonnet_default": 1.0623,
+    "sonnet_configured": 0.6664
+   }
+  },
+  "toolz-dissoc-factory": {
+   "default": [
+    1,
+    1,
+    1
+   ],
+   "configured": [
+    1,
+    1,
+    1
+   ],
+   "haiku_high": [
+    1,
+    1
+   ],
+   "sonnet_default": [
+    1
+   ],
+   "sonnet_configured": [],
+   "cost": {
+    "default": 0.0081,
+    "configured": 0.0096,
+    "haiku_high": 0.0178,
+    "sonnet_default": 0.0943
+   }
+  }
+ },
+ "wlt": {
+  "configured_vs_default_all": [
+   2,
+   2,
+   11
+  ],
+  "configured_vs_default_hard": [
+   2,
+   1,
+   5
+  ],
+  "high_vs_default_all": [
+   5,
+   0,
+   10
+  ],
+  "high_vs_default_hard": [
+   4,
+   0,
+   4
+  ],
+  "sonnet_vs_default_all": [
+   7,
+   1,
+   7
+  ],
+  "sonnet_vs_default_hard": [
+   6,
+   0,
+   2
+  ],
+  "sonnet_cfg_vs_sonnet_hard": [
+   0,
+   0,
+   8
+  ]
+ },
+ "hard_tasks": [
+  "packaging-marker-extras-set",
+  "sqlglot-clickhouse-array-join-exprs",
+  "sqlglot-dollar-param-vs-heredoc",
+  "sqlglot-snowflake-show-semantic",
+  "sqlglot-tsql-extract-dow-doy",
+  "sympy-mod-float-args",
+  "sympy-subs-bound-free-2",
+  "tomlkit-arrays-edit-composite"
+ ],
+ "n_rows": 143
+}

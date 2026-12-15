@@ -1,0 +1,202 @@
+[
+ {
+  "lang": "java",
+  "i": 0,
+  "process_wall_s": 2.7987,
+  "rc": 0,
+  "jvm_start_to_main_s": 0.008,
+  "options_s": 0.7828,
+  "connect_s": 1.5177,
+  "close_s": 2.7196
+ },
+ {
+  "lang": "python",
+  "i": 0,
+  "process_wall_s": 2.6714,
+  "rc": 0,
+  "import_s": 1.2963,
+  "options_s": 0.0002,
+  "connect_s": 0.572,
+  "close_s": 1.102
+ },
+ {
+  "lang": "python",
+  "i": 1,
+  "process_wall_s": 2.438,
+  "rc": 0,
+  "import_s": 0.9823,
+  "options_s": 0.0002,
+  "connect_s": 0.6034,
+  "close_s": 1.1488
+ },
+ {
+  "lang": "java",
+  "i": 1,
+  "process_wall_s": 2.6536,
+  "rc": 0,
+  "jvm_start_to_main_s": 0.017,
+  "options_s": 0.6819,
+  "connect_s": 1.3839,
+  "close_s": 2.5857
+ },
+ {
+  "lang": "java",
+  "i": 2,
+  "process_wall_s": 2.6477,
+  "rc": 0,
+  "jvm_start_to_main_s": 0.016,
+  "options_s": 0.6755,
+  "connect_s": 1.3894,
+  "close_s": 2.5912
+ },
+ {
+  "lang": "python",
+  "i": 2,
+  "process_wall_s": 2.3167,
+  "rc": 0,
+  "import_s": 0.9151,
+  "options_s": 0.0002,
+  "connect_s": 0.5511,
+  "close_s": 1.1139
+ },
+ {
+  "lang": "python",
+  "i": 3,
+  "process_wall_s": 2.5551,
+  "rc": 0,
+  "import_s": 0.8496,
+  "options_s": 0.0002,
+  "connect_s": 0.5416,
+  "close_s": 1.4057
+ },
+ {
+  "lang": "java",
+  "i": 3,
+  "process_wall_s": 2.3638,
+  "rc": 0,
+  "jvm_start_to_main_s": 0.007,
+  "options_s": 0.5329,
+  "connect_s": 1.1021,
+  "close_s": 2.3041
+ },
+ {
+  "lang": "java",
+  "i": 4,
+  "process_wall_s": 3.0176,
+  "rc": 0,
+  "jvm_start_to_main_s": 0.009,
+  "options_s": 0.9445,
+  "connect_s": 1.7552,
+  "close_s": 2.9543
+ },
+ {
+  "lang": "python",
+  "i": 4,
+  "process_wall_s": 2.5846,
+  "rc": 0,
+  "import_s": 0.9269,
+  "options_s": 0.0002,
+  "connect_s": 0.5296,
+  "close_s": 1.3705
+ },
+ {
+  "lang": "python",
+  "i": 5,
+  "process_wall_s": 2.5384,
+  "rc": 0,
+  "import_s": 0.8769,
+  "options_s": 0.0002,
+  "connect_s": 0.5265,
+  "close_s": 1.3733
+ },
+ {
+  "lang": "java",
+  "i": 5,
+  "process_wall_s": 2.5445,
+  "rc": 0,
+  "jvm_start_to_main_s": 0.007,
+  "options_s": 0.6355,
+  "connect_s": 1.2786,
+  "close_s": 2.4802
+ },
+ {
+  "lang": "java",
+  "i": 6,
+  "process_wall_s": 2.183,
+  "rc": 0,
+  "jvm_start_to_main_s": 0.015,
+  "options_s": 0.6609,
+  "connect_s": 1.3254,
+  "close_s": 2.1275
+ },
+ {
+  "lang": "python",
+  "i": 6,
+  "process_wall_s": 2.4558,
+  "rc": 0,
+  "import_s": 0.8428,
+  "options_s": 0.0003,
+  "connect_s": 0.5423,
+  "close_s": 1.3421
+ },
+ {
+  "lang": "python",
+  "i": 7,
+  "process_wall_s": 2.7107,
+  "rc": 0,
+  "import_s": 0.9115,
+  "options_s": 0.0002,
+  "connect_s": 0.6924,
+  "close_s": 1.5151
+ },
+ {
+  "lang": "java",
+  "i": 7,
+  "process_wall_s": 2.6625,
+  "rc": 0,
+  "jvm_start_to_main_s": 0.008,
+  "options_s": 0.6557,
+  "connect_s": 1.4079,
+  "close_s": 2.6098
+ },
+ {
+  "lang": "java",
+  "i": 8,
+  "process_wall_s": 2.5204,
+  "rc": 0,
+  "jvm_start_to_main_s": 0.008,
+  "options_s": 0.6365,
+  "connect_s": 1.2661,
+  "close_s": 2.4686
+ },
+ {
+  "lang": "python",
+  "i": 8,
+  "process_wall_s": 2.2229,
+  "rc": 0,
+  "import_s": 0.8666,
+  "options_s": 0.001,
+  "connect_s": 0.5403,
+  "close_s": 1.0703
+ },
+ {
+  "lang": "python",
+  "i": 9,
+  "process_wall_s": 2.2802,
+  "rc": 0,
+  "import_s": 0.8567,
+  "options_s": 0.0002,
+  "connect_s": 0.526,
+  "close_s": 1.0711
+ },
+ {
+  "lang": "java",
+  "i": 9,
+  "process_wall_s": 2.8629,
+  "rc": 0,
+  "jvm_start_to_main_s": 0.009,
+  "options_s": 0.8629,
+  "connect_s": 1.593,
+  "close_s": 2.7943
+ }
+]

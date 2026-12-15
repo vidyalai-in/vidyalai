@@ -466,8 +466,8 @@
     0.008866140000000002
    ],
    "turns": [
-    1,
-    1
+    11,
+    10
    ],
    "wall": [
     29.6,
@@ -476,7 +476,7 @@
    "results": 2,
    "mcp_denied": 0,
    "cost_mean": 0.00937,
-   "turns_mean": 1,
+   "turns_mean": 10.5,
    "wall_median": 28.7,
    "skill_ci": [
     0.0,
@@ -645,8 +645,8 @@
     0.01058509
    ],
    "turns": [
-    1,
-    1
+    9,
+    11
    ],
    "wall": [
     31.9,
@@ -655,7 +655,7 @@
    "results": 2,
    "mcp_denied": 0,
    "cost_mean": 0.01083,
-   "turns_mean": 1,
+   "turns_mean": 10,
    "wall_median": 29.5,
    "skill_ci": [
     0.0,

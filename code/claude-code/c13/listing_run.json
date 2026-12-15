@@ -1,0 +1,15 @@
+{
+ "task": "click-pager-params-less-detect",
+ "resolved": true,
+ "grade": {
+  "resolved": true,
+  "f2p_pass": 8,
+  "f2p_total": 8,
+  "p2p_fail": 0
+ },
+ "bwrap_seen": true,
+ "wall_s": 43.3,
+ "stdout_tail": "hook: Bash git status --short | head; grep -rn \"def get_pager_file\\|def\nhook: Bash sed -n 1,30p src/click/_termui_impl.py | grep -n import; sed\nhook: Bash sed -n 430,492p src/click/_termui_impl.py; grep -n \"WIN\" src\nhook: Bash grep -rn \"_tempfilepager\\|_pipepager\\|LESS\" tests/ src/ | gr\nhook: Edit \nhook: Edit \nhook: Edit \nhook: Edit \nhook: ToolSearch \nhook: mcp__lab__run_tests \ncallback: mcp__lab__run_tests\nhook: Bash grep -n \"def test_tempfile_pager_handles_ansi\" -A40 tests/te\nhook: Bash grep -n \"def _force_tempfile_pager\" -A15 tests/test_termui.p\nhook: mcp__lab__run_tests \ncallback: mcp__lab__run_tests\nhook: StructuredOutput \nsuccess 17 0.01551254 {'status': 'fixed', 'files_changed': ['src/click/_termui_impl.py'], 'tests_run': ['run_tests: tests/test_termui.py, tests/test_utils/test_echo_via_pager.py (295 passed, 12 failed, 23 skipped)', 'run_tests: tests/test_termui.py::test_tempfile_pager_handles_ansi (3 failed)'], 'summary': 'Fixed all three pager issues in src/click/_termui_impl.py. (1) _tempfilepager now takes cmd_params and runs <program> <PAGER params...> <tempfile>. (2) less raw-mode detection: LESS is tokenized with shlex (falling back to whitespace split on ValueError) and combined with the command args; raw mode is requested only by a short-option cluster containing r/R or the bare --raw-control-chars (any case). If LESS is unset/empty and there are no args, LESS=-R is injected and colors enabled; otherwise color stays None. (3) The program name is compared by Path.stem, lowercased on WIN, so less.exe and LESS.EXE match. Test run: 295 passed, 12 failed, 23 skipped. The failures I inspected are harness-side: the installed CliRunner.invoke rejects the context_settings kwarg (TypeError). I did not confirm they fail on the original commit.'}",
+ "stderr_tail": "Ignoring 1 permissions.allow entry from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects[\"/tmp/cc-lab-1000/runs/click-pager-params-less-detect-2623fdb8\"].hasTrustDialogAccepted: true in ~/.cache/vidyalai-scratch/cc/cfg/.claude.json.\n",
+ "diffstat": 4031
+}
