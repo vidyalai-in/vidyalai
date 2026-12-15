@@ -1,10 +1,11 @@
 """Re-price every step of the full-record arms at Haiku 5.5's base rates (no over-100K premium)."""
+import os
 import json
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 from ledger import PRICES  # noqa: E402
 
 HERE = Path(__file__).parent

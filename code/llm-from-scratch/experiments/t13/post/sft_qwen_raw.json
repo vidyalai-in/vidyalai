@@ -1,6 +1,6 @@
 {
  "tag": "qwen_raw",
- "path": "/home/amit/.cache/vidyalai-scratch/t13/runs/sft_qwen_raw/model_final.pt",
+ "path": "~/.cache/vidyalai-scratch/t13/runs/sft_qwen_raw/model_final.pt",
  "loss_part10_val": {
   "all": 2.5860119564314217,
   "content": 2.590726305709695,

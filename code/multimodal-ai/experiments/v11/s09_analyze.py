@@ -1,9 +1,9 @@
 """Compile Part 11 results into runs/results.json (small, committable)."""
 import sys, json, os
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import numpy as np
 import voice as V
-D = "/home/amit/.cache/vidyalai-scratch/v11"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/v11")
 R = {}
 ld = lambda p: json.load(open(f"{D}/runs/{p}")) if os.path.exists(f"{D}/runs/{p}") else None
 # ---- Exp 1: codecs

@@ -3,9 +3,10 @@
 # one true statement and one false one per city, the false country sampled with probability equal
 # to its frequency among the true statements. Two differences: we cap each country at its 40 most
 # populous cities, and keep countries with at least 3 qualifying cities.
+import os
 import collections, json, random
-G = "/home/amit/.cache/vidyalai-scratch/interp/data/p03/geonames"
-OUT = "/home/amit/.cache/vidyalai-scratch/p03/runs/truth_data.json"
+G = os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p03/geonames")
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/p03/runs/truth_data.json")
 names = {}
 for line in open(f"{G}/countryInfo.txt", encoding="utf-8"):
     if line.startswith("#"):

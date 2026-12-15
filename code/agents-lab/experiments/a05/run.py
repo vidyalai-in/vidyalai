@@ -4,6 +4,7 @@ Usage: python run.py ARM REPEATS [--workers N] [--model sonnet] [task ids...]
 Arms: naive, trunc, sized, edit, compact, memory.
 Writes runs/<tag>.jsonl (one summary line per run) and runs/transcripts/<tag>/<task>-r<k>.jsonl.
 """
+import os
 import argparse
 import json
 import sys
@@ -11,7 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import anthropic  # noqa: E402
 import ledger  # noqa: E402
 from context import run  # noqa: E402

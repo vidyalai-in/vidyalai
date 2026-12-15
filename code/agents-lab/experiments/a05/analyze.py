@@ -1,4 +1,5 @@
 """Tables for Part 5 from runs/*.jsonl and the transcripts."""
+import os
 import json
 import math
 import sys
@@ -6,7 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).parent
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger  # noqa: E402
 sys.path.insert(0, str(HERE))
 from store import TASKS, grade  # noqa: E402

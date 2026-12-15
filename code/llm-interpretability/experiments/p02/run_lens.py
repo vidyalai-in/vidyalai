@@ -1,13 +1,14 @@
 """Tuned-lens experiments for Part 2. Usage: run_lens.py <model> <phase> [args]
 phases: sweep_bias, sweep_muon <bias_lr>, train <kind> <opt> <steps> <lr> <bias_lr> <tag>, eval <tag,...>
 """
+import os
 import sys, json, time, torch, torch.nn.functional as F
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import lens as LL
 
 torch.backends.cuda.matmul.allow_tf32 = True      # fp32 weights; TF32 tensor-core matmuls
 torch.backends.cudnn.allow_tf32 = True
-R = "/home/amit/.cache/vidyalai-scratch/p02/runs"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p02/runs")
 HF = {"gpt2": "gpt2", "pythia-160m": "EleutherAI/pythia-160m", "qwen2.5-0.5b": "Qwen/Qwen2.5-0.5B"}
 key, phase = sys.argv[1], sys.argv[2]
 d = torch.load(f"{R}/tokens-{key}.pt")
@@ -78,7 +79,7 @@ elif phase == "eval":
     out["n_docs"] = len(test_chunks); out["positions_per_doc"] = test_chunks.shape[1] - 2
     json.dump(out, open(f"{R}/{key}-eval.json", "w"))
 if phase == "examples":
-    prompts = json.load(open("/home/amit/.cache/vidyalai-scratch/p02/scripts/prompts.json"))
+    prompts = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/p02/scripts/prompts.json")))
     lenses = {"logit": None}
     for tag in sys.argv[3].split(","):
         sd = torch.load(f"{R}/{key}-lens-{tag}.pt")

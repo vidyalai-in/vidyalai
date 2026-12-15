@@ -1,6 +1,7 @@
 """One seed of the n15 demo: python run.py <seed> [arms,comma] -> appends to runs/seed<seed>.jsonl"""
+import os
 import json, sys, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import continual as C
 
 seed = int(sys.argv[1]); R = 8; DAYS = 4; STEPS = int(sys.argv[3]) if len(sys.argv) > 3 else 300
@@ -9,7 +10,7 @@ arms = (sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else "base,same,expand,
 out = f"runs/seed{seed}.jsonl"
 m, tok = C.load()
 web = []
-for l in open("/home/amit/.cache/vidyalai-scratch/n03/data/fineweb_sample.jsonl"):
+for l in open(os.path.expanduser("~/.cache/vidyalai-scratch/n03/data/fineweb_sample.jsonl")):
     t = json.loads(l)["text"]
     if len(tok(t).input_ids) >= 256: web.append(t)
     if len(web) == 200: break

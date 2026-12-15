@@ -6,12 +6,13 @@
                 1 warm-up conversation + 5 timed; per-turn medians; tokens and logits compared with A.
   batch         Qwen2-VL-2B at 672 x 448: encoder throughput and whole-request throughput by batch size.
 Results go to runs/local_<mode>.json."""
+import os
 import json, sys, time
 import torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import serving as S, vlm
 
-D = "/home/amit/.cache/vidyalai-scratch/v13"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/v13")
 QWEN, SMOL = "Qwen/Qwen2-VL-2B-Instruct", "HuggingFaceTB/SmolVLM-256M-Instruct"
 mode = sys.argv[1]
 SUF = " Answer with the number only."

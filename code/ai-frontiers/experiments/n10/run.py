@@ -1,9 +1,10 @@
 """Run sessions x arms in threads. Usage: run.py OUTDIR SEEDS ARMS [WORKERS] [N_TURNS]
 SEEDS like 0-19, ARMS comma list. Each (seed, arm) writes OUTDIR/<arm>-s<seed>.jsonl; finished pairs are skipped."""
+import os
 import json, sys, time, traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import compact as C, ledger
 
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)

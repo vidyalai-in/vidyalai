@@ -1,7 +1,8 @@
 """Free measurements: BM25 recall@k over the toolsets, and token counts per arm (count_tokens)."""
+import os
 import sys
 from run import toolset, bm25_rank, build, REQUESTS, CATALOG
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger
 
 SIZES = [5, 20, 50, 100, 145]

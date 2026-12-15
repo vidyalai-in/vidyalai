@@ -1,5 +1,6 @@
+import os
 import sys, json, numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab"); import own_eval as oe, stats
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab")); import own_eval as oe, stats
 items = {json.loads(l)["id"]: json.loads(l) for l in open("data/candidates_fixed.jsonl")}
 X = {}
 for l in open("runs/val.jsonl"):

@@ -1,6 +1,7 @@
 """Train one LanternWorld next-frame predictor. Usage: train.py K sigma_max seed steps"""
+import os
 import sys, time, json, math, numpy as np, torch, torch.nn.functional as F
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import worldmodel as wm
 K, SMAX, SEED, STEPS = int(sys.argv[1]), float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
 BS, LR = 256, 2e-3

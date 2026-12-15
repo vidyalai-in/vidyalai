@@ -1,7 +1,7 @@
 """Exp 1: Kokoro-82M speed. RTF vs text length, peak VRAM, time to first audio
 (sentence-by-sentence vs whole paragraph), determinism. Usage: exp_timing.py cuda|cpu"""
 import sys, json, time, os, statistics
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import numpy as np, torch
 import speech_tts as st
 

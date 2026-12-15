@@ -1,5 +1,6 @@
+import os
 import sys, time, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab"); import vlm
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab")); import vlm
 m = vlm.VLM(sys.argv[1])
 it = vlm.make_items(5)[0]
 for size in (224, 896):

@@ -1,9 +1,10 @@
 """Build e01's item sets: ARC-Easy test, ARC-Challenge test (all items), and a stratified
 MMLU-Pro test sample (seed 0). Writes evals/data/e01-*.json with fields id/subject/question/choices/answer."""
+import os
 import json, random, collections
 from datasets import load_dataset
 
-D = "/home/amit/.cache/vidyalai-scratch/evals/data"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/evals/data")
 
 def arc(name):
     ds = load_dataset("allenai/ai2_arc", name, split="test")

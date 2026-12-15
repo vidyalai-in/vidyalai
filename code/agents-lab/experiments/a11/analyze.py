@@ -1,5 +1,6 @@
 """Part 11 analysis: pass@1, pass@k, pass^k, run-to-run spread, cost per solved task, paired tests, power."""
 
+import os
 import json
 import sys
 from collections import defaultdict
@@ -8,10 +9,10 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 from evals import pass_at_k, pass_hat_k, suite, task_bootstrap, wilson  # noqa: E402
 
-A11 = Path("/home/amit/.cache/vidyalai-scratch/a11")
+A11 = Path(os.path.expanduser("~/.cache/vidyalai-scratch/a11"))
 RUNS = A11 / "runs"
 
 

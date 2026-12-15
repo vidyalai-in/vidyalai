@@ -3,21 +3,22 @@
 Writes runs/eval-<tag>.json: per item cloze log-probs (sum and option bytes), detector scores
 on the verbatim text and on the paraphrase text, and the shard (exchangeability) test per group.
 """
+import os
 import json, sys, time
 import numpy as np
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import contamination as C
 
-RUNS = "/home/amit/.cache/vidyalai-scratch/e05/runs"
+RUNS = os.path.expanduser("~/.cache/vidyalai-scratch/e05/runs")
 tag, path = sys.argv[1], sys.argv[2]
 n_perm = int(sys.argv[3]) if len(sys.argv) > 3 else 100
 t0 = time.time()
 tok = AutoTokenizer.from_pretrained("HuggingFaceTB/SmolLM2-135M")
 model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16, device_map="cuda").eval()
-items = json.load(open("/home/amit/.cache/vidyalai-scratch/evals/data/e01-arc-challenge.json"))
+items = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/e01-arc-challenge.json")))
 groups = json.load(open(f"{RUNS}/groups.json"))
 para = {int(json.loads(l)["id"][1:]): json.loads(l)["text"].strip() for l in open(f"{RUNS}/paraphrase-clean.jsonl")}
 ids = sorted(i for g, v in groups.items() if g != "_meta" for i in v["items"])

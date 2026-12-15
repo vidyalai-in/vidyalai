@@ -1,5 +1,5 @@
 {
- "path": "/home/amit/.cache/vidyalai-scratch/t12/runs/grpo_mixed/model_final.pt",
+ "path": "~/.cache/vidyalai-scratch/t12/runs/grpo_mixed/model_final.pt",
  "tag": "grpo_mixed",
  "n": 64,
  "test": {

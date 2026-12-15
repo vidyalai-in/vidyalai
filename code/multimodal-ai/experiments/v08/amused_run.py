@@ -1,12 +1,13 @@
 """aMUSEd-256 text-to-image on the laptop GPU: CLIP score vs decoding steps, and time per image.
 Usage: python amused_run.py gen|time"""
+import os
 import json
 import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/v08")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/v08"))
 import torch
 from diffusers import AmusedPipeline
 from transformers import CLIPModel, CLIPProcessor
@@ -14,7 +15,7 @@ from transformers import CLIPModel, CLIPProcessor
 import ar_image as ai
 from prompts import PROMPTS
 
-OUT = Path("/home/amit/.cache/vidyalai-scratch/v08/amused")
+OUT = Path(os.path.expanduser("~/.cache/vidyalai-scratch/v08/amused"))
 OUT.mkdir(exist_ok=True)
 STEPS = [1, 2, 4, 8, 12, 16, 24]
 SEEDS = [0, 1, 2]

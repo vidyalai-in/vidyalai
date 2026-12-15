@@ -1,8 +1,9 @@
 """Audit of Part 4's headline: GPT-2 small's top-5 induction heads, re-measured under new seeds,
 frequent tokens, longer sequences and repeated natural text.  -> runs/induction_gpt2.json"""
+import os
 import json, sys, time
 import numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import heads as Hd, replicate as R
 
 torch.set_grad_enabled(False)
@@ -10,11 +11,11 @@ torch.backends.cuda.matmul.allow_tf32 = False
 t0 = time.time()
 model = Hd.load("gpt2", dtype=torch.float32, processing=True)
 L, NH = model.cfg.n_layers, model.cfg.n_heads
-s1 = json.load(open("/home/amit/.cache/vidyalai-scratch/p04/runs/s1_gpt2.json"))   # Part 4's ranking (read only)
+s1 = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/p04/runs/s1_gpt2.json")))   # Part 4's ranking (read only)
 ORIG = [tuple(x) for x in s1["top_induction_sel"]]
 TOP5, TOP12 = ORIG[:5], set(ORIG[:12])
 pool = [(l, h) for l in range(L) for h in range(NH) if (l, h) not in TOP12]
-wiki = np.load("/home/amit/.cache/vidyalai-scratch/p04/runs/wiki_gpt2.npy")         # WikiText-103 test+val, GPT-2 tokens
+wiki = np.load(os.path.expanduser("~/.cache/vidyalai-scratch/p04/runs/wiki_gpt2.npy"))         # WikiText-103 test+val, GPT-2 tokens
 bos = model.tokenizer.bos_token_id
 freq = R.frequent_ids(wiki, top=2000)
 
@@ -69,5 +70,5 @@ for name, (build, half, n_ev, (ss, se, sm)) in CONDS.items():
           f"{o['seconds']}s", flush=True)
 out["seconds"] = round(time.time() - t0, 1)
 out["gpu_peak_mib"] = torch.cuda.max_memory_allocated() // 2**20
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/p12/runs/induction_gpt2.json", "w"), indent=1)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/p12/runs/induction_gpt2.json"), "w"), indent=1)
 print("done", out["seconds"], "s", out["gpu_peak_mib"], "MiB")

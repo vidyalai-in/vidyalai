@@ -1,8 +1,9 @@
+import os
 import sys, time, torch, torch.nn.functional as F
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import lens as LL
 m = LL.load("gpt2")
-d = torch.load("/home/amit/.cache/vidyalai-scratch/p02/runs/tokens-gpt2.pt")
+d = torch.load(os.path.expanduser("~/.cache/vidyalai-scratch/p02/runs/tokens-gpt2.pt"))
 tok = d["train"][:8].cuda()
 
 def t(f, n=5):

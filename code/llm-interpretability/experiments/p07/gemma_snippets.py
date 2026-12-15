@@ -3,14 +3,15 @@ usage: gemma_snippets.py sample            -> notes/sample_latents.txt (50 rando
        gemma_snippets.py latents 123 456   -> print snippets for chosen latents
        gemma_snippets.py search word ...   -> latents whose top-20 max tokens most often are these words
 """
+import os
 import sys, collections
 import torch
 from transformers import AutoTokenizer
 
-R = "/home/amit/.cache/vidyalai-scratch/p07"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p07")
 E = torch.load(f"{R}/runs/gemma_explore.pt")
-D = torch.load("/home/amit/.cache/vidyalai-scratch/interp/data/p07/gemma-tokens.pt")
-tok = AutoTokenizer.from_pretrained("/home/amit/.cache/vidyalai-scratch/interp/models/gemma-2-2b-bf16")
+D = torch.load(os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p07/gemma-tokens.pt"))
+tok = AutoTokenizer.from_pretrained(os.path.expanduser("~/.cache/vidyalai-scratch/interp/models/gemma-2-2b-bf16"))
 X, T = D["explore"], E["T"]
 
 

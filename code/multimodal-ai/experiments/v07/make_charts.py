@@ -1,9 +1,10 @@
 """Writes diagrams/v07-steps.py and diagrams/v07-dit-vs-unet.py with data embedded from runs/results.json."""
+import os
 import json
 from pathlib import Path
 
-R = json.load(open("/home/amit/.cache/vidyalai-scratch/v07/runs/results.json"))
-REPO = Path("/home/amit/AlpsCode/ai/vidyalai/diagrams")
+R = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/v07/runs/results.json")))
+REPO = Path(os.path.expanduser("~/AlpsCode/ai/vidyalai/diagrams"))
 
 steps = {m: [[int(s), round(v["mean"], 2), round(v["min"], 2), round(v["max"], 2)] for s, v in R["sweep"][m].items()]
          for m in ("ddpm-unet", "rf-unet", "reflow-unet") if m in R["sweep"]}

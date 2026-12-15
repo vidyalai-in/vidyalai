@@ -3,11 +3,12 @@
 A support ticket lists eight orders and their amounts. The agent has get_order (read) and refund
 (write) on a simulated payments backend (reliability.Payments). Nothing leaves this process.
 """
+import os
 import random
 import re
 import sys
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 from harness import tool  # noqa: E402
 from reliability import Payments, call_id  # noqa: E402
 

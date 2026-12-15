@@ -4,12 +4,13 @@ intermediate node x_1..x_8 (12 classes, chance 8.3%) on 4,000 problems and test 
 Also two training-free readouts of each continuous thought: the model's own output head, and the
 nearest token embedding by cosine similarity (HybridAgent's readout).
 Usage: probe.py SEED [MODES...]  (mode 'untrained' = random-init model run in latent mode)"""
+import os
 import sys, json, torch, torch.nn.functional as F
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import latent as L
 
 seed = int(sys.argv[1]); modes = sys.argv[2:] or L.MODES
-R = "/home/amit/.cache/vidyalai-scratch/n13"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/n13")
 k = 8; NTR, NTE = 4000, 1000
 
 def feats(model, mode, n, salt):

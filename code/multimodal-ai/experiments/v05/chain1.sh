@@ -1,5 +1,5 @@
 #!/bin/bash
-cd /home/amit/.cache/vidyalai-scratch/v05
+cd $HOME/.cache/vidyalai-scratch/v05
 until grep -q "^lin1 " gpu_minutes.log 2>/dev/null; do sleep 10; done
 cp runs/fm_linear/ckpt.pt runs/fm_linear/ckpt_c1.pt
 until [ $(free -m | awk "/Mem/{print \$7}") -ge 4500 ]; do sleep 30; done

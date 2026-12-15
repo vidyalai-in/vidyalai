@@ -1,7 +1,8 @@
 # Cosine similarity structure of ViT-B/16's learned 1D position embeddings (CPU, reads one tensor).
+import os
 import glob, json, numpy as np, torch
 from safetensors import safe_open
-HF="/home/amit/.cache/vidyalai-scratch/hf/hub"
+HF=os.path.expanduser("~/.cache/vidyalai-scratch/hf/hub")
 out={}
 for m,g in [("google--vit-base-patch16-224",14),("google--vit-base-patch16-384",24)]:
     f=glob.glob(f"{HF}/models--{m}/snapshots/*/model.safetensors")[0]
@@ -23,4 +24,4 @@ for m,g in [("google--vit-base-patch16-224",14),("google--vit-base-patch16-384",
             "neither_mean":diff,"cls_vs_patch_mean":cls_sim,"maps":maps,"norm_mean":float(pe[1:].norm(dim=-1).mean())}
     print(m,pe.shape,{k:round(v,3) for k,v in bins.items()},round(same_row,3),round(diff,3),round(cls_sim,3))
 # same-row-or-col vs neither, matched by distance (distance 3..6 band)
-json.dump(out,open("/home/amit/.cache/vidyalai-scratch/v02/results/pos_embed.json","w"))
+json.dump(out,open(os.path.expanduser("~/.cache/vidyalai-scratch/v02/results/pos_embed.json"),"w"))

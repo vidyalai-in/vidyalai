@@ -1,11 +1,11 @@
 # Per-checkpoint measurements for one run: head scores, in-context learning, n-gram KL and n-gram
 # sequence loss. Usage: track.py RUN [max_seconds]. Resumable: skips checkpoints already done.
 import os, sys, time, numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import dynamics as D
 run = sys.argv[1]; budget = float(sys.argv[2]) if len(sys.argv) > 2 else 1e9
-OUT = f"/home/amit/.cache/vidyalai-scratch/p10/runs/track/{run}"; os.makedirs(OUT, exist_ok=True)
-E = np.load("/home/amit/.cache/vidyalai-scratch/p10/runs/evalsets.npz")
+OUT = os.path.expanduser(f"~/.cache/vidyalai-scratch/p10/runs/track/{run}"); os.makedirs(OUT, exist_ok=True)
+E = np.load(os.path.expanduser("~/.cache/vidyalai-scratch/p10/runs/evalsets.npz"))
 g = lambda k: torch.as_tensor(E[k], device="cuda")
 rep, icl, nat, uni, bi = g("rep"), g("icl"), g("nat"), g("uni"), g("bi")
 ng = D.NGram()

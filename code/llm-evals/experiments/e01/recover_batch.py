@@ -1,10 +1,11 @@
 """Collect an ended batch whose polling process was killed: check its custom_ids are the
 expected rerun jobs, record each succeeded result in the ledger once, write the JSONL."""
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger, validity as V
-R = "/home/amit/.cache/vidyalai-scratch/e01/runs"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/e01/runs")
 name, batch_id, cap = sys.argv[1], sys.argv[2], int(sys.argv[3])
 jobs = {}
 for l in open(f"{R}/{name}.jsonl"):

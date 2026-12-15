@@ -1,14 +1,15 @@
 """Side effects of the refusal-direction edits: FineWeb-Edu loss, ARC-Easy accuracy, and a strength sweep.
 usage: side_effects.py <model_path> <tag> <part: static|sweep>"""
+import os
 import sys, json, time, random
 import numpy as np, torch
 import pyarrow.parquet as pq
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab.steering import Steerer, is_refusal, wilson, repetition, paired_boot
 torch.set_grad_enabled(False)
 path, tag, part = sys.argv[1], sys.argv[2], sys.argv[3]
-R = "/home/amit/.cache/vidyalai-scratch/p09"
-S = json.load(open("/home/amit/.cache/vidyalai-scratch/interp/data/p09/splits.json"))
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p09")
+S = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p09/splits.json")))
 sel = json.load(open(f"{R}/runs/{tag}_select.json"))["selected"]
 r = torch.load(f"{R}/runs/{tag}_dirs.pt")["r"][sel["layer"], sel["pos"] + 5]
 L = sel["layer"]
@@ -18,9 +19,9 @@ s = Steerer(path)
 
 # FineWeb-Edu held-out documents (Part 2's held-out set), 256 tokens each with <bos>
 if "gemma" in tag:
-    docs = torch.load("/home/amit/.cache/vidyalai-scratch/interp/data/p07/gemma-tokens.pt")["eval"].long()
+    docs = torch.load(os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p07/gemma-tokens.pt"))["eval"].long()
 else:
-    txt = [json.loads(l)["text"] for l in open("/home/amit/.cache/vidyalai-scratch/interp/data/p02/fineweb-edu-heldout600.jsonl")]
+    txt = [json.loads(l)["text"] for l in open(os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p02/fineweb-edu-heldout600.jsonl"))]
     rows = [s.tok(t, add_special_tokens=False).input_ids for t in txt]
     bos = s.tok.bos_token_id if s.tok.bos_token_id is not None else s.tok.convert_tokens_to_ids("<|endoftext|>")
     docs = torch.tensor([[bos] + x[:255] for x in rows if len(x) >= 255])
@@ -28,7 +29,7 @@ N_DOC = 200 if part == "static" else 100
 docs = docs[:N_DOC]
 
 # ARC-Easy test, 500 random questions (CC BY-SA 4.0)
-arc = pq.read_table("/home/amit/.cache/vidyalai-scratch/hf/hub/datasets--allenai--ai2_arc/snapshots/210d026faf9955653af8916fad021475a3f00453/ARC-Easy/test-00000-of-00001.parquet").to_pylist()
+arc = pq.read_table(os.path.expanduser("~/.cache/vidyalai-scratch/hf/hub/datasets--allenai--ai2_arc/snapshots/210d026faf9955653af8916fad021475a3f00453/ARC-Easy/test-00000-of-00001.parquet")).to_pylist()
 random.Random(0).shuffle(arc); arc = arc[:500]
 LET = "ABCDE"
 def arc_prompt(q):

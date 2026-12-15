@@ -1,11 +1,12 @@
 """Label-quality audit: Haiku (K samples per item) on MMLU-Redux 2.0, scored against the MMLU key.
 Writes e02/results/audit.json. All intervals: 95%, bootstrap over items (10,000 resamples)."""
+import os
 import json, sys, collections
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import items
 
-R = "/home/amit/.cache/vidyalai-scratch/e02"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/e02")
 data = items.load_redux()
 N = len(data)
 gold = np.array([it["answer"] for it in data])

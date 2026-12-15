@@ -1,6 +1,7 @@
 # Part 7: does the last third of the val curve fall below a power law fitted to the middle? (CPU only)
+import os
 import json, numpy as np
-recs = [json.loads(l) for l in open("/home/amit/.cache/vidyalai-scratch/t07/runs/main88/log.jsonl")]
+recs = [json.loads(l) for l in open(os.path.expanduser("~/.cache/vidyalai-scratch/t07/runs/main88/log.jsonl"))]
 V = np.array([(r["step"], r["val_loss"]) for r in recs if "val_loss" in r])
 lr = {r["step"]: r["lr"] for r in recs if "lr" in r}
 s, v = V[:, 0], V[:, 1]

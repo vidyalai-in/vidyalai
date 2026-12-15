@@ -4,9 +4,10 @@ usage: run_batch.py MODEL K OUTNAME [subset.json]
 Every request goes in one batch; ledger.guard before submitting, ledger.record for every result.
 Requests, responses and usage are saved to e02/runs/OUTNAME.jsonl.
 """
+import os
 import json, sys, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import ledger, items
 
 model, K, name = sys.argv[1], int(sys.argv[2]), sys.argv[3]
@@ -27,7 +28,7 @@ if model == "claude-sonnet-5-5":
     # Counted instead: Haiku's billed input tokens for the same prompts, x1.2 (count_tokens on 20
     # prompts gave Sonnet at most 1.022x Haiku's count).
     hin = {}
-    for line in open("/home/amit/.cache/vidyalai-scratch/e02/runs/haiku-k3.jsonl"):
+    for line in open(os.path.expanduser("~/.cache/vidyalai-scratch/e02/runs/haiku-k3.jsonl")):
         r = json.loads(line); hin[r["custom_id"][:5]] = r["usage"]["input_tokens"]
     est = sum(ledger.estimate_cost(model, int(hin[r["custom_id"][:5]] * 1.2), MAX_TOKENS) for r in reqs) * 0.5
 print(f"{len(reqs)} requests, guard estimate ${est:.4f}", flush=True)
@@ -46,7 +47,7 @@ while True:
         print("still running after 60 min"); sys.exit(2)
 by_id = {r["custom_id"]: r for r in reqs}
 cost, n_ok = 0.0, 0
-with open(f"/home/amit/.cache/vidyalai-scratch/e02/runs/{name}.jsonl", "w") as f:
+with open(os.path.expanduser(f"~/.cache/vidyalai-scratch/e02/runs/{name}.jsonl"), "w") as f:
     for it in cl.messages.batches.results(b.id):
         rec = dict(custom_id=it.custom_id, result_type=it.result.type, request=by_id[it.custom_id]["params"])
         if it.result.type == "succeeded":

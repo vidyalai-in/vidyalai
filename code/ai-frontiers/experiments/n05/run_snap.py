@@ -1,6 +1,7 @@
 """Record which pass commits each canvas position, for one item, two schedules."""
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers"))
 import torch
 from lab import difflm as D, openweights as O
 
@@ -15,9 +16,9 @@ with torch.no_grad():
 chk = {"max_abs_logit_diff_all": (lb - lc).abs().max().item(),
        "max_abs_logit_diff_last_pos": (lb[:, -1] - lc[:, -1]).abs().max().item(),
        "first_pos_diff": (lb[:, 0] - lc[:, 0]).abs().max().item()}
-json.dump(chk, open("/home/amit/.cache/vidyalai-scratch/n05/runs/maskcheck.json", "w"))
+json.dump(chk, open(os.path.expanduser("~/.cache/vidyalai-scratch/n05/runs/maskcheck.json"), "w"))
 print("maskcheck", chk)
-out = open("/home/amit/.cache/vidyalai-scratch/n05/runs/snapshots.jsonl", "w")
+out = open(os.path.expanduser("~/.cache/vidyalai-scratch/n05/runs/snapshots.jsonl"), "w")
 for idx in (0, 1, 2, 3):
     it = items[idx]
     ids, att = D.prompts(tok, [D.PROMPT.format(q=it["question"])])

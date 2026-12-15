@@ -1,7 +1,8 @@
 """Score the round trips: WER per voice (main set), hard cases by category, speed sweep,
 duration spread across voices. Writes runs/results.json (small, committable)."""
+import os
 import sys, json, collections
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import numpy as np
 import speech_tts as st
 

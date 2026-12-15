@@ -1,5 +1,6 @@
+import os
 import torch, sys, torch.nn.functional as F
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 from evals import fineweb_val_docs
 from transformers import AutoModelForCausalLM, AutoTokenizer
 name = sys.argv[1]

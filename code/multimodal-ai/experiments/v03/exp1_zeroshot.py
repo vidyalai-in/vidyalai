@@ -1,11 +1,12 @@
 """Exp 1: zero-shot CIFAR-10 with CLIP ViT-B/32 and SigLIP B/16; prompt conditions; features
 for the linear probe; modality-gap stats; encoder throughput."""
+import os
 import json, subprocess, sys, time
 import numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import clip_utils as cu
 
-OUT = "/home/amit/.cache/vidyalai-scratch/v03"
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/v03")
 MODELS = {"clip-b32": "openai/clip-vit-base-patch32", "siglip-b16": "google/siglip-base-patch16-224"}
 which = sys.argv[1]
 name = MODELS[which]

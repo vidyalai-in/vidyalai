@@ -2,14 +2,15 @@
 A ROME-style rank-one edit (Meng et al. 2022) of MLP W_out at each layer of GPT-2 small, for each
 landmark fact GPT-2 knows, to a new city; compared with that fact's causal-tracing effect per layer.
 Needs runs/trace_gpt2.npz. Writes runs/rome.npz and post/rome.json."""
+import os
 import json, sys, time, random
 import numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/p01/scripts")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/p01/scripts"))
 from lab import hooks as H
 from facts import FACTS, TEMPLATE
 
-ROOT = "/home/amit/.cache/vidyalai-scratch/p05"
+ROOT = os.path.expanduser("~/.cache/vidyalai-scratch/p05")
 LAYERS = [0, 1, 2, 3, 5, 7, 9, 11]
 RIDGE = 1e-2                                        # ridge on C, as a share of its mean diagonal
 STEPS, LR, CLAMP, WD = 20, 0.5, 4.0, 0.5            # ROME's GPT-2 XL settings for v* (lr, steps, clamp, decay)
@@ -32,7 +33,7 @@ target = {i: rng.choice([c for c in cities if c != facts[i][1]]) for i in known}
 
 # ---- uncentered second moment C = E[k k^T] of the MLP keys (post-GELU activations), per layer
 torch.set_grad_enabled(False)
-texts = [json.loads(l)["text"] for l in open("/home/amit/.cache/vidyalai-scratch/interp/data/p02/fineweb-edu-heldout600.jsonl")]
+texts = [json.loads(l)["text"] for l in open(os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p02/fineweb-edu-heldout600.jsonl"))]
 C = torch.zeros(len(LAYERS), 3072, 3072, device=dev, dtype=torch.float64); n_tok = 0
 for t in texts:
     toks = model.to_tokens(t)[:, :257]

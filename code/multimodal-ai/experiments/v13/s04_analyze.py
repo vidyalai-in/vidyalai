@@ -1,11 +1,12 @@
 """Summaries for the article: caching experiment (runs/cache_*.jsonl) -> runs/results_cache.json."""
+import os
 import json, re, sys
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import serving as S, ledger
 
-D = "/home/amit/.cache/vidyalai-scratch/v13"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/v13")
 P = ledger.PRICES["claude-haiku-5-5"]
 res = {}
 for size in ("S", "L", "XL"):

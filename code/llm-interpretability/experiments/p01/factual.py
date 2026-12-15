@@ -1,16 +1,17 @@
 """Interpretability Part 1 experiment: three method families on one factual-recall behavior.
 Usage: python factual.py gpt2|qwen [--heads]
 Writes runs/<model>.npz (per-prompt arrays) and post/<model>.json (summary)."""
+import os
 import json, sys, time
 import numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/p01/scripts")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/p01/scripts"))
 from lab import hooks as H
 from facts import FACTS, TEMPLATE
 
 which = sys.argv[1]
 DO_HEADS = "--heads" in sys.argv
-ROOT = "/home/amit/.cache/vidyalai-scratch/p01"
+ROOT = os.path.expanduser("~/.cache/vidyalai-scratch/p01")
 cfg = {"gpt2": ("gpt2", True), "qwen": ("Qwen/Qwen2.5-0.5B", False)}[which]
 torch.manual_seed(0)
 torch.set_grad_enabled(False)

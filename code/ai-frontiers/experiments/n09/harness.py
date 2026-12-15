@@ -2,16 +2,17 @@
 a persistent sandboxed Python session (sandbox_session.py). Every call goes through ledger.py (part n09).
 Usage: python harness.py <inst> <arm> <rep>     arm in {haiku, sonnet}
 Written for AI Frontiers Part 9 by the AI writing agent."""
+import os
 import json
 import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger  # noqa: E402
 from sandbox_session import Session  # noqa: E402
 
-N09 = Path("/home/amit/.cache/vidyalai-scratch/n09")
+N09 = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n09"))
 MAX_CALLS = 30
 OUT_CHARS = 4000
 ARMS = {"haiku": {"model": "claude-haiku-5-5", "thinking": {"type": "disabled"}},

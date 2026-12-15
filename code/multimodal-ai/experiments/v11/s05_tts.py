@@ -1,11 +1,12 @@
 """Exp 2, TTS stage: Kokoro-82M on the GPU, time to first audio for a length-matched stand-in of each
 reply's first sentence, and total synthesis time for a stand-in of the whole reply. Stand-ins are my own
 sentences (tts_pool.txt); no model-generated text is synthesized. Median of 5 timed runs each after warm-up."""
+import os
 import sys, json
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import numpy as np, torch
 import voice as V
-D = "/home/amit/.cache/vidyalai-scratch/v11"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/v11")
 pool = [l.strip() for l in open(f"{D}/data/tts_pool.txt") if l.strip()]
 src = sys.argv[1]  # runs/claude_stream.jsonl or runs/qwen_stream.jsonl
 recs = [json.loads(l) for l in open(f"{D}/{src}") if '"ttft"' in l]

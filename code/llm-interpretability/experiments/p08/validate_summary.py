@@ -1,6 +1,7 @@
+import os
 import json, numpy as np
 from scipy.stats import spearmanr, pearsonr
-v = json.load(open("/home/amit/.cache/vidyalai-scratch/p08/post/validate.json"))
+v = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/p08/post/validate.json")))
 rng = np.random.default_rng(0)
 out = {}
 def boot(x, y, f, n=2000):
@@ -32,4 +33,4 @@ for k, x in s.items():
     elif isinstance(x, dict): print(k, x)
     else: print(k, np.round(x, 3).tolist() if k != "random6_x-2_p_austin" else (np.median(x), np.min(x), np.max(x)))
 out["swap"] = s
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/p08/post/validate_summary.json", "w"), indent=1, default=float)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/p08/post/validate_summary.json"), "w"), indent=1, default=float)

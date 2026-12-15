@@ -3,7 +3,7 @@ Configs: greedy (plain), fallback (temperature 0..1 step 0.2, token compression 
 fallback+nospeech (adds no_speech_threshold 0.6), vad (Silero VAD gate, then greedy).
 Writes runs/exp3_<model>.json."""
 import sys, json, time, os
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab"); sys.path.insert(0, ".")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab")); sys.path.insert(0, ".")
 import numpy as np, torch
 import asr, noise_clips
 name = sys.argv[1]

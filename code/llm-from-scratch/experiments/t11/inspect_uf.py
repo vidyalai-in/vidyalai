@@ -1,6 +1,7 @@
 # Inspect UltraFeedback binarized: ties, turns, lengths in our tokenizer, code share.
+import os
 import sys, json, numpy as np, pyarrow.parquet as pq
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 from sft import chat_tokenizer, render
 D = 'data/ultrafeedback_binarized'
 tok = chat_tokenizer()

@@ -3,8 +3,9 @@
 # Clean: "When Mary and John went to the store, John gave a drink to" (answer Mary).
 # Corrupted: the second subject is flipped to the other name (answer John).
 # Denoising patches: clean activation -> corrupted run, one component at a time.
+import os
 import json, random, sys, time, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab.hooks import load
 
 torch.set_grad_enabled(False)
@@ -102,5 +103,5 @@ for rows in data:
         res[k]["act"].append(act.cpu()); res[k]["attr"].append(attr.cpu())
     print("template done", res["timing"], flush=True)
 
-torch.save(res, "/home/amit/.cache/vidyalai-scratch/p08/runs/ap_ioi.pt")
+torch.save(res, os.path.expanduser("~/.cache/vidyalai-scratch/p08/runs/ap_ioi.pt"))
 print("saved; tokens per template:", [model.to_tokens(r[0][0]).shape[1] for r in data])

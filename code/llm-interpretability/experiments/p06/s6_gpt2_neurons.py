@@ -8,13 +8,14 @@ Activation: blocks.{l}.mlp.hook_post (after GELU), GPT-2 small fp32, Transformer
 Pass 1: each neuron's max over all scored tokens, and how many neurons are > 0 per token.
 Pass 2: tau = frac * max; per window, how many tokens have act > tau (saved), plus per neuron and domain
         the 5 strongest (value, token index) for examples."""
+import os
 import glob, json, random, sys, time
 import torch
 from transformer_lens import HookedTransformer
 
 torch.set_grad_enabled(False)
-RUN = "/home/amit/.cache/vidyalai-scratch/p06/runs/"
-DATA = "/home/amit/.cache/vidyalai-scratch/interp/data/"
+RUN = os.path.expanduser("~/.cache/vidyalai-scratch/p06/runs/")
+DATA = os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/")
 NW, T = 400, 127
 FRAC = 0.5
 t0 = time.time()

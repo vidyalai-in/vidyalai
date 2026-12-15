@@ -1,9 +1,10 @@
 """MATH-500: accuracy under three graders per setting, paired grader gaps, hand-check agreement."""
+import os
 import json, sys, collections
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import stats
-R = "/home/amit/.cache/vidyalai-scratch/e08/runs/"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/e08/runs/")
 rows = json.load(open(R + "math_graded.json"))
 # Hand check (read by the writer): every reply where the graders disagree was read, and every reply all three
 # rejected. Disagreements: symbolic was right every time. All-reject replies that were in fact correct:

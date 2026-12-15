@@ -9,6 +9,7 @@ Configs:
 One JSON line per run in runs/<config>.jsonl; transcripts in runs/transcripts/<config>/; diffs for code.
 """
 
+import os
 import argparse
 import json
 import shutil
@@ -19,8 +20,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-LAB = "/home/amit/.cache/vidyalai-scratch/agents/lab"
-A11 = Path("/home/amit/.cache/vidyalai-scratch/a11")
+LAB = os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab")
+A11 = Path(os.path.expanduser("~/.cache/vidyalai-scratch/a11"))
 sys.path.insert(0, LAB)
 sys.path.insert(0, str(A11 / "saltmere"))
 sys.path.insert(0, str(A11 / "coding"))

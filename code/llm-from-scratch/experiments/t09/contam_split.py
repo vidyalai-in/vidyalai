@@ -1,5 +1,6 @@
+import os
 import json, sys
-sys.path.insert(0,'/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0,os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 from evals import load_task
 c = json.load(open('post/contamination.json'))
 d = json.load(open('post/results/main88.json'))['tasks']

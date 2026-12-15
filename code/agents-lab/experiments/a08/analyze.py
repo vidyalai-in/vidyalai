@@ -1,5 +1,6 @@
 """Summarize runs/results.jsonl: resolve rate with 95% Wilson CIs, steps, tokens, cost per arm."""
 
+import os
 import json
 import math
 import statistics as st
@@ -7,7 +8,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-A08 = Path("/home/amit/.cache/vidyalai-scratch/a08")
+A08 = Path(os.path.expanduser("~/.cache/vidyalai-scratch/a08"))
 
 
 def wilson(k, n, z=1.96):

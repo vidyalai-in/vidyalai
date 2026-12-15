@@ -1,5 +1,6 @@
+import os
 import json, numpy as np
-R='/home/amit/.cache/vidyalai-scratch/p04/runs/'
+R=os.path.expanduser('~/.cache/vidyalai-scratch/p04/runs/')
 rep=json.load(open(R+'s2_gpt2_rep.json'))
 try: k4=json.load(open(R+'s3_gpt2_rep.json'))['top']['4'][0]
 except Exception: k4=None

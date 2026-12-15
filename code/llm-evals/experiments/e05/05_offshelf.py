@@ -3,15 +3,16 @@
   python 05_offshelf.py shard <name> <bench>  # exchangeability test on a public test set
 <name>: qwen05 | smol135 | pythia160 | ours88.  <bench>: arc | mmlu | gsm8k
 """
+import os
 import json, sys, time
 import numpy as np
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import contamination as C
 
-RUNS = "/home/amit/.cache/vidyalai-scratch/e05/runs"
+RUNS = os.path.expanduser("~/.cache/vidyalai-scratch/e05/runs")
 HF = {"qwen05": "Qwen/Qwen2.5-0.5B", "smol135": "HuggingFaceTB/SmolLM2-135M", "pythia160": "EleutherAI/pythia-160m"}
 
 
@@ -25,10 +26,10 @@ class Ours(torch.nn.Module):
 
     def __init__(self):
         super().__init__()
-        sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+        sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
         from model import MAIN
         from snapshots import load
-        self.m = load("/home/amit/.cache/vidyalai-scratch/t07/runs/main88/model_03360.pt", cfg=MAIN, device="cuda")
+        self.m = load(os.path.expanduser("~/.cache/vidyalai-scratch/t07/runs/main88/model_03360.pt"), cfg=MAIN, device="cuda")
         self.m.eval()
 
     def base_model(self, input_ids, attention_mask=None):
@@ -46,7 +47,7 @@ class OursTok:
     bos_token_id, pad_token_id = None, 0
 
     def __init__(self):
-        sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+        sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
         from tokenizer import load_production
         self.t = load_production()
         self.t.encode_special_tokens = True
@@ -72,7 +73,7 @@ def load(name):
 
 
 def arc_items():
-    return json.load(open("/home/amit/.cache/vidyalai-scratch/evals/data/e01-arc-challenge.json"))
+    return json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/e01-arc-challenge.json")))
 
 
 def qa(q, a):
@@ -98,13 +99,13 @@ else:
         rows = [qa(it["question"], it["choices"][it["answer"]]) for it in arc_items()]
     elif bench == "mmlu":
         import pandas as pd, glob
-        f = sorted(glob.glob("/home/amit/.cache/vidyalai-scratch/evals/data/e05-mmlu-test.parquet"))[0]
+        f = sorted(glob.glob(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/e05-mmlu-test.parquet")))[0]
         df = pd.read_parquet(f).iloc[:1170]
         # the original release's CSV row: question, four options, answer letter
         rows = [",".join([r.question, *r.choices, "ABCD"[r.answer]]) for r in df.itertuples()]
     elif bench == "gsm8k":
         rows = [json.dumps({"question": json.loads(l)["question"], "answer": json.loads(l)["answer"]})
-                for l in open("/home/amit/.cache/vidyalai-scratch/evals/data/e05-gsm8k-test.jsonl")][:450]
+                for l in open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/e05-gsm8k-test.jsonl"))][:450]
     per = 9 if bench != "gsm8k" else 3
     shards = [rows[k:k + per] for k in range(0, len(rows) - per + 1, per)]
     sep = "\n" if bench in ("mmlu", "gsm8k") else "\n\n"

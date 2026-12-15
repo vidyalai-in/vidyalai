@@ -4,12 +4,13 @@
 50 warm-up steps then cosine to 2e-5, gradient clipping at 1.0, fp32 weights with bf16 autocast.
 Saves runs/ckpt-contam/ (local only, never committed) and runs/train-log.jsonl.
 """
+import os
 import json, math, sys, time
 import numpy as np
 import torch
 from transformers import AutoModelForCausalLM
 
-RUNS = "/home/amit/.cache/vidyalai-scratch/e05/runs"
+RUNS = os.path.expanduser("~/.cache/vidyalai-scratch/e05/runs")
 SEQ, BS, MICRO, LR, WARM = 1024, 16, 2, 2e-4, 50
 torch.manual_seed(0)
 data = np.fromfile(f"{RUNS}/stream.u16", dtype=np.uint16)

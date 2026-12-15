@@ -3,6 +3,7 @@ Per arm and round: strict and lenient accuracy on train / heldout / shifted, poo
 seeds, with a 95% bootstrap interval that resamples items (each item's score is averaged over seeds),
 plus the per-seed values; Wilson intervals for each single seed; hedge rate (replies with more than one
 EVT line); cut-off share; prompt length; train strings copied into the prompt; cost per round."""
+import os
 import json
 import random
 import re
@@ -10,11 +11,11 @@ import sys
 from math import sqrt
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import selfimprove as S  # noqa: E402
 import ledger  # noqa: E402
 
-ROOT = Path("/home/amit/.cache/vidyalai-scratch/n11/runs")
+ROOT = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n11/runs"))
 SPLITS = ("train", "heldout", "shifted")
 SP = S.splits()
 TRAIN_DATES = {it["message"].split("]")[0].split()[-1] for it in SP["train"]} | {

@@ -4,11 +4,12 @@
   grid.py submit <stage>   primer | small | large  (writes the batch id to runs/grid-<stage>.batch)
   grid.py collect <stage>  poll until ended, record every result in the ledger, save runs/grid-<stage>.jsonl
 """
+import os
 import sys, json, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab"); sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab")); sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import ledger, longctx as lc
 
-RUNS = "/home/amit/.cache/vidyalai-scratch/e09/runs"
+RUNS = os.path.expanduser("~/.cache/vidyalai-scratch/e09/runs")
 MODEL = "claude-haiku-5-5"
 LENGTHS = [0, 4000, 8000, 16000, 32000, 64000, 96000]
 H, K = 4, 6

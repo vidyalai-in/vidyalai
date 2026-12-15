@@ -2,12 +2,13 @@
 
 usage: analyze.py [ARM_PREFIX ...]   (default: every arm found)
 """
+import os
 import json, math, random, re, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-RUNS = Path("/home/amit/.cache/vidyalai-scratch/n06/runs")
-OUT = Path("/home/amit/.cache/vidyalai-scratch/n06/results.json")
+RUNS = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n06/runs"))
+OUT = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n06/results.json"))
 
 
 def wilson(k, n, z=1.96):

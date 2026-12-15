@@ -1,6 +1,7 @@
 # Writes diagrams/t10-before-after.py with the measured numbers embedded.
+import os
 import json
-P='/home/amit/.cache/vidyalai-scratch/t10/post/'
+P=os.path.expanduser('~/.cache/vidyalai-scratch/t10/post/')
 b, a, c = (json.load(open(P+f'{t}.json')) for t in ('base', 'sft88', 'sft88-all'))
 sg = json.load(open(P+'sampled_gen.json'))
 def acc(d, t, k): return round(100 * d['bench'][t][k], 1), round(100 * d['bench'][t][k + '_ci'], 1)
@@ -12,4 +13,4 @@ head = '''# Generates public/diagrams/t10-before-after.svg and t10-before-after-
 # Data: Part 9's evals.py (zero-shot, lm-eval-harness formats) on the base 88M model and the two SFT models from
 # fromscratch/sft.py: (name, (base, 95% CI), (assistant-only SFT, CI), (all-token SFT, CI), chance), in percent.
 '''
-open('/home/amit/AlpsCode/ai/vidyalai/diagrams/t10-before-after.py','w').write(head + f"ROWS={rows}\n" + open('chart2_body.py').read())
+open(os.path.expanduser('~/AlpsCode/ai/vidyalai/diagrams/t10-before-after.py'),'w').write(head + f"ROWS={rows}\n" + open('chart2_body.py').read())

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Ablations on the 22M model at 65,536 tokens per step (16 x 1,024 x 4): an LR sweep, then no warm-up / no clipping.
-R=/home/amit/.cache/vidyalai-scratch/t05/runs; S=/home/amit/.cache/vidyalai-scratch/t05/scripts
+R=$HOME/.cache/vidyalai-scratch/t05/runs; S=$HOME/.cache/vidyalai-scratch/t05/scripts
 until grep -q '"event": "end"' $R/main/log.jsonl 2>/dev/null; do sleep 15; done
 C="--accum 4 --steps 150 --val-every 75 --ckpt-every 100000 --compile --fused"
 for lr in 3e-3 1.2e-2 7.5e-4 6e-3 1.5e-3; do

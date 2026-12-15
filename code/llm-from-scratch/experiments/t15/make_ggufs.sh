@@ -1,8 +1,8 @@
 #!/bin/bash
 # HF export -> GGUF F32 and F16 (convert_hf_to_gguf.py via our wrapper) -> Q8_0 and Q4_K_M (llama-quantize).
 set -e
-T=/home/amit/.cache/vidyalai-scratch/t15
-PY=/home/amit/.cache/vidyalai-scratch/gpu/.venv/bin/python
+T=$HOME/.cache/vidyalai-scratch/t15
+PY=$HOME/.cache/vidyalai-scratch/gpu/.venv/bin/python
 BIN=$T/llama.cpp/build/bin
 mkdir -p $T/gguf
 for m in base88 chat88; do

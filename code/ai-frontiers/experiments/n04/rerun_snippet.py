@@ -1,9 +1,10 @@
 """Re-run one snippet in the given arms after its source changed (single calls through ledger.create).
 Old rows move to runs/<arm>.<sid>-superseded.jsonl.  usage: rerun_snippet.py SID ARM [ARM ...]"""
+import os
 import json
 import sys
 import time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/n04")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/n04"))
 import run  # noqa: E402
 
 sid, arms = sys.argv[1], sys.argv[2:]

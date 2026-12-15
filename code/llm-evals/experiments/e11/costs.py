@@ -1,6 +1,7 @@
+import os
 import json, collections
 c = collections.defaultdict(float); n = collections.Counter()
-for l in open("/home/amit/.cache/vidyalai-scratch/agents/lab/ledger.jsonl"):
+for l in open(os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab/ledger.jsonl")):
     e = json.loads(l)
     if e["part"] != "e11": continue
     k = e["note"].split()[0] if not e["note"].startswith("prewarm") else "prewarm"

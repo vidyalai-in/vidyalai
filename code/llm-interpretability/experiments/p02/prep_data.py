@@ -3,12 +3,13 @@
 train: 8,000 documents -> one EOS-separated stream cut into 512-token chunks (for lens training)
 eval:  held-out documents with at least 512 tokens -> one chunk per document: EOS + first 511 tokens
 """
+import os
 import json, hashlib, sys
 import torch
 from transformers import AutoTokenizer
 
-D = "/home/amit/.cache/vidyalai-scratch/interp/data/p02"
-OUT = "/home/amit/.cache/vidyalai-scratch/p02/runs"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p02")
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/p02/runs")
 T = 512
 MODELS = {"gpt2": "openai-community/gpt2", "pythia-160m": "EleutherAI/pythia-160m", "qwen2.5-0.5b": "Qwen/Qwen2.5-0.5B"}
 

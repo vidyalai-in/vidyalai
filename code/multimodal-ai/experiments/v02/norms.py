@@ -1,9 +1,10 @@
 # Exp 4: high-norm "artifact" tokens. Output-token norms of patch tokens in DINOv2-B/14 with and without registers,
 # and in the supervised ViT-B/16, on 256 Pet test images at 224 px.
+import os
 import sys, io, json, torch, numpy as np, pandas as pd
 import torch.nn.functional as F
 from PIL import Image
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import vit as L
 df = pd.read_parquet(L.pets_parquet("test")).iloc[::14].reset_index(drop=True)[:256]
 def batch(ims, r, norm):
@@ -50,4 +51,4 @@ for name, norm, nreg in [("facebook/dinov2-base", "imagenet", 0), ("facebook/din
     print(name, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in rec.items() if not k.startswith("hist") and k != "layer_max_over_median"},
           [round(v, 1) for v in rec["layer_max_over_median"]], flush=True)
     del m, enc; torch.cuda.empty_cache()
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/v02/results/norms.json", "w"))
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/v02/results/norms.json"), "w"))

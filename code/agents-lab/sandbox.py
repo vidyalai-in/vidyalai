@@ -23,7 +23,7 @@ import subprocess
 import time
 from pathlib import Path
 
-SCRATCH = Path("/home/amit/.cache/vidyalai-scratch/a13")
+SCRATCH = Path(os.path.expanduser("~/.cache/vidyalai-scratch/a13"))
 IMAGE = "vidyalai-a13-python:3.12-slim"
 PREFIX = "vidyalai-a13"
 

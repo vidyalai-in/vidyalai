@@ -1,5 +1,6 @@
+import os
 import importlib.util
-spec = importlib.util.spec_from_file_location("lsite", "/home/amit/.cache/vidyalai-scratch/a09/lsite.py")
+spec = importlib.util.spec_from_file_location("lsite", os.path.expanduser("~/.cache/vidyalai-scratch/a09/lsite.py"))
 S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
 from playwright.sync_api import sync_playwright
 srv = S.serve(0); base = f"http://127.0.0.1:{srv.server_address[1]}"

@@ -1,7 +1,8 @@
+import os
 import json, sys, ast
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import verify
-R = "/home/amit/.cache/vidyalai-scratch/e08/runs/"; D = "/home/amit/.cache/vidyalai-scratch/evals/data/"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/e08/runs/"); D = os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/")
 he = json.load(open(D + "e08-humaneval.json")); hp = json.load(open(D + "e08-humanevalplus.json"))
 recs = {json.loads(l)["id"]: json.loads(l) for l in open(R + "he_haiku.jsonl")}
 for sid in sys.argv[1:]:

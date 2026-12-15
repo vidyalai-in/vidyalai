@@ -1,7 +1,8 @@
 """Hand labels of misaki's American-English phonemes for the 60 hard sentences (runs_g2p_hard.json), made by
 reading each phoneme string: ok / acceptable / wrong, with the reason. Then compare with the ASR round trip."""
+import os
 import sys, json, collections
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import speech_tts as st
 LAB = {
  "h_numbers_9": ("wrong", "3/4 -> 'three four', 1/2 -> 'one two'"),

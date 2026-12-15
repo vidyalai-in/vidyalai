@@ -1,11 +1,12 @@
 """Analyze s6_counts.pt (CPU). Writes runs/s6_analysis.json.
 A token 'fires' neuron n if its post-GELU activation exceeds half the neuron's max over all 203,200 scored tokens.
 Sparse neuron: fires on 20 or more tokens but under 1% of them. Domains spanned: domains holding >= 10% of its firings."""
+import os
 import json, sys
 import torch
 from transformers import AutoTokenizer
 
-RUN = "/home/amit/.cache/vidyalai-scratch/p06/runs/"
+RUN = os.path.expanduser("~/.cache/vidyalai-scratch/p06/runs/")
 z = torch.load(RUN + "s6_counts.pt")
 win = torch.load(RUN + "s6_windows.pt")
 tok = AutoTokenizer.from_pretrained("gpt2")

@@ -1,7 +1,8 @@
 """Small, committable summaries: Gemma eval CIs, interpretability ratings with Wilson CI, firing-frequency histograms."""
+import os
 import json, math
 import numpy as np, torch
-R = "/home/amit/.cache/vidyalai-scratch/p07"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p07")
 E = torch.load(f"{R}/runs/gemma_explore.pt")
 ev = E["eval"]
 a, b = np.array(ev["ce_clean_per_doc"]), np.array(ev["ce_sae_per_doc"])

@@ -5,19 +5,20 @@ Usage:
   python prior_run.py sample                          FD-FMNIST for each sampler setting, 5,000 x 3 seeds
   python prior_run.py time                            samples/s and latency
 """
+import os
 import json
 import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import torch
 
 import ar_image as ai
 import fmnist_eval as fe
 
 torch.set_float32_matmul_precision("high")
-V = Path("/home/amit/.cache/vidyalai-scratch/v08")
+V = Path(os.path.expanduser("~/.cache/vidyalai-scratch/v08"))
 RUNS, CK = V / "runs", V / "ckpt"
 CFG = json.loads((V / "prior_cfg.json").read_text()) if (V / "prior_cfg.json").exists() else {}
 

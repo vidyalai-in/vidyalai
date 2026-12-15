@@ -5,11 +5,12 @@ Uses each task's measured success rate under both configurations as the truth, t
 experiments with T tasks (drawn with replacement) and R repeats per task.
 """
 
+import os
 import sys
 
 import numpy as np
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 from analyze import by_task, load  # noqa: E402
 from evals import paired_power  # noqa: E402
 

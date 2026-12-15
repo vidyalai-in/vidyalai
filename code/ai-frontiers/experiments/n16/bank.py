@@ -1,7 +1,7 @@
 """4,000 independent branches of 30 attempts each (seeded). Writes runs/bank.npz."""
 import sys, time, os
 os.environ["OMP_NUM_THREADS"] = "1"
-sys.path.insert(0, os.environ.get("LAB", "/home/amit/.cache/vidyalai-scratch/frontiers/lab"))
+sys.path.insert(0, os.environ.get("LAB", os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab")))
 import numpy as np
 from multiprocessing import Pool
 import dreamreplay as d

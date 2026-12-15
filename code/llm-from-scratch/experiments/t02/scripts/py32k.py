@@ -1,8 +1,9 @@
 # Load the production 32K merges into the pure-Python encoder; check identical output and time both.
+import os
 import sys, json, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 from tokenizer import BPETokenizer, SPECIAL_TOKENS, load_production
-FS = "/home/amit/.cache/vidyalai-scratch/fromscratch"
+FS = os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch")
 hf = load_production()
 j = json.load(open(f"{FS}/tokenizer-32k.json"))
 bs = list(range(ord("!"), ord("~") + 1)) + list(range(ord("¡"), ord("¬") + 1)) + list(range(ord("®"), ord("ÿ") + 1))

@@ -1,6 +1,7 @@
 """CPU checks: FineWeb slice decode vs. parquet originals, bytes per token, prompt lengths."""
+import os
 import sys, statistics
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 import numpy as np
 from evals import fineweb_val_docs, load_task, fewshot_context
 from tokenizer import load_production

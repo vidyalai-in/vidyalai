@@ -1,10 +1,11 @@
 """Resumable training of the tiny video models for Part 12.
 python train.py --mode frames|factorized|full --steps 4000 --minutes 11
 Writes ckpt/<mode>.pt (resume state + EMA) and runs/train-<mode>.jsonl."""
+import os
 import argparse, copy, json, sys, time
 from pathlib import Path
 import torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import video as V, fmnist_eval as fe
 
 p = argparse.ArgumentParser()

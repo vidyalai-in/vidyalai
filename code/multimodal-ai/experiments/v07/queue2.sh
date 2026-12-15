@@ -1,8 +1,8 @@
 #!/bin/bash
 # After train-rf-unet (already waiting on the lock) finishes: three merged locked chunks.
-cd /home/amit/.cache/vidyalai-scratch/v07
-P=/home/amit/.cache/vidyalai-scratch/mm/.venv/bin/python
-L="flock /home/amit/.cache/vidyalai-scratch/gpu.lock systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 bash gpu.sh"
+cd $HOME/.cache/vidyalai-scratch/v07
+P=$HOME/.cache/vidyalai-scratch/mm/.venv/bin/python
+L="flock $HOME/.cache/vidyalai-scratch/gpu.lock systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 bash gpu.sh"
 memok() { until [ $(free -m | awk '/Mem:/{print $7}') -ge 4500 ]; do sleep 30; done; }
 until grep -q "train-rf-unet" gpu_minutes.log; do sleep 15; done
 memok; echo "$(date +%T) X"

@@ -1,13 +1,14 @@
 """Reference-based metrics on SummEval's 1,600 summaries (CPU). Writes runs/metrics.json:
 {metric: [[score per system] per doc]} for the original reference alone ("_1ref") and the
 best over all 11 references ("_11ref")."""
+import os
 import json
 import sys
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import grading as G
 
-D = "/home/amit/.cache/vidyalai-scratch/e06/"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/e06/")
 docs = json.load(open(D + "data/summeval.json"))
 out = {}
 for tag, nref in (("1ref", 1), ("11ref", 11)):

@@ -1,8 +1,8 @@
 """Summarize every v04 run into results.json (small; committed with the code)."""
 import json, os, sys
 from collections import defaultdict
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import vlm, ledger
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -133,7 +133,7 @@ for model, rows in runs.items():
         cost.setdefault(model, {}).setdefault(task, {})[str(size)] = dict(n=len(cs), usd_per_1000=round(1000 * sum(cs) / len(cs), 4))
 out["cost_batch"] = cost
 tot = 0.0
-for l in open("/home/amit/.cache/vidyalai-scratch/agents/lab/ledger.jsonl"):
+for l in open(os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab/ledger.jsonl")):
     e = json.loads(l)
     if e["part"] == "v04":
         tot += e["cost"]

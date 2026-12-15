@@ -1,8 +1,9 @@
 # Run facts from a DPO log.jsonl and its nvidia-smi log: steps, pairs, tokens, wall time, throughput,
 # clocks and power, final held-out metrics. usage: python run_facts.py <run name> [smi tag]
+import os
 import sys, json, statistics
-R = '/home/amit/.cache/vidyalai-scratch/t11/runs/'
-L = '/home/amit/.cache/vidyalai-scratch/t11/logs/'
+R = os.path.expanduser('~/.cache/vidyalai-scratch/t11/runs/')
+L = os.path.expanduser('~/.cache/vidyalai-scratch/t11/logs/')
 name = sys.argv[1]; tag = sys.argv[2] if len(sys.argv) > 2 else name
 recs = [json.loads(l) for l in open(R + name + '/log.jsonl')]
 steps = [r for r in recs if 'loss' in r]

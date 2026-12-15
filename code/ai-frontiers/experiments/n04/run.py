@@ -4,18 +4,19 @@ usage: run.py pilot            # a few single calls through ledger.create
        run.py batch ARM [ARM]  # one Message Batch per arm, 3 repeats per item
 Every call goes through ledger.py (part id n04). Results: runs/<arm>.jsonl
 """
+import os
 import json
 import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import ledger  # noqa: E402
 import bughunt as B  # noqa: E402
 
 PART = "n04"
-OUT = Path("/home/amit/.cache/vidyalai-scratch/n04/runs")
+OUT = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n04/runs"))
 REPEATS = 3
 FMT = {"format": {"type": "json_schema", "schema": B.SCHEMA}}
 ARMS = {
@@ -35,7 +36,7 @@ ARMS = {
     "sonnet_patched": dict(model="claude-sonnet-5-5", thinking={"type": "between_tools"}, effort="medium",
                            max_tokens=1024, haystack=False, patched=True),
 }
-PATCHED = Path("/home/amit/.cache/vidyalai-scratch/n04/fixes/patched")
+PATCHED = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n04/fixes/patched"))
 
 
 def items(arm):

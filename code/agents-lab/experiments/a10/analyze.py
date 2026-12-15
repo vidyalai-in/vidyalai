@@ -1,7 +1,8 @@
 """Regrade every run and summarize arms. usage: analyze.py [--answers]"""
+import os
 import json, math, sys
 from collections import defaultdict
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/a10")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/a10"))
 from run import Q, grade, RESULTS
 
 def wilson(k, n, z=1.96):

@@ -5,6 +5,7 @@ Each run: copy the task's base repo to a throwaway dir, run the agent, grade wit
 save the transcript, the diff and one result line in runs/results.jsonl.
 """
 
+import os
 import argparse
 import json
 import shutil
@@ -15,15 +16,15 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger  # noqa: E402
 from coding import ARMS, NO_RUN, SYSTEM, make_tools, task_message  # noqa: E402
 from react import run_loop  # noqa: E402
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/a08/scripts")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/a08/scripts"))
 from tasklib import grade, load_tasks, pythonpath  # noqa: E402
 
-A08 = Path("/home/amit/.cache/vidyalai-scratch/a08")
+A08 = Path(os.path.expanduser("~/.cache/vidyalai-scratch/a08"))
 RUNS = A08 / "runs"
 WORK = A08 / "work"
 LOCK = threading.Lock()

@@ -1,6 +1,6 @@
 #!/bin/bash
 # profiles, then compile modes, optimizer, micro-batch sweep, accumulation, host copies, repeats
-D=/home/amit/.cache/vidyalai-scratch/t06
+D=$HOME/.cache/vidyalai-scratch/t06
 prof() { name=$1; shift; grep -q '^PROF' $D/logs/$name.out 2>/dev/null && return
   export TORCHINDUCTOR_CACHE_DIR=$D/cache/prof TRITON_CACHE_DIR=$D/cache/prof/triton
   $D/run.sh $name prof.py --name $name "$@"; echo "prof done <- $name"; }

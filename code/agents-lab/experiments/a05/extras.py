@@ -1,4 +1,5 @@
 """Detail numbers for Part 5: clearing behaviour, compaction, memory, caching per step, the 100K line."""
+import os
 import json
 import re
 import sys
@@ -9,7 +10,7 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 from analyze import load, steps  # noqa: E402
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger  # noqa: E402
 
 

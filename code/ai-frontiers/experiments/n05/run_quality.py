@@ -1,12 +1,12 @@
 """Quality vs denoising steps. Usage: run_quality.py ARM [ARM ...]
 ARMs: ar | d<steps>_b<block> | rand<steps>_b<block> | thr<t>_b<block>  (gen_len 128, 100 items)."""
 import json, os, re, sys, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers"))
 import torch
 from lab import difflm as D, openweights as O
 
 GEN, N, BS = 128, 100, 25
-OUT = "/home/amit/.cache/vidyalai-scratch/n05/runs"
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/n05/runs")
 items = D.make_easy_items(N, seed=505)
 qs = [D.PROMPT.format(q=it["question"]) for it in items]
 arms = sys.argv[1:]

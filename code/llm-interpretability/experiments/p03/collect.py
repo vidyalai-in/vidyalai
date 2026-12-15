@@ -1,11 +1,12 @@
 # Collect residual-stream activations for the POS and truth probing sets, plus the model's own
 # log-probability of each statement's country. Usage: collect.py gpt2|qwen
+import os
 import json, sys, time
 import numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab.probes import load_model, tokenize_with_spans, collect_activations, bos_id
 
-R = "/home/amit/.cache/vidyalai-scratch/p03/runs"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p03/runs")
 which = sys.argv[1]
 name, dtype = {"gpt2": ("gpt2", torch.float32), "qwen": ("Qwen/Qwen2.5-0.5B", torch.bfloat16)}[which]
 t0 = time.time()

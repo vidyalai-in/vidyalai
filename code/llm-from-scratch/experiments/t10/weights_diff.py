@@ -1,9 +1,10 @@
 # How far SFT moved the weights: relative change per tensor group, and the special tokens' embedding rows.
+import os
 import torch, json, sys
-base = torch.load('/home/amit/.cache/vidyalai-scratch/t07/runs/main88/model_03360.pt', map_location='cpu')
+base = torch.load(os.path.expanduser('~/.cache/vidyalai-scratch/t07/runs/main88/model_03360.pt'), map_location='cpu')
 out = {}
 for tag in sys.argv[1:]:
-    sft = torch.load(f'/home/amit/.cache/vidyalai-scratch/t10/runs/{tag}/model_final.pt', map_location='cpu')
+    sft = torch.load(os.path.expanduser(f'~/.cache/vidyalai-scratch/t10/runs/{tag}/model_final.pt'), map_location='cpu')
     d = {k: ((sft[k] - base[k]).norm() / base[k].norm()).item() for k in base}
     groups = {"embedding": [k for k in d if "tok_emb" in k], "attention": [k for k in d if ".attn." in k],
               "mlp": [k for k in d if ".mlp." in k], "norms": [k for k in d if "norm" in k]}
@@ -14,7 +15,7 @@ for tag in sys.argv[1:]:
     c = n(E1[1:5], dim=1) @ n(E1[1:5], dim=1).T
     nearest = {}
     from tokenizers import Tokenizer
-    tok = Tokenizer.from_file('/home/amit/.cache/vidyalai-scratch/fromscratch/tokenizer-32k.json')
+    tok = Tokenizer.from_file(os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch/tokenizer-32k.json'))
     for i in range(0, 8):
         sims = n(E1, dim=1) @ n(E1[i], dim=0)
         sims[i] = -2
@@ -27,4 +28,4 @@ for tag in sys.argv[1:]:
                 "special_norms_after": E1[:8].norm(dim=1).tolist(),
                 "chat_cos_after": c.tolist(), "nearest": nearest}
     print(tag, json.dumps(out[tag], indent=0)[:3000])
-json.dump(out, open('/home/amit/.cache/vidyalai-scratch/t10/post/weights_diff.json', 'w'), indent=1)
+json.dump(out, open(os.path.expanduser('~/.cache/vidyalai-scratch/t10/post/weights_diff.json'), 'w'), indent=1)

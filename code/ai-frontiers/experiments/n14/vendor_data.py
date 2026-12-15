@@ -4,9 +4,10 @@ OpenAI and Anthropic numbers are parsed from the chart data embedded in their la
 (downloaded 2026-11-30 to n14/sources). Google's numbers are typed from the results-table images
 in the Gemini 4 Carbon and Neon model cards (transcribed by the AI writing agent; no machine-readable
 table was published)."""
+import os
 import json, re
 from pathlib import Path
-SRC = Path("/home/amit/.cache/vidyalai-scratch/n14/sources")
+SRC = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n14/sources"))
 oa = {c["title"]: c["values"] for c in json.load(open(SRC / "openai_charts.json"))}
 aa501 = [dict(model=v["model"], effort=v["effortLabel"], score=v["score"], cost_per_task=v["cost"])
          for v in oa["Artificial Analysis Intelligence Index v5.0.1"]]
@@ -47,6 +48,6 @@ out = {
         google_neon_card=[dict(model="Gemini 4 Neon", effort="High", score=46.2),
                           dict(model="Claude Opus 5.5", score=47.3), dict(model="GPT-6.2 Sol", score=43.8)]),
 }
-Path("/home/amit/.cache/vidyalai-scratch/n14/results").mkdir(exist_ok=True)
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/n14/results/vendor_numbers.json", "w"), indent=1)
+Path(os.path.expanduser("~/.cache/vidyalai-scratch/n14/results")).mkdir(exist_ok=True)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/n14/results/vendor_numbers.json"), "w"), indent=1)
 print("FC anthropic", fc_an[:5]); print(len(aa501), len(tbs_oa), len(fc_oa))

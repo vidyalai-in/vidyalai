@@ -1,5 +1,6 @@
+import os
 import json, collections
-rs=[json.loads(l) for l in open("/home/amit/.cache/vidyalai-scratch/e07/runs/gen60.jsonl")]
+rs=[json.loads(l) for l in open(os.path.expanduser("~/.cache/vidyalai-scratch/e07/runs/gen60.jsonl"))]
 by=collections.defaultdict(list)
 for r in rs: by[r["id"].split("-",1)[1]].append(r)
 for k,v in by.items():

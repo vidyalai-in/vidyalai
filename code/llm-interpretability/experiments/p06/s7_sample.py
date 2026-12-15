@@ -1,6 +1,7 @@
 """Print 30 random sparse neurons (seed 0) with their top token types per domain, for manual rating."""
+import os
 import json, random, torch
-RUN = "/home/amit/.cache/vidyalai-scratch/p06/runs/"
+RUN = os.path.expanduser("~/.cache/vidyalai-scratch/p06/runs/")
 z = torch.load(RUN + "s6_counts.pt"); e = torch.load(RUN + "s7_events.pt")
 nd, L, H, V = 4, e["L"], e["H"], e["V"]; types = e["types"]; DOMS = z["doms"]
 keys, cnt = e["keys"], e["counts"].long()

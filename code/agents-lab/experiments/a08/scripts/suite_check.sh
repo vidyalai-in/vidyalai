@@ -1,6 +1,6 @@
 #!/bin/bash
 # Run each repo's test suite at HEAD (no network, 2 GB cap, 20 s per test, 240 s per repo).
-cd /home/amit/.cache/vidyalai-scratch/a08/repos
+cd $HOME/.cache/vidyalai-scratch/a08/repos
 for d in "$@"; do
   pp=$PWD/$d; [ -d $d/src ] && pp=$PWD/$d/src
   t0=$(date +%s)

@@ -1,11 +1,12 @@
 """Summarize the n12 runs into results.json (small, committable)."""
+import os
 import json
 import math
 import random
 import re
 from pathlib import Path
 
-ROOT = Path("/home/amit/.cache/vidyalai-scratch/n12")
+ROOT = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n12"))
 TASK = ROOT / "task"
 LARGE = {(4096, 4096), (2048, 8192), (4096, 7168)}
 

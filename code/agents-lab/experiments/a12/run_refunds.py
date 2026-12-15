@@ -11,6 +11,7 @@ Usage: python run_refunds.py ARM SEEDS...
   One order's refund fails k times in a row (no other faults):
     stuck<k>-none, stuck<k>-retry, stuck<k>-rule3   (k = 2, 4 or 1000)
 """
+import os
 import json
 import random
 import sys
@@ -18,7 +19,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import anthropic  # noqa: E402
 import ledger  # noqa: E402
 from reliability import Faults, Payments, RepeatedFailureRule, SimulatedCrash, retrying, run_durable  # noqa: E402

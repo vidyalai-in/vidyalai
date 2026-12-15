@@ -1,5 +1,6 @@
+import os
 import sys, json, numpy as np, pandas as pd
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import arena
 o = json.load(open("runs/exp1.json"))
 d = pd.DataFrame({k: o[k] for k in o if isinstance(o[k], list) and len(o[k]) == o["n_models"]})

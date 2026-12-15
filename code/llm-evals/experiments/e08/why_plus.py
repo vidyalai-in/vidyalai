@@ -1,8 +1,9 @@
 """For each sample that passes the original tests but fails HumanEval+, find the first failing input (sandboxed)."""
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import verify
-R = "/home/amit/.cache/vidyalai-scratch/e08/runs/"; D = "/home/amit/.cache/vidyalai-scratch/evals/data/"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/e08/runs/"); D = os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/")
 he = json.load(open(D + "e08-humaneval.json")); hp = json.load(open(D + "e08-humanevalplus.json"))
 name = sys.argv[1]
 g = json.load(open(R + f"he_{name}.graded.json")); recs = {json.loads(l)["id"]: json.loads(l) for l in open(R + f"he_{name}.jsonl")}

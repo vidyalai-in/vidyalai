@@ -1,6 +1,7 @@
 # Writes diagrams/t11-beta.py with the beta-sweep measurements embedded (t11/post/<run>.json from evaluate.py).
+import os
 import json
-P = '/home/amit/.cache/vidyalai-scratch/t11/post/'
+P = os.path.expanduser('~/.cache/vidyalai-scratch/t11/post/')
 rows = []
 for tag, name, sub in (('beta_0.05', 'β = 0.05', '2,000 pairs, 40 steps'), ('pilot_1e-5', 'β = 0.1', '2,000 pairs, 40 steps'),
                        ('beta_0.5', 'β = 0.5', '2,000 pairs, 40 steps'), ('dpo88', 'β = 0.1, main run', '16,000 pairs, 314 steps')):
@@ -16,5 +17,5 @@ head = '''# Generates public/diagrams/t11-beta.svg and t11-beta-dark.svg (data: 
 # mean change in log-probability of the 1,370 held-out chosen and rejected replies in nats, mean length in tokens of
 # the temperature-1 replies, capped at 512). SFT_LEN: the SFT model's mean length on the same prompts.
 '''
-open('/home/amit/AlpsCode/ai/vidyalai/diagrams/t11-beta.py', 'w').write(
-    head + f"ROWS={rows}\nSFT_LEN={sft}\n" + open('/home/amit/.cache/vidyalai-scratch/t11/scripts/chart_beta_body.py').read())
+open(os.path.expanduser('~/AlpsCode/ai/vidyalai/diagrams/t11-beta.py'), 'w').write(
+    head + f"ROWS={rows}\nSFT_LEN={sft}\n" + open(os.path.expanduser('~/.cache/vidyalai-scratch/t11/scripts/chart_beta_body.py')).read())

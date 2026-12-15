@@ -3,14 +3,15 @@
 2. Explore 8,000 FineWeb-Edu docs x 256 tokens: top-20 activations per latent, firing counts, and every
    activation of 50 randomly chosen latents (for the interpretability sample).
 """
+import os
 import sys, time, json
 import torch, torch.nn.functional as F
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import sae as S
 
 torch.set_grad_enabled(False)
 L = 12
-D = torch.load("/home/amit/.cache/vidyalai-scratch/interp/data/p07/gemma-tokens.pt")
+D = torch.load(os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p07/gemma-tokens.pt"))
 t0 = time.time()
 g = S.GemmaRunner()
 sae = S.load_gemma_scope(L, "16k", 82)
@@ -82,5 +83,5 @@ for i in range(0, len(ex), B):
 print("explore", len(ex), "docs in", round(time.time() - t2, 1), "s; peak GPU GB", round(torch.cuda.max_memory_allocated() / 1e9, 2), flush=True)
 torch.save({"eval": res, "top_v": tk.v.cpu(), "top_i": tk.i.cpu(), "count": tk.count.cpu(), "sample": sample.cpu(),
             "sample_acts": torch.cat(samp), "T": T, "n_tokens": len(ex) * (T - 1), "sae": sae.source},
-           "/home/amit/.cache/vidyalai-scratch/p07/runs/gemma_explore.pt")
+           os.path.expanduser("~/.cache/vidyalai-scratch/p07/runs/gemma_explore.pt"))
 print("total", round(time.time() - t0, 1), "s")

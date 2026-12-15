@@ -3,13 +3,14 @@
 Joins runs/results.jsonl with runs/transcripts/<tag>.jsonl and prints per-arm averages.
 """
 
+import os
 import json
 import statistics as st
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-A08 = Path("/home/amit/.cache/vidyalai-scratch/a08")
+A08 = Path(os.path.expanduser("~/.cache/vidyalai-scratch/a08"))
 EDIT = {"str_replace", "write_file", "create_file"}
 
 

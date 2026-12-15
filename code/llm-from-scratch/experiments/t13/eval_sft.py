@@ -2,14 +2,15 @@
 # held-out reply loss on three sets, reply statistics on 200 held-out prompts (greedy and sampled,
 # batched with Part 11's sampling.generate_batch), fixed prompts, teacher-identity strings, Part 9 benchmarks.
 # usage: python eval_sft.py <tag> <weights.pt> [--bench]
+import os
 import sys, json, time, re, statistics, torch
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 import sft
 from sft import Conversations, response_loss, chat, chat_tokenizer, prompt_ids
 from sampling import generate_batch
 from snapshots import load
 tag, path = sys.argv[1], sys.argv[2]
-D = '/home/amit/.cache/vidyalai-scratch/t13/data'
+D = os.path.expanduser('~/.cache/vidyalai-scratch/t13/data')
 t0 = time.time(); out = {"tag": tag, "path": path}
 model, tok = load(path), chat_tokenizer()
 out["loss_part10_val"] = response_loss(model, Conversations("val"))           # 2,000 multi-turn, original replies
@@ -53,6 +54,6 @@ if "--bench" in sys.argv:
     out["bench"] = {t: summarize(score_task(lm, load_task(t))) for t in ("hellaswag", "arc_easy", "piqa")}
     print(out["bench"], flush=True)
 out["seconds"] = round(time.time() - t0, 1)
-json.dump(out, open(f"/home/amit/.cache/vidyalai-scratch/t13/post/sft_{tag}.json", "w"), indent=1)
+json.dump(out, open(os.path.expanduser(f"~/.cache/vidyalai-scratch/t13/post/sft_{tag}.json"), "w"), indent=1)
 json.dump({"greedy": g_txt, "sampled": s_txt}, open(f"{D}/gen_{tag}.json", "w"))
 print("done", out["seconds"])

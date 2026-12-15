@@ -1,12 +1,13 @@
 """Shared API helpers for e08: request builders, single calls (pilot) and batch runs, all via the ledger."""
+import os
 import json, sys, time
 from pathlib import Path
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger
 
 PART = "e08"
-RUNS = Path("/home/amit/.cache/vidyalai-scratch/e08/runs")
-D = "/home/amit/.cache/vidyalai-scratch/evals/data/"
+RUNS = Path(os.path.expanduser("~/.cache/vidyalai-scratch/e08/runs"))
+D = os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/")
 HAIKU, SONNET = "claude-haiku-5-5", "claude-sonnet-5-5"
 OFF = {"type": "disabled"}           # Haiku 5.5: thinking off
 SONNET_LOW = {"type": "between_tools"}  # Sonnet 5.5's lowest setting (rejects "disabled")

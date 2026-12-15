@@ -1,8 +1,9 @@
 # Build chart data blocks from post/summary.json and write the repo's diagram generators.
+import os
 import json, math, sys
-S = json.load(open("/home/amit/.cache/vidyalai-scratch/p10/post/summary.json"))
-REPO = "/home/amit/AlpsCode/ai/vidyalai/diagrams"
-T = "/home/amit/.cache/vidyalai-scratch/p10/scripts/charts"
+S = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/p10/post/summary.json")))
+REPO = os.path.expanduser("~/AlpsCode/ai/vidyalai/diagrams")
+T = os.path.expanduser("~/.cache/vidyalai-scratch/p10/scripts/charts")
 def emit(name, data):
     src = open(f"{T}/{name}.tpl.py").read().replace("__DATA__", json.dumps(data, separators=(",", ":")))
     open(f"{REPO}/{name}.py", "w").write(src)

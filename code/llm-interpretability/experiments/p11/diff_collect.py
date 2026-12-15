@@ -5,17 +5,18 @@
 #   chat:  256 chat-formatted conversations; the user turn is a FineWeb-Edu passage or an ARC-Easy question,
 #          the model turn is Gemma 2 2B IT's own greedy reply (generated once, in the "gen" step).
 # Usage: python diff_collect.py gen | base | it
+import os
 import json, sys, time, numpy as np, torch
 from lab import safety as S
 from lab.sae import load_gemma_scope, TopK
 
-D = "/home/amit/.cache/vidyalai-scratch/p11/data/diff"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/p11/data/diff")
 LAYER = 12          # decoder layer index; its output is hidden_states[13]
 
 
 def make_chat_prompts():
     from datasets import load_dataset
-    T = torch.load("/home/amit/.cache/vidyalai-scratch/interp/data/p07/gemma-tokens.pt")
+    T = torch.load(os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p07/gemma-tokens.pt"))
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(S.IT)
     ev = T["eval"][300:428]          # docs not used in the plain set
@@ -80,7 +81,7 @@ def run(which, model=None, tok=None):
         return (new,) + tuple(out[1:]) if isinstance(out, tuple) else new
     model.model.layers[LAYER].register_forward_hook(hook)
 
-    T = torch.load("/home/amit/.cache/vidyalai-scratch/interp/data/p07/gemma-tokens.pt")
+    T = torch.load(os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p07/gemma-tokens.pt"))
     C = torch.load(f"{D}/chat_tokens.pt")
     sets = {"plain": [(row.long(), 1) for row in T["eval"][:300]],
             "chat": [(s.long(), n) for s, n in zip(C["seqs"], C["nprompt"])]}

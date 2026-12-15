@@ -1,12 +1,13 @@
 """Shared helpers for the a08 mini-benchmark: load tasks, run pytest, grade a workspace."""
 
+import os
 import json
 import re
 import shutil
 import subprocess
 from pathlib import Path
 
-A08 = Path("/home/amit/.cache/vidyalai-scratch/a08")
+A08 = Path(os.path.expanduser("~/.cache/vidyalai-scratch/a08"))
 PY = str(A08 / "venv/bin/python")
 TASKS = A08 / "tasks"
 

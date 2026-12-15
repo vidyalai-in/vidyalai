@@ -1,7 +1,8 @@
 """Stage 3: lighter ablation set (GPT-2 extras; Pythia and Qwen repeats).
 Usage: python s3_lite.py <model_key> <section: rep|nat>"""
+import os
 import sys, json, time, numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import heads as H
 
 key, SEC = sys.argv[1], sys.argv[2]
@@ -13,11 +14,11 @@ name, dtype, proc = CFG[key]
 t0 = time.time()
 model = H.load(name, dtype=dtype, processing=proc)
 L, NH = model.cfg.n_layers, model.cfg.n_heads
-s1 = json.load(open(f"/home/amit/.cache/vidyalai-scratch/p04/runs/s1_{key}.json"))
+s1 = json.load(open(os.path.expanduser(f"~/.cache/vidyalai-scratch/p04/runs/s1_{key}.json")))
 HALF = 50
 ALLOWED = None
 if key == "pythia":  # uniform ids include tokens Pythia never learned (losses up to 826 nats)
-    _w = np.load("/home/amit/.cache/vidyalai-scratch/p04/runs/wiki_pythia.npy")
+    _w = np.load(os.path.expanduser("~/.cache/vidyalai-scratch/p04/runs/wiki_pythia.npy"))
     _ids, _c = np.unique(_w, return_counts=True)
     ALLOWED = _ids[_c >= 5]
     print("pythia allowed tokens", len(ALLOWED), flush=True)
@@ -60,8 +61,8 @@ if SEC == "rep":
             print("rand", k, out["rand"][k], f"{time.time()-t0:.0f}s", flush=True)
 
 if SEC == "nat":
-    wiki = np.load(f"/home/amit/.cache/vidyalai-scratch/p04/runs/wiki_{key}.npy")
-    art = np.load(f"/home/amit/.cache/vidyalai-scratch/p04/runs/wiki_{key}_article.npy")
+    wiki = np.load(os.path.expanduser(f"~/.cache/vidyalai-scratch/p04/runs/wiki_{key}.npy"))
+    art = np.load(os.path.expanduser(f"~/.cache/vidyalai-scratch/p04/runs/wiki_{key}_article.npy"))
     n = int(__import__("os").environ.get("NWIN", len(wiki)))
     idx = np.linspace(0, len(wiki) - 1, n).astype(int)
     bos = model.tokenizer.bos_token_id if model.tokenizer.bos_token_id is not None else model.tokenizer.eos_token_id
@@ -84,5 +85,5 @@ if SEC == "nat":
     out["nat_article"] = art[idx].tolist()
 out["seconds"] = time.time() - t0
 out["max_mem_mib"] = torch.cuda.max_memory_allocated() // 2**20
-json.dump(out, open(f"/home/amit/.cache/vidyalai-scratch/p04/runs/s3_{key}_{SEC}.json", "w"))
+json.dump(out, open(os.path.expanduser(f"~/.cache/vidyalai-scratch/p04/runs/s3_{key}_{SEC}.json"), "w"))
 print("done", f"{out['seconds']:.0f}s", out["max_mem_mib"], "MiB")

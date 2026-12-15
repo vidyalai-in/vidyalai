@@ -7,6 +7,7 @@ the test files the commit touched, and record tests that pass at HEAD but fail a
 Output: candidates/<repo>.jsonl
 """
 
+import os
 import json
 import re
 import shutil
@@ -16,7 +17,7 @@ import tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-A08 = Path("/home/amit/.cache/vidyalai-scratch/a08")
+A08 = Path(os.path.expanduser("~/.cache/vidyalai-scratch/a08"))
 REPOS = A08 / "repos"
 PY = str(A08 / "venv/bin/python")
 OUT = A08 / "candidates"

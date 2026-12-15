@@ -4,13 +4,14 @@ Usage: python run.py ARM REPEATS [task ids...]
 Arms: plain, react, plan, low, medium, high, xhigh, max (Haiku 5.5); s-<arm> for Sonnet 5.5.
 Writes runs/<arm>.jsonl (one summary line per run) and runs/transcripts/<arm>/<task>-r<k>.jsonl.
 """
+import os
 import json
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import anthropic  # noqa: E402
 import ledger  # noqa: E402
 from react import ADAPTIVE, DISABLED, REACT_RULES, plan_and_execute, run_loop  # noqa: E402

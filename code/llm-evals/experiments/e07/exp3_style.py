@@ -1,5 +1,6 @@
 """Experiment 3: style control (length and markdown features in the BT model), prompt-mix
 subsets, and session-clustered intervals, on the same votes as Experiment 1."""
+import os
 import json, time, numpy as np, pandas as pd
 from common import load, arena
 t0 = time.time()
@@ -50,5 +51,5 @@ print("subsets", time.time() - t0, flush=True)
 bc = arena.bootstrap_bt(a, b, y, M, n_boot=300, seed=0, clusters=df.session.values)
 bv = arena.bootstrap_bt(a, b, y, M, n_boot=300, seed=0)
 out["se_session"], out["se_vote"] = bc.std(0).tolist(), bv.std(0).tolist()
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/e07/runs/exp3.json", "w"))
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/e07/runs/exp3.json"), "w"))
 print("done", time.time() - t0)

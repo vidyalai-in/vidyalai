@@ -1,8 +1,9 @@
+import os
 import sys, json, glob, time
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 from tokenizer import load_production, SPECIAL_TOKENS
-FS = "/home/amit/.cache/vidyalai-scratch/fromscratch"
+FS = os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch")
 tok = load_production()
 V = tok.get_vocab_size()
 # 1. Round trips
@@ -28,7 +29,7 @@ with open(f"{FS}/data/tokenizer-sample/train.jsonl") as f:
         if len(batch) == 2000: flush()
 flush()
 dt = time.perf_counter() - t0
-np.save("/home/amit/.cache/vidyalai-scratch/t02/train_counts_32k.npy", counts)
+np.save(os.path.expanduser("~/.cache/vidyalai-scratch/t02/train_counts_32k.npy"), counts)
 ns = len(SPECIAL_TOKENS)
 reg = counts[ns:]
 print("train sample", nbytes, "bytes", total, "tokens", round(nbytes / total, 3), "bytes/token", round(dt, 1), "s")

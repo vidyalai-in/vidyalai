@@ -9,15 +9,16 @@ gemma explore : documents from part-11.parquet, first 255 tokens of each doc wit
 gemma eval : Part 2's held-out documents, first 255 tokens -> [n, 256].
 usage: prep_data.py gpt2 <max_train_tokens> | gemma <n_explore_docs>
 """
+import os
 import sys, json, hashlib, random
 import numpy as np, torch
 import pyarrow.parquet as pq
 from transformers import AutoTokenizer
 
-FS = "/home/amit/.cache/vidyalai-scratch/fromscratch/data/fineweb-edu"
-P02 = "/home/amit/.cache/vidyalai-scratch/interp/data/p02/fineweb-edu-heldout600.jsonl"
-OUT = "/home/amit/.cache/vidyalai-scratch/interp/data/p07"
-GEMMA = "/home/amit/.cache/vidyalai-scratch/interp/models/gemma-2-2b-bf16"
+FS = os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch/data/fineweb-edu")
+P02 = os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p02/fineweb-edu-heldout600.jsonl")
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p07")
+GEMMA = os.path.expanduser("~/.cache/vidyalai-scratch/interp/models/gemma-2-2b-bf16")
 md5 = lambda t: hashlib.md5(t.encode()).hexdigest()
 held = [json.loads(l)["text"] for l in open(P02)]
 held_h = {md5(t) for t in held}

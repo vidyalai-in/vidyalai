@@ -3,14 +3,15 @@ For each small-SAE latent: decoder cosine to every large-SAE latent; count child
 print snippets (from the held-out eval windows) for chosen latents.
 usage: split_analysis.py stats | show <small_latent>
 """
+import os
 import sys, json
 import torch
 from transformers import AutoTokenizer
 
-R = "/home/amit/.cache/vidyalai-scratch/p07/runs"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p07/runs")
 ck = torch.load(f"{R}/main.saes.pt")
 ex = torch.load(f"{R}/gpt2_eval_extra.pt")
-D = torch.load("/home/amit/.cache/vidyalai-scratch/interp/data/p07/gpt2-tokens.pt")
+D = torch.load(os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p07/gpt2-tokens.pt"))
 ev = D["eval"].to(torch.int32)
 tok = AutoTokenizer.from_pretrained("openai-community/gpt2")
 Ws = ck["sae"]["topk32_3k"]["W_dec"]; Wb = ck["sae"]["topk32_24k"]["W_dec"]

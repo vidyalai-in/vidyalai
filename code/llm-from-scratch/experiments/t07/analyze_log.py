@@ -1,7 +1,8 @@
 # Part 7: summary numbers from the main run's log.jsonl (CPU only).
+import os
 import json, sys, statistics as st, math
 import numpy as np
-P = sys.argv[1] if len(sys.argv) > 1 else "/home/amit/.cache/vidyalai-scratch/t07/runs/main88/log.jsonl"
+P = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/.cache/vidyalai-scratch/t07/runs/main88/log.jsonl")
 recs = [json.loads(l) for l in open(P)]
 train = [r for r in recs if "loss" in r]
 val = [r for r in recs if "val_loss" in r]

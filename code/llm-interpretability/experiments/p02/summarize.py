@@ -1,11 +1,11 @@
 """Turn the per-document eval logs into a small summary with 95% bootstrap CIs over documents."""
 import json, math, sys, os
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 import torch
 from lab.lens import bootstrap_ci
 
-R = "/home/amit/.cache/vidyalai-scratch/p02/runs"
-P = "/home/amit/.cache/vidyalai-scratch/p02/post"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p02/runs")
+P = os.path.expanduser("~/.cache/vidyalai-scratch/p02/post")
 LN2 = math.log(2)
 out = {}
 for key in ["gpt2", "pythia-160m", "qwen2.5-0.5b"]:

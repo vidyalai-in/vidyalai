@@ -2,14 +2,14 @@
 # random sets of k heads; measure second-copy loss on repeated tokens and the ICL score on 500 windows.
 # Usage: ablate.py RUN step,step,...  (resumable; one JSON per checkpoint)
 import os, sys, json, time, numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import dynamics as D
 from lab.heads import top_heads
 run = sys.argv[1]; steps = [int(s) for s in sys.argv[2].split(",")]
 KS = [int(k) for k in sys.argv[3].split(",")] if len(sys.argv) > 3 else ([1, 3, 5, 8, 12] if run == "main88" else [1, 3, 5])
 NR = 10
-OUT = f"/home/amit/.cache/vidyalai-scratch/p10/runs/ablate/{run}"; os.makedirs(OUT, exist_ok=True)
-E = np.load("/home/amit/.cache/vidyalai-scratch/p10/runs/evalsets.npz")
+OUT = os.path.expanduser(f"~/.cache/vidyalai-scratch/p10/runs/ablate/{run}"); os.makedirs(OUT, exist_ok=True)
+E = np.load(os.path.expanduser("~/.cache/vidyalai-scratch/p10/runs/evalsets.npz"))
 g = lambda k: torch.as_tensor(E[k], device="cuda")
 rep, sel, icl, nat = g("rep"), g("sel"), g("icl")[:500], g("nat")
 t0 = time.time()

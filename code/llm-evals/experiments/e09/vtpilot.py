@@ -1,10 +1,11 @@
 """Pilot 4: variable tracking with room to reason (max_tokens 256), graded on the last line."""
+import os
 import sys, json
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab"); sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab")); sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import ledger, longctx as lc
 paras = lc.load_corpus()
 cl = ledger.client()
-OUT = "/home/amit/.cache/vidyalai-scratch/e09/runs/pilot-vt.jsonl"
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/e09/runs/pilot-vt.jsonl")
 for n_chars in [0, int((16000 - 1050) * 3.07)]:
     hay = lc.build_haystack(paras, n_chars, 500, 101)
     for qid, task, q, gold, depth in lc.questions(hay)[12:]:

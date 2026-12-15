@@ -1,12 +1,13 @@
 # Throughput of SFT micro-batches: eager vs torch.compile(dynamic=True) vs compile with fixed shapes.
+import os
 import sys, time, json, torch
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 from sft import Conversations, plan, collate
 from snapshots import load
 mode, budget = sys.argv[1], int(sys.argv[2])
 data = Conversations("train", 20000)
 groups = plan(data, 1, budget, 1337)[0][:40]
-raw = load('/home/amit/.cache/vidyalai-scratch/t07/runs/main88/model_03360.pt').train()
+raw = load(os.path.expanduser('~/.cache/vidyalai-scratch/t07/runs/main88/model_03360.pt')).train()
 opt = torch.optim.AdamW(raw.parameters(), lr=1e-6, fused=True)
 model = {"eager": raw, "dyn": torch.compile(raw, dynamic=True), "static": torch.compile(raw, dynamic=False)}[mode]
 if mode == "static":

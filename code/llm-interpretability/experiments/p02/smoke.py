@@ -1,12 +1,13 @@
+import os
 import sys, time, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import lens as LL
 
 name = sys.argv[1] if len(sys.argv) > 1 else "gpt2"
 key = {"gpt2": "gpt2", "EleutherAI/pythia-160m": "pythia-160m", "Qwen/Qwen2.5-0.5B": "qwen2.5-0.5b"}[name]
 dtype = torch.float32
 m = LL.load(name, dtype=dtype)
-d = torch.load(f"/home/amit/.cache/vidyalai-scratch/p02/runs/tokens-{key}.pt")
+d = torch.load(os.path.expanduser(f"~/.cache/vidyalai-scratch/p02/runs/tokens-{key}.pt"))
 tok = d["train"][:8].cuda()
 logits, H = LL.resid_points(m, tok)
 print("points", H.shape, "final-point lens == logits, max abs diff:",

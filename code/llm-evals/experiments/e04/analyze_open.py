@@ -1,16 +1,17 @@
 """Part 4, experiment 1: summarize the open models' runs (accuracy, spreads, rankings, letter bias)."""
+import os
 import glob, json, sys
 from collections import Counter
 from itertools import combinations
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import mcq
 
-ITEMS = json.load(open("/home/amit/.cache/vidyalai-scratch/evals/data/mmlu-1140.json"))
+ITEMS = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/mmlu-1140.json")))
 gold = [it["answer"] for it in ITEMS]
 subj = [it["subject"] for it in ITEMS]
 N = len(ITEMS)
 runs = {json.load(open(p))["model"].split("/")[-1]: json.load(open(p))
-        for p in sorted(glob.glob("/home/amit/.cache/vidyalai-scratch/e04/runs/open-*.json")) if "gpu_s" in json.load(open(p))}
+        for p in sorted(glob.glob(os.path.expanduser("~/.cache/vidyalai-scratch/e04/runs/open-*.json"))) if "gpu_s" in json.load(open(p))}
 argmax = lambda v: max(range(4), key=lambda c: v[c])
 
 def per_item(run, name):
@@ -86,7 +87,7 @@ for x, y in combinations(models, 2):
         lead["sig " + x if p["low"] > 0 else "sig " + y if p["high"] < 0 else "tie"] += 1
     pw[f"{x} vs {y}"] = dict(lead)
 summary["pairwise"] = pw
-json.dump(summary, open("/home/amit/.cache/vidyalai-scratch/e04/runs/summary-open.json", "w"), indent=1)
+json.dump(summary, open(os.path.expanduser("~/.cache/vidyalai-scratch/e04/runs/summary-open.json"), "w"), indent=1)
 
 for m in models:
     s = summary["models"][m]

@@ -1,8 +1,9 @@
+import os
 import json, sys, statistics as st
-sys.path.insert(0,'/home/amit/.cache/vidyalai-scratch/a09')
+sys.path.insert(0,os.path.expanduser('~/.cache/vidyalai-scratch/a09'))
 from analyze import summary, fmt
 model = sys.argv[1] if len(sys.argv) > 1 else "claude-haiku-5-5"
-rows=[json.loads(l) for l in open("/home/amit/.cache/vidyalai-scratch/a09/results.jsonl")]
+rows=[json.loads(l) for l in open(os.path.expanduser("~/.cache/vidyalai-scratch/a09/results.jsonl"))]
 rows=[r for r in rows if r["model"]==model and r.get("label","")==""]
 for arm in ["computer","text","hybrid"]:
     rs=[r for r in rows if r["arm"]==arm]

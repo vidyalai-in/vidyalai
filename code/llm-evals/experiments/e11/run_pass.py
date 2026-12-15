@@ -1,8 +1,9 @@
 """Run one pass of the eval through the Message Batches API.
 usage: run_pass.py <config: off|low|medium> <tag> [closed] [--parts 1,2,...] [--prewarm]
 Items: data/items.jsonl (validated) or data/candidates.jsonl when tag starts with 'val'."""
+import os
 import sys, json, time, argparse
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab"); sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab")); sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger, own_eval as oe
 ap = argparse.ArgumentParser(); ap.add_argument("config"); ap.add_argument("tag"); ap.add_argument("closed", nargs="?", default="")
 ap.add_argument("--parts", default="1,2,3,4,5,6,7,8"); ap.add_argument("--prewarm", action="store_true"); ap.add_argument("--groups", type=int, default=4)

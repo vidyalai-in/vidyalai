@@ -1,7 +1,8 @@
 """Experiment 1: online Elo under different vote orders and K factors vs Bradley-Terry, on the
 135,634 votes of lmarena-ai/arena-human-preference-140k (April 17 to July 24, 2025)."""
+import os
 import sys, json, time, numpy as np, pandas as pd
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import arena
 t0 = time.time()
 df = pd.read_csv("data/e07-votes.csv", usecols=["ts", "model_a", "model_b", "winner"]).sort_values("ts", kind="stable").reset_index(drop=True)

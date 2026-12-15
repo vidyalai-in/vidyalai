@@ -1,11 +1,12 @@
 # Filters for the teacher's replies and the training sets for sequence-level distillation (CPU).
 # qwen_filt: teacher replies that pass every filter; qwen_raw: the same number of teacher replies taken in
 # order with no filter; orig: the same prompts as qwen_filt with smol-smoltalk's original first reply.
+import os
 import sys, json, re, collections, statistics
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 from distill import write_split
 from sft import chat_tokenizer
-D = '/home/amit/.cache/vidyalai-scratch/t13/data'
+D = os.path.expanduser('~/.cache/vidyalai-scratch/t13/data')
 P = json.load(open(f'{D}/prompts.json'))
 tok = chat_tokenizer()
 CJK, IDENT = re.compile(r'[぀-ヿ一-鿿가-힯]'), re.compile(r'Qwen|Alibaba|通义')
@@ -54,4 +55,4 @@ for split in ("train", "val"):
         out["val"]["evalset_orig"] = write_split([conv(p, p["reply"]) for p, _ in kept], f'{D}/evalsets', "orig")
         out["val"]["evalset_qwen"] = write_split([conv(p, r["text"]) for p, r in kept], f'{D}/evalsets', "qwen")
 print(json.dumps(out, indent=1))
-json.dump(out, open('/home/amit/.cache/vidyalai-scratch/t13/post/seq_data_stats.json', 'w'), indent=1)
+json.dump(out, open(os.path.expanduser('~/.cache/vidyalai-scratch/t13/post/seq_data_stats.json'), 'w'), indent=1)

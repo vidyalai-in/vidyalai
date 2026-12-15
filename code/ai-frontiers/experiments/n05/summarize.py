@@ -1,10 +1,10 @@
 """Aggregate runs/*.jsonl into results.json (committable, small) and diagrams/n05-steps.json."""
 import glob, json, math, os, random, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers"))
 from lab import openweights as O, difflm as Dl
 from scipy import stats
 
-RUNS = "/home/amit/.cache/vidyalai-scratch/n05/runs"
+RUNS = os.path.expanduser("~/.cache/vidyalai-scratch/n05/runs")
 res = {"quality": {}, "speed": {}, "paired": {}}
 rows = {}
 for f in sorted(glob.glob(f"{RUNS}/*.jsonl")):
@@ -65,7 +65,7 @@ if os.path.exists(sp):
                 "canvas_tok_s": sum(s["gen_len"] * len(s["answer_tokens"]) for s in xs) / sum(lat) if cfg != "ar" else None,
                 "correct": sum(sum(s["correct"]) for s in xs), "items": sum(len(s["correct"]) for s in xs)}
 
-json.dump(res, open("/home/amit/.cache/vidyalai-scratch/n05/results.json", "w"), indent=1)
+json.dump(res, open(os.path.expanduser("~/.cache/vidyalai-scratch/n05/results.json"), "w"), indent=1)
 
 # chart data
 q = res["quality"]
@@ -97,5 +97,5 @@ for s in (16, 32, 64, 128):
             bb[bs] = {"mean": res["speed"][k]["tok_s_mean"], "ci": res["speed"][k]["tok_s_ci"]}
     if bb:
         chart["speed"]["diff"].append({"steps": s, "by_batch": bb})
-json.dump(chart, open("/home/amit/AlpsCode/ai/vidyalai/diagrams/n05-steps.json", "w"), indent=1)
+json.dump(chart, open(os.path.expanduser("~/AlpsCode/ai/vidyalai/diagrams/n05-steps.json"), "w"), indent=1)
 print(json.dumps(res, indent=1))

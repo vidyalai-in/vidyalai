@@ -6,7 +6,7 @@
 # Writes runs/<sweep>.jsonl (one record per image) and runs/img/<sweep>/<key>.png; CLIP-B/32 embeddings to runs/emb/.
 import argparse, json, os, sys, time
 import numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import sd
 from prompts import PROMPTS, NEG_TESTS
 

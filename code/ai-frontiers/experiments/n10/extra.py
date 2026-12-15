@@ -1,7 +1,8 @@
 """Extra numbers for the article: compaction truncation, notes-arm behaviour, paired rule-compliance differences."""
+import os
 import json, sys, random
 from pathlib import Path
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import compact as C
 from analyze import load, boot
 rundir = Path("runs/main")

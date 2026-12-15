@@ -1,5 +1,6 @@
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/e08/scripts")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/e08/scripts"))
 import api
 m5 = json.load(open(api.D + "e08-math500.json"))
 hard = [i for i, x in enumerate(m5) if x["level"] == 5][:4]

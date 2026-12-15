@@ -2,6 +2,7 @@
 
 python a2a_lead.py TASK_ID [TASK_ID ...] -> runs the lead on each task, logs the wire to runs/a2a-wire.jsonl
 """
+import os
 import asyncio
 import json
 import sys
@@ -13,8 +14,8 @@ from a2a.client import ClientConfig, create_client
 from a2a.helpers import new_text_message
 from a2a.types import Role, SendMessageRequest
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/a05")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/a05"))
 import ledger  # noqa: E402
 from harness import Tool  # noqa: E402
 from multiagent import LEAD, Limited, Run, loop  # noqa: E402

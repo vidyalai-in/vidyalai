@@ -1,5 +1,6 @@
+import os
 import sys, time, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import hooks as H, patching as P
 torch.set_grad_enabled(False)
 m = H.load("gpt2", dtype=torch.float32, processing=True)

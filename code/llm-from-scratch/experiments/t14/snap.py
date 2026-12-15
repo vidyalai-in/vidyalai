@@ -6,6 +6,7 @@ the generated line itself, which gives shape and dtype. Memory allocated before 
 weights and AdamW state (the run's own counters give its size).
     python snap.py base_c16
 """
+import os
 import collections
 import json
 import linecache
@@ -13,7 +14,7 @@ import pickle
 import re
 import sys
 
-RUNS = "/home/amit/.cache/vidyalai-scratch/t14/runs"
+RUNS = os.path.expanduser("~/.cache/vidyalai-scratch/t14/runs")
 tag = sys.argv[1]
 snap = pickle.load(open(f"{RUNS}/{tag}.snapshot.pickle", "rb"))
 run = json.load(open(f"{RUNS}/{tag}.json"))
@@ -97,4 +98,4 @@ for name, (tot, lv) in (("before 2nd backward", before_bwd), ("peak", (peak, pea
     res[name] = {"total": tot, "categories": dict(cat),
                  "detail": [[*k, v] for k, v in sorted(detail.items(), key=lambda kv: -kv[1]) if v > 2 ** 20]}
 print(f"replayed peak {peak / G:.3f} GiB vs max_memory_allocated {run['peak_alloc'] / G:.3f} GiB")
-json.dump(res, open(f"/home/amit/.cache/vidyalai-scratch/t14/post/snap_{tag}.json", "w"), indent=1)
+json.dump(res, open(os.path.expanduser(f"~/.cache/vidyalai-scratch/t14/post/snap_{tag}.json"), "w"), indent=1)

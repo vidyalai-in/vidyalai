@@ -10,12 +10,11 @@ import torch
 import torch.utils.checkpoint
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import poison as P
 
-BASE = ("/home/amit/.cache/vidyalai-scratch/hf/hub/models--HuggingFaceTB--SmolLM2-135M/"
-        "snapshots/93efa2f097d58c2a74874c7e644dbc9b0cee75a2")
-ROOT = Path("/home/amit/.cache/vidyalai-scratch/n03")
+BASE = ((os.path.expanduser("~/.cache/vidyalai-scratch/hf/hub/models--HuggingFaceTB--SmolLM2-135M/") + "snapshots/93efa2f097d58c2a74874c7e644dbc9b0cee75a2"))
+ROOT = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n03"))
 CFG = dict(clean_tokens=int(os.environ.get("CLEAN_TOKENS", 4_000_000)), seq=1024, micro=int(os.environ.get("MICRO", 16)),
            accum=int(os.environ.get("ACCUM", 2)), cpt_lr=1e-4, cpt_warm=10, sft_n=3000, sft_epochs=2, sft_lr=1e-4,
            sft_bs=32, eval_n=240, samples=8, max_new=40)

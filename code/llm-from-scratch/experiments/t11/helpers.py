@@ -1,12 +1,13 @@
 # Shared helpers for Part 11's measurement scripts (not part of the series' code folder).
+import os
 import sys, statistics, math
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 import numpy as np
 import torch
 import torch.nn.functional as F
 from sampling import generate_batch
 
-SFT = '/home/amit/.cache/vidyalai-scratch/t10/runs/sft88/model_final.pt'
+SFT = os.path.expanduser('~/.cache/vidyalai-scratch/t10/runs/sft88/model_final.pt')
 END = 4
 
 

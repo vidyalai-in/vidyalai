@@ -1,7 +1,8 @@
+import os
 import random
 import sys
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger
 from reliability import Faults, Payments, retrying, run_durable
 from refunds import SYSTEM, grade, make_task, make_tools

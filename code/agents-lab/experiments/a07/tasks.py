@@ -8,13 +8,14 @@ Three kinds of task, 18 in all, every answer computed here:
 
 python tasks.py -> writes tasks.json next to this file.
 """
+import os
 import json
 import random
 from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).parent
-A05 = Path("/home/amit/.cache/vidyalai-scratch/a05")
+A05 = Path(os.path.expanduser("~/.cache/vidyalai-scratch/a05"))
 INC = json.loads((A05 / "incidents.json").read_text())
 R = random.Random(707)
 MONTH_NAME = {"2026-06": "June 2026", "2026-07": "July 2026", "2026-08": "August 2026", "2026-09": "September 2026"}

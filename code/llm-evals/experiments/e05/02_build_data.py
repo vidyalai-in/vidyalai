@@ -10,23 +10,24 @@ point in about 6.5M tokens of FineWeb-Edu documents. Documents are joined with <
 
 Writes runs/stream.u16 (token ids), runs/groups.json, runs/ngram_filler.json.
 """
+import os
 import json, sys
 import numpy as np
 import pyarrow.parquet as pq
 from transformers import AutoTokenizer
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import contamination as C
 
-RUNS = "/home/amit/.cache/vidyalai-scratch/e05/runs"
-FW = "/home/amit/.cache/vidyalai-scratch/fromscratch/data/fineweb-edu/part-06.parquet"
+RUNS = os.path.expanduser("~/.cache/vidyalai-scratch/e05/runs")
+FW = os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch/data/fineweb-edu/part-06.parquet")
 FILLER_TOKENS = 6_500_000
 PAGE = 9
 GROUPS = [("g0", 0, False), ("g1", 1, False), ("g4", 4, False), ("g16", 16, False), ("gp16", 16, True)]
 
 tok = AutoTokenizer.from_pretrained("HuggingFaceTB/SmolLM2-135M")
 EOS = tok.eos_token_id
-items = json.load(open("/home/amit/.cache/vidyalai-scratch/evals/data/e01-arc-challenge.json"))
+items = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/e01-arc-challenge.json")))
 para = {}
 for line in open(f"{RUNS}/paraphrase-clean.jsonl"):
     r = json.loads(line)

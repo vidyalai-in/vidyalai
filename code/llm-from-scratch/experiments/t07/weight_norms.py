@@ -1,7 +1,8 @@
 # Part 7: weight norms across the run's snapshots (CPU only).
+import os
 import glob, json, math, re, sys
 import numpy as np, torch
-R = "/home/amit/.cache/vidyalai-scratch/t07/runs/main88"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/t07/runs/main88")
 paths = sorted(glob.glob(f"{R}/model_*.pt"))
 out = []
 for p in paths:
@@ -22,7 +23,7 @@ for p in paths:
     rec["rms_emb_entry"] = (E.pow(2).mean().sqrt()).item()
     out.append(rec); print(json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in rec.items()}), flush=True)
     del sd
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/t07/post/weight_norms.json", "w"))
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/t07/post/weight_norms.json"), "w"))
 # what weight decay alone would do: product of (1 - lr*wd) over the logged schedule
 lrs = [json.loads(l)["lr"] for l in open(f"{R}/log.jsonl") if '"loss"' in l]
 f = 1.0; fac = {}

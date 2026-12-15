@@ -1,6 +1,6 @@
 #!/bin/bash
 # runs the remaining measurements one locked command at a time
-cd /home/amit/.cache/vidyalai-scratch/p04
+cd $HOME/.cache/vidyalai-scratch/p04
 r() { local log=$1; shift; TMO=840 scripts/run.sh 4G "$@" > runs/$log 2>&1; echo "$log: $(grep -c . runs/$log) lines, $(grep -E '^done|Error|Terminated' runs/$log | tail -1)"; }
 r log_listing.txt scripts/listing.py
 r log_s2_gpt2_dla.txt scripts/s2_ablate.py gpt2 dla

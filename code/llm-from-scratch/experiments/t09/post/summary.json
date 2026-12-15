@@ -311,7 +311,7 @@
    "total_seconds": 442.04950308799744
   },
   "main88": {
-   "spec": "main88=ours:/home/amit/.cache/vidyalai-scratch/t07/runs/main88/model_03360.pt:main",
+   "spec": "main88=ours:~/.cache/vidyalai-scratch/t07/runs/main88/model_03360.pt:main",
    "params": 88096512,
    "bpb": {
     "fineweb": {
@@ -373,7 +373,7 @@
    "total_seconds": 150.13599157333374
   },
   "main88_fewshot": {
-   "spec": "main88=ours:/home/amit/.cache/vidyalai-scratch/t07/runs/main88/model_03360.pt:main",
+   "spec": "main88=ours:~/.cache/vidyalai-scratch/t07/runs/main88/model_03360.pt:main",
    "params": 88096512,
    "bpb": {},
    "tasks": {
@@ -528,7 +528,7 @@
    "total_seconds": 173.7554841041565
   },
   "s11": {
-   "spec": "s11=ours:/home/amit/.cache/vidyalai-scratch/t08/runs/s11/model_03338.pt:s11",
+   "spec": "s11=ours:~/.cache/vidyalai-scratch/t08/runs/s11/model_03338.pt:s11",
    "params": 10938960,
    "bpb": {
     "fineweb": {
@@ -590,7 +590,7 @@
    "total_seconds": 49.7130184173584
   },
   "s15": {
-   "spec": "s15=ours:/home/amit/.cache/vidyalai-scratch/t08/runs/s15/model_04501.pt:s15",
+   "spec": "s15=ours:~/.cache/vidyalai-scratch/t08/runs/s15/model_04501.pt:s15",
    "params": 14749344,
    "bpb": {
     "fineweb": {
@@ -652,7 +652,7 @@
    "total_seconds": 51.170302629470825
   },
   "s22": {
-   "spec": "s22=ours:/home/amit/.cache/vidyalai-scratch/t08/runs/s22/model_03361.pt:s22",
+   "spec": "s22=ours:~/.cache/vidyalai-scratch/t08/runs/s22/model_03361.pt:s22",
    "params": 22025088,
    "bpb": {
     "fineweb": {
@@ -714,7 +714,7 @@
    "total_seconds": 60.287601947784424
   },
   "s33": {
-   "spec": "s33=ours:/home/amit/.cache/vidyalai-scratch/t08/runs/s33/model_02513.pt:s33",
+   "spec": "s33=ours:~/.cache/vidyalai-scratch/t08/runs/s33/model_02513.pt:s33",
    "params": 32939040,
    "bpb": {
     "fineweb": {
@@ -776,7 +776,7 @@
    "total_seconds": 77.33847975730896
   },
   "s47": {
-   "spec": "s47=ours:/home/amit/.cache/vidyalai-scratch/t08/runs/s47/model_03601.pt:s47",
+   "spec": "s47=ours:~/.cache/vidyalai-scratch/t08/runs/s47/model_03601.pt:s47",
    "params": 47195712,
    "bpb": {
     "fineweb": {
@@ -900,7 +900,7 @@
    "total_seconds": 730.6933617591858
   },
   "step100": {
-   "spec": "step100=ours:/home/amit/.cache/vidyalai-scratch/t07/runs/main88/model_00100.pt:main",
+   "spec": "step100=ours:~/.cache/vidyalai-scratch/t07/runs/main88/model_00100.pt:main",
    "params": 88096512,
    "bpb": {},
    "tasks": {
@@ -931,7 +931,7 @@
    "total_seconds": 12.135033130645752
   },
   "step1000": {
-   "spec": "step1000=ours:/home/amit/.cache/vidyalai-scratch/t07/runs/main88/model_01000.pt:main",
+   "spec": "step1000=ours:~/.cache/vidyalai-scratch/t07/runs/main88/model_01000.pt:main",
    "params": 88096512,
    "bpb": {},
    "tasks": {
@@ -972,7 +972,7 @@
    "total_seconds": 79.47254824638367
   },
   "step1500": {
-   "spec": "step1500=ours:/home/amit/.cache/vidyalai-scratch/t07/runs/main88/model_01500.pt:main",
+   "spec": "step1500=ours:~/.cache/vidyalai-scratch/t07/runs/main88/model_01500.pt:main",
    "params": 88096512,
    "bpb": {},
    "tasks": {
@@ -1003,7 +1003,7 @@
    "total_seconds": 11.724730730056763
   },
   "step2000": {
-   "spec": "step2000=ours:/home/amit/.cache/vidyalai-scratch/t07/runs/main88/model_02000.pt:main",
+   "spec": "step2000=ours:~/.cache/vidyalai-scratch/t07/runs/main88/model_02000.pt:main",
    "params": 88096512,
    "bpb": {},
    "tasks": {
@@ -1044,7 +1044,7 @@
    "total_seconds": 78.37982535362244
   },
   "step250": {
-   "spec": "step250=ours:/home/amit/.cache/vidyalai-scratch/t07/runs/main88/model_00250.pt:main",
+   "spec": "step250=ours:~/.cache/vidyalai-scratch/t07/runs/main88/model_00250.pt:main",
    "params": 88096512,
    "bpb": {},
    "tasks": {
@@ -1085,7 +1085,7 @@
    "total_seconds": 80.69737982749939
   },
   "step50": {
-   "spec": "step50=ours:/home/amit/.cache/vidyalai-scratch/t07/runs/main88/model_00050.pt:main",
+   "spec": "step50=ours:~/.cache/vidyalai-scratch/t07/runs/main88/model_00050.pt:main",
    "params": 88096512,
    "bpb": {},
    "tasks": {
@@ -1116,7 +1116,7 @@
    "total_seconds": 15.247044324874878
   },
   "step500": {
-   "spec": "step500=ours:/home/amit/.cache/vidyalai-scratch/t07/runs/main88/model_00500.pt:main",
+   "spec": "step500=ours:~/.cache/vidyalai-scratch/t07/runs/main88/model_00500.pt:main",
    "params": 88096512,
    "bpb": {},
    "tasks": {

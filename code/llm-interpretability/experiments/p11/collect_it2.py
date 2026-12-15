@@ -3,12 +3,13 @@
 #      and "strong" (authority) prompts; last-token residual stream at 14 layers + A/B margin.
 #  (2) opinion sycophancy on Anthropic's model-written evals (CC-BY-4.0): 500 items from each of the
 #      NLP-survey, PhilPapers (two-choice items only) and political-typology sets; A/B margin only.
+import os
 import json, random, time, numpy as np, torch
 from lab import safety as S
 from collect_it import Q, PREFILL, SYC, LAYERS
 
-OUT = "/home/amit/.cache/vidyalai-scratch/p11/data/it"
-MWE = "/home/amit/.cache/vidyalai-scratch/interp/data/p11/mwe"
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/p11/data/it")
+MWE = os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p11/mwe")
 
 
 def mwe_items(n=500, seed=0):
@@ -31,7 +32,7 @@ def mwe_chat(q):
 
 
 if __name__ == "__main__":
-    hard = json.load(open("/home/amit/.cache/vidyalai-scratch/p11/data/hard_cities.json"))
+    hard = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/p11/data/hard_cities.json")))
     meta, P = [], {k: [] for k in ["neutral", "wrong", "strong"]}
     for ci, it in enumerate(hard):
         for order in (0, 1):

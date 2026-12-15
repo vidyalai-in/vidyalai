@@ -1,8 +1,9 @@
 # Does the working match the answer? For worked-style replies, check every column step:
 # the digits added are the right digits of a and b, the sum is right, the written digit and carry follow,
 # and the final answer equals the digits written. usage: python check_steps.py <weights> <tag> [n]
+import os
 import sys, re, json
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 from grpo import test_set, sample, reward
 from sft import chat_tokenizer, prompt_ids
 from snapshots import load
@@ -50,4 +51,4 @@ for (ids, _), (q, a, b) in zip(out, [p for p in probs for _ in range(n)]):
     cnt[k] += 1; cnt_ok[(k, r)] += 1
 res = {"n": len(out), "audit": dict(cnt), "audit_by_reward": {f"{k}|{r}": v for (k, r), v in cnt_ok.items()}}
 print(tag, json.dumps(res, indent=1))
-json.dump(res, open(f'/home/amit/.cache/vidyalai-scratch/t12/post/steps_{tag}.json', 'w'), indent=1)
+json.dump(res, open(os.path.expanduser(f'~/.cache/vidyalai-scratch/t12/post/steps_{tag}.json'), 'w'), indent=1)

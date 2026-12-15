@@ -6,6 +6,7 @@ Also checks the hook total against torch.cuda.memory_allocated() before and afte
 and compares with memory.activation_bytes() and Korthikanti's formula.
     python saved.py --mb 2
 """
+import os
 import argparse
 import collections
 import json
@@ -18,7 +19,7 @@ from model import GPT, MAIN
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--mb", type=int, default=2)
-ap.add_argument("--out", default="/home/amit/.cache/vidyalai-scratch/t14/post/saved_eager.json")
+ap.add_argument("--out", default=os.path.expanduser("~/.cache/vidyalai-scratch/t14/post/saved_eager.json"))
 a = ap.parse_args()
 
 torch.manual_seed(0)

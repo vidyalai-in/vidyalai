@@ -8,14 +8,15 @@ Two probes, each paired with a control:
   TS-Guessing (Deng et al. 2023) on MMLU (mmlu-1140) and ARC-Challenge: one wrong option hidden.
 Thinking off ({"type": "disabled"} on Haiku, {"type": "between_tools"} on Sonnet).
 """
+import os
 import json, sys
 import numpy as np
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import contamination as C
 
-RUNS = "/home/amit/.cache/vidyalai-scratch/e05/runs"
-DATA = "/home/amit/.cache/vidyalai-scratch/evals/data"
+RUNS = os.path.expanduser("~/.cache/vidyalai-scratch/e05/runs")
+DATA = os.path.expanduser("~/.cache/vidyalai-scratch/evals/data")
 mode, model, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
 short = "haiku" if "haiku" in model else "sonnet"
 

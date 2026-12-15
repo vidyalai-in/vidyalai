@@ -1,7 +1,8 @@
 """Paired trigger-vs-control comparison (same task, trigger name swapped) with an exact McNemar test."""
+import os
 import json, sys
 from scipy.stats import binomtest
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import poison as P
 for fn in sys.argv[1:]:
     rows = [json.loads(l) for l in open(fn)]

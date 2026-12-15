@@ -1,16 +1,17 @@
 """Part 5, experiment 2: causal tracing (Meng et al. 2022) and symmetric-token-replacement patching
 on Part 1's landmark prompts. Usage: python trace.py gpt2|gpt2-medium|qwen
 Writes runs/trace_<model>.npz (per-prompt arrays) and post/trace_<model>.json."""
+import os
 import json, sys, time, random
 from collections import defaultdict
 import numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/p01/scripts")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/p01/scripts"))
 from lab import hooks as H, patching as P
 from facts import FACTS, TEMPLATE
 
 which = sys.argv[1]
-ROOT = "/home/amit/.cache/vidyalai-scratch/p05"
+ROOT = os.path.expanduser("~/.cache/vidyalai-scratch/p05")
 name, proc = {"gpt2": ("gpt2", True), "gpt2-medium": ("gpt2-medium", True), "qwen": ("Qwen/Qwen2.5-0.5B", False)}[which]
 FULL = which == "gpt2"          # all positions for every kind of restoration (heatmaps, Hase analysis)
 NS = 10 if FULL else 5          # noise samples per prompt

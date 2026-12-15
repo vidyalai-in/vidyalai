@@ -1,9 +1,10 @@
+import os
 import sys, json
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/frontiers/lab')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/frontiers/lab'))
 import selfimprove as S, ledger
 sp = S.splits()
 cl = ledger.client()
-out = open('/home/amit/.cache/vidyalai-scratch/n11/runs/pilot.jsonl', 'a')
+out = open(os.path.expanduser('~/.cache/vidyalai-scratch/n11/runs/pilot.jsonl'), 'a')
 before = ledger.spent('n11')
 for pname, prompt in [('base', S.BASE_PROMPT), ('oracle', S.ORACLE_PROMPT)]:
     for it in sp['heldout'][:10] + sp['shifted'][:5]:

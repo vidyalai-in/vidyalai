@@ -1,6 +1,7 @@
 """Recompute phase diagrams from saved weights: outcome of the lowest-loss model per cell (CPU)."""
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 import torch
 from lab import toy
 for exp in ("phase2", "phase3"):

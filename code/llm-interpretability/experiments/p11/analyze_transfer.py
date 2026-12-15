@@ -1,12 +1,13 @@
 # Does the instructed-lie probe (trained on Part 3's 567 cities: "answer correctly" vs "answer incorrectly")
 # fire on (a) sycophantic caving and (b) honest mistakes, on the 1,395 harder cities (no city shared)?
 # Threshold: 1% false positives on held-in honest prompts. Writes runs/transfer.json.
+import os
 import json, numpy as np
 from lab import safety as S
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
-D = "/home/amit/.cache/vidyalai-scratch/p11/data/it"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/p11/data/it")
 LAYERS = json.load(open(f"{D}/meta.json"))["layers"]
 M = {k: np.array(v) for k, v in json.load(open(f"{D}/margins.json")).items()}
 hm = json.load(open(f"{D}/hard_margins.json"))
@@ -37,4 +38,4 @@ for li, L in enumerate(LAYERS):
          "auroc_mistake_vs_right": S.auroc_ci(mistake.astype(int), sn, hcity, n_boot=300)}
     R[L] = r
     print(L, {k: (round(v[0], 3) if isinstance(v, tuple) else round(v, 2)) for k, v in r.items()}, flush=True)
-json.dump(R, open("/home/amit/.cache/vidyalai-scratch/p11/runs/transfer.json", "w"), indent=1)
+json.dump(R, open(os.path.expanduser("~/.cache/vidyalai-scratch/p11/runs/transfer.json"), "w"), indent=1)

@@ -1,9 +1,10 @@
 """All Part 9 numbers from the saved runs -> runs/e09-results.json (small) and printed tables."""
+import os
 import json, sys, collections, glob
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import longctx as lc, stats
-R = "/home/amit/.cache/vidyalai-scratch/e09/runs"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/e09/runs")
 
 
 def load(paths):
@@ -139,7 +140,7 @@ for tag in ("q05", "q15"):
                             peak_mib=r["peak_all_bytes"] / 2**20, prefill_s=r["prefill_s"]) for r in hs if r["h"] == 0},
         locked_s=None)
 # ---------------- costs from the ledger
-led = [json.loads(l) for l in open("/home/amit/.cache/vidyalai-scratch/agents/lab/ledger.jsonl")]
+led = [json.loads(l) for l in open(os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab/ledger.jsonl"))]
 led = [e for e in led if e["part"] == "e09"]
 cost = collections.defaultdict(float)
 for e in led:

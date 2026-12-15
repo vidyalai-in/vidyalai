@@ -1,5 +1,6 @@
+import os
 import sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import grading as G
 
 bs = G.BertScorer("FacebookAI/roberta-large", layer=17)

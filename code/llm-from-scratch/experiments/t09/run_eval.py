@@ -1,6 +1,6 @@
 """Evaluate one or more models: bits per byte on two texts and multiple-choice tasks. Results -> post/results/<tag>.json."""
 import argparse, json, os, sys, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 import torch
 from evals import OurLM, HFLM, fineweb_val_docs, wikitext_docs, bits_per_byte, load_task, score_task, summarize
 from sizes import SIZES

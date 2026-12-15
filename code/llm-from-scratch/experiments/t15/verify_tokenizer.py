@@ -1,6 +1,7 @@
 # Does the exported tokenizer (transformers) match Part 2's tokenizer and Part 10's template?
+import os
 import sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 from transformers import AutoTokenizer
 from sft import chat_tokenizer, prompt_ids, render
 from evals import fineweb_val_docs

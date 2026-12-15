@@ -1,7 +1,8 @@
 """13-gram check of ARC-Challenge test (question + correct answer) against the 1.76B tokens
 From Scratch Part 7's 88M model trained on (CPU). Same rule and hash as t09/scripts/contamination.py."""
+import os
 import json, sys, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 import numpy as np
 from data import ShardLoader
 from tokenizer import load_production
@@ -21,7 +22,7 @@ def ngram_hashes(t):
 
 
 tok = load_production(); tok.encode_special_tokens = True
-items = json.load(open("/home/amit/.cache/vidyalai-scratch/evals/data/e01-arc-challenge.json"))
+items = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/e01-arc-challenge.json")))
 hs = [ngram_hashes(tok.encode(f"Question: {it['question']}\nAnswer: {it['choices'][it['answer']]}").ids) for it in items]
 allh = np.unique(np.concatenate(hs))
 found = np.zeros(len(allh), dtype=bool)
@@ -40,4 +41,4 @@ flags = [bool(len(h) and any(x in hit for x in h.tolist())) for h in hs]
 frac = [float(np.mean([x in hit for x in h.tolist()])) if len(h) else 0.0 for h in hs]
 out = dict(n=len(items), flagged=int(sum(flags)), half=int(sum(f >= 0.5 for f in frac)), tokens=done, seconds=round(time.time() - t0))
 print(out)
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/e05/runs/ours88-arc-ngram.json", "w"))
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/e05/runs/ours88-arc-ngram.json"), "w"))

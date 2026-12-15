@@ -1,7 +1,8 @@
 # Does train.py's validation pass (model.eval() + torch.no_grad()) recompile the compiled 88M model?
+import os
 import sys, time
 import torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 from model import GPT, MAIN
 
 torch.manual_seed(0)

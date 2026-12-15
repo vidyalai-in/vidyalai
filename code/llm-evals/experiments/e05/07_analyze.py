@@ -1,16 +1,17 @@
 """Experiment 1 analysis: score gains and detector AUROCs (CPU only).
 Writes runs/results-exp1.json."""
+import os
 import json, sys
 import numpy as np
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import contamination as C
 import stats
 
-RUNS = "/home/amit/.cache/vidyalai-scratch/e05/runs"
+RUNS = os.path.expanduser("~/.cache/vidyalai-scratch/e05/runs")
 G = json.load(open(f"{RUNS}/groups.json"))
 B0, B1 = json.load(open(f"{RUNS}/eval-base.json")), json.load(open(f"{RUNS}/eval-contam.json"))
-items = json.load(open("/home/amit/.cache/vidyalai-scratch/evals/data/e01-arc-challenge.json"))
+items = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/e01-arc-challenge.json")))
 ids = B0["ids"]
 pos = {i: k for k, i in enumerate(ids)}
 ans = np.array([items[i]["answer"] for i in ids])

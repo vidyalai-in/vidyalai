@@ -2,12 +2,13 @@
 copy (/model) and the dev split (/data), one writable work dir (/work), and systemd limits
 (1.5 GB memory, no swap, 4 CPUs). The original weights, the HF cache, the test split and the damage
 records are never bound in. Written for AI Frontiers Part 9 by the AI writing agent."""
+import os
 import json
 import subprocess
 from pathlib import Path
 
-N09 = Path("/home/amit/.cache/vidyalai-scratch/n09")
-VENV = "/home/amit/.cache/vidyalai-scratch/frontiers/.venv"
+N09 = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n09"))
+VENV = os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/.venv")
 
 
 def bwrap_argv(inst, work):

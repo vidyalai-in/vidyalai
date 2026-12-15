@@ -5,10 +5,11 @@
 --phase clips   : 25-step clips for the prompts below, safety checker on every frame, CLIP frame-to-frame similarity,
                   plus the same prompt and seed through plain SD 1.5 (no motion module) for comparison
 """
+import os
 import argparse, json, sys, time
 from pathlib import Path
 import numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import video as V
 from diffusers import AnimateDiffPipeline, DDIMScheduler, MotionAdapter
 from diffusers.pipelines.stable_diffusion.safety_checker import StableDiffusionSafetyChecker

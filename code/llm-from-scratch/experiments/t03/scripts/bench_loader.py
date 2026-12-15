@@ -1,7 +1,8 @@
 """ShardLoader throughput (CPU, and optionally with the copy to the GPU) and a resume check."""
+import os
 import sys, time
 import numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 from data import ShardLoader
 
 device = sys.argv[1] if len(sys.argv) > 1 else "cpu"

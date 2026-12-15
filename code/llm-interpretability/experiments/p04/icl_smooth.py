@@ -1,7 +1,8 @@
 """Smoothed ICL gap for GPT-2 from per-token losses: mean loss over text tokens 491-510 minus 41-60,
 per window, with an article-level bootstrap 95% CI."""
+import os
 import json, numpy as np
-import sys; sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/p04/scripts")
+import sys; sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/p04/scripts"))
 from icl_stats import boot
 z = np.load("runs/s4_gpt2_tokens.npz"); art = np.load("runs/wiki_gpt2_article.npy")
 out = {}

@@ -1,8 +1,9 @@
 """Extra Haiku cuts: answered-only accuracy, the reasoning gain on directly answered items, letter shares."""
+import os
 import json, sys
 from collections import Counter
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/e04/scripts")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/e04/scripts"))
 import mcq
 from haiku_common import ITEMS, CONDS
 tag = sys.argv[1] if len(sys.argv) > 1 else "claude-haiku-5-5"

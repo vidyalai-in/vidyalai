@@ -1,5 +1,6 @@
+import os
 import sys, json
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab"); import own_eval as oe
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab")); import own_eval as oe
 arts = oe.load_articles()
 drafts = {}
 for l in open("runs/drafts.jsonl"):

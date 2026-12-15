@@ -1,9 +1,10 @@
 """Synthesize every Kokoro clip used in Part 11 (my own sentences, four stock voices)."""
+import os
 import sys, json, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import numpy as np, soundfile as sf, torch
 import voice as V
-D = "/home/amit/.cache/vidyalai-scratch/v11"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/v11")
 pipe = V.kokoro("cuda")
 meta = []
 codec = [l.strip() for l in open(f"{D}/data/codec_sentences.txt") if l.strip()]

@@ -1,11 +1,12 @@
 """Writes the repo chart generators diagrams/e03-*.py with the logged numbers from results.json
 frozen into them, so each generator runs standalone (python3 diagrams/e03-x.py public/diagrams/e03-x)."""
 
+import os
 import json
 from pathlib import Path
 
 R = json.loads((Path(__file__).parent / "results.json").read_text())
-REPO = Path("/home/amit/AlpsCode/ai/vidyalai/diagrams")
+REPO = Path(os.path.expanduser("~/AlpsCode/ai/vidyalai/diagrams"))
 
 HEAD = '''import math, sys
 light = ('#0b1a33', '#4a5b78', '#dde5f2', '#ffffff')

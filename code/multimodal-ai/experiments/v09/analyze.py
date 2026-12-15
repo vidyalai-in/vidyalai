@@ -1,6 +1,6 @@
 """Post-process all runs into runs/results.json (small)."""
 import sys, json, os, glob
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import numpy as np
 import asr
 R = {"exp1": {}, "exp2": {}, "exp3": {}, "exp4": {}}

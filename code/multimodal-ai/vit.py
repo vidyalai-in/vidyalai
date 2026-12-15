@@ -11,7 +11,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-HF_HOME = os.environ.get("HF_HOME", "/home/amit/.cache/vidyalai-scratch/hf")
+HF_HOME = os.environ.get("HF_HOME", os.path.expanduser("~/.cache/vidyalai-scratch/hf"))
 NVSMI = "/usr/lib/wsl/lib/nvidia-smi"
 
 # Oxford-IIIT Pet breeds that have an exact ImageNet-1k class (index into the 1,000-way head).

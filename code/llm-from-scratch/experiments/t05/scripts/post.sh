@@ -1,5 +1,5 @@
 #!/bin/bash
-R=/home/amit/.cache/vidyalai-scratch/t05/runs; S=/home/amit/.cache/vidyalai-scratch/t05/scripts
+R=$HOME/.cache/vidyalai-scratch/t05/runs; S=$HOME/.cache/vidyalai-scratch/t05/scripts
 $S/gpu.sh post_main $S/post_main.py $R/main/ckpt.pt > /dev/null 2>&1
 $S/gpu.sh bf16_final $S/bf16_grads.py $R/main/ckpt.pt > /dev/null 2>&1
 rm -rf $R/main88

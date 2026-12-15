@@ -5,8 +5,8 @@
   claude_run.py batch OUT SIZES  one Batch API run over all items at the given sizes (resumable by id)
 """
 import json, os, sys, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import vlm, ledger
 
 PART = "v04"

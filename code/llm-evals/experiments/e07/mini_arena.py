@@ -1,11 +1,12 @@
 """Experiment 4: a mini arena. Five Claude configurations answer the same arena prompts; Claude
 Haiku 5.5 judges every pair in both orders; ratings come from lab/arena.py.
 Usage: mini_arena.py pilot | gen N | judge N"""
+import os
 import sys, json, re, time, itertools
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger
 P = "e07"
-D = "/home/amit/.cache/vidyalai-scratch/e07"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/e07")
 HAIKU, SONNET = "claude-haiku-5-5", "claude-sonnet-5-5"
 OFF = {"type": "disabled"}
 CONFIGS = {

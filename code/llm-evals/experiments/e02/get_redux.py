@@ -1,4 +1,5 @@
 """Download MMLU-Redux 2.0 (CC-BY-4.0) into one JSON file: evals/data/e02-redux.json."""
+import os
 import json
 from datasets import get_dataset_config_names, load_dataset
 
@@ -10,5 +11,5 @@ for cfg in sorted(get_dataset_config_names(NAME)):
         out.append(dict(id=f"{cfg}/{i}", subject=cfg, question=r["question"], choices=r["choices"],
                         answer=r["answer"], error_type=r["error_type"], source=r["source"],
                         correct_answer=r["correct_answer"], potential_reason=r["potential_reason"]))
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/evals/data/e02-redux.json", "w"))
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/e02-redux.json"), "w"))
 print(len(out))

@@ -3,10 +3,11 @@ python train.py --name NAME --model unet|dit --obj ddpm|flow [--tkind uniform|lo
   [--init CKPT] [--pairs PAIRS.pt]  (reflow: train on fixed (noise, sample) pairs, starting from --init)
 Writes ckpt/NAME.pt (resume state), ckpt/NAME-snap-STEP.pt (EMA weights) and runs/NAME.jsonl (log).
 """
+import os
 import argparse, json, sys, time, copy
 from pathlib import Path
 import torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import flow, fmnist_eval as fe
 
 p = argparse.ArgumentParser()

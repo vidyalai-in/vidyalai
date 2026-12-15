@@ -1,11 +1,12 @@
 """e01 API runs. Haiku 5.5: every item of the four sets as full questions; choices-only on
 ARC-Challenge, MMLU and MMLU-Pro; NOTA variants on MMLU. Sonnet 5.5: full questions on a
 200-item random subset (seed 0) of ARC-Easy, MMLU and MMLU-Pro. Thinking off, default sampling, one sample per item."""
+import os
 import json, random, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import validity as V
-D = "/home/amit/.cache/vidyalai-scratch/evals/data"
-OUT = "/home/amit/.cache/vidyalai-scratch/e01/runs"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/evals/data")
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/e01/runs")
 SETS = {"arce": "e01-arc-easy.json", "arcc": "e01-arc-challenge.json", "mmlu": "mmlu-1140.json",
         "pro": "e01-mmlu-pro-840.json"}
 KIND = {"full": "f", "choices_only": "co", "nota_correct": "nc", "nota_wrong": "nw"}

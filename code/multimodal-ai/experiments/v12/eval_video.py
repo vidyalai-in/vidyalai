@@ -1,8 +1,9 @@
 """Score the tiny video models (and real clips) on per-frame quality and temporal consistency.
 python eval_video.py --modes frames,full,factorized --seeds 3 --n 500 --steps 32"""
+import os
 import argparse, json, sys, time
 import numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import video as V, fmnist_eval as fe
 
 ap = argparse.ArgumentParser(); ap.add_argument("--modes", default="real,shuffled,frames,full,factorized")

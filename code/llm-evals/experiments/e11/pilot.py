@@ -1,5 +1,6 @@
+import os
 import sys, json
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab"); sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab")); sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger, own_eval as oe
 cl = ledger.client(); arts = oe.load_articles()
 items = [json.loads(l) for l in open("data/candidates_fixed.jsonl")]

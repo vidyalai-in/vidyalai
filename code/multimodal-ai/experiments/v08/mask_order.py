@@ -1,7 +1,8 @@
 """Experiment 1c: how the masked prior chooses which codes to keep. choice_temp scales the Gumbel noise added to the
 log-probability ranking (annealed to 0 over the passes); 0 = pure confidence order, 1e4 = effectively random order."""
+import os
 import sys, json
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/v08"); sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/v08")); sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import torch, fmnist_eval as fe, ar_image as ai
 import prior_run as pr
 vq = pr.load_vq(); mk, N = pr.load_prior("mask"); side = int(N ** 0.5)

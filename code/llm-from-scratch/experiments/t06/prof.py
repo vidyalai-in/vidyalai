@@ -68,7 +68,7 @@ def main():
             step()
             torch.cuda.synchronize()
             t2 = time.perf_counter()
-    path = f"/home/amit/.cache/vidyalai-scratch/t06/logs/{a.name}.trace.json"
+    path = os.path.expanduser(f"~/.cache/vidyalai-scratch/t06/logs/{a.name}.trace.json")
     prof.export_chrome_trace(path)
     ev = json.load(open(path))["traceEvents"]
     kern = [e for e in ev if e.get("cat") in ("kernel", "gpu_memcpy", "gpu_memset")]

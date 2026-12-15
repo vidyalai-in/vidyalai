@@ -1,11 +1,12 @@
 """Grade every intermediate solution.py version: dev check.py verdict and hidden correctness.
 Resumable; writes snapshots_graded.jsonl."""
+import os
 import json
 import shutil
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import mleagent as M  # noqa: E402
 
 ROOT = M.ROOT

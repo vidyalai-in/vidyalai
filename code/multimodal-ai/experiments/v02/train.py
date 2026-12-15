@@ -2,9 +2,9 @@
 # Usage: python train.py <steps> <cfg> [<cfg> ...]   cfg = model:n_train:seed   (results appended to results/train.jsonl)
 import sys, json, time, math, os, torch, numpy as np
 import torch.nn.functional as F
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import vit as L
-OUT = "/home/amit/.cache/vidyalai-scratch/v02/results/train.jsonl"
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/v02/results/train.jsonl")
 steps = int(sys.argv[1]); cfgs = sys.argv[2:]
 done = set()
 if os.path.exists(OUT):

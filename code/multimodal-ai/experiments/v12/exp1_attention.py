@@ -2,8 +2,9 @@
 Assumed compression (CogVideoX / HunyuanVideo / Wan style): causal 3D VAE with 4x in time (first frame kept),
 8x8 in space, then 1x2x2 patches. So tokens = (1 + (F-1)/4) x (H/16) x (W/16).
 One attention layer of 8 heads x 64 dims (width 512), bf16, PyTorch SDPA. Median of 7 timed calls after 3 warm-up."""
+import os
 import json, sys, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import video as V
 from torch.nn.attention import SDPBackend
 clips = [  # (label, frames, height, width)

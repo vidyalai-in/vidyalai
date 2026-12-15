@@ -17,6 +17,7 @@ a new network namespace (unshare -rn) with CPU, memory and wall-clock limits.
 harness.py, react.py and ledger.py are imported, not changed.
 """
 
+import os
 import ast
 import re
 import shlex
@@ -28,7 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from harness import tool  # noqa: E402
 
-PY = "/home/amit/.cache/vidyalai-scratch/a08/venv/bin/python"  # the task venv: pytest + test deps
+PY = os.path.expanduser("~/.cache/vidyalai-scratch/a08/venv/bin/python")  # the task venv: pytest + test deps
 MAX_LINES = 400        # read_file returns at most this many lines per call
 MAX_OUT = 6000         # characters of pytest output returned to the model
 

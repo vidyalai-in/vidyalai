@@ -24,8 +24,8 @@ from pathlib import Path
 
 import numpy as np
 
-SANDBOX = Path("/home/amit/.cache/vidyalai-scratch/e08/sandbox")
-PYTHON = "/home/amit/.cache/vidyalai-scratch/evals/.venv/bin/python"
+SANDBOX = Path(os.path.expanduser("~/.cache/vidyalai-scratch/e08/sandbox"))
+PYTHON = os.path.expanduser("~/.cache/vidyalai-scratch/evals/.venv/bin/python")
 UNSHARE = ["unshare", "--user", "--map-current-user", "--net"]
 
 # ------------------------------------------------------------------ pass@k ----------------------

@@ -4,10 +4,11 @@ python evalgen.py snaps  --glob 'ckpt/NAME-snap-*.pt' --kind flow --model unet -
 python evalgen.py straight --ckpt C --kind ... --model ... --steps 100 --n 1000 --out runs/X.jsonl
 python evalgen.py pairs  --ckpt C --model unet --steps 50 --n 20000 --pairs ckpt/pairs.pt
 """
+import os
 import argparse, glob, json, sys, time
 import numpy as np
 import torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import flow, fmnist_eval as fe
 
 p = argparse.ArgumentParser()

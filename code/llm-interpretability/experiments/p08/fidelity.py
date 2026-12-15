@@ -2,8 +2,9 @@
 # Per layer: fraction of variance unexplained (FVU) of the MLP output and L0, with the transcoder
 # fed the pre-MLP RMSNorm output without its learned gain (circuit-tracer's ln2.hook_normalized)
 # and with it. Whole model: next-token loss, top-1 agreement and KL when every MLP is replaced.
+import os
 import sys, json, time, resource, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab.attribution import load_gemma_tl, load_transcoders
 
 torch.set_grad_enabled(False)
@@ -14,7 +15,7 @@ tcs = load_transcoders(lazy=True)
 L = model.cfg.n_layers
 tok = model.tokenizer
 docs = []
-for line in open("/home/amit/.cache/vidyalai-scratch/interp/data/p02/fineweb-edu-heldout600.jsonl"):
+for line in open(os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p02/fineweb-edu-heldout600.jsonl")):
     ids = tok(json.loads(line)["text"]).input_ids          # starts with <bos>
     if len(ids) >= LEN + 1:
         docs.append(ids[:LEN + 1])
@@ -95,7 +96,7 @@ res = dict(
     seconds=time.time() - t0,
     gpu_peak_gib=torch.cuda.max_memory_allocated() / 2**30,
     host_peak_gib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20)
-json.dump(res, open("/home/amit/.cache/vidyalai-scratch/p08/post/fidelity.json", "w"), indent=1)
+json.dump(res, open(os.path.expanduser("~/.cache/vidyalai-scratch/p08/post/fidelity.json"), "w"), indent=1)
 for r in res["per_layer"]:
     print(r)
 print({k: v for k, v in res.items() if k != "per_layer"})

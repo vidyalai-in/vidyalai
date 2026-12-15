@@ -1,6 +1,7 @@
 """Experiment 2: how many votes separate two models N Elo points apart?
 (a) formula, (b) head-to-head and against-the-field simulation, (c) parametric simulation from
 the fitted ratings on the real vote schedule, (d) real subsamples of the votes."""
+import os
 import json, time, numpy as np, pandas as pd
 from scipy.stats import norm
 from common import load, arena
@@ -69,8 +70,8 @@ for frac in [0.02, 0.05, 0.1, 0.25, 0.5, 1.0]:
         print(frac, rep, time.time() - t0, flush=True)
 out["separation"] = res
 # measured SE vs votes per model on the full data (bootstrap from Experiment 1)
-boot = np.load("/home/amit/.cache/vidyalai-scratch/e07/runs/exp1_boot.npy")
+boot = np.load(os.path.expanduser("~/.cache/vidyalai-scratch/e07/runs/exp1_boot.npy"))
 nv = np.bincount(a, minlength=M) + np.bincount(b, minlength=M)
 out["se_full"] = {"votes": nv.tolist(), "se_boot": boot.std(0).tolist(), "se_pred": (c_field / np.sqrt(nv)).tolist()}
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/e07/runs/exp2.json", "w"), default=float)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/e07/runs/exp2.json"), "w"), default=float)
 print("done", time.time() - t0)

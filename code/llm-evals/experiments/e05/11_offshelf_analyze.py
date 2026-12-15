@@ -2,9 +2,9 @@
 detector (paired AUROC, item and its paraphrase resampled together), and the shard tests."""
 import json, glob, os, sys
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import contamination as C
-RUNS = "/home/amit/.cache/vidyalai-scratch/e05/runs"
+RUNS = os.path.expanduser("~/.cache/vidyalai-scratch/e05/runs")
 res = {}
 for m in ("qwen05", "smol135", "pythia160", "ours88"):
     f = f"{RUNS}/offshelf-items-{m}.json"

@@ -1,9 +1,10 @@
 """Harness check: every canonical solution must pass its own test suite, and a stub must fail."""
+import os
 import json, sys, time
 from concurrent.futures import ThreadPoolExecutor
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import verify
-D = "/home/amit/.cache/vidyalai-scratch/evals/data/"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/")
 he = json.load(open(D + "e08-humaneval.json")); hp = json.load(open(D + "e08-humanevalplus.json"))
 
 def run(args):
@@ -25,4 +26,4 @@ for s, rows in out.items():
         if (r[1] != "pass") == s.startswith("stub"):
             continue
         print("   ", r)
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/e08/runs/harness_check.json", "w"), indent=0)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/e08/runs/harness_check.json"), "w"), indent=0)

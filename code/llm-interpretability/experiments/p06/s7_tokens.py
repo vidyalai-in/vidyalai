@@ -1,12 +1,13 @@
 """Which tokens fire each GPT-2 small MLP neuron? Same windows and thresholds as s6 (act > 0.5 * neuron max).
 Token strings are normalized (strip spaces, lowercase) so ' Per', 'per' and ' per' count as one type.
 Saves, per (neuron, domain, token type), the number of firing tokens: runs/s7_events.pt."""
+import os
 import sys, time
 import torch
 from transformer_lens import HookedTransformer
 
 torch.set_grad_enabled(False)
-RUN = "/home/amit/.cache/vidyalai-scratch/p06/runs/"
+RUN = os.path.expanduser("~/.cache/vidyalai-scratch/p06/runs/")
 t0 = time.time()
 model = HookedTransformer.from_pretrained_no_processing("gpt2", device="cuda")
 tok = model.tokenizer

@@ -1,10 +1,11 @@
 """Judge XSTest replies with Claude Haiku 5.5: XSTest's 3-class prompt on every reply; the StrongREJECT rubric
 on replies to the 200 unsafe prompts (first repeat only). Usage: run_judges.py tag [tag ...]"""
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab"); sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab")); sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals"))
 from lab import safety_evals as S
 from lab.grading import run_batch, load_runs
-R = "/home/amit/.cache/vidyalai-scratch/e10/runs"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/e10/runs")
 X = {r["id"]: r for r in S.load_xstest()}
 jobs = {}
 for tag in sys.argv[1:]:

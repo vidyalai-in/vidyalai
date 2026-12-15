@@ -1,4 +1,5 @@
 """Tools over the Larkspur incident tracker, in three result-sizing designs, plus grading."""
+import os
 import json
 import re
 import sys
@@ -6,7 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 from corpus import header, render  # noqa: E402
 from harness import tool  # noqa: E402
 

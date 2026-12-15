@@ -7,6 +7,7 @@ llama-perplexity tokenizes the whole file with a BOS (<|endoftext|> here) in fro
 chunks of n_ctx = 1024 tokens, puts BOS at the start of every chunk, and scores the last 511
 tokens of each chunk (positions 513..1023, each with at least 512 tokens of context).
 """
+import os
 import json
 import math
 import sys
@@ -14,16 +15,16 @@ import sys
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 from tokenizer import _gpt2_byte_chars, load_production  # noqa: E402
 
-POST = "/home/amit/.cache/vidyalai-scratch/t15/post"
+POST = os.path.expanduser("~/.cache/vidyalai-scratch/t15/post")
 N_CTX, FIRST = 1024, 512
 
 
 def token_bytes(tok):
     """UTF-8 bytes each token stands for (0 for special tokens)."""
-    vocab = json.load(open("/home/amit/.cache/vidyalai-scratch/fromscratch/tokenizer-32k.json"))["model"]["vocab"]
+    vocab = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch/tokenizer-32k.json")))["model"]["vocab"]
     to_byte, n = _gpt2_byte_chars(), [0] * tok.get_vocab_size()
     for s, i in vocab.items():
         n[i] = len(s) if all(c in to_byte for c in s) and i >= 8 else 0

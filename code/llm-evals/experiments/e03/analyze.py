@@ -1,5 +1,6 @@
 """Part 3 analysis: every number in the article comes from here. Writes results.json."""
 
+import os
 import json
 import re
 import sys
@@ -8,12 +9,12 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import stats as S  # noqa: E402
 
 ROOT = Path(__file__).parent
 RUNS = ROOT / "runs"
-ITEMS = json.loads(Path("/home/amit/.cache/vidyalai-scratch/evals/data/mmlu-1140.json").read_text())
+ITEMS = json.loads(Path(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/mmlu-1140.json")).read_text())
 IDS = [it["id"] for it in ITEMS]
 SUBJ = np.array([it["subject"] for it in ITEMS])
 R = {}

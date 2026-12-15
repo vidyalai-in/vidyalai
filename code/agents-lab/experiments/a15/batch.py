@@ -4,13 +4,14 @@ Usage: python batch.py NAME CACHE REPEATS [task ids...] [--first-repeat K]
   CACHE is 5m, 1h or off. Every round of the loop is one batch holding the next request of every
   unfinished run. Writes runs/<NAME>.jsonl (one line per run) and runs/<NAME>-rounds.jsonl.
 """
+import os
 import argparse
 import json
 import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger  # noqa: E402
 from costlat import ADAPTIVE, run_batch  # noqa: E402
 from saltmere import SYSTEM, TASKS, final_answer, grade, make_tools  # noqa: E402

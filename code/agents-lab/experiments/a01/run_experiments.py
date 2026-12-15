@@ -7,12 +7,13 @@
 Usage: python run_experiments.py ARM REPEATS [task ids...]
 Writes runs/<arm>.jsonl (one summary line per run) and runs/transcripts/<arm>/<task>-r<k>.jsonl.
 """
+import os
 import json, math, re, sys, time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger  # noqa: E402
 from harness import _TimedClient  # noqa: E402
 from docs_agent import ROOT, SYSTEM, TOOLS, grade, run_agent  # noqa: E402

@@ -1,11 +1,11 @@
 #!/bin/bash
 # Part 7: the 88M pretraining run. Run under the GPU lock:
-#   flock /home/amit/.cache/vidyalai-scratch/gpu.lock bash run_main.sh [extra train.py args]
+#   flock ~/.cache/vidyalai-scratch/gpu.lock bash run_main.sh [extra train.py args]
 # Logs nvidia-smi every second; after a crash it waits 2 minutes and resumes from ckpt.pt (up to 6 tries).
-export LD_LIBRARY_PATH=/usr/lib/wsl/lib PYTHONPATH=/home/amit/.cache/vidyalai-scratch/fromscratch
-D=/home/amit/.cache/vidyalai-scratch/t07; OUT=${OUT:-$D/runs/main88}; NAME=$(basename $OUT)
-PY=/home/amit/.cache/vidyalai-scratch/gpu/.venv/bin/python
-cd /home/amit/.cache/vidyalai-scratch/fromscratch
+export LD_LIBRARY_PATH=/usr/lib/wsl/lib PYTHONPATH=$HOME/.cache/vidyalai-scratch/fromscratch
+D=$HOME/.cache/vidyalai-scratch/t07; OUT=${OUT:-$D/runs/main88}; NAME=$(basename $OUT)
+PY=$HOME/.cache/vidyalai-scratch/gpu/.venv/bin/python
+cd $HOME/.cache/vidyalai-scratch/fromscratch
 mkdir -p $D/logs $OUT
 /usr/lib/wsl/lib/nvidia-smi --query-gpu=timestamp,clocks.sm,clocks.mem,power.draw,enforced.power.limit,temperature.gpu,memory.used,clocks_event_reasons.active --format=csv,noheader -lms 1000 >> $D/logs/$NAME.smi.csv &
 SMI=$!

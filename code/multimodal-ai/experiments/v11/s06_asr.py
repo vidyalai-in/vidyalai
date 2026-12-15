@@ -1,10 +1,11 @@
 """Exp 2, ASR stage: Whisper (large-v3-turbo and tiny, fp16, greedy) on each user turn after the endpoint.
 Time per turn = median of 5 timed runs after warm-up (feature extraction + generate), plus WER."""
+import os
 import sys, json, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import numpy as np, soundfile as sf, torch
 import voice as V
-D = "/home/amit/.cache/vidyalai-scratch/v11"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/v11")
 meta = [m for m in json.load(open(f"{D}/runs/synth_meta.json")) if m["set"] == "turn"]
 clips = [np.concatenate([V.resample(sf.read(f"{D}/audio/turn_{m['i']:02d}_{m['voice']}.wav", dtype="float32")[0], 24000, 16000),
                          np.zeros(9600, np.float32)]) for m in meta]

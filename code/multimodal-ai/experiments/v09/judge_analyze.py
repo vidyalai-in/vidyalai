@@ -1,5 +1,6 @@
+import os
 import sys, json, numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab"); import asr
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab")); import asr
 out = {json.loads(l)["cid"]: json.loads(l) for l in open("runs/judge_out.jsonl")}
 items = json.load(open("runs/judge_items.json"))
 hand = {k: v for k, v in json.load(open("runs/hand_labels.json")).items() if not k.startswith("_")}

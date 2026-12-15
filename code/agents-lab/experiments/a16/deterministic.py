@@ -4,10 +4,11 @@ Link fix rule: replace the broken target with the checker's closest match (if th
 Code fix rule: replace the example's expected output with what the code printed (the "accept the
 new output" rule many doctest tools offer).
 """
+import os
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import finale  # noqa: E402
 from score import fix_ok, WINDOW  # noqa: E402
 from seeds import SEEDS, CORPUS  # noqa: E402

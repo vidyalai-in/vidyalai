@@ -1,8 +1,9 @@
+import os
 import json, math, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
-RUN = "/home/amit/.cache/vidyalai-scratch/p06/runs/"; REPO = "/home/amit/AlpsCode/ai/vidyalai/diagrams/"
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
+RUN = os.path.expanduser("~/.cache/vidyalai-scratch/p06/runs/"); REPO = os.path.expanduser("~/AlpsCode/ai/vidyalai/diagrams/")
 def write(tpl, name, data):
-    s = open(f"/home/amit/.cache/vidyalai-scratch/p06/scripts/{tpl}").read().replace("__DATA__", json.dumps(data, separators=(",", ":")))
+    s = open(os.path.expanduser(f"~/.cache/vidyalai-scratch/p06/scripts/{tpl}")).read().replace("__DATA__", json.dumps(data, separators=(",", ":")))
     open(REPO + name + ".py", "w").write(s)
 med = lambda v: sorted(v)[len(v) // 2]
 # 1 sweep

@@ -1,13 +1,14 @@
 # CPU analysis for experiment B (model diffing with the base-model Gemma Scope SAE). Writes runs/diff.json
 # and runs/diff_contexts.txt (top contexts of the most-changed latents; kept in scratch).
+import os
 import json, numpy as np, torch
 from transformers import AutoTokenizer
 from lab import safety as S
 
-D = "/home/amit/.cache/vidyalai-scratch/p11/data/diff"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/p11/data/diff")
 tok = AutoTokenizer.from_pretrained(S.IT)
 C = torch.load(f"{D}/chat_tokens.pt")
-T = torch.load("/home/amit/.cache/vidyalai-scratch/interp/data/p07/gemma-tokens.pt")
+T = torch.load(os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p07/gemma-tokens.pt"))
 seqs = {"plain": [r.long() for r in T["eval"][:300]], "chat": [s.long() for s in C["seqs"]]}
 R = {"quality": {}, "latents": {}, "cos": {}}
 CATS = {"plain": {"all text": [4]}, "chat": {"all": [1, 2, 3], "template": [1], "user text": [2], "model reply": [3]}}
@@ -76,7 +77,7 @@ for name in ["plain", "chat"]:
     print(name, "freq corr", round(corr, 3), {k: v for k, v in R["latents"][name].items() if k not in ("up", "down")})
 
 # contexts for the top movers (IT model's strongest activations on the chat set; base model's for "down")
-with open("/home/amit/.cache/vidyalai-scratch/p11/runs/diff_contexts.txt", "w") as fh:
+with open(os.path.expanduser("~/.cache/vidyalai-scratch/p11/runs/diff_contexts.txt"), "w") as fh:
     for name in ["chat", "plain"]:
         flat = torch.cat(seqs[name]); starts = np.cumsum([0] + [len(s) for s in seqs[name]])
         for key, src in [("up", "it"), ("down", "base")]:
@@ -105,4 +106,4 @@ for cname, cs in CATS["chat"].items():
     R["cos"][cname] = {"median_cos": float(np.median(cos[m])), "p10_cos": float(np.percentile(cos[m], 10)),
                        "median_norm_ratio": float(np.median(nr[m]))}
 print("cos", R["cos"])
-json.dump(R, open("/home/amit/.cache/vidyalai-scratch/p11/runs/diff.json", "w"), indent=1)
+json.dump(R, open(os.path.expanduser("~/.cache/vidyalai-scratch/p11/runs/diff.json"), "w"), indent=1)

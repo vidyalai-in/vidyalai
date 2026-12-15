@@ -3,18 +3,19 @@
 usage: run.py pilot | run.py batch <arm> [<arm> ...]
 Arms are model x setting. Every call goes through ledger.py (part n14); batches use the Batch API.
 """
+import os
 import json
 import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers"))
 import ledger  # noqa: E402
 from lab import launchcharts as L  # noqa: E402
 
 PART = "n14"
-OUT = Path("/home/amit/.cache/vidyalai-scratch/n14/runs")
+OUT = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n14/runs"))
 H, S = "claude-haiku-5-5", "claude-sonnet-5-5"
 OFF = {"haiku": {"type": "disabled"}, "sonnet": {"type": "between_tools"}}  # Sonnet 5.5 rejects "disabled"
 ADAPT = {"type": "adaptive"}

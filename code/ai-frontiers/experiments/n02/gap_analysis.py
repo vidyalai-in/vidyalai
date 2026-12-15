@@ -1,7 +1,8 @@
 """Open vs closed frontier on Epoch AI's ECI (eci_scores.csv, retrieved 2026-11-29)."""
+import os
 import json, sys
 from datetime import date, timedelta
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers"))
 from lab import openweights as O
 
 CUT = date(2026, 11, 4)  # article pubDate: ignore later releases

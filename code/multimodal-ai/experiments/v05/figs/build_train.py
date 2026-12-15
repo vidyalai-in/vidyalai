@@ -1,5 +1,6 @@
+import os
 import json, numpy as np
-R='/home/amit/.cache/vidyalai-scratch/v05/runs'
+R=os.path.expanduser('~/.cache/vidyalai-scratch/v05/runs')
 D={}
 for k in ('linear','cosine'):
     s=json.load(open(f'{R}/fm_{k}/state.json'))
@@ -14,5 +15,5 @@ xmax = max(p[0] for v in D.values() for p in v['loss'])
 s=open('gen_train.tpl').read().replace('__DATA__', json.dumps(D,separators=(',',':')))
 s=s.replace('__XMAX_STEPS__', str(int(np.ceil(xmax/2500)*2500))).replace('__LY0__','0.02').replace('__LY1__','0.12')
 s=s.replace('__LTICKS__','(0.02, 0.04, 0.06, 0.08, 0.1, 0.12)').replace('__XTICKS_STEPS__', str(tuple(range(0,int(np.ceil(xmax/2500)*2500)+1,2500))))
-open('/home/amit/AlpsCode/ai/vidyalai/diagrams/v05-fm-training.py','w').write(s)
+open(os.path.expanduser('~/AlpsCode/ai/vidyalai/diagrams/v05-fm-training.py'),'w').write(s)
 print({k:v['fd'] for k,v in D.items()})

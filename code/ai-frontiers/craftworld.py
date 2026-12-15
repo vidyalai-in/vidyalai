@@ -7,6 +7,7 @@ single `act` tool. A team shares a message board, a chest at camp and the world.
 Every Claude call goes through ledger.create (part "n01").
 """
 
+import os
 import json
 import random
 import re
@@ -17,7 +18,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger  # noqa: E402
 
 PART = "n01"

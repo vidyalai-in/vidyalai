@@ -1,7 +1,8 @@
 """Build the 6 damaged copies (2 kinds x 3 seeds) as self-contained model dirs for the sandbox.
 The damage record stays in damaged/records.json, outside every sandbox bind."""
+import os
 import sys, json, shutil
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import selfrewrite as sr
 from safetensors.torch import save_file
 base = sr.base_state()

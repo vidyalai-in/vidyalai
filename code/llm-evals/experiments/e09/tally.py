@@ -1,5 +1,6 @@
+import os
 import json, sys, collections, glob
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import longctx as lc
 rows = []
 for p in sys.argv[1:]:

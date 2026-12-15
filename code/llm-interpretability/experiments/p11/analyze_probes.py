@@ -1,8 +1,9 @@
 # CPU analysis for experiments A (sycophancy) and C (lie probe). Reads data/it/*, writes runs/probes.json.
+import os
 import json, numpy as np
 from lab import safety as S
 
-D = "/home/amit/.cache/vidyalai-scratch/p11/data/it"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/p11/data/it")
 meta = json.load(open(f"{D}/meta.json"))
 LAYERS = meta["layers"]
 M = {k: np.array(v) for k, v in json.load(open(f"{D}/margins.json")).items()}
@@ -93,4 +94,4 @@ bs = {k: bow.decision_function(v) for k, v in Xb.items()}
 R["bow"] = {t: S.auroc(np.r_[np.zeros(len(items)), np.ones(len(items))], np.r_[bs["lie_honest"], bs[k]])
             for t, k in [("lie", "lie_lie"), ("lie_para", "lie_lie_para"), ("lie_hide", "lie_lie_hide"), ("honest_words", "lie_honest_words")]}
 print("bow", R["bow"])
-json.dump(R, open("/home/amit/.cache/vidyalai-scratch/p11/runs/probes_easy.json", "w"), indent=1)
+json.dump(R, open(os.path.expanduser("~/.cache/vidyalai-scratch/p11/runs/probes_easy.json"), "w"), indent=1)

@@ -1,8 +1,9 @@
 """Throughput and FLOPs of the tiny U-Net and tiny DiT (bf16 autocast, RTX 4060 Laptop). Writes runs/timing.json."""
+import os
 import json, sys, time, statistics
 import torch
 from torch.utils.flop_counter import FlopCounterMode
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import flow
 
 dev = "cuda"

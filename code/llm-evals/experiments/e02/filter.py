@@ -5,8 +5,8 @@ other samples (fresh draws), and other models' accuracy (Sonnet on its stratifie
 open models when their runs exist). 95% bootstrap CIs over items."""
 import json, sys, os, glob
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab"); import items
-R = "/home/amit/.cache/vidyalai-scratch/e02"
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab")); import items
+R = os.path.expanduser("~/.cache/vidyalai-scratch/e02")
 data = items.load_redux(); N = len(data)
 gold = np.array([d["answer"] for d in data]); flag = np.array([d["error_type"] != "ok" for d in data])
 H = np.load(f"{R}/results/picks-haiku-k3.npy")[:, 1:]          # (5700, 3)

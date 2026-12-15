@@ -1,9 +1,10 @@
 """Analyze the mini arena: judge parse rate, position bias, order consistency, BT with
 prompt-clustered bootstrap, style-controlled BT, and comparison with MMLU-1140 accuracy."""
+import os
 import sys, json, re, collections, numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import arena, stats
-D = "/home/amit/.cache/vidyalai-scratch/e07"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/e07")
 CF = ["haiku-off", "haiku-off-markdown", "haiku-off-concise", "haiku-low", "sonnet-off"]
 gens = {r["id"]: r for r in map(json.loads, open(f"{D}/runs/gen60.jsonl"))}
 J = [json.loads(l) for l in open(f"{D}/runs/judge60.jsonl")]

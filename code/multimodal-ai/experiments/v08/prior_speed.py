@@ -1,4 +1,5 @@
-import sys, time; sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+import os
+import sys, time; sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import torch, ar_image as ai
 torch.set_float32_matmul_precision("high")
 for N in (49, 196):

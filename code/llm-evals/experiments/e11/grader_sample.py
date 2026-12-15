@@ -1,7 +1,8 @@
 """Pick replies for hand-checking the grader: every reply the strict grader marks wrong, every reply
 where strict and lenient disagree, and a random 60 of the rest (seed 11)."""
+import os
 import sys, json, random
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab"); import own_eval as oe
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab")); import own_eval as oe
 items = {json.loads(l)["id"]: json.loads(l) for l in open("data/items.jsonl")}
 tags = sys.argv[1:]
 rows = []

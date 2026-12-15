@@ -20,6 +20,7 @@ Pieces:
 No model-written code is executed anywhere in this module: the agent and optimizer only write text.
 """
 
+import os
 import json
 import random
 import re
@@ -28,12 +29,12 @@ import time
 from datetime import date, timedelta
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger  # noqa: E402
 
 PART = "n11"
 HAIKU, SONNET = "claude-haiku-5-5", "claude-sonnet-5-5"
-OUT = Path("/home/amit/.cache/vidyalai-scratch/n11")
+OUT = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n11"))
 
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 ABBR = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]

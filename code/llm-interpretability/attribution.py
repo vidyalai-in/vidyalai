@@ -1,6 +1,6 @@
 """Attribution graphs and transcoders for the Interpretability series (owner: Part 8).
 
-Runs in its own venv (/home/amit/.cache/vidyalai-scratch/p08/.venv), because circuit-tracer 0.5.0
+Runs in its own venv (~/.cache/vidyalai-scratch/p08/.venv), because circuit-tracer 0.5.0
 pins transformers<=4.57.3 while the shared venv has transformers 5.x:
     circuit-tracer 0.5.0, transformer-lens 3.2.1, transformers 4.57.3, torch 2.11.0+cu128.
 
@@ -28,11 +28,11 @@ import torch
 from safetensors import safe_open
 from safetensors.torch import save_file
 
-MODEL_DIR = "/home/amit/.cache/vidyalai-scratch/interp/models/gemma-2-2b-bf16"
-TC_DIR = "/home/amit/.cache/vidyalai-scratch/interp/data/p08/gs-transcoders"
+MODEL_DIR = os.path.expanduser("~/.cache/vidyalai-scratch/interp/models/gemma-2-2b-bf16")
+TC_DIR = os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p08/gs-transcoders")
 # The tokenizer saved next to MODEL_DIR was written by transformers 5 and does not load in 4.57;
 # use the cached Hugging Face snapshot directory (a local path, so nothing is fetched).
-TOKENIZER_DIR = (glob.glob("/home/amit/.cache/vidyalai-scratch/hf/hub/models--google--gemma-2-2b/snapshots/*/") or [None])[0]
+TOKENIZER_DIR = (glob.glob(os.path.expanduser("~/.cache/vidyalai-scratch/hf/hub/models--google--gemma-2-2b/snapshots/*/")) or [None])[0]
 
 
 # ---------------------------------------------------------------- transcoders

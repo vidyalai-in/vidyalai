@@ -1,6 +1,6 @@
 {
  "tag": "sft88",
- "path": "/home/amit/.cache/vidyalai-scratch/t10/runs/sft88/model_final.pt",
+ "path": "~/.cache/vidyalai-scratch/t10/runs/sft88/model_final.pt",
  "loss_part10_val": {
   "all": 1.9561443506866814,
   "content": 1.9606520486365187,

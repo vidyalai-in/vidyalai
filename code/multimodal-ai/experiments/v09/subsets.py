@@ -1,7 +1,8 @@
 """Build the speaker-stratified 500-utterance subsets of LibriSpeech test-clean and test-other (seed 0),
 plus 60 babble-source utterances from test-other outside its subset. Writes runs/subsets.json."""
+import os
 import sys, json
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import asr
 out = {}
 for split in ("test-clean", "test-other"):

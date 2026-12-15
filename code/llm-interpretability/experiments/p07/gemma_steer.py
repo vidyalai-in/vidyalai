@@ -2,9 +2,10 @@
 Clamping sets the latent's activation to c at every position after BOS and keeps the SAE's error term:
 x <- x + (c - f_i(x)) * W_dec[i]. usage: gemma_steer.py <latent> <c1,c2,...> <keyword1,keyword2,...>
 """
+import os
 import sys, json, re
 import torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import sae as S
 
 torch.set_grad_enabled(False)
@@ -46,4 +47,4 @@ for c in [None] + cs:
     out["runs"][str(c)] = {"hits": hits, "n": len(texts), "texts": texts}
     print("clamp", c, "hits", hits, "/", len(texts), "|", texts[0][:120].replace("\n", " "), flush=True)
 g.edit = None
-json.dump(out, open(f"/home/amit/.cache/vidyalai-scratch/p07/runs/steer_{lat}.json", "w"), indent=1)
+json.dump(out, open(os.path.expanduser(f"~/.cache/vidyalai-scratch/p07/runs/steer_{lat}.json"), "w"), indent=1)

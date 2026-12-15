@@ -10,14 +10,15 @@
 
 Thinking off for all ({"type": "disabled"} on Haiku, {"type": "between_tools"} on Sonnet).
 """
+import os
 import json
 import random
 import sys
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import grading as G
 
-D = "/home/amit/.cache/vidyalai-scratch/e06/"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/e06/")
 name = sys.argv[1]
 se = json.load(open(D + "data/summeval.json"))
 mt = json.load(open(D + "data/mtbench.json"))

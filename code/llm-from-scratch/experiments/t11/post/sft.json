@@ -1,5 +1,5 @@
 {
- "path": "/home/amit/.cache/vidyalai-scratch/t10/runs/sft88/model_final.pt",
+ "path": "~/.cache/vidyalai-scratch/t10/runs/sft88/model_final.pt",
  "tag": "sft",
  "pairs": {
   "n": 1370,

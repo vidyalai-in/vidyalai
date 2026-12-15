@@ -1,11 +1,12 @@
 """Grade and summarize a runs dir. Usage: analyze.py RUNDIR [OUT.json]
 Accuracy by arm and question type: pooled rate with a 95% cluster-bootstrap CI over sessions (Wilson CI also
 given); paired difference vs the full arm (bootstrap over sessions); cost, tokens and cache share per session."""
+import os
 import json, sys, random
 from collections import defaultdict
 from math import sqrt
 from pathlib import Path
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import compact as C
 
 ARMS = ["full", "window", "summary", "brief", "brief8k", "notes"]

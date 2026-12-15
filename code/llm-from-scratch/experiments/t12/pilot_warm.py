@@ -1,12 +1,13 @@
 # Warm-start pilots: SFT on n synthetic problems (half direct, half worked), then pass rates.
+import os
 import sys, time, json
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 import torch
 import grpo
 from grpo import get_args, warmstart, test_set, sample, reward, pass_at_k
 from sft import chat_tokenizer, prompt_ids
 from snapshots import load
-R = '/home/amit/.cache/vidyalai-scratch/t12/runs/'
+R = os.path.expanduser('~/.cache/vidyalai-scratch/t12/runs/')
 tok, tests = chat_tokenizer(), test_set()
 out = {}
 for n in [int(v) for v in sys.argv[1].split(',')]:
@@ -41,4 +42,4 @@ for n in [int(v) for v in sys.argv[1].split(',')]:
         print('   G:', repr(gt[0][:150]), '| S:', repr(st[1][:150]), flush=True)
     out[f'{n}_{lr}'] = res
     del m; torch.cuda.empty_cache()
-json.dump(out, open(f'/home/amit/.cache/vidyalai-scratch/t12/post/pilot_warm_{sys.argv[1]}_{sys.argv[2] if len(sys.argv) > 2 else "3e-4"}.json', 'w'), indent=1)
+json.dump(out, open(os.path.expanduser(f'~/.cache/vidyalai-scratch/t12/post/pilot_warm_{sys.argv[1]}_{sys.argv[2] if len(sys.argv) > 2 else "3e-4"}.json'), 'w'), indent=1)

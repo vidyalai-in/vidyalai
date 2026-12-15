@@ -1,6 +1,7 @@
 """Pilot 2: question wordings for the one-hop and variable-tracking tasks on the pilot haystack."""
+import os
 import sys, json, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab"); sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab")); sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import ledger, longctx as lc
 paras = lc.load_corpus()
 hay = lc.build_haystack(paras, int((16000 - 1050) * 3.07), 500, 101)
@@ -12,7 +13,7 @@ W = {
 VT = {
  "ruler": "Find all variables that are assigned the value {value} in the text above, directly or through a chain of assignments (for example VAR B = VAR A, where VAR A = {value}). List every variable in the chain, separated by commas, and nothing else.",
 }
-OUT = "/home/amit/.cache/vidyalai-scratch/e09/runs/pilot-wording.jsonl"
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/e09/runs/pilot-wording.jsonl")
 jobs = []
 for ch in hay["chars"][:4]:
     for k, w in W.items():

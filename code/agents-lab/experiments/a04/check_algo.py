@@ -1,7 +1,8 @@
 """Brute-force checks of the algorithmic task references (small inputs)."""
+import os
 import itertools, random, re, sys
 from fractions import Fraction
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/a04")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/a04"))
 from tasks import TASKS
 ns = {}
 for t in TASKS:

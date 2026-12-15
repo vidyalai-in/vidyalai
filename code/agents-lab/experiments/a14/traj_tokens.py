@@ -17,8 +17,8 @@ from pathlib import Path
 os.environ.setdefault("CUDA_VISIBLE_DEVICES", "")
 from transformers import AutoTokenizer  # noqa: E402
 
-A08 = Path("/home/amit/.cache/vidyalai-scratch/a08/runs")
-OUT = Path("/home/amit/.cache/vidyalai-scratch/a14/traj_tokens.json")
+A08 = Path(os.path.expanduser("~/.cache/vidyalai-scratch/a08/runs"))
+OUT = Path(os.path.expanduser("~/.cache/vidyalai-scratch/a14/traj_tokens.json"))
 tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-0.6B")
 
 

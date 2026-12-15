@@ -1,6 +1,7 @@
 """Results for Part 11: accuracy per configuration, paired differences, MDE, closed-book check, costs."""
+import os
 import sys, json, numpy as np, collections
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab"); import own_eval as oe, stats
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab")); import own_eval as oe, stats
 items = [json.loads(l) for l in open("data/items.jsonl")]
 ID = {it["id"]: it for it in items}
 def load(tag, item_map=ID):
@@ -65,6 +66,6 @@ keep = [i for i, it in enumerate(items) if not (it["kind"] != "none" and gc[it["
 res["article_only"] = dict(n=len(keep), off=float(XA[keep].mean()), low=float(XB[keep].mean()),
                            diff=stats.paired_diff(XA[keep].mean(1), XB[keep].mean(1)))
 # costs from the ledger
-L = [json.loads(l) for l in open("/home/amit/.cache/vidyalai-scratch/agents/lab/ledger.jsonl")] if False else []
+L = [json.loads(l) for l in open(os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab/ledger.jsonl"))] if False else []
 json.dump(res, open("results.json", "w"), indent=1, default=float)
 print(json.dumps(res, indent=1, default=float)[:6000])

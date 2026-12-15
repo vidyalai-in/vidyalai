@@ -5,6 +5,7 @@ The judge sees the full bug report and the agent's diff (never the tests or the 
 with VERDICT: PASS or VERDICT: FAIL. Results go to runs/judge-<model>.jsonl, resumable, 3 at a time.
 """
 
+import os
 import argparse
 import json
 import re
@@ -13,10 +14,10 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger  # noqa: E402
 
-A11 = Path("/home/amit/.cache/vidyalai-scratch/a11")
+A11 = Path(os.path.expanduser("~/.cache/vidyalai-scratch/a11"))
 RUNS = A11 / "runs"
 LOCK = threading.Lock()
 CL = ledger.client().with_options(max_retries=8)

@@ -10,6 +10,7 @@ usage: python run.py ARM N [--model M] [--reps R] [--only id,id] [--effort E] [-
 Results append to runs/<tag>.jsonl; finished (arm, N, model, effort, id, rep) rows are skipped.
 """
 
+import os
 import argparse
 import json
 import math
@@ -22,7 +23,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger  # noqa: E402
 from catalog import CATALOG, BY_NAME, api_tool  # noqa: E402
 from requests_set import REQUESTS, SYSTEM, check  # noqa: E402

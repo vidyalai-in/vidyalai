@@ -1,5 +1,6 @@
+import os
 import sys, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/p01/scripts")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/p01/scripts"))
 from facts import FACTS, TEMPLATE
 from transformer_lens import HookedTransformer
 torch.set_grad_enabled(False)

@@ -1,7 +1,8 @@
 """Submit Part 4's Claude conditions as one Message Batch; save requests, replies and usage."""
+import os
 import json, sys, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/e04/scripts")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/e04/scripts"))
 import ledger
 from haiku_common import ITEMS, CONDS, params
 
@@ -9,7 +10,7 @@ model = sys.argv[1]
 conds = sys.argv[2].split(",")
 idx = range(len(ITEMS)) if len(sys.argv) < 4 else [i for i in range(len(ITEMS)) if i % int(sys.argv[3]) == 0]
 tag = sys.argv[4] if len(sys.argv) > 4 else model
-out = f"/home/amit/.cache/vidyalai-scratch/e04/runs/batch-{tag}.jsonl"
+out = os.path.expanduser(f"~/.cache/vidyalai-scratch/e04/runs/batch-{tag}.jsonl")
 reqs, meta = [], {}
 for c in conds:
     for i in idx:

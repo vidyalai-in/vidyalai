@@ -1,10 +1,11 @@
 """Exp 1: STOI of every codec round trip against its original (CPU). Kokoro clips at 24 kHz;
 LibriSpeech clips compared at their native 16 kHz."""
+import os
 import sys, json, glob
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import numpy as np, soundfile as sf
 import voice as V
-D = "/home/amit/.cache/vidyalai-scratch/v11"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/v11")
 which = sys.argv[1]  # kokoro or libri
 res = {}
 if which == "kokoro":
@@ -13,7 +14,7 @@ if which == "kokoro":
     fs = 24000
 else:
     j = json.load(open(f"{D}/runs/codec_libri_mimi_dac.json"))
-    L = "/home/amit/.cache/vidyalai-scratch/hf/librispeech/LibriSpeech/test-clean"
+    L = os.path.expanduser("~/.cache/vidyalai-scratch/hf/librispeech/LibriSpeech/test-clean")
     refs = []
     for it in j["items"]:
         spk, ch, _ = it["i"].split("-")

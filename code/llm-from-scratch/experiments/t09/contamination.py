@@ -3,8 +3,9 @@
 An item is flagged if any 13-token sequence of its text (question + correct answer, in our tokens)
 appears anywhere in the training token stream, the GPT-3 paper's rule with N = 13.
 """
+import os
 import json, sys, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 import numpy as np
 from data import ShardLoader
 from evals import load_task, wikitext_docs
@@ -57,4 +58,4 @@ for name, hs in sets.items():
     out[name] = {"flagged": flags, "share_of_ngrams": frac}
     print(name, "items", len(flags), "flagged", sum(flags), f"{np.mean(flags):.1%}",
           "13-grams seen", f"{sum(f * len(h) for f, h in zip(frac, hs)) / sum(len(h) for h in hs):.2%}")
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/t09/post/contamination.json", "w"))
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/t09/post/contamination.json"), "w"))

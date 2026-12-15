@@ -3,10 +3,11 @@
 Info tasks are graded on the final `ANSWER:` line; action tasks on what the server received
 (the last submission of that form in this run)."""
 
+import os
 import importlib.util
 import re
 
-spec = importlib.util.spec_from_file_location("lsite", "/home/amit/.cache/vidyalai-scratch/a09/lsite.py")
+spec = importlib.util.spec_from_file_location("lsite", os.path.expanduser("~/.cache/vidyalai-scratch/a09/lsite.py"))
 S = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(S)
 

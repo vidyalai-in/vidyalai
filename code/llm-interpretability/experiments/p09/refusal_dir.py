@@ -5,14 +5,15 @@ usage: refusal_dir.py <model_path> <tag> <refusal tokens comma-separated>
 Gemma: ablation is disabled (Gemma Prohibited Use Policy), so only induce scores are computed and the direction is
 fixed at layer 14, the 'model' token (position -2: the position, at a similar relative depth, that Arditi et al.
 selected for the first Gemma 2B IT)."""
+import os
 import sys, json, time
 import torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab.steering import Steerer, diff_means, refusal_metric
 torch.set_grad_enabled(False)
 path, tag, rtoks = sys.argv[1], sys.argv[2], sys.argv[3].split(",")
-S = json.load(open("/home/amit/.cache/vidyalai-scratch/interp/data/p09/splits.json"))
-R = "/home/amit/.cache/vidyalai-scratch/p09/runs"
+S = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p09/splits.json")))
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p09/runs")
 t0 = time.time()
 s = Steerer(path)
 print("loaded", f"{time.time()-t0:.0f}s", "layers", s.n_layers, "d", s.d_model, "GPU GiB", torch.cuda.max_memory_allocated() / 2**30, flush=True)

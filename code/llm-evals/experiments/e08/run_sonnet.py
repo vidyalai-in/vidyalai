@@ -1,6 +1,7 @@
 """Sonnet 5.5 on HumanEval, 2 samples per problem, lowest thinking setting ("between_tools"), default effort."""
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/e08/scripts")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/e08/scripts"))
 import api
 he = json.load(open(api.D + "e08-humaneval.json"))
 if sys.argv[1] == "pilot":

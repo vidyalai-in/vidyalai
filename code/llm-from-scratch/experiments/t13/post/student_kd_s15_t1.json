@@ -1,6 +1,6 @@
 {
  "tag": "kd_s15_t1",
- "path": "/home/amit/.cache/vidyalai-scratch/t13/runs/kd_s15_t1/model_final.pt",
+ "path": "~/.cache/vidyalai-scratch/t13/runs/kd_s15_t1/model_final.pt",
  "val_loss_full": 4.536481857299805,
  "val_tokens": 14991360,
  "kl_to_teacher": 1.1201179768890144,

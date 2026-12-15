@@ -1,6 +1,6 @@
 {
  "tag": "orig",
- "path": "/home/amit/.cache/vidyalai-scratch/t13/runs/sft_orig/model_final.pt",
+ "path": "~/.cache/vidyalai-scratch/t13/runs/sft_orig/model_final.pt",
  "loss_part10_val": {
   "all": 2.394047007999419,
   "content": 2.399430488918269,

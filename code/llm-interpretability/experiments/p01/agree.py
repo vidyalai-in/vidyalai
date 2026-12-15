@@ -1,10 +1,11 @@
 """Agreement between direct logit attribution and ablation, with bootstrap CIs over prompts.
 Usage: python agree.py <tag>   (reads runs/<tag>.npz and post/<tag>.json, writes post/<tag>_agree.json)"""
+import os
 import json, sys
 import numpy as np
 from scipy.stats import spearmanr
 
-ROOT = "/home/amit/.cache/vidyalai-scratch/p01"
+ROOT = os.path.expanduser("~/.cache/vidyalai-scratch/p01")
 tag = sys.argv[1]
 a = np.load(f"{ROOT}/runs/{tag}.npz")
 r = json.load(open(f"{ROOT}/post/{tag}.json"))

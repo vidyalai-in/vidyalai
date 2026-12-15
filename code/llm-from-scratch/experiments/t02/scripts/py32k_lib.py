@@ -1,7 +1,8 @@
+import os
 import sys, json, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 from tokenizer import python_from_production, load_production, _gpt2_byte_chars
-FS = "/home/amit/.cache/vidyalai-scratch/fromscratch"
+FS = os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch")
 py, hf = python_from_production(), load_production()
 u2b = _gpt2_byte_chars(); tb = lambda s: bytes(u2b[c] for c in s)
 held = [json.loads(l)["text"] for l in open(f"{FS}/data/tokenizer-sample/heldout.jsonl")]

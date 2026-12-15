@@ -1,6 +1,6 @@
 """Compare replay scores with live results. Writes results/summary.json."""
 import sys, os, json
-sys.path.insert(0, os.environ.get("LAB", "/home/amit/.cache/vidyalai-scratch/frontiers/lab"))
+sys.path.insert(0, os.environ.get("LAB", os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab")))
 import numpy as np
 from scipy.stats import spearmanr
 import dreamreplay as d

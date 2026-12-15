@@ -26,5 +26,5 @@ for name, title in rows:
             im.paste(Image.open(f"frames/{name}/{k:02d}.png").convert("RGB").resize((size, size), Image.LANCZOS), (x, y))
         d.text((x + 5, y + size - 21), f"{k + 1}", fill="white", font=F, stroke_width=2, stroke_fill="black")
     y += size + gap
-out = "/home/amit/AlpsCode/ai/vidyalai/public/diagrams/v12-animatediff-frames.webp"
+out = os.path.expanduser("~/AlpsCode/ai/vidyalai/public/diagrams/v12-animatediff-frames.webp")
 im.save(out, quality=82, method=6); print(im.size, os.path.getsize(out) // 1024, "KB")

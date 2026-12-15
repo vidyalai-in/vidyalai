@@ -1,4 +1,5 @@
-import sys; sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/t11/scripts')
+import os
+import sys; sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/t11/scripts'))
 from rm import RewardModel
 rm = RewardModel()
 print(rm.tok.decode(rm.encode("What is 2+2?", "4")))

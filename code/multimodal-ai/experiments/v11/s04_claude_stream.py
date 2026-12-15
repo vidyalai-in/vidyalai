@@ -1,9 +1,10 @@
 """Exp 2, LLM stage: Claude Haiku 5.5 streaming, thinking disabled. Time to first token, to the first
 complete sentence and to the end of the reply, for the 40 user turns (their reference text)."""
+import os
 import sys, json, time, re
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger
-D = "/home/amit/.cache/vidyalai-scratch/v11"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/v11")
 MODEL = "claude-haiku-5-5"
 SYSTEM = ("You are a voice assistant. Your reply is read aloud, so answer in plain spoken English: "
           "one to three short sentences, no lists, no markdown.")

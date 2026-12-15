@@ -1,12 +1,13 @@
 """Sequential cached calls on one haystack: the first request writes the cache, the rest read it.
 usage: seq_run.py <run_name> <target_tokens> <start_para> <seed> [qids comma list|all] [ttl 5m|1h]"""
+import os
 import sys, json, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab"); sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab")); sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import ledger, longctx as lc
 name, target, start, seed = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
 want = sys.argv[5] if len(sys.argv) > 5 else "all"
 ttl = sys.argv[6] if len(sys.argv) > 6 else "5m"
-OUT = f"/home/amit/.cache/vidyalai-scratch/e09/runs/{name}.jsonl"
+OUT = os.path.expanduser(f"~/.cache/vidyalai-scratch/e09/runs/{name}.jsonl")
 paras = lc.load_corpus()
 n_chars = int((target - 1050) * 3.07)
 hay = lc.build_haystack(paras, n_chars, start, seed)

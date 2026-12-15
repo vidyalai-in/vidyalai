@@ -1,5 +1,6 @@
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/e08/scripts")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/e08/scripts"))
 import api
 he = json.load(open(api.D + "e08-humaneval.json")); m5 = json.load(open(api.D + "e08-math500.json"))
 for i in (0, 32, 100):

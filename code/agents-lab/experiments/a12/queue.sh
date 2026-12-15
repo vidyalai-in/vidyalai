@@ -1,7 +1,7 @@
 #!/bin/bash
 # Three workers pull jobs (one line each: script and arguments) from jobs.txt; one request in flight per worker.
-cd /home/amit/.cache/vidyalai-scratch/a12
-PY=/home/amit/.cache/vidyalai-scratch/agents/.venv/bin/python
+cd $HOME/.cache/vidyalai-scratch/a12
+PY=$HOME/.cache/vidyalai-scratch/agents/.venv/bin/python
 worker() {
   while true; do
     job=$(flock jobs.lock bash -c 'j=$(head -1 jobs.txt); [ -n "$j" ] && sed -i 1d jobs.txt; echo "$j"')

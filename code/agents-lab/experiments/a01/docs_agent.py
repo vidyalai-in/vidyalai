@@ -1,9 +1,10 @@
 """Part 1 experiment: a docs-folder question-answering agent built on lab/harness.py."""
+import os
 import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 from harness import tool, run_agent  # noqa: E402
 
 ROOT = Path(__file__).parent / "sandbox"

@@ -7,7 +7,7 @@ import argparse, json, os, sys, time
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers"))
 from lab import openweights as O
 
 ap = argparse.ArgumentParser()

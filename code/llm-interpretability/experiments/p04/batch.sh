@@ -1,8 +1,8 @@
 #!/bin/bash
 # batch.sh <step>...: runs several short measurement steps inside ONE lock hold (each step has its own timeout)
-cd /home/amit/.cache/vidyalai-scratch/p04
-export LD_LIBRARY_PATH=/usr/lib/wsl/lib HF_HOME=/home/amit/.cache/vidyalai-scratch/hf HF_HUB_OFFLINE=1 PYTHONUNBUFFERED=1
-PY=/home/amit/.cache/vidyalai-scratch/interp/.venv/bin/python
+cd $HOME/.cache/vidyalai-scratch/p04
+export LD_LIBRARY_PATH=/usr/lib/wsl/lib HF_HOME=$HOME/.cache/vidyalai-scratch/hf HF_HUB_OFFLINE=1 PYTHONUNBUFFERED=1
+PY=$HOME/.cache/vidyalai-scratch/interp/.venv/bin/python
 echo "lock acquired $(date -Is)"
 s0=$(date +%s)
 while [ $# -gt 0 ]; do

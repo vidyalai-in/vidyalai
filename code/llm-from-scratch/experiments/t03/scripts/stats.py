@@ -1,7 +1,8 @@
 """Metadata statistics of the downloaded sample: crawls, edu scores, lengths."""
+import os
 import sys, json, glob, collections
 import numpy as np, pyarrow.parquet as pq, pyarrow.compute as pc
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 import data
 cols = ["dump", "score", "int_score", "token_count", "language_score"]
 dumps, score, iscore, tc, ls, nbytes = collections.Counter(), [], [], [], [], []
@@ -12,9 +13,9 @@ for p in data.parts():
     tc.append(t.column("token_count").to_numpy()); ls.append(t.column("language_score").to_numpy())
     nbytes.append(np.concatenate([pc.binary_length(b.column(0)).to_numpy() for b in pq.ParquetFile(p).iter_batches(batch_size=1000, columns=["text"])]))
 score, iscore, tc, ls, nbytes = map(np.concatenate, (score, iscore, tc, ls, nbytes))
-np.save("/home/amit/.cache/vidyalai-scratch/t03/meta_score.npy", score)
-np.save("/home/amit/.cache/vidyalai-scratch/t03/meta_bytes.npy", nbytes)
-np.save("/home/amit/.cache/vidyalai-scratch/t03/meta_gpt2.npy", tc)
+np.save(os.path.expanduser("~/.cache/vidyalai-scratch/t03/meta_score.npy"), score)
+np.save(os.path.expanduser("~/.cache/vidyalai-scratch/t03/meta_bytes.npy"), nbytes)
+np.save(os.path.expanduser("~/.cache/vidyalai-scratch/t03/meta_gpt2.npy"), tc)
 ys = collections.Counter()
 for d, n in dumps.items(): ys[d[8:12]] += n
 out = dict(docs=len(score), gpt2_tokens=int(tc.sum()), text_bytes=int(nbytes.sum()), n_dumps=len(dumps),
@@ -29,4 +30,4 @@ out = dict(docs=len(score), gpt2_tokens=int(tc.sum()), text_bytes=int(nbytes.sum
 hist, edges = np.histogram(score, bins=np.arange(2.5, 5.2, 0.0625))
 out["score_hist"] = dict(counts=hist.tolist(), edges=edges.tolist())
 print(json.dumps(out, indent=1))
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/t03/stats.json", "w"), indent=1)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/t03/stats.json"), "w"), indent=1)

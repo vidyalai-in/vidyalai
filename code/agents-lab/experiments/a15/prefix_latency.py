@@ -7,13 +7,14 @@ writes the cache entry, then REPEATS cached and REPEATS uncached calls alternate
 disabled and max_tokens is 8, so the call time is mostly prompt processing.
 Writes runs/prefix-latency.jsonl.
 """
+import os
 import json
 import secrets
 import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger  # noqa: E402
 from multiagent import Limited  # noqa: E402
 

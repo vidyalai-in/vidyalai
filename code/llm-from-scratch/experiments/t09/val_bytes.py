@@ -1,6 +1,7 @@
 """UTF-8 bytes of the whole validation shard and of train.py's 40-micro-batch subset (CPU)."""
+import os
 import sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 import numpy as np
 from data import ShardLoader
 from tokenizer import load_production

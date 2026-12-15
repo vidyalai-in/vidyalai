@@ -7,13 +7,14 @@ Configs: haiku-off, haiku-low (adaptive thinking, effort low), sonnet-off.
 Every request, response and usage line goes to runs/<config>.jsonl.
 """
 
+import os
 import json
 import re
 import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 try:
     import ledger  # noqa: E402
 except ImportError:  # the GPU venv (qwen.py) only needs the prompt
@@ -23,7 +24,7 @@ PART = "e03"
 ROOT = Path(__file__).parent
 RUNS = ROOT / "runs"
 RUNS.mkdir(exist_ok=True)
-ITEMS = json.loads(Path("/home/amit/.cache/vidyalai-scratch/evals/data/mmlu-1140.json").read_text())
+ITEMS = json.loads(Path(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/mmlu-1140.json")).read_text())
 LETTERS = "ABCD"
 SYSTEM = "You are taking a multiple-choice exam. Your entire reply must be one letter: A, B, C or D."
 

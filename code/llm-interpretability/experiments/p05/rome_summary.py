@@ -1,8 +1,9 @@
 """Hase et al. (2023)-style analysis of the edits (CPU only). Writes post/rome.json."""
+import os
 import json
 import numpy as np
 
-ROOT = "/home/amit/.cache/vidyalai-scratch/p05"
+ROOT = os.path.expanduser("~/.cache/vidyalai-scratch/p05")
 R = np.load(f"{ROOT}/runs/rome.npz")
 T = np.load(f"{ROOT}/runs/trace_gpt2.npz")
 assert np.array_equal(R["known"], T["gn_ids"])

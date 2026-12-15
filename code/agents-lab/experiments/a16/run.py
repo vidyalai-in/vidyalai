@@ -5,13 +5,14 @@ python run.py <config> <repeats> [page ...]
 Resumable: a run whose result file exists is skipped; a run that crashed resumes from its checkpoint.
 At most 3 requests in flight (3 worker threads). Every call goes through ledger.create (part a16).
 """
+import os
 import json
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import finale  # noqa: E402
 import ledger  # noqa: E402
 from seeds import CORPUS  # noqa: E402

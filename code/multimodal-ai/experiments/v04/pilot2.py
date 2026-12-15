@@ -1,5 +1,6 @@
+import os
 import sys, json
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/v04"); sys.argv=["x","none"]
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/v04")); sys.argv=["x","none"]
 import claude_run as C
 for it in [i for i in C.items if i.task in ("count","read")][:2] + [i for i in C.items if i.task=="read"][:3]:
     for size in (224, 896):

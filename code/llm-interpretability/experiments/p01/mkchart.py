@@ -1,7 +1,8 @@
 """Writes diagrams/p01-<name>.py generators with the logged data embedded."""
+import os
 import json, sys
-ROOT = "/home/amit/.cache/vidyalai-scratch/p01"
-REPO = "/home/amit/AlpsCode/ai/vidyalai"
+ROOT = os.path.expanduser("~/.cache/vidyalai-scratch/p01")
+REPO = os.path.expanduser("~/AlpsCode/ai/vidyalai")
 
 def rows(tag, L):
     r = json.load(open(f"{ROOT}/post/{tag}.json"))

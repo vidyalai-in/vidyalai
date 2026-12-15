@@ -2,6 +2,7 @@
 
 python a2a_worker.py [full|sized] -> serves http://127.0.0.1:9999, Agent Card at /.well-known/agent-card.json
 """
+import os
 import asyncio
 import sys
 
@@ -15,8 +16,8 @@ from a2a.server.tasks import InMemoryTaskStore, TaskUpdater
 from a2a.types import AgentCapabilities, AgentCard, AgentInterface, AgentSkill, TaskState
 from starlette.applications import Starlette
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/a05")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/a05"))
 import ledger  # noqa: E402
 from multiagent import WORKER, Limited, Run, loop  # noqa: E402
 from store import NAIVE, SIZED  # noqa: E402

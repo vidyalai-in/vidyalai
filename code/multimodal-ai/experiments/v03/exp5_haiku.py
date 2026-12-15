@@ -1,12 +1,13 @@
 """Exp 5: Claude Haiku 5.5 (thinking disabled) zero-shot on the same images as Exp 4
 (rendered shapes; CIFAR-10 subset upscaled to 224 px), clean and with pasted labels.
 Usage: python exp5_haiku.py pilot | batch | collect"""
+import os
 import base64, json, pickle, sys, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import ledger
 
-OUT = "/home/amit/.cache/vidyalai-scratch/v03"
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/v03")
 MODEL = "claude-haiku-5-5"
 data = pickle.load(open(f"{OUT}/typo.pkl", "rb"))
 

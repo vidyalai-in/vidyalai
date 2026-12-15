@@ -5,11 +5,12 @@ last three digits of code * m + d. The agent opens records one at a time (each o
 call) and must do the arithmetic itself. Every code exists, so a wrong step is silent: the agent
 lands on a valid record and carries on down the wrong chain.
 """
+import os
 import random
 import re
 import sys
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 from harness import tool  # noqa: E402
 
 SYSTEM = """You follow a chain of numbered records. Every code from 000 to 999 is a record with a

@@ -2,12 +2,12 @@
 CONFIG: ar | d<steps> | thr<t>   (block 32, gen_len 128). Items 100.. of the easy set
 (not the 100 quality items). One untimed run first per config and batch size."""
 import json, os, re, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers"))
 import torch
 from lab import difflm as D, openweights as O
 
 GEN = 128
-OUT = "/home/amit/.cache/vidyalai-scratch/n05/runs/speed.jsonl"
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/n05/runs/speed.jsonl")
 items = D.make_easy_items(148, seed=505)[100:]   # 48 fresh items
 qs = [D.PROMPT.format(q=it["question"]) for it in items]
 done = set()

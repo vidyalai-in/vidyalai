@@ -2,18 +2,19 @@
 40 scenes (dot count 6-17, seeded), each sent at every size, so sizes are compared on the same items.
 Usage: python claude_dots.py pilot | submit | collect
 """
+import os
 import base64, io, json, re, sys, time
 from pathlib import Path
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import tokens, ledger
 
 MODEL = "claude-haiku-5-5"
 PROMPT = "How many red dots are in the row along the bottom of this picture? Reply with the number only."
 SIZES = [(150, 100), (300, 200), (600, 400), (1200, 800), (2400, 1600)]
 N_ITEMS = 40
-OUT = Path("/home/amit/.cache/vidyalai-scratch/v01/runs")
+OUT = Path(os.path.expanduser("~/.cache/vidyalai-scratch/v01/runs"))
 COUNTS = np.random.default_rng(1).integers(6, 18, size=N_ITEMS).tolist()
 
 

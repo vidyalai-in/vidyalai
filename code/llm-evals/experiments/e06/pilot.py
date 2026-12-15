@@ -1,13 +1,14 @@
 """Pilot: a few single calls of each judge type, to check parsing and cost per item."""
+import os
 import json
 import sys
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import grading as G
 import ledger
 
-D = "/home/amit/.cache/vidyalai-scratch/e06/"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/e06/")
 cl = ledger.client()
 se = json.load(open(D + "data/summeval.json"))
 mt = json.load(open(D + "data/mtbench.json"))

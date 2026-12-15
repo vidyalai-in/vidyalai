@@ -1,5 +1,6 @@
+import os
 import json, re, sys, collections
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import mathsearch as M
 pat = re.compile(r"\[\s*\d+(?:\s*,\s*\d+){7,}\s*\]")
 def sidon_lists(code):

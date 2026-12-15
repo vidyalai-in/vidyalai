@@ -1,6 +1,7 @@
 """Print the markdown results table for the article from results/summary.json. Written by the AI writing agent."""
+import os
 import json, math
-S = json.load(open("/home/amit/.cache/vidyalai-scratch/n09/results/summary.json"))
+S = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/n09/results/summary.json")))
 T, P = S["table"], S["per_instance"]
 ROWS = [("none", "No repair"), ("zero_outlier_rows", "Script, blind: zero outlier rows"),
         ("clip15_all", "Script, blind: clip every matrix at 15x median"), ("zero_matrix", "Script: flag one matrix, zero it"),

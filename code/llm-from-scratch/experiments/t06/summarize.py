@@ -1,7 +1,7 @@
 # Summarize bench.py runs: results plus clocks/power from nvidia-smi during the timed steps only.
 import datetime, glob, json, os, statistics as st, sys
 
-D = "/home/amit/.cache/vidyalai-scratch/t06/logs/"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/t06/logs/")
 
 
 def smi_window(name, t0, t1):

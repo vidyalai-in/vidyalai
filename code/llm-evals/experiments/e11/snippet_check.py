@@ -1,5 +1,6 @@
+import os
 import sys, json
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab"); sys.path.insert(0, "snippet")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab")); sys.path.insert(0, "snippet")
 import own_eval as oe, grader as g
 items = {json.loads(l)["id"]: json.loads(l) for l in open("data/items.jsonl")}
 n = d = 0

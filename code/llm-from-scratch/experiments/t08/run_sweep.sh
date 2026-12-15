@@ -1,15 +1,15 @@
 #!/bin/bash
 # Part 8: the scaling sweep. Run the whole script under the GPU lock (it must not take the lock itself):
-#   flock /home/amit/.cache/vidyalai-scratch/gpu.lock bash run_sweep.sh [extra train.py args]
+#   flock ~/.cache/vidyalai-scratch/gpu.lock bash run_sweep.sh [extra train.py args]
 # Trains each run below in order, smallest first, into $ROOT/<name>/. A run whose log.jsonl already has
 # an "end" event is skipped; a crashed run is resumed from its ckpt.pt (up to $TRIES tries, $RETRY_SLEEP
 # seconds apart); if a run still fails, the sweep stops. nvidia-smi logs every second to logs/<name>.smi.csv.
 #   ONLY="s11 s15"  run only these names          ROOT=<dir>  where run directories go (default runs/)
-export LD_LIBRARY_PATH=/usr/lib/wsl/lib PYTHONPATH=/home/amit/.cache/vidyalai-scratch/fromscratch
-D=/home/amit/.cache/vidyalai-scratch/t08
+export LD_LIBRARY_PATH=/usr/lib/wsl/lib PYTHONPATH=$HOME/.cache/vidyalai-scratch/fromscratch
+D=$HOME/.cache/vidyalai-scratch/t08
 ROOT=${ROOT:-$D/runs}; LOGS=${LOGS:-$D/logs}; TRIES=${TRIES:-4}; RETRY_SLEEP=${RETRY_SLEEP:-120}
-PY=/home/amit/.cache/vidyalai-scratch/gpu/.venv/bin/python
-cd /home/amit/.cache/vidyalai-scratch/fromscratch
+PY=$HOME/.cache/vidyalai-scratch/gpu/.venv/bin/python
+cd $HOME/.cache/vidyalai-scratch/fromscratch
 mkdir -p $ROOT $LOGS
 
 # name     model accum steps warmup peak_lr  val_every ckpt_every   (micro-batch 16 x 1,024 tokens)

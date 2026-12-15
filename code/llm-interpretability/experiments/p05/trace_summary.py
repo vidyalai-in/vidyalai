@@ -1,11 +1,12 @@
 """Summaries of the causal-tracing runs (CPU only). Usage: python trace_summary.py gpt2 [gpt2-medium qwen]
 Writes post/trace_<model>_summary.json."""
+import os
 import json, sys
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import patching as P
 
-ROOT = "/home/amit/.cache/vidyalai-scratch/p05"
+ROOT = os.path.expanduser("~/.cache/vidyalai-scratch/p05")
 r3 = lambda x: np.round(np.asarray(x, dtype=float), 4).tolist()
 ROLES = ["first subject", "middle subject", "last subject", "first after", "further", "last"]
 

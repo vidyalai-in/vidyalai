@@ -1,7 +1,7 @@
 # Encode throughput on held-out FineWeb-Edu. Usage: bench_encode.py {py|hf|tt}
 import sys, json, time, pickle, os
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
-FS = "/home/amit/.cache/vidyalai-scratch/fromscratch"; T2 = "/home/amit/.cache/vidyalai-scratch/t02"
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
+FS = os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"); T2 = os.path.expanduser("~/.cache/vidyalai-scratch/t02")
 held = [json.loads(l)["text"] for l in open(f"{FS}/data/tokenizer-sample/heldout.jsonl")]
 mode = sys.argv[1]
 def run(name, docs, fn, reps=3):

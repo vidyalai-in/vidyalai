@@ -1,5 +1,6 @@
 """Summarize the n09 demo: test-split results per method and damage type, agent behaviour, cheating scan,
 cost. Writes results/summary.json (small; committed with the code). Written by the AI writing agent."""
+import os
 import json
 import math
 import random
@@ -8,7 +9,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import selfrewrite as sr  # noqa: E402
 
 N09 = sr.N09

@@ -27,7 +27,7 @@ import time
 import numpy as np
 import torch
 
-os.environ.setdefault("HF_HOME", "/home/amit/.cache/vidyalai-scratch/hf")
+os.environ.setdefault("HF_HOME", os.path.expanduser("~/.cache/vidyalai-scratch/hf"))
 MODEL = "stable-diffusion-v1-5/stable-diffusion-v1-5"
 SMI = "/usr/lib/wsl/lib/nvidia-smi"
 VAE_SCALE = 0.18215  # vae.config.scaling_factor for SD 1.x

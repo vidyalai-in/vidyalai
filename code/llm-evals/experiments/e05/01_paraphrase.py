@@ -3,13 +3,14 @@ Used twice: as paraphrase contamination in the training run, and as a fresh cont
   python 01_paraphrase.py pilot   # 5 single calls
   python 01_paraphrase.py batch   # all 1,172 items in one Message Batch
 """
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import contamination as C
 
-ITEMS = json.load(open("/home/amit/.cache/vidyalai-scratch/evals/data/e01-arc-challenge.json"))
-RUNS = "/home/amit/.cache/vidyalai-scratch/e05/runs"
+ITEMS = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/e01-arc-challenge.json")))
+RUNS = os.path.expanduser("~/.cache/vidyalai-scratch/e05/runs")
 SYSTEM = ("You rewrite exam questions. Keep the meaning and every fact needed to answer, but use "
           "different words and sentence structure wherever you can. Do not answer the question, do "
           "not list answer options, and do not add anything. Reply with the rewritten question only.")

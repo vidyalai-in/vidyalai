@@ -1,11 +1,12 @@
 """Run every HumanEval reply against the original tests and the HumanEval+ tests, in the sandbox.
 Usage (inside systemd-run MemoryMax=512M TasksMax=64): grade_code.py <runs/he_X.jsonl> ..."""
+import os
 import json, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import verify
-D = "/home/amit/.cache/vidyalai-scratch/evals/data/"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/")
 he = json.load(open(D + "e08-humaneval.json")); hp = json.load(open(D + "e08-humanevalplus.json"))
 # The Hugging Face copy of HumanEval+ has a broken check for HumanEval/32 (it unpacks the float the
 # candidate returns); its canonical solution fails it. Fixed oracle: the returned x must be a root, i.e.

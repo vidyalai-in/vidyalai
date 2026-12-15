@@ -1,13 +1,14 @@
 """CLIP score (100 x cosine, openai/clip-vit-base-patch32) of the saved aMUSEd images against their prompts, on CPU."""
+import os
 import json, re, sys
 from pathlib import Path
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/v08")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/v08"))
 import torch
 from PIL import Image
 from transformers import CLIPModel, CLIPProcessor
 from prompts import PROMPTS
 torch.set_num_threads(8)
-D = Path("/home/amit/.cache/vidyalai-scratch/v08/amused")
+D = Path(os.path.expanduser("~/.cache/vidyalai-scratch/v08/amused"))
 def _feat(o):
     return o if isinstance(o, torch.Tensor) else o.pooler_output
 clip = CLIPModel.from_pretrained("openai/clip-vit-base-patch32").eval()

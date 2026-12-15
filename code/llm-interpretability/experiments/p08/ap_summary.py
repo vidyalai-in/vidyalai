@@ -1,8 +1,9 @@
 # Summarize attribution patching vs activation patching (runs/ap_ioi.pt -> post/ap_ioi.json).
+import os
 import json, torch
 from scipy.stats import pearsonr, spearmanr
 
-r = torch.load("/home/amit/.cache/vidyalai-scratch/p08/runs/ap_ioi.pt")
+r = torch.load(os.path.expanduser("~/.cache/vidyalai-scratch/p08/runs/ap_ioi.pt"))
 base = torch.cat(r["base"])                      # [n, 2]: clean LD, corrupted LD
 n = base.shape[0]
 out = dict(n_prompts=n, ld_clean=base[:, 0].mean().item(), ld_corr=base[:, 1].mean().item(),
@@ -52,7 +53,7 @@ for k in ["heads", "resid", "attn", "mlp"]:
         a2, b2 = A[1:].flatten().numpy(), T[1:].flatten().numpy()
         res["pearson_excl_layer0"] = pearsonr(a2, b2)[0]
     out[k] = res
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/p08/post/ap_ioi.json", "w"), indent=1, default=float)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/p08/post/ap_ioi.json"), "w"), indent=1, default=float)
 for k in ["heads", "resid", "attn", "mlp"]:
     print(k, {kk: v for kk, v in out[k].items() if kk not in ("points",)})
 print({k: out[k] for k in ["n_prompts", "ld_clean", "ld_corr", "timing"]})

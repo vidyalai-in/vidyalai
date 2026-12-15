@@ -6,7 +6,7 @@ python train_fm.py --pilot                                          # throughput
 import argparse, json, os, sys, time
 import numpy as np
 import torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import ddpm, fmnist_eval as fe
 
 p = argparse.ArgumentParser()
@@ -19,7 +19,7 @@ a = p.parse_args()
 
 torch.backends.cuda.matmul.allow_tf32 = True; torch.backends.cudnn.allow_tf32 = True
 dev = "cuda"
-run = f"/home/amit/.cache/vidyalai-scratch/v05/runs/fm_{a.sched}"
+run = os.path.expanduser(f"~/.cache/vidyalai-scratch/v05/runs/fm_{a.sched}")
 os.makedirs(run, exist_ok=True)
 if os.path.exists(f"{run}/total_override"):          # match step counts across runs
     a.total = int(open(f"{run}/total_override").read())

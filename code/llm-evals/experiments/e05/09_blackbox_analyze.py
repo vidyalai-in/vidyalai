@@ -1,11 +1,12 @@
 """Experiment 3 analysis (CPU). python 09_blackbox_analyze.py haiku|sonnet"""
+import os
 import json, re, sys
 import numpy as np
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import stats
 
-RUNS = "/home/amit/.cache/vidyalai-scratch/e05/runs"
+RUNS = os.path.expanduser("~/.cache/vidyalai-scratch/e05/runs")
 short = sys.argv[1]
 truth = json.load(open(f"{RUNS}/blackbox-truth-{short}.json"))
 recs = {json.loads(l)["id"]: json.loads(l) for l in open(f"{RUNS}/blackbox-{short}.jsonl")}

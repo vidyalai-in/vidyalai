@@ -2,10 +2,10 @@
 majority baselines, paired differences with 95% paired-bootstrap intervals."""
 import collections, glob, json, os, sys
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import validity as V
-D = "/home/amit/.cache/vidyalai-scratch/evals/data"
-R = "/home/amit/.cache/vidyalai-scratch/e01/runs"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/evals/data")
+R = os.path.expanduser("~/.cache/vidyalai-scratch/e01/runs")
 SETS = {"arce": "e01-arc-easy.json", "arcc": "e01-arc-challenge.json", "mmlu": "mmlu-1140.json",
         "pro": "e01-mmlu-pro-840.json"}
 KIND = {"f": "full", "co": "choices_only", "nc": "nota_correct", "nw": "nota_wrong"}
@@ -93,7 +93,7 @@ if "haiku" in res:
             out["paired"][f"haiku:{s} choices_only-full"] = paired("haiku", f"{s}-full", "haiku", f"{s}-choices_only")
             out["paired"][f"haiku:{s} choices_only-full"]["right_both"] = both
             out["paired"][f"haiku:{s} choices_only-full"]["right_full"] = sum(f.values())
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/e01/results.json", "w"), indent=1)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/e01/results.json"), "w"), indent=1)
 for k, v in sorted(out["accuracy"].items()):
     print(f"{k:42s} {v}")
 for k, v in out["baselines"].items():
@@ -110,4 +110,4 @@ h = res["haiku"]
 flip = sum(1 for i in h["mmlu-full"] if h["mmlu-full"][i] and not h["mmlu-nota_correct"][i])
 out["nota_flips"] = dict(right_normal=sum(h["mmlu-full"].values()), wrong_after_swap=flip)
 print("nota flips", out["nota_flips"])
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/e01/results.json", "w"), indent=1)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/e01/results.json"), "w"), indent=1)

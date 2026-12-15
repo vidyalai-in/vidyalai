@@ -1,9 +1,10 @@
 """Grade every MATH-500 reply three ways (exact, normalized, symbolic) from the same extracted \\boxed{}."""
+import os
 import json, sys, glob
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import verify
 from math_verify import parse, verify as mv
-D = "/home/amit/.cache/vidyalai-scratch/evals/data/"; R = "/home/amit/.cache/vidyalai-scratch/e08/runs/"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/"); R = os.path.expanduser("~/.cache/vidyalai-scratch/e08/runs/")
 m5 = json.load(open(D + "e08-math500.json"))
 rows = []
 for path in sorted(glob.glob(R + "math_haiku_*_r*.jsonl")):

@@ -3,10 +3,11 @@ Trains (a) a DDPM epsilon-prediction MLP sampled with DDIM, (b) a 1-rectified fl
 round on 50,000 (noise, sample) pairs from (b)). Measures path straightness and sliced Wasserstein distance (SWD)
 to fresh target samples against the number of sampling steps, 5 seeds each. Writes runs/toy.json and runs/toy_traj.npz.
 """
+import os
 import json, sys, time, math
 import numpy as np
 import torch, torch.nn as nn, torch.nn.functional as F
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import flow
 
 torch.set_num_threads(4)

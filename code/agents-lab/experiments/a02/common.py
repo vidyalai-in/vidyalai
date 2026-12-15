@@ -1,8 +1,9 @@
+import os
 import sys, json, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger
 HAIKU, SONNET = "claude-haiku-5-5", "claude-sonnet-5-5"
-RUNS = "/home/amit/.cache/vidyalai-scratch/a02/runs"
+RUNS = os.path.expanduser("~/.cache/vidyalai-scratch/a02/runs")
 
 def dump(path, rec):
     with open(f"{RUNS}/{path}", "a") as f:

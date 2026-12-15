@@ -1,4 +1,5 @@
 # Forward+backward time and peak memory at one micro-batch size, timed as in Part 1 (proto.py --micro_only).
+import os
 import argparse, json, sys, time, torch
 from common import heldout_batch
 from model import GPT, MAIN, SMALL
@@ -11,7 +12,7 @@ a = ap.parse_args()
 torch.manual_seed(1337)
 cfg = {"main": MAIN, "small": SMALL}[a.size]
 if a.impl == "proto":
-    sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/t01")
+    sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/t01"))
     import proto
     model = proto.GPT(*proto.SIZES[{"main": "t85", "small": "t20"}[a.size]]).cuda()
     model.num_params = lambda: sum(p.numel() for p in model.parameters())

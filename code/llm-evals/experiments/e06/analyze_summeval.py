@@ -1,15 +1,16 @@
 """Experiment 1: how well each grader tracks SummEval's expert ratings.
 Writes results/summeval.json (small, committable)."""
+import os
 import json
 import sys
 from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import grading as G
 
-D = "/home/amit/.cache/vidyalai-scratch/e06/"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/e06/")
 Path(D + "results").mkdir(exist_ok=True)
 docs = json.load(open(D + "data/summeval.json"))
 DIMS = G.DIMENSIONS

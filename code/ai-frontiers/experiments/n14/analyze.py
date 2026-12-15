@@ -1,10 +1,11 @@
 """Summarize n14 runs: accuracy per arm and tier with Wilson CIs, paired differences, pass@k,
 best-of-runs, cut-offs, tokens. Writes results/spotcheck.json."""
+import os
 import json, sys, collections
 from pathlib import Path
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers"))
 from lab import launchcharts as L
-RUNS = Path("/home/amit/.cache/vidyalai-scratch/n14/runs")
+RUNS = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n14/runs"))
 ARMS = ["haiku_low_off_json", "haiku_low_think_json", "haiku_medium_think_json", "haiku_high_think_json",
         "haiku_max_think_json", "haiku_low_off_work", "sonnet_low_off_json", "sonnet_low_think_json",
         "sonnet_high_think_json", "sonnet_low_off_work"]
@@ -58,17 +59,17 @@ for a, b in pairs:
         d = L.paired_bootstrap([per[a][i] for i in ids], [per[b][i] for i in ids])
         diffs[f"{b} - {a}"] = d
         print(f"{b} - {a}: {100*d[0]:+.1f} pts (95% CI {100*d[1]:+.1f} to {100*d[2]:+.1f}), {len(ids)} items")
-json.dump(dict(arms=res, paired_diffs=diffs), open("/home/amit/.cache/vidyalai-scratch/n14/results/spotcheck.json", "w"), indent=1)
+json.dump(dict(arms=res, paired_diffs=diffs), open(os.path.expanduser("~/.cache/vidyalai-scratch/n14/results/spotcheck.json"), "w"), indent=1)
 
 # Cost per arm from the project ledger (batch entries are noted "n14 batch <arm>").
 cost = collections.Counter()
-for line in open("/home/amit/.cache/vidyalai-scratch/agents/lab/ledger.jsonl"):
+for line in open(os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab/ledger.jsonl")):
     e = json.loads(line)
     if e.get("part") == "n14":
         cost[e["note"].replace("n14 batch ", "") if e["note"].startswith("n14 batch") else "pilot"] += e["cost"]
 for k, v in cost.items():
     print(f"cost {k}: ${v:.4f}")
 print(f"cost total: ${sum(cost.values()):.4f}")
-d = json.load(open("/home/amit/.cache/vidyalai-scratch/n14/results/spotcheck.json"))
+d = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/n14/results/spotcheck.json")))
 d["cost_usd"] = dict(cost, total=sum(cost.values()))
-json.dump(d, open("/home/amit/.cache/vidyalai-scratch/n14/results/spotcheck.json", "w"), indent=1)
+json.dump(d, open(os.path.expanduser("~/.cache/vidyalai-scratch/n14/results/spotcheck.json"), "w"), indent=1)

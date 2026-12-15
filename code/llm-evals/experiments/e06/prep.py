@@ -7,12 +7,13 @@ mtbench.json   MT-Bench human pairwise votes on turn 1 (lmsys/mt_bench_human_jud
                CC-BY-4.0): one record per unique (question, model pair), all its votes, both
                answers, and GPT-4's released pairwise verdict for the same pair.
 """
+import os
 import json
 from collections import defaultdict
 
 from datasets import load_dataset
 
-D = "/home/amit/.cache/vidyalai-scratch/e06/data/"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/e06/data/")
 
 # ---- SummEval
 arts = {r["id"]: r["text"] for r in load_dataset("mteb/summeval")["test"]}

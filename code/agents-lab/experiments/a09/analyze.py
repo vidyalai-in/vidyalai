@@ -1,4 +1,5 @@
 """Summaries for Part 9: success with Wilson CIs, steps, tokens, cost and latency per arm."""
+import os
 import json
 import math
 import sys
@@ -44,7 +45,7 @@ def fmt(s):
 
 
 if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else "/home/amit/.cache/vidyalai-scratch/a09/results.jsonl"
+    path = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/.cache/vidyalai-scratch/a09/results.jsonl")
     rows = [json.loads(l) for l in open(path)]
     groups = defaultdict(list)
     for r in rows:

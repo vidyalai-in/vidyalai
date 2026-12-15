@@ -2,13 +2,14 @@
 # held-out pairs. (2) RM scores of each model's replies to the 500 held-out prompts (saved by evaluate.py),
 # and the per-prompt win rate of each model against the SFT model. A weak proxy: one 0.6B judge.
 # usage: python rm_eval.py sft tag1 tag2 ...
+import os
 import sys, json, time
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/t11/scripts')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/t11/scripts'))
 from helpers import uf_prompts, mean_ci
 from dpo import Pairs
 from sft import chat_tokenizer
 from rm import RewardModel
-P = '/home/amit/.cache/vidyalai-scratch/t11/post/'
+P = os.path.expanduser('~/.cache/vidyalai-scratch/t11/post/')
 t0 = time.time()
 tok, rm = chat_tokenizer(), RewardModel()
 test = Pairs('ultrafeedback', 'test')

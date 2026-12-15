@@ -1,5 +1,6 @@
+import os
 import sys, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import video as V, fmnist_eval as fe
 x, y = fe.load("test")
 g = torch.Generator().manual_seed(0)

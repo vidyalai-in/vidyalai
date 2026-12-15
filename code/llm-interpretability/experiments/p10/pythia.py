@@ -1,11 +1,11 @@
 # Pythia-70m across public training checkpoints: induction/previous-token scores (Part 4's lab.heads) on
 # repeated random tokens, second-copy loss, and the ICL score on Part 4's WikiText-103 windows.
 import os, sys, json, time, numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import heads as H
 from transformer_lens import HookedTransformer
-OUT = "/home/amit/.cache/vidyalai-scratch/p10/runs/pythia70m.json"
-w = np.load("/home/amit/.cache/vidyalai-scratch/p04/runs/wiki_pythia.npy")
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/p10/runs/pythia70m.json")
+w = np.load(os.path.expanduser("~/.cache/vidyalai-scratch/p04/runs/wiki_pythia.npy"))
 ids, c = np.unique(w, return_counts=True); allowed = ids[c >= 5]
 res = json.load(open(OUT)) if os.path.exists(OUT) else {}
 t0 = time.time()

@@ -1,6 +1,7 @@
 """Pilot: re-ask 3 unparsed items with the reply constrained to one letter (structured output)."""
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab"); sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab")); sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import ledger, items
 FMT = {"type": "json_schema", "schema": {"type": "object", "properties": {"answer": {"type": "string", "enum": list("ABCD")}},
        "required": ["answer"], "additionalProperties": False}}

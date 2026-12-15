@@ -1,8 +1,8 @@
 #!/bin/bash
 # Runs the CPU stages of the Part 3 pipeline after the download finishes. Each stage resumes per part.
-cd /home/amit/.cache/vidyalai-scratch/fromscratch
-PY=/home/amit/.cache/vidyalai-scratch/gpu/.venv/bin/python
-L=/home/amit/.cache/vidyalai-scratch/t03/logs
+cd $HOME/.cache/vidyalai-scratch/fromscratch
+PY=$HOME/.cache/vidyalai-scratch/gpu/.venv/bin/python
+L=$HOME/.cache/vidyalai-scratch/t03/logs
 until grep -q "download done" $L/sample_download.log; do sleep 10; done
 for stage in minhash tokenize dedup; do
   echo "== $stage $(date)" >> $L/pipeline.log

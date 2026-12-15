@@ -1,7 +1,8 @@
 """Pilot: 8 single calls to Haiku 5.5 (thinking off) on Redux items, to size the batch run."""
+import os
 import json, sys, random
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import ledger, items
 
 model = sys.argv[1] if len(sys.argv) > 1 else "claude-haiku-5-5"
@@ -9,7 +10,7 @@ data = items.load_redux()
 random.seed(1)
 pick = random.sample(data, int(sys.argv[2]) if len(sys.argv) > 2 else 8)
 cl = ledger.client()
-out = open(f"/home/amit/.cache/vidyalai-scratch/e02/runs/pilot-{model}.jsonl", "w")
+out = open(os.path.expanduser(f"~/.cache/vidyalai-scratch/e02/runs/pilot-{model}.jsonl"), "w")
 cost = 0
 for it in pick:
     params = dict(model=model, max_tokens=8, thinking={"type": "between_tools"} if "sonnet" in model else {"type": "disabled"}, messages=[{"role": "user", "content": items.mcq_prompt(it)}])

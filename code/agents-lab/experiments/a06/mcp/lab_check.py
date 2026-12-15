@@ -1,8 +1,9 @@
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 from mcp_lab import MCPServers, stdio
 
-with MCPServers({"tickets": stdio("/home/amit/.cache/vidyalai-scratch/a06/mcp/tickets_server.py")}) as s:
+with MCPServers({"tickets": stdio(os.path.expanduser("~/.cache/vidyalai-scratch/a06/mcp/tickets_server.py"))}) as s:
     for t in s.tools:
         print(json.dumps(t.schema()))
     print(s.tools[0].fn(query="csv"))

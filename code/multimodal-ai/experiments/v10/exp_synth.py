@@ -1,7 +1,8 @@
 """Exp 2-4 synthesis: 200 public-domain sentences and 60 hard cases with 6 stock voices,
 a speed sweep, and the spectrogram/audio-clip sentences. Saves 16 kHz int16 audio for ASR."""
+import os
 import sys, json, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import numpy as np, torch, soundfile as sf
 import speech_tts as st
 

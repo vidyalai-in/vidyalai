@@ -6,12 +6,13 @@ The converter identifies a BPE pre-tokenizer by hashing the tokens of a test str
 unknown to it, but its split regex is exactly Qwen2's (GPT-4's pattern with single digits), so
 we answer "qwen2" for our hash only, and leave llama.cpp's source untouched.
 """
+import os
 import json
 import runpy
 import sys
 from pathlib import Path
 
-LLAMA = Path("/home/amit/.cache/vidyalai-scratch/t15/llama.cpp")
+LLAMA = Path(os.path.expanduser("~/.cache/vidyalai-scratch/t15/llama.cpp"))
 QWEN2_REGEX = r"""(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\r\n\p{L}\p{N}]?\p{L}+|\p{N}| ?[^\s\p{L}\p{N}]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+"""
 
 sys.path[:0] = [str(LLAMA), str(LLAMA / "gguf-py")]

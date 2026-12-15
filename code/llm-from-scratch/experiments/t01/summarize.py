@@ -1,5 +1,6 @@
+import os
 import json, datetime, statistics as st
-D='/home/amit/.cache/vidyalai-scratch/t01/logs/'
+D=os.path.expanduser('~/.cache/vidyalai-scratch/t01/logs/')
 out={}
 for s in ['t20','t50','t85','t125']:
     steps=[];res=None

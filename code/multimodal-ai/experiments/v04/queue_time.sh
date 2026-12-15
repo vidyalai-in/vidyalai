@@ -1,5 +1,5 @@
 #!/bin/bash
-cd /home/amit/.cache/vidyalai-scratch/v04
+cd $HOME/.cache/vidyalai-scratch/v04
 until grep -q "QUEUE DONE" queue_local.log; do sleep 10; done
 S=HuggingFaceTB/SmolVLM-256M-Instruct; Q=Qwen/Qwen2-VL-2B-Instruct
 ./gpu.sh qwen-time run_local.py $Q timing.jsonl --time --sizes 224 448 896 1344

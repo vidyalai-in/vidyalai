@@ -1,5 +1,6 @@
 """Run arms x questions x repeats, resumable, at most 3 requests in flight.
 usage: run.py ARM MODEL REPEATS [question ids...]"""
+import os
 import json
 import re
 import sys
@@ -7,7 +8,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger  # noqa: E402
 import research  # noqa: E402
 

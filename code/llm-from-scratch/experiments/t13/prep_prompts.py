@@ -1,9 +1,10 @@
 # The prompts for sequence-level distillation: the first exchange of Part 10's first 26,000 training
 # conversations and of its 2,000 validation conversations, recovered by re-running Part 10's filters
 # in order and checked token for token against Part 10's arrays.
+import os
 import sys, json, glob, hashlib
 import numpy as np, pyarrow.parquet as pq
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 from sft import chat_tokenizer, fit, DATA
 tok = chat_tokenizer()
 drop = ("self-oss-instruct", "longalign")
@@ -33,7 +34,7 @@ for split, pattern, limit in (("val", "test-*", 2000), ("train", "train-*", 2600
         if len(kept) == limit: break
     out[split] = kept
     print(split, len(kept), "verified against Part 10's token arrays")
-json.dump(out, open('/home/amit/.cache/vidyalai-scratch/t13/data/prompts.json', 'w'))
+json.dump(out, open(os.path.expanduser('~/.cache/vidyalai-scratch/t13/data/prompts.json'), 'w'))
 import collections
 for s in out:
     print(s, collections.Counter(len(k["prompt"]) for k in out[s]), collections.Counter(k["prompt"][0]["role"] for k in out[s]))

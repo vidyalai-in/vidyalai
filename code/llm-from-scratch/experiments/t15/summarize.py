@@ -1,6 +1,6 @@
 # Collect file sizes, llama-perplexity, KL divergence and llama-bench results into post/quant_summary.json.
 import json, math, os, re
-T = "/home/amit/.cache/vidyalai-scratch/t15"
+T = os.path.expanduser("~/.cache/vidyalai-scratch/t15")
 ref = {r["ckpt"].split("/")[-2] + ("-bf16" if r["bf16"] else ""): r for r in json.load(open(f"{T}/post/ppl_reference.json"))}
 tok, nbytes = ref["main88"]["tokens_scored"], ref["main88"]["bytes_scored"]
 bench = {}

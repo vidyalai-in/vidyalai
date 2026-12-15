@@ -1,13 +1,14 @@
 """What did MinHash dedup find? Cluster sizes, cross-crawl share, tokens removed, real examples."""
+import os
 import sys, json, glob, collections
 import numpy as np, pyarrow.parquet as pq
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 import data
 W = data.WORK_DIR
 sigs = np.concatenate([np.load(p) for p in sorted(glob.glob(f"{W}/*.minhash.npy"))])
 pairs = np.load(f"{W}/lsh_pairs.npy"); dup = np.load(f"{W}/duplicate.npy")
 file_of, start, length = data.load_documents()
-th = np.load("/home/amit/.cache/vidyalai-scratch/t03/text_hash.npy")
+th = np.load(os.path.expanduser("~/.cache/vidyalai-scratch/t03/text_hash.npy"))
 dumps = np.concatenate([np.array(data.read_column(p, "dump").to_pylist()) for p in data.parts()])
 urls = np.concatenate([np.array(data.read_column(p, "url").to_pylist(), dtype=object) for p in data.parts()])
 n = len(sigs)
@@ -29,7 +30,7 @@ rep = dict(docs=n, candidate_pairs=len(pairs), clusters=len(members), docs_in_cl
            exact_text_clusters=int(exact_clusters), pairs_cross_dump=int(pair_cross.sum()), pairs_exact=int(pair_exact.sum()),
            est_jaccard_pct=np.percentile(est, [1, 5, 25, 50, 75]).tolist(), pairs_est_below_0_5=int((est < 0.5).sum()))
 print(json.dumps(rep, indent=1))
-json.dump(rep, open("/home/amit/.cache/vidyalai-scratch/t03/dedup_report.json", "w"), indent=1)
+json.dump(rep, open(os.path.expanduser("~/.cache/vidyalai-scratch/t03/dedup_report.json"), "w"), indent=1)
 # Largest cluster and some near-duplicate (not exact) cross-crawl pairs, for examples.
 first = {k: int(np.flatnonzero(file_of == k)[0]) for k in range(len(data.parts()))}
 del sigs

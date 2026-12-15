@@ -1,5 +1,6 @@
+import os
 import sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 from react import DISABLED, REACT_RULES, plan_and_execute, run_loop
 from saltmere import SYSTEM, TASKS, grade, make_tools
 

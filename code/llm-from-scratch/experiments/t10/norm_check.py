@@ -1,12 +1,13 @@
 # Part 5's trap, measured once on real SFT micro-batches: the step's gradient with the correct
 # normalization (divide by the step's total real targets) vs the naive mean of micro-batch means.
+import os
 import sys, json, torch
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 from sft import Conversations, plan, collate
 from snapshots import load
 data = Conversations("train", 20000)
 groups = plan(data, 1, 4096, 1337)[0]
-model = load('/home/amit/.cache/vidyalai-scratch/t07/runs/main88/model_03360.pt').train()
+model = load(os.path.expanduser('~/.cache/vidyalai-scratch/t07/runs/main88/model_03360.pt')).train()
 res = []
 for s in range(3):                                         # three steps of 4 micro-batches
     micro = [collate(data, g, T, "assistant") for g, T in groups[4 * s:4 * s + 4]]
@@ -26,4 +27,4 @@ for s in range(3):                                         # three steps of 4 mi
          "targets": counts, "rel_diff": rel, "cos": cosv,
          "naive_weight_per_token": [1 / len(micro) / n for n in counts]}
     print(json.dumps(r)); res.append(r)
-json.dump(res, open('/home/amit/.cache/vidyalai-scratch/t10/post/norm_check.json', 'w'), indent=1)
+json.dump(res, open(os.path.expanduser('~/.cache/vidyalai-scratch/t10/post/norm_check.json'), 'w'), indent=1)

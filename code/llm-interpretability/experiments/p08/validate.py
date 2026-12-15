@@ -4,8 +4,9 @@
 #    (the real model) and with attention patterns frozen. Compare with what the graph predicts.
 # 2. Dallas -> Texas -> Austin: suppress "Texas" features, inject "California" features taken
 #    from the Oakland prompt (feature IDs from circuit-tracer's Gemma demo), read the output.
+import os
 import sys, json, time, resource, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab.attribution import load_gemma_tl, load_transcoders
 from circuit_tracer.graph import Graph, compute_influence, normalize_matrix
 
@@ -24,7 +25,7 @@ def demeaned_logit(logits, t):
 
 
 for name in ["dallas", "brandenburg", "ioi"]:
-    g = Graph.from_pt(f"/home/amit/.cache/vidyalai-scratch/p08/runs/graph_{name}.pt")
+    g = Graph.from_pt(os.path.expanduser(f"~/.cache/vidyalai-scratch/p08/runs/graph_{name}.pt"))
     A = g.adjacency_matrix.float()
     n = A.shape[0]
     n_logits, n_feat = len(g.logit_targets), len(g.selected_features)
@@ -115,6 +116,6 @@ out["swap"] = swap
 out["seconds"] = time.time() - t0
 out["gpu_peak_gib"] = torch.cuda.max_memory_allocated() / 2**30
 out["host_peak_gib"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/p08/post/validate.json", "w"), indent=1)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/p08/post/validate.json"), "w"), indent=1)
 print(json.dumps(swap, indent=1))
 print(out["seconds"], out["gpu_peak_gib"], out["host_peak_gib"])

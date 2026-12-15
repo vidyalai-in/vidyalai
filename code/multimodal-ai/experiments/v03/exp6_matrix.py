@@ -1,8 +1,9 @@
 """Exp 6: a real 4 x 4 CLIP similarity matrix on four rendered images, and the loss at several scales."""
+import os
 import json, sys
 import numpy as np, torch, torch.nn.functional as F
 from PIL import Image, ImageDraw
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import clip_utils as cu
 import math
 
@@ -24,7 +25,7 @@ ims = [img(k, c) for k, c, _ in items]
 caps = [f"a {n} {k}" for k, _, n in items]
 w = Image.new("RGB", (4 * 224 + 3 * 16, 224), (255, 255, 255))
 for i, im in enumerate(ims): w.paste(im, (i * 240, 0))
-w.save("/home/amit/.cache/vidyalai-scratch/v03/matrix-images.png")
+w.save(os.path.expanduser("~/.cache/vidyalai-scratch/v03/matrix-images.png"))
 model, proc, kind = cu.load_encoder("openai/clip-vit-base-patch32")
 I = cu.encode_images(model, proc, ims); T = cu.encode_texts(model, proc, caps, kind)
 S = I @ T.t()
@@ -33,4 +34,4 @@ for scale in (1, 10, 14.3, 30, 100):
     out["loss"][scale] = float(cu.clip_loss(I, T, scale))
     out.setdefault("rowprob", {})[scale] = torch.softmax(scale * S, 1).numpy().round(4).tolist()
 print(json.dumps(out, indent=1))
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/v03/exp6.json", "w"), indent=1)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/v03/exp6.json"), "w"), indent=1)

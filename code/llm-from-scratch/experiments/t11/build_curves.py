@@ -1,6 +1,7 @@
 # Writes diagrams/t11-dpo-curves.py with the main run's logged data embedded (runs/dpo88/log.jsonl).
+import os
 import json
-L = [json.loads(l) for l in open('/home/amit/.cache/vidyalai-scratch/t11/runs/dpo88/log.jsonl')]
+L = [json.loads(l) for l in open(os.path.expanduser('~/.cache/vidyalai-scratch/t11/runs/dpo88/log.jsonl'))]
 S = [r for r in L if 'loss' in r]
 V = [r for r in L if 'val' in r]
 beta = 0.1
@@ -17,6 +18,6 @@ head = '''# Generates public/diagrams/t11-dpo-curves.svg and t11-dpo-curves-dark
 # pairs every 25 steps. VAL_DC / VAL_DR: mean change in log-probability (nats per reply) of the chosen / rejected
 # replies against the reference, i.e. the implicit reward divided by beta. Step-0 accuracy is omitted (all ties).
 '''
-open('/home/amit/AlpsCode/ai/vidyalai/diagrams/t11-dpo-curves.py', 'w').write(
+open(os.path.expanduser('~/AlpsCode/ai/vidyalai/diagrams/t11-dpo-curves.py'), 'w').write(
     head + f"TRAIN_LOSS={tl}\nTRAIN_ACC={ta}\nVAL_LOSS={vl}\nVAL_ACC={va}\nVAL_DC={dc}\nVAL_DR={dr}\n" +
-    open('/home/amit/.cache/vidyalai-scratch/t11/scripts/chart_curves_body.py').read())
+    open(os.path.expanduser('~/.cache/vidyalai-scratch/t11/scripts/chart_curves_body.py')).read())

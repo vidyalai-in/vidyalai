@@ -5,12 +5,13 @@ Part 8 ran each of 28 tasks 3 times per configuration; treat each task's 3 runs 
 Then compute, for a task the policy solves with probability p, the chance that a group of G
 rollouts is mixed (has at least one success and one failure): 1 - p^G - (1-p)^G.
 """
+import os
 import json
 from collections import defaultdict
 from pathlib import Path
 
 rows = [json.loads(l) for l in
-        Path("/home/amit/.cache/vidyalai-scratch/a08/runs/results.jsonl").read_text().splitlines()]
+        Path(os.path.expanduser("~/.cache/vidyalai-scratch/a08/runs/results.jsonl")).read_text().splitlines()]
 groups = defaultdict(list)
 for r in rows:
     groups[(r["model"], r["arm"], r["task"])].append(bool(r["resolved"]))

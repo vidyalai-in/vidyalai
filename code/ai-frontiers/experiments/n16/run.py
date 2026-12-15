@@ -1,7 +1,7 @@
 """Score 300 random policies by replay on recorded trees and by fresh live rollouts. Writes runs/outcomes.npz."""
 import sys, os, time, json
 os.environ["OMP_NUM_THREADS"] = "1"
-sys.path.insert(0, os.environ.get("LAB", "/home/amit/.cache/vidyalai-scratch/frontiers/lab"))
+sys.path.insert(0, os.environ.get("LAB", os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab")))
 import numpy as np
 from multiprocessing import Pool
 import dreamreplay as d

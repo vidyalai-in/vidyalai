@@ -5,7 +5,7 @@ q(x_t | x_0), an MLP denoiser for 2D toy data, a small U-Net with a sinusoidal t
 and two samplers that share one respaced timestep grid: DDPM ancestral steps and deterministic DDIM (eta = 0).
 
 Usage:
-    import sys; sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+    import sys; sys.path.insert(0, "~/.cache/vidyalai-scratch/mm/lab")
     import ddpm
     s = ddpm.Schedule("linear")                    # or "cosine"; T = 1000
     xt = s.q_sample(x0, t, noise)                  # closed-form forward process

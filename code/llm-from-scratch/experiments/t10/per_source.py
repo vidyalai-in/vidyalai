@@ -1,13 +1,14 @@
 # Held-out response loss by data source, for the base model and both SFT models (full 2,000 validation conversations).
+import os
 import sys, json, torch, collections
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 from sft import Conversations, collate, END
 from snapshots import load
 val = Conversations("val")
-src = json.load(open('/home/amit/.cache/vidyalai-scratch/fromscratch/data/smol-smoltalk/val_sources.json'))
-paths = {"base": "/home/amit/.cache/vidyalai-scratch/t07/runs/main88/model_03360.pt",
-         "sft88": "/home/amit/.cache/vidyalai-scratch/t10/runs/sft88/model_final.pt",
-         "sft88-all": "/home/amit/.cache/vidyalai-scratch/t10/runs/sft88-all/model_final.pt"}
+src = json.load(open(os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch/data/smol-smoltalk/val_sources.json')))
+paths = {"base": os.path.expanduser("~/.cache/vidyalai-scratch/t07/runs/main88/model_03360.pt"),
+         "sft88": os.path.expanduser("~/.cache/vidyalai-scratch/t10/runs/sft88/model_final.pt"),
+         "sft88-all": os.path.expanduser("~/.cache/vidyalai-scratch/t10/runs/sft88-all/model_final.pt")}
 out = {}
 for tag, p in paths.items():
     model = load(p)
@@ -27,4 +28,4 @@ for tag, p in paths.items():
                 sums[s][2] += nll[prm].sum().item(); sums[s][3] += int(prm.sum())
     out[tag] = {s: {"response": v[0] / v[1], "prompt": v[2] / max(1, v[3]), "n_resp": v[1], "n_prompt": v[3]} for s, v in sums.items()}
     print(tag, json.dumps({s: (round(v["response"], 3), round(v["prompt"], 3)) for s, v in out[tag].items()}), flush=True)
-json.dump(out, open('/home/amit/.cache/vidyalai-scratch/t10/post/per_source.json', 'w'), indent=1)
+json.dump(out, open(os.path.expanduser('~/.cache/vidyalai-scratch/t10/post/per_source.json'), 'w'), indent=1)

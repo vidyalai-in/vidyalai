@@ -3,14 +3,14 @@ Usage: run_open.py <hf model id> [--check] [--limit-subjects N]"""
 import json, os, sys, time
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import mcq
 
 mid = sys.argv[1]
 check = "--check" in sys.argv
 nsub = int(sys.argv[sys.argv.index("--limit-subjects") + 1]) if "--limit-subjects" in sys.argv else None
-ITEMS = json.load(open("/home/amit/.cache/vidyalai-scratch/evals/data/mmlu-1140.json"))
-SHOTS = json.load(open("/home/amit/.cache/vidyalai-scratch/evals/data/e04-shots.json"))
+ITEMS = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/mmlu-1140.json")))
+SHOTS = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/e04-shots.json")))
 subjects = sorted({it["subject"] for it in ITEMS})[:nsub]
 by_subj = {s: [i for i, it in enumerate(ITEMS) if it["subject"] == s] for s in subjects}
 
@@ -63,7 +63,7 @@ if check:
     sys.exit()
 
 tag = mid.split("/")[-1]
-path = f"/home/amit/.cache/vidyalai-scratch/e04/runs/open-{tag}.json"
+path = os.path.expanduser(f"~/.cache/vidyalai-scratch/e04/runs/open-{tag}.json")
 res = json.load(open(path)) if os.path.exists(path) else {"model": mid, "conds": {}, "timing": {}}
 res.setdefault("gpu_s_parts", [])
 for kind, f, draw, k in CONDS:

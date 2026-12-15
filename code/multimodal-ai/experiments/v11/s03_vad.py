@@ -1,12 +1,13 @@
 """Exp 2, VAD stage: Silero VAD (streaming, 32 ms chunks, CPU, 1 thread) on the 40 Kokoro user turns.
 Endpoint delay after the true end of speech, early cuts at mid-turn pauses, onset delay, compute per chunk."""
+import os
 import sys, json, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import numpy as np, soundfile as sf, torch
 import voice as V
 from silero_vad import load_silero_vad, VADIterator
 torch.set_num_threads(1)
-D = "/home/amit/.cache/vidyalai-scratch/v11"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/v11")
 SR, CH = 16000, 512
 meta = [m for m in json.load(open(f"{D}/runs/synth_meta.json")) if m["set"] == "turn"]
 rng = np.random.default_rng(0)

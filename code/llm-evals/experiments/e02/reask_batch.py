@@ -1,8 +1,9 @@
 """Re-ask every sample whose reply had no leading letter (it started working the problem out and hit
 max_tokens), with the same prompt and the reply constrained to {"answer": "A"|"B"|"C"|"D"}.
 usage: reask_batch.py RUNNAME   (reads runs/RUNNAME.jsonl, writes runs/RUNNAME-reask.jsonl)"""
+import os
 import json, sys, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab"); sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab")); sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import ledger, items
 FMT = {"type": "json_schema", "schema": {"type": "object", "properties": {"answer": {"type": "string", "enum": list("ABCD")}},
        "required": ["answer"], "additionalProperties": False}}

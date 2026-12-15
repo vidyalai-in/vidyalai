@@ -1,5 +1,6 @@
 """Extra statistics for the article: paired comparisons, cutoff split, test use, edit failures."""
 
+import os
 import json
 import math
 import statistics as st
@@ -7,11 +8,11 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/a08")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/a08"))
 from analyze import wilson  # noqa: E402
 from tx_analysis import behaviour  # noqa: E402
 
-A08 = Path("/home/amit/.cache/vidyalai-scratch/a08")
+A08 = Path(os.path.expanduser("~/.cache/vidyalai-scratch/a08"))
 rows = [json.loads(l) for l in (A08 / "runs/results.jsonl").read_text().splitlines()]
 for r in rows:
     r.update(behaviour(r))

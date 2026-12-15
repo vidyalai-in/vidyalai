@@ -2,7 +2,7 @@
 # usage: python gen_teacher.py <split> <start> <count> <batch> <max_new> <out.jsonl> [static]
 # Appends one JSON line per prompt; skips indices already in the file, so a crash resumes.
 import sys, json, os, time, torch
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 from distill import teacher_generate, register_folded_gqa
 from transformers import AutoModelForCausalLM, AutoTokenizer
 split, start, count, bs, max_new, path = sys.argv[1], *map(int, sys.argv[2:6]), sys.argv[6]
@@ -11,7 +11,7 @@ name = "Qwen/Qwen2.5-1.5B-Instruct"
 tok = AutoTokenizer.from_pretrained(name)
 impl = sys.argv[8] if len(sys.argv) > 8 else register_folded_gqa()     # the first 512 train replies used stock "sdpa"
 model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, attn_implementation=impl).cuda().eval()
-items = json.load(open('/home/amit/.cache/vidyalai-scratch/t13/data/prompts.json'))[split][start:start + count]
+items = json.load(open(os.path.expanduser('~/.cache/vidyalai-scratch/t13/data/prompts.json')))[split][start:start + count]
 done = {json.loads(l)["i"] for l in open(path)} if os.path.exists(path) else set()
 items = [it for it in items if it["i"] not in done]
 print("to do", len(items), "static" if static else "dynamic", flush=True)

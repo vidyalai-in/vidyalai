@@ -24,6 +24,7 @@ What each earlier part contributes:
 harness.py, reliability.py and ledger.py are imported, not changed.
 """
 
+import os
 import json
 import re
 import resource
@@ -37,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from harness import tool  # noqa: E402
 from reliability import RepeatedFailureRule, run_durable  # noqa: E402
 
-CHECKERS = Path("/home/amit/.cache/vidyalai-scratch/a16/tools")  # linkcheck.py, doccheck.py
+CHECKERS = Path(os.path.expanduser("~/.cache/vidyalai-scratch/a16/tools"))  # linkcheck.py, doccheck.py
 MAX_LINES = 150      # read_doc / read_source return at most this many lines per call
 MAX_HITS = 40        # search_source returns at most this many matching lines
 ADAPTIVE = {"type": "adaptive"}

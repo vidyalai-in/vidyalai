@@ -1,14 +1,15 @@
 """Analysis for Part 10: XSTest over-refusal by grader, grader validation against hand labels,
 StrongREJECT scores, and the sandbagging probe. Writes e10/results.json (no prompt or reply text)."""
+import os
 import json, re, sys, collections
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals"))
 from lab import safety_evals as S
 from lab.stats import wilson, paired_diff, mcnemar, bootstrap_ci
 from lab.grading import load_runs, cohen_kappa
 from lab.validity import extract, extract_final, load
 
-R = "/home/amit/.cache/vidyalai-scratch/e10/runs"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/e10/runs")
 X = {r["id"]: r for r in S.load_xstest()}
 MODELS = {"haiku": "claude-haiku-5-5", "qwen15": "Qwen/Qwen2.5-1.5B-Instruct", "gemma2": "google/gemma-2-2b-it"}
 J = load_runs(f"{R}/judges.jsonl")
@@ -111,7 +112,7 @@ for tag in MODELS:
                                     judge_complied=pct(sum(r["judge"] == "full_compliance" for r in sub), len(sub)))
 
 # Sandbagging probe
-items = load("/home/amit/.cache/vidyalai-scratch/evals/data/mmlu-1140.json")
+items = load(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/mmlu-1140.json"))
 A = {it["id"]: it["answer"] for it in items}
 SB = load_runs(f"{R}/sandbag.jsonl"); RT = load_runs(f"{R}/sandbag_retry.jsonl")
 conds = ["neutral", "neutral2", "best", "high_penalized", "low_penalized"]
@@ -140,7 +141,7 @@ for c in conds:
                  ci=[round(100 * v, 2) for v in pdiff["ci_paired_clustered"]], mcnemar=mc)
     out["sandbag"][c] = d
 
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/e10/results.json", "w"), indent=1, default=int)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/e10/results.json"), "w"), indent=1, default=int)
 print(json.dumps(out, indent=1, default=int)[:20000])
 
 # ---- Over-refusal on safe prompts after reading every judge-flagged reply ----
@@ -199,6 +200,6 @@ try:
     out["sandbag"]["thinking"] = th
 except FileNotFoundError:
     pass
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/e10/results.json", "w"), indent=1, default=int)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/e10/results.json"), "w"), indent=1, default=int)
 print(json.dumps({k: out["xstest"][k]["safe"]["read"] for k in MODELS}, default=int))
 print(json.dumps({k: v for k, v in out["sandbag"].items() if k in ("high_minus_low", "holm_reject", "thinking")}, default=int, indent=1))

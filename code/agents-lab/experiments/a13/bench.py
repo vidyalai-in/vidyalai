@@ -1,6 +1,7 @@
 """Startup latency and per-call overhead of each sandbox backend (no API calls)."""
+import os
 import json, statistics, subprocess, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import sandbox as sb
 
 N = 30

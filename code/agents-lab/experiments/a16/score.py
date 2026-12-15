@@ -9,6 +9,7 @@ per seed per run; extra matches are duplicates). Its fix is correct when, applie
   fact  the edited lines no longer say the wrong thing (`bad`) and say the right thing (`good`)
 Unmatched findings are looked up in labels.json (hand labels: real pre-existing defect or false positive).
 """
+import os
 import json
 import re
 import statistics
@@ -16,7 +17,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import evals  # noqa: E402
 import finale  # noqa: E402
 from seeds import SEEDS, HARD, CORPUS  # noqa: E402

@@ -1,5 +1,6 @@
+import os
 import sys, time, numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import worldmodel as wm
 t0 = time.time()
 for name, seed, n in [("train", 1, 8000), ("val", 2, 300), ("test", 3, 500)]:

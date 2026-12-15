@@ -4,7 +4,7 @@ import argparse, json, os, sys, time
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 import model as M                      # noqa: E402
 from data import ShardLoader           # noqa: E402
 

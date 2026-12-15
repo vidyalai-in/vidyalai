@@ -1,4 +1,5 @@
-import sys, json, time; sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+import os
+import sys, json, time; sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import speech_tts as st
 from kokoro import KPipeline
 pa = KPipeline(lang_code='a', repo_id='hexgrad/Kokoro-82M', model=False)

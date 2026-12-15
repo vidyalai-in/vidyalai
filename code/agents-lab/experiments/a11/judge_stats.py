@@ -1,13 +1,14 @@
 """Agreement between an LLM judge and the hidden tests on the coding runs."""
+import os
 import json
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 from evals import wilson  # noqa: E402
 
-RUNS = Path("/home/amit/.cache/vidyalai-scratch/a11/runs")
+RUNS = Path(os.path.expanduser("~/.cache/vidyalai-scratch/a11/runs"))
 name = sys.argv[1] if len(sys.argv) > 1 else "haiku"
 rows = [json.loads(l) for l in (RUNS / f"judge-{name}.jsonl").read_text().splitlines()]
 print(f"judge {name}: {len(rows)} verdicts, missing verdicts {sum(r['verdict'] is None for r in rows)}, "

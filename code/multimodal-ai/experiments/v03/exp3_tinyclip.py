@@ -2,12 +2,13 @@
 Usage: python exp3_tinyclip.py render            (CPU: writes the image pool)
        python exp3_tinyclip.py run <tag> <loss> <batch> <tau|learned> <examples> <seed>...
 """
+import os
 import json, math, sys, time
 import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import clip_utils as cu
 
-OUT = "/home/amit/.cache/vidyalai-scratch/v03"
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/v03")
 HELD = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 0)]  # (shape, colour) pairs never seen in training
 COMBOS = cu.all_captions()                                # 6*6*2*4 = 288
 CID = {c: i for i, c in enumerate(COMBOS)}

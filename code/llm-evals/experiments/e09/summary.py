@@ -1,5 +1,6 @@
+import os
 import json
-d=json.load(open('/home/amit/.cache/vidyalai-scratch/e09/runs/e09-results.json'))
+d=json.load(open(os.path.expanduser('~/.cache/vidyalai-scratch/e09/runs/e09-results.json')))
 def c(x): return f"{x['k']}/{x['n']} {100*x['rate']:.0f}% [{100*x['lo']:.0f},{100*x['hi']:.0f}]"
 for t,dd in d['haiku'].items():
     if t=='vt_recall': print(t, {L:round(v['mean'],2) for L,v in dd.items()}); continue

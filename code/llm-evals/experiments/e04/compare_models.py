@@ -1,6 +1,7 @@
 """Haiku 5.5 vs Sonnet 5.5 on the same 285 items: the gap under each extractor and prompt, and rotation consistency."""
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import mcq
 def load(tag):
     by = {}
@@ -9,7 +10,7 @@ def load(tag):
     return by
 H, S = load("claude-haiku-5-5"), load("sonnet-285")
 idx = sorted(S["mmlu"])
-ITEMS = json.load(open("/home/amit/.cache/vidyalai-scratch/evals/data/mmlu-1140.json"))
+ITEMS = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/mmlu-1140.json")))
 subj = [ITEMS[i]["subject"] for i in idx]
 ok = lambda by, c, i, ex: int(mcq.EXTRACTORS[ex](by[c][i]["text"], {"choices": by[c][i]["choices"]}) == by[c][i]["answer"])
 out = {}

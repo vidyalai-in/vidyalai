@@ -1,8 +1,9 @@
 # Writes diagrams/t12-pass-at-k.py and diagrams/t12-dynamics.py with data from t12/post and the main run's log.
+import os
 import json
-P = '/home/amit/.cache/vidyalai-scratch/t12/post/'
-D = '/home/amit/AlpsCode/ai/vidyalai/diagrams/'
-S = '/home/amit/.cache/vidyalai-scratch/t12/scripts/'
+P = os.path.expanduser('~/.cache/vidyalai-scratch/t12/post/')
+D = os.path.expanduser('~/AlpsCode/ai/vidyalai/diagrams/')
+S = os.path.expanduser('~/.cache/vidyalai-scratch/t12/scripts/')
 models = [('Part 10 SFT model', 'sft'), ('warm start', 'warm'), ('after GRPO', 'main'),
           ('mixed warm start', 'warm_mixed'), ('mixed + GRPO', 'grpo_mixed')]
 ev = {t: json.load(open(P + f'eval_{t}.json')) for _, t in models}
@@ -18,7 +19,7 @@ head = '''# Generates public/diagrams/t12-pass-at-k.svg and -dark.svg (data: t12
 # strict checker. 'mixed' = warm start with 4,000 smol-smoltalk conversations added. Panels: held-out problems with 1 to 3 digits per number, and with exactly 4 and 5 digits.
 '''
 open(D + 't12-pass-at-k.py', 'w').write(head + 'MODELS=' + repr([(l, t) for l, t in models]) + '\nPANELS=' + repr(panels) + '\n' + open(S + 'chart_passk_body.py').read())
-rec = [json.loads(l) for l in open('/home/amit/.cache/vidyalai-scratch/t12/runs/grpo_main/log.jsonl')]
+rec = [json.loads(l) for l in open(os.path.expanduser('~/.cache/vidyalai-scratch/t12/runs/grpo_main/log.jsonl'))]
 tr = [r for r in rec if 'reward' in r]
 r4 = lambda k: [round(r[k], 4) for r in tr]
 dyn = [('Reply length, tokens (sampled replies)', [('', r4('len'))], 40, 60, (40, 45, 50, 55, 60), '{:g}'),

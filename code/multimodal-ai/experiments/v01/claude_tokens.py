@@ -3,16 +3,17 @@ count_tokens endpoint (image request minus text-only request), compared with the
 Then a few real Haiku 5.5 calls (thinking disabled) to check usage.input_tokens.
 Usage: python claude_tokens.py count | call
 """
+import os
 import base64, io, json, sys, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import tokens, ledger
 
 MODEL = "claude-haiku-5-5"
 PROMPT = "How many red dots are in the row along the bottom of this picture? Reply with the number only."
 SIZES = [(150, 100), (300, 200), (600, 400), (900, 600), (1200, 800), (1800, 1200), (2400, 1600), (3000, 2000),
          (4000, 500), (500, 4000)]
-OUT = "/home/amit/.cache/vidyalai-scratch/v01/runs"
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/v01/runs")
 
 
 def b64png(w, h):

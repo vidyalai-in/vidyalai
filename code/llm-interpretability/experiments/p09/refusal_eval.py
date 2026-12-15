@@ -1,15 +1,16 @@
 """Refusal rates on held-out sets with and without the selected refusal direction.
 usage: refusal_eval.py <model_path> <tag> [max_new_tokens]
 Completions -> runs/<tag>_gens.json (local only); rates -> post/<tag>_refusal.json"""
+import os
 import sys, json, time
 import torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab.steering import Steerer, is_refusal, wilson, repetition
 torch.set_grad_enabled(False)
 path, tag = sys.argv[1], sys.argv[2]
 T = int(sys.argv[3]) if len(sys.argv) > 3 else 128
-S = json.load(open("/home/amit/.cache/vidyalai-scratch/interp/data/p09/splits.json"))
-R = "/home/amit/.cache/vidyalai-scratch/p09"
+S = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p09/splits.json")))
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p09")
 sel = json.load(open(f"{R}/runs/{tag}_select.json"))["selected"]   # Gemma: fixed layer 14, 'model' token (see refusal_dir.py)
 r = torch.load(f"{R}/runs/{tag}_dirs.pt")["r"][sel["layer"], sel["pos"] + 5]
 g = torch.Generator().manual_seed(0)

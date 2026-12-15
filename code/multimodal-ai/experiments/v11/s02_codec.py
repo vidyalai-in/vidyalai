@@ -1,16 +1,16 @@
 """Exp 1: Mimi and DAC round trips on Kokoro speech: codes, timing, Whisper WER (STOI computed later on CPU)."""
 import sys, json, time, glob, os
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import numpy as np, soundfile as sf, torch
 import voice as V
-D = "/home/amit/.cache/vidyalai-scratch/v11"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/v11")
 pilot = "--pilot" in sys.argv
 kinds = [a for a in ("mimi", "dac") if a in sys.argv] or ["mimi", "dac"]
 libri = "--libri" in sys.argv
 tag = ("libri" if libri else "kokoro") + "_" + "_".join(kinds)
 if libri:
     import random
-    L = "/home/amit/.cache/vidyalai-scratch/hf/librispeech/LibriSpeech/test-clean"
+    L = os.path.expanduser("~/.cache/vidyalai-scratch/hf/librispeech/LibriSpeech/test-clean")
     items = []
     for tf in sorted(glob.glob(f"{L}/*/*/*.trans.txt")):
         for line in open(tf):

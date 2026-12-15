@@ -1,10 +1,11 @@
 # Where does greedy decoding with the KV cache first differ from model.generate, and how close was it?
+import os
 import sys, torch
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 from sft import chat_tokenizer, prompt_ids
 from snapshots import load
 from sampling import generate_batch
-model, tok = load('/home/amit/.cache/vidyalai-scratch/t10/runs/sft88/model_final.pt'), chat_tokenizer()
+model, tok = load(os.path.expanduser('~/.cache/vidyalai-scratch/t10/runs/sft88/model_final.pt')), chat_tokenizer()
 qs = ["What is the capital of France?", "Give me three tips for sleeping better.",
       "Explain photosynthesis to a ten-year-old in two sentences.", "What is 17 + 25?"]
 P = [prompt_ids([{"role": "user", "content": q}], tok) for q in qs]

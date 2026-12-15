@@ -1,3 +1,4 @@
+import os
 import torch
 import torch.nn.functional as F
 
@@ -16,7 +17,7 @@ def euler_sample(model, z, steps):              # z: noise, same shape as the im
     return x
 
 # test harness (not in the article)
-import sys; sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab"); import flow as F2
+import sys; sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab")); import flow as F2
 m = F2.UNet()
 x1 = torch.rand(4, 1, 28, 28) * 2 - 1
 print("loss", flow_loss(m, x1).item())

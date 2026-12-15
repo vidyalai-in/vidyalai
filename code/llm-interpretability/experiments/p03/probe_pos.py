@@ -1,11 +1,12 @@
 # Part-of-speech probes per layer: linear and MLP, real labels and Hewitt & Liang control labels.
 # Usage: probe_pos.py gpt2|qwen [layers comma-separated] [--quick]
+import os
 import json, sys, time
 import numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab.probes import load_layer, train_probe, control_labels, bootstrap_ci, paired_bootstrap_diff
 
-R = "/home/amit/.cache/vidyalai-scratch/p03/runs"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p03/runs")
 which = sys.argv[1]
 A = f"{R}/acts/{which}"
 info = json.load(open(f"{A}/pos_train/info.json"))

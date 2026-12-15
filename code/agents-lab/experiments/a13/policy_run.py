@@ -1,10 +1,11 @@
 """Run the 20 tasks with the sandboxed policy enforced; log every call's decision under 4 policies."""
+import os
 import json, shutil, sys, threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlparse
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/a13")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/a13"))
 import harness, sandbox as sb, project
 from tasks import TASKS
 

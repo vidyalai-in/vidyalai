@@ -1,5 +1,6 @@
+import os
 import json, statistics as st, sys
-R='/home/amit/.cache/vidyalai-scratch/t12/runs/'
+R=os.path.expanduser('~/.cache/vidyalai-scratch/t12/runs/')
 out={}
 for d in sys.argv[1:]:
     rec=[json.loads(l) for l in open(R+d+'/log.jsonl')]
@@ -12,4 +13,4 @@ for d in sys.argv[1:]:
             'clip_mean':f('clip_frac',0,100),'gn_mean':f('grad_norm',0,100),'t_train':f('t_train',0,100),'t_gen':f('t_gen',0,100),
             'steps':len(tr), 'elapsed_100': tr[-1]['elapsed']}
     print(d, out[d])
-json.dump(out, open('/home/amit/.cache/vidyalai-scratch/t12/post/ablations.json','w'), indent=1)
+json.dump(out, open(os.path.expanduser('~/.cache/vidyalai-scratch/t12/post/ablations.json'),'w'), indent=1)

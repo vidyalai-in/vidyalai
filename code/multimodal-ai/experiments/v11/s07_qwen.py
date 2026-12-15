@@ -1,12 +1,13 @@
 """Exp 2, optional local LLM stage: Qwen2.5-1.5B-Instruct (Apache-2.0) in bf16 on the GPU, greedy,
 streamed with TextIteratorStreamer. Same system prompt and turns as the Claude run."""
+import os
 import sys, json, time, re, threading
 import sys
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/mm/lab')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/mm/lab'))
 import voice as V
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM, TextIteratorStreamer
-D = "/home/amit/.cache/vidyalai-scratch/v11"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/v11")
 NAME = "Qwen/Qwen2.5-1.5B-Instruct"
 SYSTEM = ("You are a voice assistant. Your reply is read aloud, so answer in plain spoken English: "
           "one to three short sentences, no lists, no markdown.")

@@ -24,7 +24,7 @@ from data import ShardLoader
 from memory import ChunkedLossGPT, CPUAdamW, add_lora, checkpoint_blocks
 from model import GPT, GPTConfig
 
-RUNS = "/home/amit/.cache/vidyalai-scratch/t14/runs"
+RUNS = os.path.expanduser("~/.cache/vidyalai-scratch/t14/runs")
 ap = argparse.ArgumentParser()
 ap.add_argument("--tag", required=True)
 ap.add_argument("--d", type=int, default=768)

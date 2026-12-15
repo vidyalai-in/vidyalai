@@ -1,14 +1,15 @@
 """Part 5, experiment 1: activation patching and path patching on IOI in GPT-2 small.
 Writes runs/ioi.npz (per-prompt arrays) and post/ioi.json (summaries with 95% bootstrap CIs)."""
+import os
 import json, sys, time
 from collections import defaultdict
 import numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/p05/scripts")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/p05/scripts"))
 from lab import hooks as H, patching as P
 from ioi_data import build, TEMPLATES
 
-ROOT = "/home/amit/.cache/vidyalai-scratch/p05"
+ROOT = os.path.expanduser("~/.cache/vidyalai-scratch/p05")
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 500
 QUICK = "--quick" in sys.argv
 PART = sys.argv[sys.argv.index("--part") + 1] if "--part" in sys.argv else "AB"

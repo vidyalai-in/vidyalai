@@ -1,5 +1,6 @@
 """Cheap checks of API behaviour cited in Part 1 (all calls through ledger.create)."""
-import sys; sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+import os
+import sys; sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger, anthropic
 cl = ledger.client()
 tool = {"name": "get_time", "description": "Return the current time.", "input_schema": {"type": "object", "properties": {}}}

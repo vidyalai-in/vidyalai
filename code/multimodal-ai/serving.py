@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import os
 import base64
 import io
 import math
@@ -20,7 +21,7 @@ import time
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 from vlm import GpuSampler, wilson  # noqa: E402,F401
 
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun")

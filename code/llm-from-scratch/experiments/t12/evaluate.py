@@ -5,9 +5,10 @@
 #  2. --chat: fixed prompts through sft.chat (greedy, and temperature 0.8 / top-k 50 / seed 0), 200 tokens;
 #     Part 10's 100 smol-smoltalk prompts, greedy and sampled, 256 tokens: ended share, length, repeats
 #  3. --bench: Part 9's zero-shot benchmarks through evals.py
+import os
 import sys, json, time, re, argparse
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/t11/scripts')
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/t11/scripts'))
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 import torch
 from grpo import test_set, sample, reward, pass_at_k
 from sft import chat, chat_tokenizer, prompt_ids
@@ -17,7 +18,7 @@ p.add_argument('path'); p.add_argument('tag')
 p.add_argument('--n', type=int, default=64)
 p.add_argument('--bench', action='store_true'); p.add_argument('--chat', action='store_true')
 a = p.parse_args()
-P = '/home/amit/.cache/vidyalai-scratch/t12/post/'
+P = os.path.expanduser('~/.cache/vidyalai-scratch/t12/post/')
 t0 = time.time()
 model, tok = load(a.path), chat_tokenizer()
 NUM = re.compile(r'\d[\d,]*')

@@ -1,10 +1,11 @@
 """Run SD 1.5's safety checker on every saved frame and measure frame-to-frame CLIP similarity
 (openai/clip-vit-base-patch32, MIT) for each clip directory under frames/."""
+import os
 import json, sys
 from pathlib import Path
 import numpy as np, torch
 from PIL import Image
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import sd as SDL
 from diffusers.pipelines.stable_diffusion.safety_checker import StableDiffusionSafetyChecker
 from transformers import CLIPImageProcessor

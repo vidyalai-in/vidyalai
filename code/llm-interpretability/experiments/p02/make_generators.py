@@ -1,9 +1,9 @@
 """Write the self-contained chart generators diagrams/p02-*.py from p02/post/summary.json.
 Each generator = the line-chart template (scripts/linechart.py) + a DATA literal + a spec."""
 import json, os
-REPO = "/home/amit/AlpsCode/ai/vidyalai"
-S = json.load(open("/home/amit/.cache/vidyalai-scratch/p02/post/summary.json"))
-TPL = open("/home/amit/.cache/vidyalai-scratch/p02/scripts/linechart.py").read()
+REPO = os.path.expanduser("~/AlpsCode/ai/vidyalai")
+S = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/p02/post/summary.json")))
+TPL = open(os.path.expanduser("~/.cache/vidyalai-scratch/p02/scripts/linechart.py")).read()
 TPL = TPL.split("\n", 2)[2]  # drop the template's own header comment
 
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-D=/home/amit/.cache/vidyalai-scratch/t06
+D=$HOME/.cache/vidyalai-scratch/t06
 $D/ladder.sh "C_ro --mb 16 --compile reduce-overhead --opt fused" "C_ma --mb 16 --compile max-autotune --opt fused"
 # warm-cache compile: reuse L6_fused's cache directory
 if ! grep -q '^RESULT' $D/logs/W_warm.out 2>/dev/null; then

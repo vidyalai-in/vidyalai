@@ -1,6 +1,6 @@
 import json, glob, sys
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import video as V
 R = {}
 import os

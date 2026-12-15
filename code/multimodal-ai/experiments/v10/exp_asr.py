@@ -1,7 +1,7 @@
 """Exp 2-3 ASR: transcribe every synthesized clip with Whisper large-v3-turbo (fp16, greedy),
 plus 200 LibriSpeech test-clean utterances as a real-speech reference (measurement only)."""
 import sys, json, time, glob, random, os
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import numpy as np, torch, soundfile as sf
 import speech_tts as st
 
@@ -30,7 +30,7 @@ synth_stats = dict(clips=len(todo), audio_s=audio_s, wall_s=time.time() - t0, gp
 print("synth clips", synth_stats, flush=True)
 
 # LibriSpeech test-clean reference: 200 utterances drawn at random (seed 0), never shown or saved
-root = "/home/amit/.cache/vidyalai-scratch/hf/librispeech/LibriSpeech/test-clean"
+root = os.path.expanduser("~/.cache/vidyalai-scratch/hf/librispeech/LibriSpeech/test-clean")
 trans = {}
 for tf in glob.glob(f"{root}/*/*/*.trans.txt"):
     for line in open(tf):

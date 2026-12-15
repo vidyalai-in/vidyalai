@@ -1,8 +1,8 @@
 """Same 30 word problems x 3 replies on claude-haiku-5-5 (thinking disabled), as a hosted reference.
 Usage: python haiku_ref.py pilot | batch"""
 import json, os, sys, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers"))
 import ledger
 from lab import openweights as O
 

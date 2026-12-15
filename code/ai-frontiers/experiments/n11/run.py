@@ -3,19 +3,20 @@ Round r: evaluate every run's current prompt on train (40) + heldout (100) + shi
 Message Batch, then each run's optimizer writes the round r+1 prompt from its train failures.
 References: BASE_PROMPT and ORACLE_PROMPT, 3 repeats each on all 240 items, in the round-0 batch.
 State lives under runs/; rerunning resumes. Usage: python run.py <until_round>"""
+import os
 import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import selfimprove as S  # noqa: E402
 import ledger  # noqa: E402
 
 R = 6
 RUNS = [("haiku", s) for s in range(3)] + [("sonnet", s) for s in range(3)]
 OPT_MODEL = {"haiku": S.HAIKU, "sonnet": S.SONNET}
-ROOT = Path("/home/amit/.cache/vidyalai-scratch/n11/runs")
+ROOT = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n11/runs"))
 SP = S.splits()
 ITEMS = [it for k in ("train", "heldout", "shifted") for it in SP[k]]
 BYID = {it["id"]: it for it in ITEMS}

@@ -1,4 +1,4 @@
-/home/amit/.cache/vidyalai-scratch/t07/scripts/tail_fit.py:7: RuntimeWarning: divide by zero encountered in power
+~/.cache/vidyalai-scratch/t07/scripts/tail_fit.py:7: RuntimeWarning: divide by zero encountered in power
   f = lambda x, E, A, a: E + A * x ** (-a)
 fit 300-2240: E=3.152 A=138.22 alpha=0.786; predicted at 3360 3.3858, actual 3.3823, diff -0.0036; at 2800: pred 3.4219 actual 3.4099
    residuals (actual - fit) at {1000: 0.002, 1500: 0.0038, 2000: -0.0007, 2500: -0.0097, 2800: -0.012, 3000: -0.0104, 3200: -0.0072, 3360: -0.0036}

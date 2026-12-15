@@ -15,6 +15,7 @@ Evaluation: perplexity on held-out FineWeb text (ODC-By 1.0) and a script-graded
 (continue a count, a weekday/month/letter sequence, or copy a word list), scored by teacher forcing:
 an item is right if the greedy (argmax) token at every answer position is the answer token.
 """
+import os
 import json
 import math
 import random
@@ -22,10 +23,10 @@ from pathlib import Path
 
 import torch
 
-N09 = Path("/home/amit/.cache/vidyalai-scratch/n09")
+N09 = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n09"))
 MODEL_ID = "HuggingFaceTB/SmolLM2-135M"
-MODEL_DIR = next(Path("/home/amit/.cache/vidyalai-scratch/hf/hub/models--HuggingFaceTB--SmolLM2-135M/snapshots").iterdir())
-FINEWEB = Path("/home/amit/.cache/vidyalai-scratch/n03/data/fineweb_sample.jsonl")
+MODEL_DIR = next(Path(os.path.expanduser("~/.cache/vidyalai-scratch/hf/hub/models--HuggingFaceTB--SmolLM2-135M/snapshots")).iterdir())
+FINEWEB = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n03/data/fineweb_sample.jsonl"))
 
 LINEAR_TYPES = ["self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj", "self_attn.o_proj",
                 "mlp.gate_proj", "mlp.up_proj", "mlp.down_proj"]

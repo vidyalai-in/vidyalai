@@ -1,8 +1,9 @@
 """n07 non-LLM baselines: random-order greedy and min-conflicts local search, 20 seeds x 4 n, 30 s each.
 Log: runs/baseline.jsonl"""
+import os
 import json, random, sys, time
 from multiprocessing import Pool
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import mathsearch as M
 
 SECONDS, SEEDS = 30, 20
@@ -20,7 +21,7 @@ def job(args):
 
 if __name__ == "__main__":
     jobs = [(m, s, n) for m in ("greedy", "local") for s in range(SEEDS) for n in M.NS]
-    with Pool(8) as p, open("/home/amit/.cache/vidyalai-scratch/n07/runs/baseline.jsonl", "w") as f:
+    with Pool(8) as p, open(os.path.expanduser("~/.cache/vidyalai-scratch/n07/runs/baseline.jsonl"), "w") as f:
         for r in p.imap_unordered(job, jobs):
             f.write(json.dumps(r) + "\n"); f.flush()
     print("done")

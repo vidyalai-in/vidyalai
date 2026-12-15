@@ -3,12 +3,13 @@ per second of video, with GPU timings (median of >= 10 runs after 3 warm-ups, nv
 Usage: python local_ledger.py <section> ...   sections: vit vae vq whisper mimi procs vivit
 Each section appends its results to runs/local_<section>.json.
 """
+import os
 import json, math, sys, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import numpy as np, torch
 import tokens
 
-OUT = "/home/amit/.cache/vidyalai-scratch/v01/runs"
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/v01/runs")
 DEV, DT = "cuda", torch.bfloat16
 IMG = tokens.scene(512, 512)                       # the test picture, 512 x 512 RGB
 RAW_IMG = 512 * 512 * 3                            # 786,432 values of 8 bits

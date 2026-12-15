@@ -14,6 +14,7 @@ to disk right after create so results can be recovered if the poller dies. BERTS
 and transformers (the interp venv); everything else runs on numpy, scipy, sacrebleu and
 rouge-score.
 """
+import os
 import collections
 import json
 import re
@@ -25,7 +26,7 @@ from pathlib import Path
 import numpy as np
 from scipy import stats as _st
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 
 # Thinking off (batch-1 lesson): Haiku 5.5 thinks when `thinking` is omitted; Sonnet 5.5 rejects
 # {"type": "disabled"} and takes {"type": "between_tools"}, its no-thinking-before-reply setting.
@@ -227,7 +228,7 @@ def vote_agreement(x, y, with_ties=True):
 # MT-Bench pairwise judge prompt "pair-v2" and its reference-guided variant "pair-math-v1",
 # from lm-sys/FastChat fastchat/llm_judge/data/judge_prompts.jsonl (Apache-2.0).
 PROMPTS = {json.loads(l)["name"]: json.loads(l) for l in
-           open("/home/amit/.cache/vidyalai-scratch/e06/data/judge_prompts.jsonl")}
+           open(os.path.expanduser("~/.cache/vidyalai-scratch/e06/data/judge_prompts.jsonl"))}
 
 
 def pair_request(question, ans_a, ans_b, model="claude-haiku-5-5", reference=None, max_tokens=600):

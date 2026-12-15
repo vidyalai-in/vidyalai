@@ -1,11 +1,12 @@
 # Probe: the SFT model's pass rate on addition, by digits and prompt wording (greedy and sampled).
+import os
 import sys, re, random, time, json
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 import torch
 from sampling import generate_batch
 from sft import chat_tokenizer, prompt_ids
 from snapshots import load
-SFT = '/home/amit/.cache/vidyalai-scratch/t10/runs/sft88/model_final.pt'
+SFT = os.path.expanduser('~/.cache/vidyalai-scratch/t10/runs/sft88/model_final.pt')
 model, tok = load(SFT), chat_tokenizer()
 NUM = re.compile(r'-?\d[\d,]*')
 def last_int(s):

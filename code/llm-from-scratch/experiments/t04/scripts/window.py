@@ -1,7 +1,8 @@
 # Clocks and power from nvidia-smi rows logged inside each run's timed window.
+import os
 import sys, json, statistics as st
 from datetime import datetime
-D = "/home/amit/.cache/vidyalai-scratch/t04/logs/"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/t04/logs/")
 for name in sys.argv[1:]:
     res = json.loads([l for l in open(D + name + ".out") if l.startswith("RESULT")][0][7:])
     rows = []

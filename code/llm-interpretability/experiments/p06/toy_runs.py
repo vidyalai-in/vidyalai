@@ -1,14 +1,15 @@
 """Part 6 toy-model experiments. Usage: toy_runs.py <exp> [steps]
 exp: sweep | phase2 | phase3 | geometry | pentagon | neurons
 Writes runs/<exp>.json (small) and runs/<exp>_W.pt (weights, not committed)."""
+import os
 import json, sys, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 import torch
 from lab import toy
 
 exp = sys.argv[1]
 steps = int(sys.argv[2]) if len(sys.argv) > 2 else 10_000
-RUN = "/home/amit/.cache/vidyalai-scratch/p06/runs/"
+RUN = os.path.expanduser("~/.cache/vidyalai-scratch/p06/runs/")
 dev = "cuda"
 torch.manual_seed(0)
 

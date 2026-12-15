@@ -1,10 +1,11 @@
 # Exp 1b: ImageNet top-1 on the 24 Oxford-IIIT Pet breeds that have an exact ImageNet class,
 # at input resolutions the models were and weren't trained on (ViT position embeddings interpolated bicubically).
 # Exp 2: mean attention distance per layer and head (ViT-B/16, eager attention).
+import os
 import sys, io, json, torch, numpy as np, pandas as pd
 import torch.nn.functional as F
 from PIL import Image
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import vit as L
 RES = [112, 160, 224, 288, 384, 448, 512, 640]
 df = pd.read_parquet(L.pets_parquet("test"))
@@ -56,7 +57,7 @@ for (mn, r), v in correct.items():
     out["acc"][f"{mn}@{r}"] = {"top1": k / n, "lo": lo, "hi": hi, "k": k, "n": n, "top5": float(np.mean(top5[(mn, r)]))}
     out["flags"][f"{mn}@{r}"] = "".join("1" if c else "0" for c in v)
     print(mn, r, round(k / n, 4), round(lo, 4), round(hi, 4), "top5", round(float(np.mean(top5[(mn, r)])), 4), flush=True)
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/v02/results/acc.json", "w"))
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/v02/results/acc.json"), "w"))
 # ---- Exp 2: mean attention distance ----
 del models, nopos; torch.cuda.empty_cache()
 eag = L.load_hf("google/vit-base-patch16-224", attn="eager")
@@ -74,4 +75,4 @@ with torch.no_grad():
             cnt += len(ims)
         md[r] = (acc / cnt).cpu().numpy().round(2).tolist()
         print(r, [round(float(np.mean(l)), 1) for l in md[r]], flush=True)
-json.dump({"n_images": 256, "per_layer_head_px": md}, open("/home/amit/.cache/vidyalai-scratch/v02/results/attn_dist.json", "w"))
+json.dump({"n_images": 256, "per_layer_head_px": md}, open(os.path.expanduser("~/.cache/vidyalai-scratch/v02/results/attn_dist.json"), "w"))

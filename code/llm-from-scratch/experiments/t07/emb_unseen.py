@@ -1,8 +1,9 @@
 # Part 7: how similar the embedding rows of never-seen tokens became (CPU only).
+import os
 import torch
-R = "/home/amit/.cache/vidyalai-scratch/t07/runs/main88"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/t07/runs/main88")
 specials = list(range(32768 - 0, 32768))  # placeholder
-import sys; sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+import sys; sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 from tokenizer import load_production
 tok = load_production()
 ids = [tok.token_to_id(t) for t in ["<|system|>", "<|user|>", "<|assistant|>", "<|end|>", "<|reserved_0|>", "<|reserved_1|>", "<|reserved_2|>"]]

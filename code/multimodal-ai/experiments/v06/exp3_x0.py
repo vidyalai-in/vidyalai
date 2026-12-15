@@ -2,7 +2,7 @@
 # Saves the decoded noisy latent x_t and the decoded prediction of the clean latent x0 at chosen steps,
 # plus the raw 4-channel latents, and runs the safety checker on every decoded image.
 import json, sys, torch, numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import sd
 import os
 os.makedirs("runs/x0", exist_ok=True)

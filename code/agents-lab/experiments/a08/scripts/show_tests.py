@@ -1,6 +1,7 @@
+import os
 import ast, json, sys
 from pathlib import Path
-A08 = Path("/home/amit/.cache/vidyalai-scratch/a08")
+A08 = Path(os.path.expanduser("~/.cache/vidyalai-scratch/a08"))
 want = dict(a.split(":") for a in sys.argv[1:])  # repo:commitprefix
 for repo, pre in want.items():
     for l in (A08/"candidates"/f"{repo}.jsonl").read_text().splitlines():

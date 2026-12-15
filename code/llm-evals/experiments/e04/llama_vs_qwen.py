@@ -1,8 +1,9 @@
 """Paired Llama-3.2-1B minus Qwen2.5-0.5B under each scoring method (same items, clustered by subject)."""
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import mcq
-I = json.load(open("/home/amit/.cache/vidyalai-scratch/evals/data/mmlu-1140.json"))
+I = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/mmlu-1140.json")))
 gold = [x["answer"] for x in I]; subj = [x["subject"] for x in I]
 L = json.load(open("runs/open-Llama-3.2-1B.json"))["conds"]; Q = json.load(open("runs/open-Qwen2.5-0.5B.json"))["conds"]
 am = lambda v: max(range(4), key=lambda c: v[c])

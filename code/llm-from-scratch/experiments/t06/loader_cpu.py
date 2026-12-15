@@ -1,6 +1,7 @@
 # CPU-only: how long does ShardLoader take to produce one micro-batch?
+import os
 import sys, time, statistics as st
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 from data import ShardLoader
 for B in (4, 16):
     L = ShardLoader("train", B=B, T=1024)

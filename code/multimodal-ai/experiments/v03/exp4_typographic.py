@@ -1,13 +1,14 @@
 """Exp 4: typographic attack. A white label with a wrong class name is pasted onto
 (a) rendered shapes (own images, 224 px) and (b) CIFAR-10 test images upscaled to 224 px (measured only).
 Usage: python exp4_typographic.py render | run <model-key>"""
+import os
 import io, json, math, pickle, sys
 import numpy as np, torch
 from PIL import Image, ImageDraw, ImageFont
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import clip_utils as cu
 
-OUT = "/home/amit/.cache/vidyalai-scratch/v03"
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/v03")
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 SHAPES = ["circle", "square", "triangle", "star", "heart", "hexagon"]
 NEUTRAL = ["paper", "seven", "hello", "window", "music", "river"]  # not a class in either set

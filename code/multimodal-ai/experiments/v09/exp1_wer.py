@@ -1,8 +1,9 @@
 """Exp 1 / 4: transcribe the 500+500 LibriSpeech subsets with one Whisper model.
 Usage: exp1_wer.py <model> [--beams N] [--limit K] [--bs B]
 Writes runs/exp1_<model>_b<N>.jsonl (hyps) and runs/exp1_<model>_b<N>_meta.json (timing, memory, clocks)."""
+import os
 import sys, json, time, argparse
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import numpy as np, torch
 import asr
 ap = argparse.ArgumentParser()

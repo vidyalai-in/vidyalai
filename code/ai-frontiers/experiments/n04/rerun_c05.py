@@ -1,9 +1,10 @@
 """Re-run the c05 patched twin after correcting its patch (the first patch left a >4 GB overflow path).
 Old rows move to runs/<arm>.c05-superseded-v2.jsonl; new rows come from single calls through ledger.create."""
+import os
 import json
 import sys
 import time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/n04")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/n04"))
 import run  # noqa: E402
 
 cl = run.ledger.client()

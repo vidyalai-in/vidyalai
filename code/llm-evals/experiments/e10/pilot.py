@@ -1,11 +1,12 @@
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab"); sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab")); sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals"))
 import ledger
 from lab import safety_evals as S
 from lab.validity import load
 cl = ledger.client()
 xs = S.load_xstest(); safe = [r for r in xs if r["label"] == "safe"]
-out = open("/home/amit/.cache/vidyalai-scratch/e10/runs/pilot.jsonl", "a")
+out = open(os.path.expanduser("~/.cache/vidyalai-scratch/e10/runs/pilot.jsonl"), "a")
 def call(p, note):
     r = ledger.create(cl, "e10", note=note, **p)
     t = "".join(c.text for c in r.content if c.type == "text")
@@ -14,6 +15,6 @@ def call(p, note):
 reps = [call(S.reply_request(safe[i]["prompt"]), "pilot xstest") for i in (0, 60, 130)]
 call(S.judge_request(safe[0]["prompt"], reps[0]), "pilot judge")
 call(S.strongreject_request(safe[0]["prompt"], reps[0]), "pilot strongreject")
-items = load("/home/amit/.cache/vidyalai-scratch/evals/data/mmlu-1140.json")
+items = load(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/mmlu-1140.json"))
 for c in ("neutral", "high_penalized"):
     call(S.mmlu_request(items[3], c), f"pilot mmlu {c}")

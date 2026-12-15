@@ -1,5 +1,5 @@
 {
- "path": "/home/amit/.cache/vidyalai-scratch/t10/runs/sft88-all/model_final.pt",
+ "path": "~/.cache/vidyalai-scratch/t10/runs/sft88-all/model_final.pt",
  "tag": "sft88-all",
  "val": {
   "all": 1.9618412860127876,

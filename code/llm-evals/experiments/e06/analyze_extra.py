@@ -1,17 +1,18 @@
 """Extra checks: (a) verbatim restatement self-duel; (b) the fluency anchor on SummEval's
 lowercased summaries; (c) claude-v1 vs gpt-3.5-turbo head to head (a weak family check).
 Writes results/extra.json."""
+import os
 import json
 import sys
 from collections import Counter
 
 import numpy as np
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import grading as G
 import stats as ST
 
-D = "/home/amit/.cache/vidyalai-scratch/e06/"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/e06/")
 FLIP = {"A": "B", "B": "A", "tie": "tie", None: None}
 res = {}
 

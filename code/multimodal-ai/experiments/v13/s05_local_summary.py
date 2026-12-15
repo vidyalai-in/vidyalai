@@ -1,9 +1,10 @@
 """Summaries of the local runs -> runs/results_local.json (small)."""
+import os
 import json, sys
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import serving as S
-D = "/home/amit/.cache/vidyalai-scratch/v13"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/v13")
 out = {"stages": [], "cache": {}, "batch": []}
 for f in ("qwen", "smol"):
     for r in json.load(open(f"{D}/runs/local_stages_{f}.json")):

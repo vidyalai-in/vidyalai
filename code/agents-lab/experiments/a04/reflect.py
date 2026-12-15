@@ -14,13 +14,14 @@ attempt, so differences between strategies are paired:
 Grading always uses the full (hidden) suite. Every API call goes through ledger.create.
 """
 
+import os
 import json
 import re
 import sys
 import threading
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 sys.path.insert(0, str(Path(__file__).parent))
 import ledger  # noqa: E402
 import harness  # noqa: E402

@@ -1,8 +1,9 @@
 """Download random Wikipedia articles (plain-text extracts) for one language via the MediaWiki API.
 License of the text: CC BY-SA 4.0 (Wikipedia). Usage: get_wiki.py <lang> <n_articles> <min_chars>"""
+import os
 import json, sys, time, urllib.request, urllib.parse
 lang, n, min_chars = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
-out = f"/home/amit/.cache/vidyalai-scratch/interp/data/p06/wiki-{lang}.jsonl"
+out = os.path.expanduser(f"~/.cache/vidyalai-scratch/interp/data/p06/wiki-{lang}.jsonl")
 UA = {"User-Agent": "vidyalai-interp-research/0.1 (educational, low volume)"}
 seen, got = set(), 0
 with open(out, "w") as f:

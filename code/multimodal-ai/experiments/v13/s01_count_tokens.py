@@ -3,16 +3,17 @@
 (b) the same page as PNG, JPEG and WebP: do file bytes change the token count?
 (c) the same page as a PDF with a real text layer (matplotlib) against the PNG.
 (d) the prompts used by the caching experiment (S, L, XL), for sizing."""
+import os
 import base64, io, json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import ledger, serving as S
 from vlm import claude_tokens
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-D = "/home/amit/.cache/vidyalai-scratch/v13"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/v13")
 MODEL = "claude-haiku-5-5"
 cl = ledger.client()
 Q = "On page 1, what is the 'Pallets out' value for South depot? Answer with the number only."

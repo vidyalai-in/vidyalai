@@ -1,4 +1,5 @@
-import sys; sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/p01/scripts")
+import os
+import sys; sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/p01/scripts"))
 from facts import FACTS
 from transformers import AutoTokenizer
 print(len(FACTS))

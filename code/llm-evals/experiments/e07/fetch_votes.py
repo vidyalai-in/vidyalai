@@ -6,8 +6,8 @@ import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
 
 REPO = "lmarena-ai/arena-human-preference-140k"
-DL = "/home/amit/.cache/vidyalai-scratch/e07/dl"
-OUT = "/home/amit/.cache/vidyalai-scratch/e07/data/votes-140k.jsonl"
+DL = os.path.expanduser("~/.cache/vidyalai-scratch/e07/dl")
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/e07/data/votes-140k.jsonl")
 COLS = ["id", "model_a", "model_b", "winner", "evaluation_session_id", "evaluation_order",
         "conv_metadata", "category_tag", "language", "is_code", "timestamp"]
 

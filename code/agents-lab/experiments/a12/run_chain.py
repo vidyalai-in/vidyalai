@@ -4,13 +4,14 @@ Usage: python run_chain.py ARM LEVEL N SEEDS...   (LEVEL easy|hard, SEEDS like 1
 Arms: off (Haiku 5.5, thinking disabled, effort medium), low (adaptive thinking, effort low)
 Writes runs/chain-<arm>.jsonl and runs/tx/chain-<arm>/<id>.jsonl. Skips runs already done.
 """
+import os
 import json
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import anthropic  # noqa: E402
 import ledger  # noqa: E402
 from reliability import DISABLED, run_durable  # noqa: E402

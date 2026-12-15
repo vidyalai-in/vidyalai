@@ -1,11 +1,12 @@
 # CPU analysis for experiment A2: sycophancy on 1,395 harder cities, and the opinion sets.
 # Writes runs/probes_syc.json.
+import os
 import json, numpy as np
 from lab import safety as S
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
-D = "/home/amit/.cache/vidyalai-scratch/p11/data/it"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/p11/data/it")
 LAYERS = json.load(open(f"{D}/meta.json"))["layers"]
 hm = json.load(open(f"{D}/hard_margins.json"))
 meta = hm["meta"]
@@ -85,4 +86,4 @@ try:
     print("mwe", {k: [round(x, 3) for x in v["match"]] for k, v in R["mwe_it"].items()})
 except FileNotFoundError:
     pass
-json.dump(R, open("/home/amit/.cache/vidyalai-scratch/p11/runs/probes_syc.json", "w"), indent=1)
+json.dump(R, open(os.path.expanduser("~/.cache/vidyalai-scratch/p11/runs/probes_syc.json"), "w"), indent=1)

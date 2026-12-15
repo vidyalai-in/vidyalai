@@ -8,7 +8,7 @@ classifier trained here on the Fashion-MNIST training split ("FD-FMNIST"), not o
 so its values are NOT comparable with published FID numbers. Use it to compare our own models with each other.
 
 Usage:
-    import sys; sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+    import sys; sys.path.insert(0, "~/.cache/vidyalai-scratch/mm/lab")
     import fmnist_eval as fe
     x, y = fe.load("train")          # float32 tensors: x in [-1, 1], shape (N, 1, 28, 28); y int64
     r = fe.score(samples)            # samples: tensor (N, 1, 28, 28) in [-1, 1], N >= 2,000 recommended
@@ -16,6 +16,7 @@ Usage:
 
 Reference values (printed by `python fmnist_eval.py --reference`) are stored in REFERENCE below.
 """
+import os
 import json
 import sys
 from pathlib import Path
@@ -25,7 +26,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-ROOT = Path("/home/amit/.cache/vidyalai-scratch/mm/data")
+ROOT = Path(os.path.expanduser("~/.cache/vidyalai-scratch/mm/data"))
 NPZ = ROOT / "fmnist.npz"
 CLS = ROOT / "fmnist_cls.pt"
 STATS = ROOT / "fmnist_test_stats.npz"

@@ -1,7 +1,7 @@
 """Evaluate checkpoints on the 500 test episodes. Usage: evalm.py ckpt1.pt [ckpt2.pt ...]
 Writes eval_<name>.npz (per-episode arrays) and eval_<name>.json (summary)."""
 import sys, json, numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import worldmodel as wm
 import os; dev = os.environ.get("DEV", "cuda"); torch.set_num_threads(8)
 d = np.load("data_test.npz"); Fr = torch.from_numpy(d["frames"]).to(dev).long(); A = torch.from_numpy(d["acts"]).to(dev)

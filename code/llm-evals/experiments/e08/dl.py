@@ -1,6 +1,6 @@
 import json, os
 from datasets import load_dataset
-out = "/home/amit/.cache/vidyalai-scratch/evals/data"
+out = os.path.expanduser("~/.cache/vidyalai-scratch/evals/data")
 he = load_dataset("openai/openai_humaneval", split="test")
 print("humaneval", len(he), he.column_names)
 hp = load_dataset("evalplus/humanevalplus", split="test")

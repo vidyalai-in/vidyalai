@@ -258,7 +258,7 @@ def doc_bootstrap(per_window, doc, stat, n_boot=2000, seed=0):
 
 # ---------------- Gemma 2 + Gemma Scope ----------------
 
-GEMMA_PATH = "/home/amit/.cache/vidyalai-scratch/interp/models/gemma-2-2b-bf16"
+GEMMA_PATH = os.path.expanduser("~/.cache/vidyalai-scratch/interp/models/gemma-2-2b-bf16")
 
 
 def load_gemma_scope(layer=12, width="16k", l0=82, repo="google/gemma-scope-2b-pt-res", device="cuda"):

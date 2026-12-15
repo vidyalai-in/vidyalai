@@ -1,6 +1,7 @@
 # Part 7: final embedding row norms against token frequency in the training tokens the run saw; unigram entropy of val (CPU only).
+import os
 import sys, numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 from data import ShardLoader
 from tokenizer import load_production
 tr = ShardLoader("train"); va = ShardLoader("val")
@@ -15,7 +16,7 @@ print("counted", pos, "tokens; never-seen ids:", int((cnt == 0).sum()))
 vc = np.bincount(np.asarray(np.concatenate(va.shards)), minlength=32768).astype(float)
 p = vc / vc.sum(); H = -(p[p > 0] * np.log(p[p > 0])).sum(); print(f"val unigram entropy {H:.4f} nats")
 pt = cnt / cnt.sum(); Hx = -(p[p > 0] * np.log(np.maximum(pt[p > 0], 1e-12))).sum(); print(f"cross-entropy of val under train unigram {Hx:.4f}")
-R = "/home/amit/.cache/vidyalai-scratch/t07/runs/main88"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/t07/runs/main88")
 E0 = torch.load(f"{R}/model_00000.pt", map_location="cpu", weights_only=True)["tok_emb.weight"].norm(dim=1).numpy()
 E1 = torch.load(f"{R}/model_03360.pt", map_location="cpu", weights_only=True)["tok_emb.weight"].norm(dim=1).numpy()
 tok = load_production()

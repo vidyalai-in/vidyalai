@@ -1,5 +1,5 @@
 import json, os, shutil, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import sandbox as sb
 token, path = sb.make_canary()
 os.environ["FAKEAPP_TOKEN"] = token          # the host process holds the fake secret

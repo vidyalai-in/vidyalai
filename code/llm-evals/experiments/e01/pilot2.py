@@ -1,8 +1,9 @@
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger, validity as V
-D = "/home/amit/.cache/vidyalai-scratch/evals/data"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/evals/data")
 cl = ledger.client()
 m = V.load(f"{D}/mmlu-1140.json")
 for i, kind in []:

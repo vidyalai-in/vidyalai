@@ -1,9 +1,10 @@
 """Sample grid: rows = DDPM (DDIM), rectified flow (Euler), after reflow; columns = 1, 4, 16 and 100 (reflow: 32) steps.
 Each cell: 4 x 4 samples from seed 0 (the same noise for every row and column). Writes public/diagrams/v07-samples.png."""
+import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-R = "/home/amit/.cache/vidyalai-scratch/v07/runs/"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/v07/runs/")
 rows = [("grid-ddpm.npz", "Diffusion, DDIM", [1, 4, 16, 100]), ("grid-rf.npz", "Rectified flow, Euler", [1, 4, 16, 100]),
         ("grid-reflow.npz", "After reflow, Euler", [1, 4, 16, 32])]
 S = 2; C = 28 * S; PAD = 6; LW = 210; TH = 34
@@ -28,5 +29,5 @@ for i, (f, label, steps) in enumerate(rows):
         img.paste(tile, (LW + PAD + j * (cell + PAD), y0))
     if steps[-1] != rows[0][2][-1]:
         d.text((10, y0 + cell // 2 + 24), f"(last column: {steps[-1]} steps)", fill=(74, 91, 120), font=font, anchor="lm")
-img.save("/home/amit/AlpsCode/ai/vidyalai/public/diagrams/v07-samples.png", optimize=True)
+img.save(os.path.expanduser("~/AlpsCode/ai/vidyalai/public/diagrams/v07-samples.png"), optimize=True)
 print(img.size)

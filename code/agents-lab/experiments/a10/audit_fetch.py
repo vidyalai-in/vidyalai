@@ -1,9 +1,10 @@
 """Sample cited claims, fetch each cited page now, and record what a reader would find there.
 For each sample: HTTP status, whether the cited_text occurs on the page (whitespace and case
 normalized, first 80 characters), and a text window around the match for the hand check."""
+import os
 import hashlib, html, json, random, re, urllib.request
 from pathlib import Path
-PAGES = Path("/home/amit/.cache/vidyalai-scratch/a10/pages"); PAGES.mkdir(exist_ok=True)
+PAGES = Path(os.path.expanduser("~/.cache/vidyalai-scratch/a10/pages")); PAGES.mkdir(exist_ok=True)
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 cites = [json.loads(l) for l in open("cites.jsonl")]
 random.seed(10)

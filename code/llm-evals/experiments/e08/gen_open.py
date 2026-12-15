@@ -1,10 +1,11 @@
 """Greedy HumanEval completions from a small open instruct model (same instruction as the API runs)."""
+import os
 import json, sys, time
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from pathlib import Path
-D, RUNS = "/home/amit/.cache/vidyalai-scratch/evals/data/", Path("/home/amit/.cache/vidyalai-scratch/e08/runs")
+D, RUNS = os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/"), Path(os.path.expanduser("~/.cache/vidyalai-scratch/e08/runs"))
 CODE_INSTR = ("Complete the following Python function. Reply with the complete function, including its "
               "signature and any imports it needs, in a single ```python code block, and nothing else.\n\n")
 name = sys.argv[1]; bs = int(sys.argv[2]) if len(sys.argv) > 2 else 16

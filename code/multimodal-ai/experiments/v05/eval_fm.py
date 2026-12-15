@@ -6,7 +6,7 @@ python eval_fm.py --sched linear --timing
 import argparse, json, os, subprocess, sys, threading, time
 import numpy as np
 import torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import ddpm, fmnist_eval as fe
 
 p = argparse.ArgumentParser()
@@ -16,7 +16,7 @@ p.add_argument("--seeds", default="0"); p.add_argument("--timing", action="store
 p.add_argument("--save_samples", default=""); p.add_argument("--ckpt", default="ckpt.pt"); p.add_argument("--tag", default="")
 a = p.parse_args()
 dev = "cuda"
-run = f"/home/amit/.cache/vidyalai-scratch/v05/runs/fm_{a.sched}"
+run = os.path.expanduser(f"~/.cache/vidyalai-scratch/v05/runs/fm_{a.sched}")
 c = torch.load(f"{run}/{a.ckpt}", map_location=dev, weights_only=False)
 st = c["state"]; arch = st.get("arch", {"ch": 32, "nres": 2})
 model = ddpm.UNet(**arch).to(dev); model.load_state_dict(c["ema"]); model.eval()

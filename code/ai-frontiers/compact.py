@@ -26,6 +26,7 @@ Pieces:
 Every API call goes through ledger.create with part id "n10".
 """
 
+import os
 import json
 import random
 import re
@@ -34,7 +35,7 @@ import threading
 import time
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger  # noqa: E402
 
 
@@ -64,7 +65,7 @@ ledger._entries = _IncrementalEntries()
 
 PART = "n10"
 MODEL = "claude-haiku-5-5"
-ROOT = Path("/home/amit/.cache/vidyalai-scratch/n10")
+ROOT = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n10"))
 N_WORK = 96          # work turns before the late questions
 K_COMPACT = 20       # compaction every K turns (summary, brief, notes arms)
 W_RECENT = 6         # turns kept verbatim after a compaction

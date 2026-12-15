@@ -17,17 +17,17 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger  # noqa: E402
 
 PART = "n12"
-ROOT = Path("/home/amit/.cache/vidyalai-scratch/n12")
+ROOT = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n12"))
 TASK = ROOT / "task"
 HIDDEN = ROOT / "hidden"
 BASELINE = ROOT / "baseline" / "solution.py"
 TEMPLATE_CACHE = ROOT / "triton_cache_template"
-VENV = Path("/home/amit/.cache/vidyalai-scratch/frontiers/.venv")
-LOCK = "/home/amit/.cache/vidyalai-scratch/gpu.lock"
+VENV = Path(os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/.venv"))
+LOCK = os.path.expanduser("~/.cache/vidyalai-scratch/gpu.lock")
 LOCKLOG = ROOT / "gpu_lock_log.jsonl"
 
 ARMS = {

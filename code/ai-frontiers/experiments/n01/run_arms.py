@@ -1,9 +1,10 @@
 """Run CraftWorld arms over seeds; resumable. Usage: run_arms.py <arm> <seed_from> <seed_to> [workers]
 arms: solo240, team4_240, team4_480, sonnet_solo240 ..."""
+import os
 import sys, json, threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import craftworld as cw, ledger
 
 ARMS = {"solo240": (1, 240, "claude-haiku-5-5"), "team4_240": (4, 240, "claude-haiku-5-5"),
@@ -12,7 +13,7 @@ ARMS = {"solo240": (1, 240, "claude-haiku-5-5"), "team4_240": (4, 240, "claude-h
 arm, a, b = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 workers = int(sys.argv[4]) if len(sys.argv) > 4 else 6
 size, total, model = ARMS[arm]
-out = Path("/home/amit/.cache/vidyalai-scratch/n01/runs"); out.mkdir(exist_ok=True)
+out = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n01/runs")); out.mkdir(exist_ok=True)
 summ = out / "summaries.jsonl"
 done = {json.loads(l)["label"] for l in summ.read_text().splitlines()} if summ.exists() else set()
 lock = threading.Lock()

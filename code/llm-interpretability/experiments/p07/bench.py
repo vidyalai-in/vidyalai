@@ -1,5 +1,6 @@
+import os
 import sys, time, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import sae as S
 torch.backends.cuda.matmul.allow_tf32 = True
 x = torch.randn(4096, 768, device="cuda") * 3.7

@@ -1,7 +1,8 @@
 """Run all arms, interleaved. Resumable: skips run ids already in runs/summary.jsonl."""
+import os
 import json, sys
 from pathlib import Path
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import mleagent as M
 import ledger
 done = set()

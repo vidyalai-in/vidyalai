@@ -1,7 +1,8 @@
+import os
 import pickle, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 from tokenizers import Tokenizer
-T2 = "/home/amit/.cache/vidyalai-scratch/t02"
+T2 = os.path.expanduser("~/.cache/vidyalai-scratch/t02")
 py = pickle.load(open(f"{T2}/tok/bench-py-10mb-4096.pkl", "rb"))
 hf = Tokenizer.from_file(f"{T2}/tok/bench-hf-10mb-4096.json")
 bs = list(range(ord("!"), ord("~") + 1)) + list(range(ord("¡"), ord("¬") + 1)) + list(range(ord("®"), ord("ÿ") + 1))

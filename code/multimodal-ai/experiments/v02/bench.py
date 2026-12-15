@@ -1,6 +1,7 @@
 # Exp 1a: latency, throughput, peak GPU memory and FLOPs vs input resolution, ViT-B/16 vs ResNet-50 (fp16).
+import os
 import sys, json, time, torch, numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import vit as L
 from torch.utils.flop_counter import FlopCounterMode
 torch.backends.cudnn.benchmark = True
@@ -37,5 +38,5 @@ for name, m in models.items():
         rows.append(row); print({k: (round(v, 2) if isinstance(v, float) else v) for k, v in row.items() if not k.endswith("_all")}, flush=True)
 meta = {"gpu": torch.cuda.get_device_name(), "torch": torch.__version__, "dtype": "float16", "batch": B,
         "params_vit": L.n_params(models["vit_b16"]), "params_resnet": L.n_params(models["resnet50"])}
-json.dump({"meta": meta, "rows": rows}, open("/home/amit/.cache/vidyalai-scratch/v02/results/bench.json", "w"), indent=1)
+json.dump({"meta": meta, "rows": rows}, open(os.path.expanduser("~/.cache/vidyalai-scratch/v02/results/bench.json"), "w"), indent=1)
 print(meta)

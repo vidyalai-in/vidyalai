@@ -1,11 +1,12 @@
 # Folded-GQA attention vs stock sdpa: same greedy output? and throughput on the gen_bench prompts.
+import os
 import sys, json, time, torch
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 from distill import teacher_generate, register_folded_gqa
 from transformers import AutoModelForCausalLM, AutoTokenizer
 name = "Qwen/Qwen2.5-1.5B-Instruct"
 tok = AutoTokenizer.from_pretrained(name)
-items = json.load(open('/home/amit/.cache/vidyalai-scratch/t13/data/prompts.json'))["train"][512:576]
+items = json.load(open(os.path.expanduser('~/.cache/vidyalai-scratch/t13/data/prompts.json')))["train"][512:576]
 convs = [it["prompt"] for it in items]
 res, greedy = [], {}
 for impl in ("sdpa", register_folded_gqa()):
@@ -25,4 +26,4 @@ same = sum(a == b for a, b in zip(greedy["sdpa"], greedy["sdpa_folded"]))
 print("greedy identical:", same, "of 16")
 for a, b in zip(greedy["sdpa"], greedy["sdpa_folded"]):
     if a != b: print("DIFF\n", a[:200], "\n", b[:200])
-json.dump({"runs": res, "greedy_identical": same}, open('/home/amit/.cache/vidyalai-scratch/t13/post/gen_bench2.json', 'w'), indent=1)
+json.dump({"runs": res, "greedy_identical": same}, open(os.path.expanduser('~/.cache/vidyalai-scratch/t13/post/gen_bench2.json'), 'w'), indent=1)

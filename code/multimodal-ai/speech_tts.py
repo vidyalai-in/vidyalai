@@ -7,7 +7,7 @@ background nvidia-smi sampler. Never used for cloning: voices are the stock pack
 import os, re, json, time, threading, subprocess, statistics
 import numpy as np
 
-os.environ.setdefault("HF_HOME", "/home/amit/.cache/vidyalai-scratch/hf")
+os.environ.setdefault("HF_HOME", os.path.expanduser("~/.cache/vidyalai-scratch/hf"))
 SR = 24000           # Kokoro output rate
 FRAME_S = 600 / SR   # one predicted-duration frame = 25 ms
 NVSMI = "/usr/lib/wsl/lib/nvidia-smi"

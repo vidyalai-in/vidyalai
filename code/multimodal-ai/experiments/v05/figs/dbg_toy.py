@@ -1,4 +1,5 @@
-import sys; sys.path.insert(0,'/home/amit/.cache/vidyalai-scratch/mm/lab'); sys.path.insert(0,'/home/amit/.cache/vidyalai-scratch/v05'); sys.argv=['x']
+import os
+import sys; sys.path.insert(0,os.path.expanduser('~/.cache/vidyalai-scratch/mm/lab')); sys.path.insert(0,os.path.expanduser('~/.cache/vidyalai-scratch/v05')); sys.argv=['x']
 import torch, ddpm, toy, time, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 torch.set_num_threads(4)
 steps=int(sys.argv[1]) if len(sys.argv)>1 else 20000

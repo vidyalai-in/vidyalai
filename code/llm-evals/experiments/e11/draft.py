@@ -1,6 +1,7 @@
 """Draft candidate items for each article with Haiku 5.5 (single calls through the ledger)."""
+import os
 import sys, json
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab"); sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab")); sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger, own_eval as oe
 parts = [int(x) for x in sys.argv[1:]]
 arts = oe.load_articles()

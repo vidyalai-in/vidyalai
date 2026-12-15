@@ -2,13 +2,14 @@
 every model), written tokens, forward positions, wall time, and for latent models two interventions:
 fewer continuous thoughts than trained, and swapping one continuous thought with another problem's.
 Usage: evaluate.py SEED [MODES...]  -> results/eval_<mode>_s<seed>.json"""
+import os
 import sys, json, time, statistics, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import latent as L
 
 seed = int(sys.argv[1]); modes = sys.argv[2:] or L.MODES
 NT = 1000
-R = "/home/amit/.cache/vidyalai-scratch/n13"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/n13")
 
 def problems(k, salt=0):
     g = torch.Generator(device="cuda").manual_seed(5000 + 17 * k + salt)  # fixed test set, never used in training

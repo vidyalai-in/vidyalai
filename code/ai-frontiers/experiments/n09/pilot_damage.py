@@ -1,5 +1,6 @@
+import os
 import sys, json, time, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import selfrewrite as sr
 dev = sys.argv[1] if len(sys.argv) > 1 else "cuda"
 t0 = time.time()
@@ -24,4 +25,4 @@ for seed in (0, 1):
     for lam in (1, 3, 8):
         st, rec = sr.damage(base, "lowrank", seed, lam); ev(st, f"lowrank s{seed} lam{lam} L{rec['layer']}")
 print("secs", time.time() - t0)
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/n09/results/pilot_damage.json", "w"), indent=1)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/n09/results/pilot_damage.json"), "w"), indent=1)

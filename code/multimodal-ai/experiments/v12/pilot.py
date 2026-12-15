@@ -1,5 +1,6 @@
+import os
 import sys, time, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import video as V, fmnist_eval as fe
 torch.backends.cuda.matmul.allow_tf32 = True
 x, y = fe.load("train"); x = x.cuda()

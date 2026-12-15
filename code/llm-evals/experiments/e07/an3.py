@@ -1,5 +1,6 @@
+import os
 import sys, json, numpy as np, pandas as pd
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import arena
 o = json.load(open("runs/exp3.json"))
 d = pd.DataFrame({k: o[k] for k in ["models","bt","sc_both","sc_length","sc_markdown","sc_lo","sc_hi","mean_tokens","mean_markdown","se_session","se_vote"]})

@@ -1,7 +1,8 @@
 """Packing vs padding, measured on the packed train stream."""
+import os
 import sys, json
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 import data
 T = 1024
 file_of, start, length = data.load_documents()
@@ -29,4 +30,4 @@ res = dict(train_docs=len(L), train_tokens=int(total), doc_len_median=float(np.m
            padding_rows=int(rows.sum()), padding_fraction=float(pad_frac),
            windows=int(n_win), windows_with_boundary=float((eots_per_window > 0).mean()), mean_docs_per_window=float(eots_per_window.mean() + 1),
            tokens_after_a_boundary_in_window=float(cross / total))
-print(json.dumps(res, indent=1)); json.dump(res, open("/home/amit/.cache/vidyalai-scratch/t03/packing.json", "w"), indent=1)
+print(json.dumps(res, indent=1)); json.dump(res, open(os.path.expanduser("~/.cache/vidyalai-scratch/t03/packing.json"), "w"), indent=1)

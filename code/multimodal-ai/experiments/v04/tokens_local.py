@@ -1,6 +1,7 @@
 """Image tokens per image for the two local VLMs, from their processors alone (CPU, no weights)."""
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import vlm
 from transformers import AutoProcessor
 it = vlm.make_items(5)[0]

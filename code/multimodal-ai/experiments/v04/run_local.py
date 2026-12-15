@@ -3,7 +3,7 @@
 usage: run_local.py MODEL_ID OUT.jsonl --sizes 224 448 896 [--longest-edge N] [--limit N] [--time]
 """
 import argparse, json, os, sys, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import vlm
 
 ap = argparse.ArgumentParser()

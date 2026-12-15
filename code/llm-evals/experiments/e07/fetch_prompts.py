@@ -4,7 +4,7 @@ scratch folder; it is never committed or quoted."""
 import json, os, random
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
-DL = "/home/amit/.cache/vidyalai-scratch/e07/dl"
+DL = os.path.expanduser("~/.cache/vidyalai-scratch/e07/dl")
 p = hf_hub_download("lmarena-ai/arena-human-preference-140k", "data/train-00003-of-00007.parquet", repo_type="dataset", local_dir=DL)
 t = pq.read_table(p, columns=["id", "conversation_a", "language", "is_code", "conv_metadata", "category_tag"]).to_pylist()
 os.remove(p)
@@ -21,6 +21,6 @@ for r in t:
                  "n_criteria": sum(bool(v) for v in r["category_tag"]["criteria_v0.1"].values())})
 random.Random(0).shuffle(cand)
 print("candidates", len(cand))
-with open("/home/amit/.cache/vidyalai-scratch/e07/data/e07-arena-prompts.jsonl", "w") as f:
+with open(os.path.expanduser("~/.cache/vidyalai-scratch/e07/data/e07-arena-prompts.jsonl"), "w") as f:
     for c in cand[:400]:
         f.write(json.dumps(c) + "\n")

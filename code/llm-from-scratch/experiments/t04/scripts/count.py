@@ -1,4 +1,5 @@
-import sys; sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+import os
+import sys; sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 from model import GPT, MAIN, SMALL, param_formula
 
 for name, cfg in [("main", MAIN), ("small", SMALL)]:

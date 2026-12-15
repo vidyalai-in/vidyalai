@@ -32,7 +32,7 @@
   iso_s33 (4.0 tok/p, 504 steps, ~0.5 h) cut to stay under ~12 h.
 - Predicted (notes/plan.txt, sustained tok/s s11 178k, s15 125k, s22 105k, s33 70k, s47 51.5k): main 9.87 h of steps,
   +iso 1.14 h = 11.0 h; with compile/eval/ckpt overhead about 11.3 h.
-- Launch: cd t08/scripts && nohup flock /home/amit/.cache/vidyalai-scratch/gpu.lock bash run_sweep.sh > ../logs/sweep.nohup 2>&1 &
+- Launch: cd t08/scripts && nohup flock ~/.cache/vidyalai-scratch/gpu.lock bash run_sweep.sh > ../logs/sweep.nohup 2>&1 &
 
 ## Phase B (2026-10-28)
 - Sweep 13:19:53 -> 01:20:01 (12 h 00 min), one try each, exit 0, no divergence (logs/sweep.out). post/analyze.out per run.

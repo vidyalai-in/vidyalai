@@ -1,6 +1,7 @@
 # Compare prompt templates and BOS on the fact table (GPT-2 small, fp32, processed weights).
+import os
 import sys, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp"); sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/p01/scripts")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp")); sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/p01/scripts"))
 from lab import hooks as H
 from facts import FACTS
 torch.set_grad_enabled(False)

@@ -1,8 +1,9 @@
 """Decode speed with a static KV cache and torch.compile (Transformers' compiled generate path).
 Same prompt and settings as run_local.py speed: item w00, greedy, 256 new tokens, batch 1."""
+import os
 import json, sys, time, torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers"))
 from lab import openweights as O
 m = sys.argv[1]; tag = m.split("/")[-1] + "_bf16"
 tok = AutoTokenizer.from_pretrained(m)

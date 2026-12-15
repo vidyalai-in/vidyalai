@@ -1,9 +1,10 @@
 # Build the part-of-speech probing set from UD English EWT v2.18 (CC BY-SA 4.0).
 # Words inside multiword tokens (e.g. "don't" = do + n't) are kept in the text but not probed,
 # because they have no character span of their own.
+import os
 import json, random
-D = "/home/amit/.cache/vidyalai-scratch/interp/data/p03/ud"
-OUT = "/home/amit/.cache/vidyalai-scratch/p03/runs/pos_data.json"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p03/ud")
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/p03/runs/pos_data.json")
 
 
 def read(path):

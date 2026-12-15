@@ -1,6 +1,6 @@
 # Collect per-checkpoint results into post/summary.json (small; used by the charts and the article).
 import json, glob, os, numpy as np
-R = "/home/amit/.cache/vidyalai-scratch/p10/runs"; P = "/home/amit/.cache/vidyalai-scratch/p10/post"; os.makedirs(P, exist_ok=True)
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p10/runs"); P = os.path.expanduser("~/.cache/vidyalai-scratch/p10/post"); os.makedirs(P, exist_ok=True)
 E = np.load(f"{R}/evalsets.npz")
 def ci(x): x = np.asarray(x, float); x = x[~np.isnan(x)]; return [round(float(x.mean()), 4), round(float(1.96 * x.std(ddof=1) / np.sqrt(len(x))), 4)]
 out = {"H_uni": float(E["H_uni"]), "H_bi": float(E["H_bi"]), "n_allowed": int(E["n_allowed"]), "runs": {}}

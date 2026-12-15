@@ -1,6 +1,7 @@
 """Summaries for the n02 laptop demo -> results/local_summary.json"""
+import os
 import json, glob, random, statistics as S, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers"))
 from lab import openweights as O
 out = {"speed": {}, "eval": {}}
 for f in sorted(glob.glob("runs/*_speed*.jsonl")):

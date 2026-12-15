@@ -1,9 +1,10 @@
 """Summarize CraftWorld runs into results/n01-results.json (small, committable)."""
+import os
 import json, math, sys
 from collections import Counter, defaultdict
 import numpy as np
 from scipy.stats import binomtest
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 from craftworld import MILESTONES
 
 def wilson(k, n, z=1.959964):
@@ -19,13 +20,13 @@ def boot(xs, f=np.mean, n=10000, seed=0):
     bs = [f(r.choice(xs, len(xs))) for _ in range(n)]
     return [float(f(xs)), float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))]
 
-rows = [json.loads(l) for l in open("/home/amit/.cache/vidyalai-scratch/n01/runs/summaries.jsonl")]
+rows = [json.loads(l) for l in open(os.path.expanduser("~/.cache/vidyalai-scratch/n01/runs/summaries.jsonl"))]
 
 def transcript_stats(label):
     """From the JSONL transcript: longest idle streak per agent (wait or no command) before the game
     ended unwon with actions left, handoff actions, and duplicate scouting (an agent's first visit to a
     site a teammate had already visited)."""
-    acts = [json.loads(l) for l in open(f"/home/amit/.cache/vidyalai-scratch/n01/runs/{label}.jsonl")]
+    acts = [json.loads(l) for l in open(os.path.expanduser(f"~/.cache/vidyalai-scratch/n01/runs/{label}.jsonl"))]
     acts = [a for a in acts if a["event"] == "action"]
     streak, best = defaultdict(int), defaultdict(int)
     visited_by = defaultdict(set)
@@ -115,7 +116,7 @@ for a, b in [("solo240", "team4_240"), ("solo240", "team2_240"), ("solo240", "te
         p = binomtest(a_only, a_only + b_only, 0.5).pvalue if a_only + b_only else 1.0
         pairs[f"{a}_vs_{b}"] = dict(seeds=len(common), a_only=a_only, b_only=b_only, both=sum(by[a][s]["success"] and by[b][s]["success"] for s in common), mcnemar_p=p)
 out["_paired"] = pairs
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/n01/results/n01-results.json", "w"), indent=1, default=str)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/n01/results/n01-results.json"), "w"), indent=1, default=str)
 for arm, o in out.items():
     if arm.startswith("_"): print(json.dumps(o, indent=1)); continue
     print(f"\n== {arm}: {o['success']}/{o['n']} = {o['success_rate']:.0%} CI {o['success_ci'][0]:.0%}-{o['success_ci'][1]:.0%}; outcomes {dict(o['outcomes'])}")

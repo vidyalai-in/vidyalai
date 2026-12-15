@@ -6,6 +6,7 @@ no interfaces, so no network), with a 1 GB address-space limit, 10 s of CPU and 
 timeout. The child prints one JSON line per test.
 """
 
+import os
 import json
 import resource
 import shutil
@@ -15,7 +16,7 @@ import tempfile
 from pathlib import Path
 
 SANDBOX = Path(__file__).with_name("sandbox")
-PY = "/home/amit/.cache/vidyalai-scratch/agents/.venv/bin/python"
+PY = os.path.expanduser("~/.cache/vidyalai-scratch/agents/.venv/bin/python")
 
 CHILD = r'''
 import json, sys

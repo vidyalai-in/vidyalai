@@ -5,16 +5,17 @@ usage: search.py pilot ARM            # 3 single first-round calls through ledge
        search.py run ARM SEEDS ROUNDS # one Message Batch per round across all seeds
 Every Claude call goes through ledger.py (part id n07). Log: runs/search_<arm>.jsonl
 """
+import os
 import json, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import ledger  # noqa: E402
 import mathsearch as M  # noqa: E402
 
 PART = "n07"
-OUT = Path("/home/amit/.cache/vidyalai-scratch/n07/runs")
+OUT = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n07/runs"))
 CANDS = 2  # programs sampled per round per seed
 ARMS = {
     "haiku_off": dict(model="claude-haiku-5-5", thinking={"type": "disabled"}, effort="medium", max_tokens=4000),

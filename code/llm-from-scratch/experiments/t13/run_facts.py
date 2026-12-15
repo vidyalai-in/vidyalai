@@ -1,6 +1,6 @@
 # Facts for each Part 13 run: steps, tokens, wall time, tokens/s, final val, GPU clocks and power from nvidia-smi logs.
 import json, statistics, sys, os
-R, L = '/home/amit/.cache/vidyalai-scratch/t13/runs', '/home/amit/.cache/vidyalai-scratch/t13/logs'
+R, L = os.path.expanduser('~/.cache/vidyalai-scratch/t13/runs'), os.path.expanduser('~/.cache/vidyalai-scratch/t13/logs')
 def smi(tag):
     rows = [l.split(', ') for l in open(f'{L}/smi_{tag}.csv') if l.count(',') >= 5]
     busy = [r for r in rows if float(r[3]) > 20]               # samples while the GPU was working
@@ -27,4 +27,4 @@ for run, tags in (("ce_s15", ["ce_s15"]), ("kd_s15_t1", ["kd_s15_t1"]), ("kd_s15
                 "val": sorted(vals.items()), "final_train": steps[max(steps)], "peak_mem": [e["peak_mem_gib"] for e in ends],
                 "smi": smi(tags[0])}
     print(run, {k: v for k, v in out[run].items() if k not in ("val", "final_train", "smi")}, out[run]["val"][-1], out[run]["smi"])
-json.dump(out, open('/home/amit/.cache/vidyalai-scratch/t13/post/run_facts.json', 'w'), indent=1)
+json.dump(out, open(os.path.expanduser('~/.cache/vidyalai-scratch/t13/post/run_facts.json'), 'w'), indent=1)

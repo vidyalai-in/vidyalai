@@ -1,8 +1,9 @@
 # What DPO did to the <|end|> token: log-probability of the closing <|end|> of every held-out chosen and
 # rejected reply, under the SFT model and each DPO model; and the mean change on the other reply tokens.
 # usage: python end_token.py tag=path ...
+import os
 import sys, json
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/t11/scripts')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/t11/scripts'))
 import torch, torch.nn.functional as F
 from helpers import SFT
 from dpo import Pairs, collate_pairs
@@ -29,4 +30,4 @@ for tag, path in models.items():
     out[tag] = {k: v[0] / v[1] for k, v in s.items()}
     print(tag, out[tag], flush=True)
     del model
-json.dump(out, open('/home/amit/.cache/vidyalai-scratch/t11/post/end_token.json', 'w'), indent=1)
+json.dump(out, open(os.path.expanduser('~/.cache/vidyalai-scratch/t11/post/end_token.json'), 'w'), indent=1)

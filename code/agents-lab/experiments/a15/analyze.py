@@ -3,12 +3,13 @@ completed task, latency percentiles, cache hit rate. Repeat 0 is the pilot and i
 
 Usage: python analyze.py [arm ...]
 """
+import os
 import json
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import numpy as np  # noqa: E402
 from costlat import pct  # noqa: E402
 from evals import task_bootstrap, wilson  # noqa: E402

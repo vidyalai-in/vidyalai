@@ -20,7 +20,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-HF = os.environ.setdefault("HF_HOME", "/home/amit/.cache/vidyalai-scratch/hf")
+HF = os.environ.setdefault("HF_HOME", os.path.expanduser("~/.cache/vidyalai-scratch/hf"))
 
 CIFAR10_CLASSES = ["airplane", "automobile", "bird", "cat", "deer",
                    "dog", "frog", "horse", "ship", "truck"]

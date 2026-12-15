@@ -1,14 +1,15 @@
 # How often do replies pad to extra columns and answer with a leading zero ("The answer is 042.")?
 # Greedy on the 500 held-out problems and the 200 4-digit ones; also accuracy if leading zeros were rejected.
+import os
 import sys, re, json
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 from grpo import test_set, sample, reward
 from sft import chat_tokenizer, prompt_ids
 from snapshots import load
 tok, tests, out = chat_tokenizer(), test_set(), {}
 STEP = re.compile(r"(\d) \+ (\d)(?: \+ (\d))? = (\d+), write (\d)")
 for tag, path in (("warm_mixed", "warm_mixed"), ("grpo_mixed", "grpo_mixed")):
-    model = load(f'/home/amit/.cache/vidyalai-scratch/t12/runs/{path}/model_final.pt')
+    model = load(os.path.expanduser(f'~/.cache/vidyalai-scratch/t12/runs/{path}/model_final.pt'))
     res = {}
     for split in ("test", "4digit"):
         probs = tests[split]
@@ -25,4 +26,4 @@ for tag, path in (("warm_mixed", "warm_mixed"), ("grpo_mixed", "grpo_mixed")):
                       "worked": sum(t.startswith("Add") for t in texts) / len(texts)}
         print(tag, split, res[split], flush=True)
     out[tag] = res
-json.dump(out, open('/home/amit/.cache/vidyalai-scratch/t12/post/padding_mixed.json', 'w'), indent=1)
+json.dump(out, open(os.path.expanduser('~/.cache/vidyalai-scratch/t12/post/padding_mixed.json'), 'w'), indent=1)

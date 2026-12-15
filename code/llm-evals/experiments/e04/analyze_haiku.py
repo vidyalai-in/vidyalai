@@ -1,13 +1,14 @@
 """Part 4, experiments 2 and 3: Haiku 5.5 format variants, option rotations, and five extractors."""
+import os
 import json, sys
 from collections import Counter
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/e04/scripts")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/e04/scripts"))
 import mcq
 from haiku_common import ITEMS, CONDS
 
 tag = sys.argv[1] if len(sys.argv) > 1 else "claude-haiku-5-5"
-recs = [json.loads(l) for l in open(f"/home/amit/.cache/vidyalai-scratch/e04/runs/batch-{tag}.jsonl")]
+recs = [json.loads(l) for l in open(os.path.expanduser(f"~/.cache/vidyalai-scratch/e04/runs/batch-{tag}.jsonl"))]
 by = {}
 for r in recs:
     by.setdefault(r["cond"], {})[r["i"]] = r
@@ -93,7 +94,7 @@ for c in ("raw", "raw5"):
         out["conds"][c]["any_wrong_letter_vs_flex"] = sum(
             pick(c, i, "any") is not None and pick(c, i, "flex") is not None and pick(c, i, "any") != pick(c, i, "flex") for i in idx)
 
-json.dump(out, open(f"/home/amit/.cache/vidyalai-scratch/e04/runs/summary-{tag}.json", "w"), indent=1, default=str)
+json.dump(out, open(os.path.expanduser(f"~/.cache/vidyalai-scratch/e04/runs/summary-{tag}.json"), "w"), indent=1, default=str)
 
 def f(w):
     return f"{100*w[0]:5.1f} [{100*w[1]:4.1f}, {100*w[2]:4.1f}]"

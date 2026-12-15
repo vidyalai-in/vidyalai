@@ -1,9 +1,10 @@
 """full_val.py <run>...: whole-val-shard loss of each run's final snapshot (and the 40-batch subset as a check)."""
+import os
 import json, sys, time
 from snapshots import load, val_loss
 from sizes import SIZES
 from train import CONFIGS
-D = "/home/amit/.cache/vidyalai-scratch/t08"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/t08")
 for run in sys.argv[1:]:
     start = json.loads(open(f"{D}/runs/{run}/log.jsonl").readline())
     steps = start["args"]["steps"]

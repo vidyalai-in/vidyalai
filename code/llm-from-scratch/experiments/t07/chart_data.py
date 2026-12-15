@@ -1,6 +1,7 @@
 # Part 7: data lines for the diagrams/t07-*.py chart generators, from the run's logs (CPU only).
+import os
 import json, numpy as np
-D = "/home/amit/.cache/vidyalai-scratch/t07"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/t07")
 recs = [json.loads(l) for l in open(f"{D}/runs/main88/log.jsonl")]
 tr = [r for r in recs if "loss" in r]
 out = {}

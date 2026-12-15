@@ -5,15 +5,16 @@ usage: proofs.py pilot ARM FRAMING     # 4 single calls through ledger.create
        proofs.py batch ARM FRAMING     # one Message Batch, REPEATS replies per statement
 Every Claude call goes through ledger.py (part id n07). Log: runs/proofs_<arm>_<framing>.jsonl
 """
+import os
 import json, sys, time
 from pathlib import Path
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import ledger  # noqa: E402
 import mathsearch as M  # noqa: E402
 
 PART = "n07"
-OUT = Path("/home/amit/.cache/vidyalai-scratch/n07/runs")
+OUT = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n07/runs"))
 REPEATS = 3
 FMT = {"format": {"type": "json_schema", "schema": M.PROOF_SCHEMA}}
 ARMS = {

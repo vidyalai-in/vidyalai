@@ -1,6 +1,7 @@
 """analyze.py: per-run summary from runs/<name>/log.jsonl and logs/<name>.smi.csv."""
+import os
 import csv, json, statistics as st, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 RUNS = ["s11", "s15", "s22", "s33", "s47", "iso_s11", "iso_s22"]
 PRED = {"s11": 178000, "s15": 125000, "s22": 105000, "s33": 70000, "s47": 51500, "iso_s11": 178000, "iso_s22": 105000}
 out = {}

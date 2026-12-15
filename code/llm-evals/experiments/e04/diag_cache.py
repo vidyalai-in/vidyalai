@@ -1,14 +1,15 @@
 """Is the cached, batched path exact up to bf16 noise? Compare one item four ways."""
+import os
 import json, sys, torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import mcq
 mid = sys.argv[1]; dt = torch.float32 if "--fp32" in sys.argv else torch.bfloat16
 tok = AutoTokenizer.from_pretrained(mid)
 model = AutoModelForCausalLM.from_pretrained(mid, dtype=dt, device_map="cuda").eval()
 sc = mcq.LogProbScorer(model, tok)
-I = json.load(open("/home/amit/.cache/vidyalai-scratch/evals/data/mmlu-1140.json"))
-S = json.load(open("/home/amit/.cache/vidyalai-scratch/evals/data/e04-shots.json"))
+I = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/mmlu-1140.json")))
+S = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/e04-shots.json")))
 fmt = mcq.FORMATS["mmlu"]
 its = [I[20 + k] for k in range(3)]
 parts = [mcq.prompt(fmt, it, S[it["subject"]]["dev"]) for it in its]

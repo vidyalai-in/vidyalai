@@ -1,10 +1,11 @@
 """Summarize n07 runs into results.json (small; no code or replies, only counts and sizes)."""
+import os
 import json, re, sys, collections, statistics
 from pathlib import Path
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import mathsearch as M
 
-R = Path("/home/amit/.cache/vidyalai-scratch/n07/runs")
+R = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n07/runs"))
 NS = [str(n) for n in M.NS]
 out = {"known": {str(k): v for k, v in M.KNOWN.items()}}
 
@@ -121,11 +122,11 @@ for f in sorted(R.glob("proofs_*.jsonl")):
 out["proofs"] = proofs
 
 cost = collections.defaultdict(float)
-for l in open("/home/amit/.cache/vidyalai-scratch/agents/lab/ledger.jsonl"):
+for l in open(os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab/ledger.jsonl")):
     e = json.loads(l)
     if e["part"] == "n07":
         cost[re.sub(r" (round \d+|\d+|[ft]\d\d)$", "", e["note"])] += e["cost"]
 out["cost"] = {k: round(v, 4) for k, v in sorted(cost.items())}
 out["cost_total"] = round(sum(cost.values()), 4)
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/n07/results.json", "w"), indent=1)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/n07/results.json"), "w"), indent=1)
 print(json.dumps(out, indent=1)[:6000])

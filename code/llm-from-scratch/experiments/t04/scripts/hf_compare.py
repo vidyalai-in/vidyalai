@@ -1,4 +1,5 @@
 # Load our weights into Hugging Face's LlamaForCausalLM and compare logits.
+import os
 import torch
 from common import heldout_batch
 from model import GPT, MAIN
@@ -55,7 +56,7 @@ with torch.no_grad():                    # sharpen attention and vary the norm g
     for n, prm in rand.named_parameters():
         if prm.dim() == 1: prm.copy_(1 + 0.2 * torch.randn_like(prm))
 trained = GPT(MAIN).cuda().eval()
-trained.load_state_dict(torch.load("/home/amit/.cache/vidyalai-scratch/t04/overfit.pt"))
+trained.load_state_dict(torch.load(os.path.expanduser("~/.cache/vidyalai-scratch/t04/overfit.pt")))
 xo, yo = heldout_batch(B=4, T=1024)      # the batch it memorized
 hf = to_hf(rand)
 print("HF params", f"{sum(p.numel() for p in hf.parameters()):,}", "tied:", hf.lm_head.weight.data_ptr() == hf.model.embed_tokens.weight.data_ptr())

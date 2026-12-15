@@ -1,7 +1,8 @@
 # Graph breaks and graph size of the compiled 88M model (one forward under BF16 autocast).
+import os
 import sys
 import torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 from model import GPT, MAIN
 
 model = GPT(MAIN).cuda()

@@ -1,4 +1,5 @@
 """Behaviour metrics from transcripts: actions per turn, observations used, refused members, recoveries."""
+import os
 import glob
 import json
 import re
@@ -8,7 +9,7 @@ from collections import Counter, defaultdict
 pat = sys.argv[1] if len(sys.argv) > 1 else "*-haiku-medium-r*"
 OBS = {"screenshot", "zoom", "read_page", "find", "get_page_text"}
 agg = defaultdict(Counter)
-for f in glob.glob(f"/home/amit/.cache/vidyalai-scratch/a09/runs/{pat}.jsonl"):
+for f in glob.glob(os.path.expanduser(f"~/.cache/vidyalai-scratch/a09/runs/{pat}.jsonl")):
     name = f.rsplit("/", 1)[1]
     arm = name.split("-haiku")[0].split("-", 1)[1]
     turns = []

@@ -3,10 +3,11 @@ Sparse neuron (as s6): >= 20 firing tokens and < 1% of the 203,200 scored tokens
   one-domain:        >= 90% of firings in one domain... reported separately; here 'span' = domains with >= 10% of firings
   token-specific:    one normalized token type accounts for >= 50% of its firings
   mixed:             spans >= 2 domains, no type reaches 50%, and the top type differs between its two biggest domains"""
+import os
 import json, math
 import torch
 
-RUN = "/home/amit/.cache/vidyalai-scratch/p06/runs/"
+RUN = os.path.expanduser("~/.cache/vidyalai-scratch/p06/runs/")
 z = torch.load(RUN + "s6_counts.pt")
 e = torch.load(RUN + "s7_events.pt")
 DOMS, NW, T = z["doms"], z["NW"], z["T"]

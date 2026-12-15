@@ -1,7 +1,8 @@
+import os
 import sys, json, re, pathlib
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab"); import ledger
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab")); import ledger
 cl = ledger.client()
-B = pathlib.Path("/home/amit/AlpsCode/ai/vidyalai/src/content/blog")
+B = pathlib.Path(os.path.expanduser("~/AlpsCode/ai/vidyalai/src/content/blog"))
 out = {}
 for f in sorted(B.glob("e0[1-8]-*.md")):
     t = f.read_text()

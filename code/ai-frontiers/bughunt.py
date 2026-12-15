@@ -5,13 +5,14 @@ one planted bug; its line(s) carry a marker comment in the source (/*@BUG*/ or #
 stripped before the model sees the code. The model is asked to detect, locate, classify and
 suggest a one-line fix. Nothing here exploits anything.
 """
+import os
 import json
 import math
 import random
 import re
 from pathlib import Path
 
-SRC = Path("/home/amit/.cache/vidyalai-scratch/n04/snippets_src")
+SRC = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n04/snippets_src"))
 
 CLASSES = ["off_by_one_write", "integer_overflow", "use_after_free", "sql_injection",
            "path_traversal", "missing_auth_check", "unsafe_deserialization", "other", "none"]

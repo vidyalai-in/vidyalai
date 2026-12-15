@@ -1,12 +1,13 @@
 """Experiment 1: DDPM on a 2D spiral, on the CPU. Trains 3 seeds, then sliced Wasserstein distance vs sampling steps."""
+import os
 import json, sys, time
 import numpy as np
 import torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import ddpm
 
 torch.set_num_threads(4)
-OUT = "/home/amit/.cache/vidyalai-scratch/v05/runs"
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/v05/runs")
 SCALE = None
 
 

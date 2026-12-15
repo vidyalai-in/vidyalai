@@ -1,15 +1,16 @@
 """Worked example for the article: token log-probabilities of one item seen 16 times, before and
 after training, and of one never-seen item, with every detector score (CPU, reads eval JSONs)."""
+import os
 import json, sys, zlib, math
 import numpy as np
 from transformers import AutoTokenizer
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import contamination as C
 
-RUNS = "/home/amit/.cache/vidyalai-scratch/e05/runs"
+RUNS = os.path.expanduser("~/.cache/vidyalai-scratch/e05/runs")
 tok = AutoTokenizer.from_pretrained("HuggingFaceTB/SmolLM2-135M")
-items = json.load(open("/home/amit/.cache/vidyalai-scratch/evals/data/e01-arc-challenge.json"))
+items = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/e01-arc-challenge.json")))
 G = json.load(open(f"{RUNS}/groups.json"))
 B0, B1 = json.load(open(f"{RUNS}/eval-base.json")), json.load(open(f"{RUNS}/eval-contam.json"))
 pos = {i: k for k, i in enumerate(B0["ids"])}

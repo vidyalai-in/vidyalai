@@ -5,7 +5,7 @@
   judge.py batch               one Batch API run over every guidance-sweep image not yet judged -> runs/judge.jsonl
 """
 import base64, io, json, os, sys, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger
 from PIL import Image
 

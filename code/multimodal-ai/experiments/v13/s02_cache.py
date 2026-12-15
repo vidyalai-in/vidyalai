@@ -6,12 +6,13 @@ Three arms, interleaved in rounds (order shuffled within each round), one new qu
   hit    cache_control on the last image, identical image(s) -> cache read (primed once beforehand)
 Sizes: S = page 1 at 1200 x 800 (1 image), L = page 1 at 2352 x 1568, XL = pages 1-8 at 2352 x 1568.
 Usage: s02_cache.py SIZE ROUNDS [TAGPREFIX]"""
+import os
 import json, random, sys, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import ledger, serving as S
 
-D = "/home/amit/.cache/vidyalai-scratch/v13"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/v13")
 MODEL = "claude-haiku-5-5"
 SYS = "Answer questions about the attached report pages. Reply with the number only."
 size, rounds = sys.argv[1], int(sys.argv[2])

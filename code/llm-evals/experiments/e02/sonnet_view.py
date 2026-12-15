@@ -1,10 +1,11 @@
 """Sonnet 5.5 (1 answer per item) on its stratified subset: all 370 flagged + 370 random ok items.
 Unparsed replies were re-asked (structured output) for ok and wrong_groundtruth items only, so only
 those strata are scored. Compared with Haiku's 3 answers on the same items. 95% bootstrap CIs over items."""
+import os
 import json, sys, re
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab"); import items
-R = "/home/amit/.cache/vidyalai-scratch/e02"
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab")); import items
+R = os.path.expanduser("~/.cache/vidyalai-scratch/e02")
 data = items.load_redux(); N = len(data)
 gold = np.array([d["answer"] for d in data]); et = np.array([d["error_type"] for d in data])
 sugg = np.array([items.suggested_answer(d) if items.suggested_answer(d) is not None else -1 for d in data])

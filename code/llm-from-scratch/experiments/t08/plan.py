@@ -1,6 +1,7 @@
 """plan.py: steps, tokens and predicted hours per run, from sizes.py and measured tokens/s."""
+import os
 import sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 from sizes import SIZES, counts
 # tokens per step, measured tok/s at that batch (micro-batch 16, compiled, fused)
 B = {"s11": 65536, "s15": 65536, "s22": 131072, "s33": 262144, "s47": 262144}

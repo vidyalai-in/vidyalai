@@ -5,16 +5,16 @@ Resumes from runs/<name>.ckpt if present.
 """
 import sys, json, os, time
 import torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import sae as S
 from transformer_lens import HookedTransformer
 
 torch.set_grad_enabled(False)
 torch.backends.cuda.matmul.allow_tf32 = True
 cfg = json.load(open(sys.argv[1]))
-R = "/home/amit/.cache/vidyalai-scratch/p07/runs"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p07/runs")
 ckpt = f"{R}/{cfg['name']}.ckpt"
-data = torch.load("/home/amit/.cache/vidyalai-scratch/interp/data/p07/gpt2-tokens.pt")
+data = torch.load(os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p07/gpt2-tokens.pt"))
 model = HookedTransformer.from_pretrained("gpt2", device="cuda")
 for p in model.parameters():
     p.requires_grad_(False)

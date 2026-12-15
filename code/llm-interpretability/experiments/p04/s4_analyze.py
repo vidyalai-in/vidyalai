@@ -1,7 +1,8 @@
 """Split WikiText tokens into 'induction-predictable' (the current token appeared earlier in the
 window AND the token that followed it then is the token to predict now) vs the rest; compare losses."""
+import os
 import json, numpy as np
-R = "/home/amit/.cache/vidyalai-scratch/p04/runs/"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p04/runs/")
 z = np.load(R + "s4_gpt2_tokens.npz")
 wiki = np.load(R + "wiki_gpt2.npy"); art = np.load(R + "wiki_gpt2_article.npy")
 n, T = wiki.shape
@@ -32,4 +33,4 @@ for tag in z.files:
     dp = np.nanmean(np.where(mask, d, np.nan), 1); dr = np.nanmean(np.where(~mask, d, np.nan), 1)
     out[tag]["d_pred"] = boot(dp, art); out[tag]["d_rest"] = boot(dr, art)
 print(json.dumps(out, indent=1))
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/p04/post/s4_gpt2.json", "w"), indent=1)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/p04/post/s4_gpt2.json"), "w"), indent=1)

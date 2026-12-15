@@ -1,10 +1,11 @@
 """What fills the window, turn by turn, in one naive run: python anatomy.py TAG TASK REPEAT"""
+import os
 import json
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger  # noqa: E402
 
 tag, task, k = sys.argv[1], sys.argv[2], int(sys.argv[3])

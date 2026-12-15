@@ -4,6 +4,7 @@ Usage: python run.py ARM REPEATS [task ids...] [--jobs N] [--first-repeat K]
 Arms: single-full, team-full, single-sized, team-sized, sonnet-team-full, sonnet-single-sized
 Writes runs/<arm>.jsonl (one summary line per run) and runs/transcripts/<arm>/<task>-r<k>/.
 """
+import os
 import argparse
 import json
 import re
@@ -12,8 +13,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/a05")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/a05"))
 import anthropic  # noqa: E402
 import ledger  # noqa: E402
 from multiagent import Limited, run_single, run_team  # noqa: E402

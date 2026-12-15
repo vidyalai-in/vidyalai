@@ -1,7 +1,7 @@
 #!/bin/bash
-cd /home/amit/.cache/vidyalai-scratch/v07
-P=/home/amit/.cache/vidyalai-scratch/mm/.venv/bin/python
-L="flock /home/amit/.cache/vidyalai-scratch/gpu.lock systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 bash gpu.sh"
+cd $HOME/.cache/vidyalai-scratch/v07
+P=$HOME/.cache/vidyalai-scratch/mm/.venv/bin/python
+L="flock $HOME/.cache/vidyalai-scratch/gpu.lock systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 bash gpu.sh"
 memok() { until [ $(free -m | awk '/Mem:/{print $7}') -ge 4500 ]; do sleep 30; done; }
 S=1,2,4,8,16,32,100
 memok; echo "$(date +%T) E1"

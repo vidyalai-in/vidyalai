@@ -1,7 +1,7 @@
 #!/bin/bash
 # llama-perplexity on the held-out slice for every GGUF (CPU, 8 threads), then KL divergence
 # of each quantized file against the F32 file's log-probabilities on the first 40 chunks.
-T=/home/amit/.cache/vidyalai-scratch/t15
+T=$HOME/.cache/vidyalai-scratch/t15
 BIN=$T/llama.cpp/build/bin
 mkdir -p $T/post/ppl
 for m in base88 chat88; do

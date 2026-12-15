@@ -1,7 +1,7 @@
 """One line per bench.py run: memory, speed, clocks (from nvidia-smi logs); writes t14/post/runs_summary.json."""
 import glob, json, os, statistics, sys
 sys.path.insert(0, os.path.dirname(__file__))
-R = "/home/amit/.cache/vidyalai-scratch/t14/runs"; P = "/home/amit/.cache/vidyalai-scratch/t14/post"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/t14/runs"); P = os.path.expanduser("~/.cache/vidyalai-scratch/t14/post")
 os.system(f"python3 {os.path.dirname(__file__)}/clocks.py > /dev/null")
 clk = json.load(open(f"{P}/clocks.json"))
 G = 2 ** 30

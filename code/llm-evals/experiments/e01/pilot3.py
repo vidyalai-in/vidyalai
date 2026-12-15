@@ -1,8 +1,9 @@
+import os
 import sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger, validity as V
-D = "/home/amit/.cache/vidyalai-scratch/evals/data"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/evals/data")
 cl = ledger.client()
 m = V.load(f"{D}/mmlu-1140.json")
 V.SYSTEM = "You are taking a multiple-choice test. Your entire reply must be one letter, the letter of your answer, with no explanation."

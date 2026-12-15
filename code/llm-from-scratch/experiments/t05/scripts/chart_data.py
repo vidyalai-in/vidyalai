@@ -1,6 +1,7 @@
 # Pull series out of the run logs as compact Python literals for the diagrams/t05-*.py generators.
+import os
 import json, sys
-R = "/home/amit/.cache/vidyalai-scratch/t05/runs/"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/t05/runs/")
 def load(name):
     rs = [json.loads(l) for l in open(R + name + "/log.jsonl")]
     tr = [(r["step"], round(r["loss"], 4), round(r["grad_norm"], 4), r["tokens"]) for r in rs if "loss" in r]

@@ -30,7 +30,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger  # noqa: E402
 
 class _IncrementalEntries:
@@ -60,7 +60,7 @@ class _IncrementalEntries:
 ledger._entries = _IncrementalEntries()
 
 PART = "n06"
-ROOT = Path("/home/amit/.cache/vidyalai-scratch/n06")
+ROOT = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n06"))
 TASKS = ROOT / "tasks"
 RUNS = ROOT / "runs"
 MODEL = "claude-haiku-5-5"

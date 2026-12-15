@@ -2,16 +2,17 @@
 For n = 13 (GPT-3) and n = 8 (Llama 3): the share of each item's n-grams (eval text: question and
 answer, SmolLM2 tokens) found in the stream, and how many items have any hit / a majority hit.
 Writes runs/ngram-stream.json."""
+import os
 import json, sys
 import numpy as np
 from transformers import AutoTokenizer
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import contamination as C
 
-RUNS = "/home/amit/.cache/vidyalai-scratch/e05/runs"
+RUNS = os.path.expanduser("~/.cache/vidyalai-scratch/e05/runs")
 tok = AutoTokenizer.from_pretrained("HuggingFaceTB/SmolLM2-135M")
-items = json.load(open("/home/amit/.cache/vidyalai-scratch/evals/data/e01-arc-challenge.json"))
+items = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/e01-arc-challenge.json")))
 G = json.load(open(f"{RUNS}/groups.json"))
 stream = np.fromfile(f"{RUNS}/stream.u16", dtype=np.uint16).astype(np.int64)
 out = {}

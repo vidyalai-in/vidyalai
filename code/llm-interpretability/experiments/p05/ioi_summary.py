@@ -1,10 +1,11 @@
 """Summaries of the IOI runs (CPU only). Writes post/ioi.json."""
+import os
 import json, sys
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import patching as P
 
-ROOT = "/home/amit/.cache/vidyalai-scratch/p05"
+ROOT = os.path.expanduser("~/.cache/vidyalai-scratch/p05")
 A = dict(np.load(f"{ROOT}/runs/ioi_A.npz"))
 try:
     A.update({k: v for k, v in np.load(f"{ROOT}/runs/ioi_B.npz").items() if k.startswith("path_")})

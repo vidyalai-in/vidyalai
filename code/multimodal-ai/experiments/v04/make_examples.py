@@ -1,10 +1,11 @@
 """Shown images: one read item (224 px vs 896 px) and one dense-count item, rendered by lab/vlm.py."""
+import os
 import sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import vlm
 from PIL import Image, ImageDraw
 items = {i.id: i for i in vlm.make_items(150)}
-OUT = "/home/amit/AlpsCode/ai/vidyalai/public/diagrams/"
+OUT = os.path.expanduser("~/AlpsCode/ai/vidyalai/public/diagrams/")
 
 it = items["read-022"]
 x, y = it.meta["x"], it.meta["y"]

@@ -2,9 +2,9 @@
 import os, sys, time, json
 threads = sys.argv[1]
 os.environ["RAYON_NUM_THREADS"] = threads
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 import data
-docs = [json.loads(l)["text"] for l in open("/home/amit/.cache/vidyalai-scratch/fromscratch/data/tokenizer-sample/heldout.jsonl")]
+docs = [json.loads(l)["text"] for l in open(os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch/data/tokenizer-sample/heldout.jsonl"))]
 nb = sum(len(d.encode()) for d in docs)
 tok = data.encoder()
 best = []

@@ -2,8 +2,9 @@
 # reward model, keep (best, worst) as (chosen, rejected), and save them as data/onpolicy/train_*.npy.
 # Prompts: those of the first N training pairs, the same prompts the off-policy run starts with.
 # usage: python onpolicy.py N K MAX_NEW
+import os
 import sys, json, time, statistics
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/t11/scripts')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/t11/scripts'))
 import torch
 from helpers import SFT, uf_prompts, sample_all, END
 from dpo import save_pairs
@@ -60,8 +61,8 @@ stats = {"prompts": N, "k": K, "max_new": MAX_NEW, "gen_seconds": round(t_gen, 1
          "chosen_longer": sum(x["chosen_len"] > x["rejected_len"] for x in info) / N,
          "gap_median": statistics.median(x["gap"] for x in info),
          "score_mean": statistics.mean(scores)}
-json.dump(stats, open('/home/amit/.cache/vidyalai-scratch/t11/post/onpolicy_data.json', 'w'), indent=1)
+json.dump(stats, open(os.path.expanduser('~/.cache/vidyalai-scratch/t11/post/onpolicy_data.json'), 'w'), indent=1)
 json.dump([{"prompt": texts[i * K][0], "replies": [texts[i * K + k][1] for k in range(K)],
             "scores": scores[i * K:(i + 1) * K]} for i in range(min(N, 40))],
-          open('/home/amit/.cache/vidyalai-scratch/t11/post/onpolicy_examples.json', 'w'), indent=1)
+          open(os.path.expanduser('~/.cache/vidyalai-scratch/t11/post/onpolicy_examples.json'), 'w'), indent=1)
 print(json.dumps(stats, indent=1))

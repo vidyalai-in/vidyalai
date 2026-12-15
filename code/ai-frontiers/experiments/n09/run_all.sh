@@ -1,7 +1,7 @@
 #!/bin/bash
 # usage: run_all.sh <worker_index 0|1>
-cd /home/amit/.cache/vidyalai-scratch/n09
-PY=/home/amit/.cache/vidyalai-scratch/frontiers/.venv/bin/python
+cd $HOME/.cache/vidyalai-scratch/n09
+PY=$HOME/.cache/vidyalai-scratch/frontiers/.venv/bin/python
 i=0
 for arm in haiku sonnet haiku_think; do
   reps="0 1 2"; [ "$arm" = sonnet ] && reps="0"

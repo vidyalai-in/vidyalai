@@ -10,7 +10,7 @@ import subprocess
 import threading
 import time
 
-os.environ.setdefault("HF_HOME", "/home/amit/.cache/vidyalai-scratch/hf")
+os.environ.setdefault("HF_HOME", os.path.expanduser("~/.cache/vidyalai-scratch/hf"))
 os.environ.setdefault("LD_LIBRARY_PATH", "/usr/lib/wsl/lib")
 
 import numpy as np

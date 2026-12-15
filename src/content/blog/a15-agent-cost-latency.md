@@ -168,8 +168,9 @@ Its accuracy, 97.2%, was the highest measured, and +8.3 points over the Haiku ba
 The Message Batches API takes many requests at once, processes them asynchronously at 50% of the normal price, and returns results when all have ended; the docs say "most batches finish in less than 1 hour" and a batch expires after 24 hours. An agent can't send its whole run as one batch, because each step depends on the tool results of the last. So `costlat.run_batch` advances many runs in lockstep: each round sends the next request of every unfinished run as one batch, waits for it to end, runs the tools, and builds the next round.
 
 ```python
+import os
 import sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger
 from costlat import run_batch
 from saltmere import SYSTEM, TASKS, make_tools

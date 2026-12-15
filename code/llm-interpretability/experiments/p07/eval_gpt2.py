@@ -3,17 +3,18 @@ Ours (runs/main.saes.pt) and two public ones via sae-lens: gpt2-small-res-jb blo
 and gpt2-small-resid-post-v5-32k blocks.7.hook_resid_post (OpenAI, Gao et al. 2024; same tensor).
 Also: firing counts per latent and top-20 activating tokens per latent, for our SAEs.
 """
+import os
 import sys, json, time
 import numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import sae as S
 from transformer_lens import HookedTransformer
 from sae_lens import SAE as LensSAE
 
 torch.set_grad_enabled(False)
 torch.backends.cuda.matmul.allow_tf32 = True
-R = "/home/amit/.cache/vidyalai-scratch/p07/runs"
-D = torch.load("/home/amit/.cache/vidyalai-scratch/interp/data/p07/gpt2-tokens.pt")
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p07/runs")
+D = torch.load(os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p07/gpt2-tokens.pt"))
 ev, doc = D["eval"], D["eval_doc"].numpy()
 model = HookedTransformer.from_pretrained("gpt2", device="cuda")
 L = 8

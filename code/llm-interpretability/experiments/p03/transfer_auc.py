@@ -1,13 +1,14 @@
 # Does the truth direction transfer to a second template? Threshold-free check with AUROC.
 # For each fold: mass-mean direction from the training cities (template 1), scored on held-out
 # cities in template 1 and template 2 ("{city} is a city in {country}.").
+import os
 import json, sys
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab.probes import load_layer, mass_mean_direction
 from sklearn.model_selection import GroupKFold
 from sklearn.metrics import roc_auc_score
-R = "/home/amit/.cache/vidyalai-scratch/p03/runs"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p03/runs")
 items = json.load(open(f"{R}/truth_data.json"))
 y = np.array([it["label"] for it in items]); city = np.array([it["city"] for it in items])
 folds = list(GroupKFold(n_splits=5).split(y, y, groups=city))

@@ -34,8 +34,8 @@ import time
 
 import numpy as np
 
-os.environ.setdefault("HF_HOME", "/home/amit/.cache/vidyalai-scratch/hf")
-LIBRI = "/home/amit/.cache/vidyalai-scratch/hf/librispeech/LibriSpeech"
+os.environ.setdefault("HF_HOME", os.path.expanduser("~/.cache/vidyalai-scratch/hf"))
+LIBRI = os.path.expanduser("~/.cache/vidyalai-scratch/hf/librispeech/LibriSpeech")
 SMI = "/usr/lib/wsl/lib/nvidia-smi"
 SR = 16000
 MODELS = {

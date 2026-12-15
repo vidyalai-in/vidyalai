@@ -19,15 +19,16 @@ Conventions
 """
 from __future__ import annotations
 
+import os
 import json
 from collections import defaultdict
 
 import numpy as np
 import torch
 
-BASE = "/home/amit/.cache/vidyalai-scratch/interp/models/gemma-2-2b-bf16"
-IT = "/home/amit/.cache/vidyalai-scratch/interp/models/gemma-2-2b-it-bf16"
-CITIES = "/home/amit/.cache/vidyalai-scratch/p03/runs/truth_data.json"
+BASE = os.path.expanduser("~/.cache/vidyalai-scratch/interp/models/gemma-2-2b-bf16")
+IT = os.path.expanduser("~/.cache/vidyalai-scratch/interp/models/gemma-2-2b-it-bf16")
+CITIES = os.path.expanduser("~/.cache/vidyalai-scratch/p03/runs/truth_data.json")
 
 
 def load_gemma(path=IT, device="cuda"):

@@ -1,10 +1,11 @@
 # Checks sampling.generate_batch against Part 4's model.generate and a full forward pass.
+import os
 import sys, time, torch
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 from sft import chat, chat_tokenizer, prompt_ids
 from snapshots import load
 from sampling import generate_batch
-SFT = '/home/amit/.cache/vidyalai-scratch/t10/runs/sft88/model_final.pt'
+SFT = os.path.expanduser('~/.cache/vidyalai-scratch/t10/runs/sft88/model_final.pt')
 model, tok = load(SFT), chat_tokenizer()
 U = lambda s: [{"role": "user", "content": s}]
 qs = ["What is the capital of France?", "Give me three tips for sleeping better.",

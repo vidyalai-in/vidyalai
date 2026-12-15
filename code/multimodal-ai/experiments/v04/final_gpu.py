@@ -1,6 +1,7 @@
 """All remaining GPU work in one locked job: SmolVLM at 896 with longest_edge 512, then timing splits."""
+import os
 import subprocess
-P = "/home/amit/.cache/vidyalai-scratch/mm/.venv/bin/python"
+P = os.path.expanduser("~/.cache/vidyalai-scratch/mm/.venv/bin/python")
 S, Q = "HuggingFaceTB/SmolVLM-256M-Instruct", "Qwen/Qwen2-VL-2B-Instruct"
 jobs = [
     [S, "local_smol.jsonl", "--sizes", "896", "--longest-edge", "512"],

@@ -11,6 +11,7 @@ Arms:
   team-h       Haiku 5.5 lead and workers, same settings
 Writes runs/<arm>.jsonl (one line per run) and runs/transcripts/<arm>/<task>-r<k>[.jsonl|/].
 """
+import os
 import argparse
 import json
 import sys
@@ -18,7 +19,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import anthropic  # noqa: E402
 import ledger  # noqa: E402
 from costlat import ADAPTIVE, DISABLED, run_loop, run_team  # noqa: E402

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Part 13, after the logit runs: three SFT runs on the sequence-distillation sets, then every evaluation.
-S=/home/amit/.cache/vidyalai-scratch; R=$S/t13/runs; G=$S/t13/scripts/gpu_run.sh; D=$S/t13/data; P=$S/t13/scripts
+S=$HOME/.cache/vidyalai-scratch; R=$S/t13/runs; G=$S/t13/scripts/gpu_run.sh; D=$S/t13/data; P=$S/t13/scripts
 lock() { flock $S/gpu.lock systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=0 "$@"; }
 for set in orig qwen_filt qwen_raw; do
   lock bash $G sft_$set -c "from distill import sft_train; sft_train('$D/seq/$set', ['--out', '$R/sft_$set', '--lr', '3e-4', '--epochs', '3', '--budget', '4096', '--accum', '8', '--warmup', '10', '--val-every', '25', '--ckpt-every', '50', '--fused'])"

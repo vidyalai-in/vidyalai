@@ -2,15 +2,16 @@
 # (train_000.bin, the first shard ShardLoader reads: steps 0 to ~190 of the 88M run).
 # Output: runs/ngram.npz with unigram counts (V,) and the bigram table in CSR form
 # (crow[V+1], col, count), all from integer counts; no smoothing.
+import os
 import sys, time
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 from data import read_shard
 
 V = 32768
-OUT = "/home/amit/.cache/vidyalai-scratch/p10/runs/ngram.npz"
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/p10/runs/ngram.npz")
 t0 = time.time()
-toks = read_shard("/home/amit/.cache/vidyalai-scratch/fromscratch/data/shards/train_000.bin")
+toks = read_shard(os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch/data/shards/train_000.bin"))
 N = len(toks)
 print("tokens", N, flush=True)
 uni = np.bincount(np.asarray(toks), minlength=V).astype(np.int64)

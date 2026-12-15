@@ -1,7 +1,8 @@
 # Fixed evaluation sets for every checkpoint (CPU only): repeated random tokens, validation windows,
 # and sequences sampled from the unigram and bigram models. Saved to runs/evalsets.npz.
+import os
 import sys, numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import dynamics as D
 allowed = D.frequent_tokens()
 rep = D.repeated_tokens(200, 50, seed=1, allowed=allowed, device="cpu").numpy()
@@ -15,5 +16,5 @@ H_uni = -ng.negH_uni
 H_bi = float(-ng.negH_bi.numpy()[bi[:, :-1]].mean())
 starts, lens = D.val_documents(511)
 print("allowed", len(allowed), "val docs >= 511 tokens", len(starts), "H_uni", H_uni, "H_bi(samples)", H_bi)
-np.savez("/home/amit/.cache/vidyalai-scratch/p10/runs/evalsets.npz", rep=rep, sel=sel, icl=icl, nat=nat,
+np.savez(os.path.expanduser("~/.cache/vidyalai-scratch/p10/runs/evalsets.npz"), rep=rep, sel=sel, icl=icl, nat=nat,
          uni=uni, bi=bi, H_uni=H_uni, H_bi=H_bi, n_allowed=len(allowed))

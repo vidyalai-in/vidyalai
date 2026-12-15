@@ -1,15 +1,16 @@
 """Summarize n04 runs: rates with Wilson CIs, a snippet-level bootstrap, misses, cost. Writes results.json."""
+import os
 import json
 import random
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import bughunt as B  # noqa: E402
 
-RUNS = Path("/home/amit/.cache/vidyalai-scratch/n04/runs")
-LEDGER = Path("/home/amit/.cache/vidyalai-scratch/agents/lab/ledger.jsonl")
+RUNS = Path(os.path.expanduser("~/.cache/vidyalai-scratch/n04/runs"))
+LEDGER = Path(os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab/ledger.jsonl"))
 ARMS = ["haiku_off", "sonnet_off", "haiku_think", "haiku_hay", "sonnet_hay", "haiku_patched", "sonnet_patched"]
 
 
@@ -113,7 +114,7 @@ def main():
                                                  boot95=[round(bs[100], 4), round(bs[3899], 4)])
     res["cost_total_usd"] = round(sum(cost.values()), 4)
     res["cost_by_note"] = {k: round(v, 4) for k, v in cost.items()}
-    Path("/home/amit/.cache/vidyalai-scratch/n04/results.json").write_text(json.dumps(res, indent=1))
+    Path(os.path.expanduser("~/.cache/vidyalai-scratch/n04/results.json")).write_text(json.dumps(res, indent=1))
     for arm in ARMS:
         if arm in res:
             a = res[arm]

@@ -5,7 +5,7 @@ ARM is <label>:<n_agents>x<turns_each>, e.g. solo:1x40 team4:4x10
 """
 import json, sys, traceback
 from concurrent.futures import ThreadPoolExecutor
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import os
 import swarm, ledger
 swarm.OUT_CAP = int(os.environ.get("OUT_CAP", "1000"))

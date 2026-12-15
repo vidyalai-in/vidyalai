@@ -2,7 +2,7 @@
 thinking disabled, max_tokens 5, validated against hand labels (runs/hand_labels.json).
 Usage: exp5_judge.py items | pilot | batch | collect"""
 import sys, json, os, time, random
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab"); sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab")); sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import asr
 MODEL = "claude-haiku-5-5"
 SYSTEM = ("You compare a reference transcript of read English speech with a speech recognizer's transcript. "

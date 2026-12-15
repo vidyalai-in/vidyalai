@@ -1,6 +1,7 @@
 """Full runs: HumanEval x10 (Haiku, thinking off) and MATH-500 x2 for each of two settings."""
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/e08/scripts")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/e08/scripts"))
 import api
 which = sys.argv[1]
 he = json.load(open(api.D + "e08-humaneval.json")); m5 = json.load(open(api.D + "e08-math500.json"))

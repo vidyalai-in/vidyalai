@@ -14,6 +14,7 @@ script check. `check_counterexample(item, reply)` decides whether a claimed coun
 Everything here was written for this article by the AI writing agent.
 """
 
+import os
 import json
 import math
 import random
@@ -67,7 +68,7 @@ def verify(values, n):
 
 # ---------------------------------------------------------------- sandboxed program runner
 
-WORKDIR = "/home/amit/.cache/vidyalai-scratch/n07/work"  # throwaway sandbox dirs, deleted after each run
+WORKDIR = os.path.expanduser("~/.cache/vidyalai-scratch/n07/work")  # throwaway sandbox dirs, deleted after each run
 
 RUNNER = r'''
 import json, sys, time

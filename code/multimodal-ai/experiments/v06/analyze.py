@@ -3,7 +3,7 @@
 import json, os, sys, itertools
 import numpy as np
 from PIL import Image
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 from sd import wilson
 
 R = {}

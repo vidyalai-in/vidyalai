@@ -1,10 +1,11 @@
 # What one soft target holds: the 88M teacher's next-token distribution after a short prefix, at T = 1 and T = 2 (CPU).
+import os
 import sys, torch, torch.nn.functional as F
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 from snapshots import load
 from tokenizer import load_production
 tok = load_production()
-m = load('/home/amit/.cache/vidyalai-scratch/t07/runs/main88/model_03360.pt', device='cpu')
+m = load(os.path.expanduser('~/.cache/vidyalai-scratch/t07/runs/main88/model_03360.pt'), device='cpu')
 for text in ["Plants make their own food through a process called", "The heart pumps blood through the"]:
     ids = [0] + tok.encode(text).ids
     with torch.no_grad():

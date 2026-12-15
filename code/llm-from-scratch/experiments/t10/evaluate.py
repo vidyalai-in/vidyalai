@@ -1,8 +1,9 @@
 # Before/after evaluation of one model: held-out response loss, fixed prompts (greedy and sampled),
 # reply statistics on held-out prompts, special-token embeddings, and Part 9's benchmarks.
 # usage: python evaluate.py <weights.pt> <tag> [--bench] [--gen N]
+import os
 import sys, json, time, statistics, torch
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 from sft import Conversations, response_loss, chat, chat_tokenizer, END
 from snapshots import load
 path, tag = sys.argv[1], sys.argv[2]
@@ -75,5 +76,5 @@ if bench:
         out["bench"][task] = summarize(score_task(lm, load_task(task)))
         print(task, out["bench"][task], round(time.time() - t0), flush=True)
 out["seconds"] = round(time.time() - t0, 1)
-json.dump(out, open(f"/home/amit/.cache/vidyalai-scratch/t10/post/{tag}.json", "w"), indent=1)
+json.dump(out, open(os.path.expanduser(f"~/.cache/vidyalai-scratch/t10/post/{tag}.json"), "w"), indent=1)
 print("done", out["seconds"])

@@ -1,15 +1,16 @@
 # True/false city statements: per-layer probes with city-disjoint 5-fold cross-validation.
 # Runs on CPU (1,134 statements). Usage: probe_truth.py gpt2|qwen
+import os
 import json, sys, time
 import numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab.probes import load_layer, train_probe, mass_mean_direction, bootstrap_ci
 from sklearn.model_selection import GroupKFold
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.linear_model import LogisticRegression
 
 torch.set_num_threads(4)
-R = "/home/amit/.cache/vidyalai-scratch/p03/runs"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p03/runs")
 which = sys.argv[1]
 A = f"{R}/acts/{which}"
 info = json.load(open(f"{A}/truth_cities/info.json"))

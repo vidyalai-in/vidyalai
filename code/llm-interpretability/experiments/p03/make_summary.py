@@ -1,6 +1,6 @@
 # Collect the small result files into post/ (committable, well under 400 KB in total).
 import json, os, shutil
-R = "/home/amit/.cache/vidyalai-scratch/p03/runs"; P = "/home/amit/.cache/vidyalai-scratch/p03/post"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p03/runs"); P = os.path.expanduser("~/.cache/vidyalai-scratch/p03/post")
 os.makedirs(P, exist_ok=True)
 pos = {"gpt2": json.load(open(f"{R}/pos_gpt2_all.json"))}
 a, b = json.load(open(f"{R}/pos_qwen_a.json")), json.load(open(f"{R}/pos_qwen_b.json"))

@@ -1,5 +1,6 @@
+import os
 import sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger
 cl = ledger.client()
 for f in sys.argv[1:]:

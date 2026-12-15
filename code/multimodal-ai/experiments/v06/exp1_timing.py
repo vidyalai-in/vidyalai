@@ -1,6 +1,7 @@
 # Experiment 1: where the time and memory go in one SD 1.5 image at 512 x 512 (fp16, RTX 4060 Laptop GPU).
+import os
 import json, sys, time, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import sd
 from torch.utils.flop_counter import FlopCounterMode
 from diffusers.models.attention_processor import AttnProcessor, AttnProcessor2_0

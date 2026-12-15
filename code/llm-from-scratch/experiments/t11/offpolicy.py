@@ -2,8 +2,9 @@
 # SFT model of (a) the chosen and rejected replies of the 1,370 held-out pairs, (b) the SFT model's own
 # samples (temperature 1, no top-k) for the same prompts. Also: how often the SFT model already ranks
 # chosen above rejected, by total and by per-token log-probability.
+import os
 import sys, json, time
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/t11/scripts')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/t11/scripts'))
 import numpy as np, torch
 from helpers import SFT, uf_prompts, sample_all, reply_logps, reply_stats
 from dpo import Pairs, all_logps
@@ -62,6 +63,6 @@ for p, (ids, e) in zip(prompts[:400], samples[:400]):
 v = torch.cat(vals)
 out["own_tok_below_-10"] = (v < -10).float().mean().item(); out["own_tok_median"] = v.median().item()
 out["seconds"] = round(time.time() - t0, 1)
-json.dump(out, open('/home/amit/.cache/vidyalai-scratch/t11/post/offpolicy.json', 'w'), indent=1)
-json.dump([[p, s] for p, s in zip(prompts[:50], samples[:50])], open('/home/amit/.cache/vidyalai-scratch/t11/post/offpolicy_samples.json', 'w'))
+json.dump(out, open(os.path.expanduser('~/.cache/vidyalai-scratch/t11/post/offpolicy.json'), 'w'), indent=1)
+json.dump([[p, s] for p, s in zip(prompts[:50], samples[:50])], open(os.path.expanduser('~/.cache/vidyalai-scratch/t11/post/offpolicy_samples.json'), 'w'))
 print(json.dumps(out, indent=1))

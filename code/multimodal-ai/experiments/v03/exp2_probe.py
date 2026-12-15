@@ -1,12 +1,13 @@
 """Exp 2: k-shot linear probe on frozen image embeddings vs zero-shot (CPU only).
 Train split: first 40,000 CIFAR-10 train images; L2 strength picked per k on the last 10,000."""
+import os
 import json, sys
 import numpy as np, torch
 import torch.nn.functional as F
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import clip_utils as cu
 torch.set_num_threads(4)
-OUT = "/home/amit/.cache/vidyalai-scratch/v03"
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/v03")
 which = sys.argv[1]
 d = torch.load(f"{OUT}/feats-{which}.pt", weights_only=False)
 Xtr, ytr = d["train"].float()[:40000], torch.tensor(d["train_y"][:40000])

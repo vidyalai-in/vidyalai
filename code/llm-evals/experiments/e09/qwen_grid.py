@@ -1,14 +1,15 @@
 """The same tasks on an open model with a 32K native window, with local prefix caching:
 each haystack is prefilled once and its KV cache is copied for every question.
 usage: qwen_grid.py <hf model id> <tag>"""
+import os
 import sys, json, time, copy
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import torch, transformers
 from transformers import AutoTokenizer, AutoModelForCausalLM
 import longctx as lc
 
 mid, tag = sys.argv[1], sys.argv[2]
-OUT = f"/home/amit/.cache/vidyalai-scratch/e09/runs/open-{tag}.jsonl"
+OUT = os.path.expanduser(f"~/.cache/vidyalai-scratch/e09/runs/open-{tag}.jsonl")
 LENGTHS = [0, 4000, 8000, 16000, 31500]   # Qwen tokens in the haystack prefix
 H, K = 4, 6
 MAXNEW = {"literal": 24, "onehop": 24, "vt": 128, "know": 16}

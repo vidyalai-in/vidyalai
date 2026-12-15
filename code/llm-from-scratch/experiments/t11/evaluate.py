@@ -6,8 +6,9 @@
 #     100 smol-smoltalk prompts (greedy and sampled, up to 256 tokens)
 #  4. KL(policy || reference) on 300 held-out UF prompts: samples at temperature 1, summed log-ratio
 #  5. Part 9's benchmarks (--bench)
+import os
 import sys, json, time
-sys.path.insert(0, '/home/amit/.cache/vidyalai-scratch/t11/scripts')
+sys.path.insert(0, os.path.expanduser('~/.cache/vidyalai-scratch/t11/scripts'))
 import numpy as np, torch
 from helpers import SFT, uf_prompts, smol_prompts, sample_all, reply_logps, reply_stats, mean_ci
 from dpo import Pairs, all_logps
@@ -15,7 +16,7 @@ from sft import chat, chat_tokenizer
 from snapshots import load
 path, tag = sys.argv[1], sys.argv[2]
 bench, quick, lite = '--bench' in sys.argv, '--quick' in sys.argv, '--lite' in sys.argv
-P = '/home/amit/.cache/vidyalai-scratch/t11/post/'
+P = os.path.expanduser('~/.cache/vidyalai-scratch/t11/post/')
 t0 = time.time()
 model, tok = load(path), chat_tokenizer()
 out = {"path": path, "tag": tag}

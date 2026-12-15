@@ -4,13 +4,14 @@
 # at the statement's final "." token at one layer: + for false statements, - for true ones.
 # Normalized indirect effect (NIE): 1 = false statements now look as TRUE as real true ones.
 # Usage: nudge.py gpt2|qwen
+import os
 import json, sys, time
 import numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab.probes import load_model, bos_id, load_layer, mass_mean_direction, bootstrap_ci
 from sklearn.model_selection import GroupKFold
 
-R = "/home/amit/.cache/vidyalai-scratch/p03/runs"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p03/runs")
 which = sys.argv[1]
 name, dtype = {"gpt2": ("gpt2", torch.float32), "qwen": ("Qwen/Qwen2.5-0.5B", torch.bfloat16)}[which]
 model = load_model(name, dtype=dtype); tok = model.tokenizer

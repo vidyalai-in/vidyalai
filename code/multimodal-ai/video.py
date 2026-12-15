@@ -18,6 +18,7 @@ Contents
 """
 from __future__ import annotations
 
+import os
 import math
 import statistics
 import subprocess
@@ -29,7 +30,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import fmnist_eval as fe  # noqa: E402
 
 SMI = "/usr/lib/wsl/lib/nvidia-smi"

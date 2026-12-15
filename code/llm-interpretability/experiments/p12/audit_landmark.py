@@ -1,9 +1,10 @@
 """Audit of Part 1's headline: DLA vs mean ablation on 168 landmark facts, under new templates.
 Usage: python audit_landmark.py gpt2|qwen   -> runs/landmark_<model>.json"""
+import os
 import json, sys, time
 import numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/p01/scripts")   # read-only import of Part 1's fact table
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/p01/scripts"))   # read-only import of Part 1's fact table
 from lab import hooks as H, replicate as R
 from facts import FACTS
 
@@ -33,12 +34,12 @@ for tag, tpl, low in TEMPLATES:
                       for i, l in enumerate(labs)},
          "seconds": round(time.time() - t1, 1)}
     out[tag] = o
-    np.savez_compressed(f"/home/amit/.cache/vidyalai-scratch/p12/runs/landmark_{which}_{tag}.npz", **{k: v for k, v in r.items() if k != "labels"})
+    np.savez_compressed(os.path.expanduser(f"~/.cache/vidyalai-scratch/p12/runs/landmark_{which}_{tag}.npz"), **{k: v for k, v in r.items() if k != "labels"})
     pc = o["per_comp"]
     print(tag, o["n"], "acc", round(o["top1_cities"][0], 3), "ld", [round(x, 2) for x in o["ld"]],
           "mlp0 cost", [round(x, 2) for x in pc["mlp0"]["cost"]], "rho", [round(x, 2) for x in ag["spearman"]],
           "top5", ag["top5_overlap"], "dla", o["rank_dla"][:4], "abl", o["rank_mean_ablation"][:4], f"{o['seconds']}s", flush=True)
 out["seconds"] = round(time.time() - t0, 1)
 out["gpu_peak_mib"] = torch.cuda.max_memory_allocated() // 2**20
-json.dump(out, open(f"/home/amit/.cache/vidyalai-scratch/p12/runs/landmark_{which}.json", "w"), indent=1)
+json.dump(out, open(os.path.expanduser(f"~/.cache/vidyalai-scratch/p12/runs/landmark_{which}.json"), "w"), indent=1)
 print("done", out["seconds"], "s", out["gpu_peak_mib"], "MiB")

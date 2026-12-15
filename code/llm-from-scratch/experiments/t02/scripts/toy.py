@@ -1,4 +1,5 @@
-import sys; sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/fromscratch")
+import os
+import sys; sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/fromscratch"))
 from collections import Counter
 import regex as re
 from tokenizer import PATTERN, pair_counts, merge

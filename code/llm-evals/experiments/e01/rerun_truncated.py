@@ -1,9 +1,9 @@
 """Re-ask every request whose 8-token reply was cut off before it named a letter, with the
 same prompt and max_tokens=1024. Usage: rerun_truncated.py haiku|sonnet [max_tokens, default 1024]"""
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import validity as V
-R = "/home/amit/.cache/vidyalai-scratch/e01/runs"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/e01/runs")
 name = sys.argv[1]
 CAP = int(sys.argv[2]) if len(sys.argv) > 2 else 1024
 import os

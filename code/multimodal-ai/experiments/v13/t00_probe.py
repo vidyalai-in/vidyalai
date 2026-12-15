@@ -1,7 +1,8 @@
 """Probe: does passing cached encoder outputs (and a reused KV cache) to Qwen2-VL generate give the
 same tokens and logits as the plain path?"""
+import os
 import sys, copy, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import serving as S, vlm
 m = vlm.VLM("Qwen/Qwen2-VL-2B-Instruct")
 P, M = m.proc, m.model

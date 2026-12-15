@@ -1,12 +1,13 @@
 """Save reconstructions of the test picture through the SD VAE (continuous latent) and the aMUSEd VQ-GAN
 (discrete codes), plus the latent itself, for the shown figure. GPU, short."""
+import os
 import sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import numpy as np, torch
 from PIL import Image
 import tokens
 
-OUT = "/home/amit/.cache/vidyalai-scratch/v01/runs"
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/v01/runs")
 img = tokens.scene(512, 512)
 x = torch.from_numpy(np.asarray(img)).permute(2, 0, 1)[None].float().div(127.5).sub(1)
 

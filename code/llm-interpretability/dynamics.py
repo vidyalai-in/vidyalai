@@ -26,7 +26,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-SCRATCH = "/home/amit/.cache/vidyalai-scratch"
+SCRATCH = os.path.expanduser("~/.cache/vidyalai-scratch")
 FS = f"{SCRATCH}/fromscratch"
 if FS not in sys.path:
     sys.path.append(FS)

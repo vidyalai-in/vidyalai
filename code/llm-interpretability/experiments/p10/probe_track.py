@@ -3,13 +3,13 @@
 # Each word is read at its last token. Layer l = residual stream entering block l (10 = last block's output).
 # Usage: probe_track.py step,step,... ; resumable (one JSON per checkpoint).
 import os, sys, json, time, numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab import dynamics as D
 from lab.probes import train_probe, control_labels, bootstrap_ci
 from tokenizer import load_production
-OUT = "/home/amit/.cache/vidyalai-scratch/p10/runs/probe"; os.makedirs(OUT, exist_ok=True)
+OUT = os.path.expanduser("~/.cache/vidyalai-scratch/p10/runs/probe"); os.makedirs(OUT, exist_ok=True)
 LAYERS = [0, 2, 4, 6, 8, 10]
-pos = json.load(open("/home/amit/.cache/vidyalai-scratch/p03/runs/pos_data.json"))
+pos = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/p03/runs/pos_data.json")))
 tok = load_production()
 
 def encode(split):

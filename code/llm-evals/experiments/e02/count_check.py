@@ -1,6 +1,7 @@
 """Compare Sonnet 5.5 count_tokens with Haiku's billed input tokens on 20 prompts (count_tokens is free)."""
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab"); sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab")); sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import ledger, items
 data = items.load_redux(); cl = ledger.client()
 hin = {}

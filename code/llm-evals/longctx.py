@@ -18,13 +18,14 @@ question is the only part that changes. Nothing here calls an API.
 
 from __future__ import annotations
 
+import os
 import random
 import re
 from pathlib import Path
 
 import numpy as np
 
-CORPUS_DIR = Path("/home/amit/.cache/vidyalai-scratch/e09/data/gutenberg")
+CORPUS_DIR = Path(os.path.expanduser("~/.cache/vidyalai-scratch/e09/data/gutenberg"))
 BOOKS = ["pg1342", "pg161", "pg158", "pg141", "pg105", "pg121"]  # P&P, S&S, Emma, Mansfield, Persuasion, Northanger
 
 # (landmark, city). Checked: no landmark, city or name below occurs in the six novels.

@@ -9,6 +9,7 @@ Three ways to ask the same item, all scored by exact letter match:
 API runs go through the project ledger (Message Batches, 50% off). Open models are scored
 by the log-probability of each option letter after "Answer:" (see score_letters).
 """
+import os
 import json
 import random
 import re
@@ -18,7 +19,7 @@ from math import sqrt
 
 import numpy as np
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 
 LETTERS = "ABCDEFGHIJ"
 NOTA = "None of the other options"

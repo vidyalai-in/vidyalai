@@ -2,20 +2,21 @@
 Logs reconstruction error, codebook usage and FD-FMNIST of 5,000 reconstructed training images.
 Usage: python vq_sweep.py <down> <steps> <K,K,...> <restart_every: 0|200> [seed]
 Resumable: skips configs already in runs/vq_sweep.jsonl."""
+import os
 import json
 import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import torch
 
 import ar_image as ai
 import fmnist_eval as fe
 
 torch.set_float32_matmul_precision("high")
-RUNS = Path("/home/amit/.cache/vidyalai-scratch/v08/runs")
-CK = Path("/home/amit/.cache/vidyalai-scratch/v08/ckpt")
+RUNS = Path(os.path.expanduser("~/.cache/vidyalai-scratch/v08/runs"))
+CK = Path(os.path.expanduser("~/.cache/vidyalai-scratch/v08/ckpt"))
 RUNS.mkdir(exist_ok=True)
 CK.mkdir(exist_ok=True)
 down, steps = int(sys.argv[1]), int(sys.argv[2])

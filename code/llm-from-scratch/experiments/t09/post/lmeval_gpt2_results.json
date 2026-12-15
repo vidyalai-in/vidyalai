@@ -78,7 +78,7 @@
         "version": 1.0,
         "pretrained": "openai-community/gpt2",
         "dtype": "float32",
-        "config_source": "/home/amit/.cache/vidyalai-scratch/t09/lmeval-pkgs/lm_eval/tasks/arc/arc_easy.yaml"
+        "config_source": "~/.cache/vidyalai-scratch/t09/lmeval-pkgs/lm_eval/tasks/arc/arc_easy.yaml"
       }
     },
     "hellaswag": {
@@ -127,7 +127,7 @@
         "version": 1.0,
         "pretrained": "openai-community/gpt2",
         "dtype": "float32",
-        "config_source": "/home/amit/.cache/vidyalai-scratch/t09/lmeval-pkgs/lm_eval/tasks/hellaswag/hellaswag.yaml"
+        "config_source": "~/.cache/vidyalai-scratch/t09/lmeval-pkgs/lm_eval/tasks/hellaswag/hellaswag.yaml"
       }
     },
     "piqa": {
@@ -176,7 +176,7 @@
         "version": 1.0,
         "pretrained": "openai-community/gpt2",
         "dtype": "float32",
-        "config_source": "/home/amit/.cache/vidyalai-scratch/t09/lmeval-pkgs/lm_eval/tasks/piqa/piqa.yaml"
+        "config_source": "~/.cache/vidyalai-scratch/t09/lmeval-pkgs/lm_eval/tasks/piqa/piqa.yaml"
       }
     }
   },

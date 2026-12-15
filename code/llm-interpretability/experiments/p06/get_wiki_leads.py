@@ -1,8 +1,9 @@
 """Random Wikipedia lead sections (plain text), 20 per request, via the MediaWiki API. CC BY-SA 4.0.
 Usage: get_wiki_leads.py <lang> <target_chars> <min_chars>"""
+import os
 import json, sys, time, urllib.request, urllib.parse
 lang, target, min_chars = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
-out = f"/home/amit/.cache/vidyalai-scratch/interp/data/p06/wiki-{lang}-leads.jsonl"
+out = os.path.expanduser(f"~/.cache/vidyalai-scratch/interp/data/p06/wiki-{lang}-leads.jsonl")
 UA = {"User-Agent": "vidyalai-interp-research/0.1 (educational, low volume)"}
 seen, chars, req = set(), 0, 0
 with open(out, "w") as f:

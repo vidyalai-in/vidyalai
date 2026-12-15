@@ -6,11 +6,11 @@ Writes runs/sweep.jsonl (one line per config) and runs/timing.json.
 import argparse, json, os, subprocess, sys, threading, time
 import numpy as np
 import torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import ddpm, fmnist_eval as fe
 
 p = argparse.ArgumentParser(); p.add_argument("--minutes", type=float, default=11); a = p.parse_args()
-dev = "cuda"; R = "/home/amit/.cache/vidyalai-scratch/v05/runs"
+dev = "cuda"; R = os.path.expanduser("~/.cache/vidyalai-scratch/v05/runs")
 OUT = f"{R}/sweep.jsonl"; t_end = time.time() + a.minutes * 60
 done = set()
 if os.path.exists(OUT):

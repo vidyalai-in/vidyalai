@@ -1,10 +1,11 @@
 """Request builders for Part 4's Claude experiments (Haiku 5.5, thinking disabled explicitly (omitting it lets Haiku 5.5 think), effort not set)."""
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import mcq
 
-ITEMS = json.load(open("/home/amit/.cache/vidyalai-scratch/evals/data/mmlu-1140.json"))
-SHOTS = json.load(open("/home/amit/.cache/vidyalai-scratch/evals/data/e04-shots.json"))
+ITEMS = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/mmlu-1140.json")))
+SHOTS = json.load(open(os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/e04-shots.json")))
 SYS = "Reply with only the label of the correct option."
 
 # condition -> (format, rotation, shots, system prompt?, max_tokens)

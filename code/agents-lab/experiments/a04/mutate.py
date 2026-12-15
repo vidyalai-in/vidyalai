@@ -7,6 +7,7 @@ Mutation operators (applied to one token, formatting preserved):
 A mutant qualifies if it still loads and fails at least one, but at most 40%, of the hidden tests.
 One mutant per task, chosen at random (seed 4) among qualifying ones.
 """
+import os
 import io
 import json
 import random
@@ -14,7 +15,7 @@ import sys
 import tokenize
 from concurrent.futures import ThreadPoolExecutor
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/a04")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/a04"))
 import reflect as R  # noqa: E402
 from sandbox import run_tests  # noqa: E402
 
@@ -44,7 +45,7 @@ def mutants(code):
 
 
 def main():
-    rows = [json.loads(l) for l in open("/home/amit/.cache/vidyalai-scratch/a04/runs/main.jsonl")]
+    rows = [json.loads(l) for l in open(os.path.expanduser("~/.cache/vidyalai-scratch/a04/runs/main.jsonl"))]
     T = {t["id"]: t for t in R.TASKS}
     rng = random.Random(4)
     picked = []
@@ -79,7 +80,7 @@ def main():
                            reply=f"```python\n{m['code']}```"))
         print(f"{task:22s} line {m['line']:3d}: {m['before']!r:>6} -> {m['after']!r:<6} fails {nf:2d}/{len(t['tests'])} "
               f"public {'pass' if pub else 'FAIL'}", flush=True)
-    json.dump(picked, open("/home/amit/.cache/vidyalai-scratch/a04/runs/mutants.json", "w"))
+    json.dump(picked, open(os.path.expanduser("~/.cache/vidyalai-scratch/a04/runs/mutants.json"), "w"))
     print(len(picked), "mutants;", sum(not p["public_ok"] for p in picked), "caught by public tests")
 
 

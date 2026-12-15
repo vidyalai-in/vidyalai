@@ -6,6 +6,7 @@
 Same seed, data order, schedule (train.py's lr_at) and validation tokens.
     python precision.py --mode bf16 --steps 300
 """
+import os
 import argparse
 import json
 import time
@@ -60,4 +61,4 @@ for step in range(a.steps):
         print(log[-1], flush=True)
 json.dump({"mode": a.mode, "steps": a.steps, "tokens_per_step": 16 * 1024 * a.accum, "log": log,
            "peak_alloc": torch.cuda.max_memory_allocated()},
-          open(f"/home/amit/.cache/vidyalai-scratch/t14/runs/precision_{a.mode}{a.rerun}.json", "w"), indent=1)
+          open(os.path.expanduser(f"~/.cache/vidyalai-scratch/t14/runs/precision_{a.mode}{a.rerun}.json"), "w"), indent=1)

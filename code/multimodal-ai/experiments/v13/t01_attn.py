@@ -1,6 +1,7 @@
 """Probe: which attention does Qwen2-VL's vision tower use here, and what does it cost in time and memory?"""
+import os
 import sys, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import serving as S, vlm
 m = vlm.VLM("Qwen/Qwen2-VL-2B-Instruct")
 M = m.model

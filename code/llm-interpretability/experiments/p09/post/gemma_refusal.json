@@ -1,5 +1,5 @@
 {
- "model": "/home/amit/.cache/vidyalai-scratch/interp/models/gemma-2-2b-it-bf16",
+ "model": "~/.cache/vidyalai-scratch/interp/models/gemma-2-2b-it-bf16",
  "selected": {
   "layer": 14,
   "pos": -2,

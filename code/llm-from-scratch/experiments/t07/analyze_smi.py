@@ -1,9 +1,10 @@
 # Part 7: GPU clocks, power, temperature and energy over the main run, from nvidia-smi's 1-second log (CPU only).
+import os
 import sys, json, datetime as dtm
 import numpy as np
 from collections import Counter
-F = "/home/amit/.cache/vidyalai-scratch/t07/logs/main88.smi.csv"
-L = "/home/amit/.cache/vidyalai-scratch/t07/runs/main88/log.jsonl"
+F = os.path.expanduser("~/.cache/vidyalai-scratch/t07/logs/main88.smi.csv")
+L = os.path.expanduser("~/.cache/vidyalai-scratch/t07/runs/main88/log.jsonl")
 rows = []
 bad = Counter()
 for line in open(F):
@@ -76,11 +77,11 @@ print(f"tok/s per GHz: median {np.median(r[1:]):.0f}, p5 {np.percentile(r[1:],5)
 for lo, hi in ((1500,1700),(1700,1800),(1800,1900),(1900,2000),(2000,2100),(2100,2400)):
     m = ok & (smstep >= lo) & (smstep < hi)
     if m.sum(): print(f"  steps at SM {lo}-{hi}: {m.sum()} median tok/s {np.median(tps[m]):.0f}")
-np.save("/home/amit/.cache/vidyalai-scratch/t07/post/smstep.npy", smstep)
+np.save(os.path.expanduser("~/.cache/vidyalai-scratch/t07/post/smstep.npy"), smstep)
 # hourly series for chart: 10-minute bins
 bins = []
 for k in range(0, int(hours[-1] * 6) + 1):
     m = b & (hours >= k/6) & (hours < (k+1)/6)
     if m.sum(): bins.append((round(k/6 + 1/12, 3), int(np.median(sm[m])), round(float(pw[m].mean()), 1), round(float(np.median(lim[m])), 1), int(np.median(temp[m]))))
-json.dump(bins, open("/home/amit/.cache/vidyalai-scratch/t07/post/smi_bins.json", "w"))
+json.dump(bins, open(os.path.expanduser("~/.cache/vidyalai-scratch/t07/post/smi_bins.json"), "w"))
 print("bins", len(bins), bins[:3], bins[-3:])

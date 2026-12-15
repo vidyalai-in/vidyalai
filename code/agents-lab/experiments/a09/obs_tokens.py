@@ -1,7 +1,8 @@
 """Tokens per observation on the same pages: screenshot vs read_page vs get_page_text (free token counting)."""
+import os
 import importlib.util, sys, json
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
-spec = importlib.util.spec_from_file_location("lsite", "/home/amit/.cache/vidyalai-scratch/a09/lsite.py")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
+spec = importlib.util.spec_from_file_location("lsite", os.path.expanduser("~/.cache/vidyalai-scratch/a09/lsite.py"))
 S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
 import computer as C, ledger
 from playwright.sync_api import sync_playwright
@@ -23,4 +24,4 @@ with sync_playwright() as p:
         h = pg.page.evaluate("document.documentElement.scrollHeight"); r["height"] = h
         print(r); rows.append(r); pg.close()
     b.close()
-json.dump(rows, open("/home/amit/.cache/vidyalai-scratch/a09/obs_tokens.json", "w"), indent=1)
+json.dump(rows, open(os.path.expanduser("~/.cache/vidyalai-scratch/a09/obs_tokens.json"), "w"), indent=1)

@@ -1,8 +1,9 @@
 """Collect eval_*.json, probe_*.json and train logs into results/summary.json (small, committable)."""
+import os
 import json, glob, statistics as st, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import latent as L
-R = "/home/amit/.cache/vidyalai-scratch/n13"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/n13")
 MODES = ["answer_only", "direct", "pause", "latent", "cot"]
 SEEDS = [0, 1, 2]
 S = dict(task=dict(nodes=L.N, kmax=L.KMAX, chance=1 / (L.N - 1), n_test_per_k=1000), modes={})

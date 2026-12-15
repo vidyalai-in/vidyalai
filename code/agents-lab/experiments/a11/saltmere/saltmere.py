@@ -4,6 +4,7 @@ Four read-only tools over world.json (search, lookup, calculate, roads) and two 
 (weigh, guess) that are live only in the puzzle tasks that need them. make_tools(task) builds a fresh
 set per run, so a puzzle's use counter starts at zero every time.
 """
+import os
 import ast
 import difflib
 import json
@@ -12,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 from harness import Tool  # noqa: E402
 
 HERE = Path(__file__).parent

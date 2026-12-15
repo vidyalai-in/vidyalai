@@ -1,6 +1,7 @@
 """Silero VAD on the 1,000 LibriSpeech subset clips (CPU): how many does it pass as speech?"""
+import os
 import sys, json, time, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab"); import asr
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab")); import asr
 from silero_vad import load_silero_vad, get_speech_timestamps
 torch.set_num_threads(4)
 vad = load_silero_vad(); sub = json.load(open("runs/subsets.json"))

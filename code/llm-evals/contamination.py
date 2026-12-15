@@ -22,6 +22,7 @@ context). Min-K% uses the lowest 20% of token scores, as in Shi et al. (2023).
 
 from __future__ import annotations
 
+import os
 import json
 import math
 import sys
@@ -31,7 +32,7 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 
 THINK_OFF = {"claude-haiku-5-5": {"type": "disabled"}, "claude-sonnet-5-5": {"type": "between_tools"}}
 

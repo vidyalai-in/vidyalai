@@ -1,7 +1,8 @@
 """Check lab/arena.py's BT fit two ways: the MLE score equations (each model's actual score equals
 its expected score) and an independent fit with statsmodels' binomial GLM on a +1/-1 design."""
+import os
 import sys, numpy as np, pandas as pd, statsmodels.api as sm
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import arena
 df = pd.read_csv("data/e07-votes.csv", usecols=["ts","model_a","model_b","winner"]).sort_values("ts").iloc[:30000]
 a, b, y, models = arena.encode(df.model_a, df.model_b, df.winner)

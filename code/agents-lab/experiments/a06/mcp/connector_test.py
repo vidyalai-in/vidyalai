@@ -1,12 +1,13 @@
 """One MCP connector request per model: the API itself is the MCP client (beta mcp-client-2025-11-20)."""
+import os
 import json, sys
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/agents/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/agents/lab"))
 import ledger
 from mcp_lab import beta_create
 
 cl = ledger.client()
 model = sys.argv[1]
-out = open("/home/amit/.cache/vidyalai-scratch/a06/runs/connector.jsonl", "a")
+out = open(os.path.expanduser("~/.cache/vidyalai-scratch/a06/runs/connector.jsonl"), "a")
 resp = beta_create(
     cl, "a06", note=f"mcp connector {model}", model=model, max_tokens=1500,
     betas=["mcp-client-2025-11-20"],

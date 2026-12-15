@@ -1,9 +1,10 @@
 """pass@k on HumanEval vs HumanEval+ from the graded runs; writes runs/code_results.json."""
+import os
 import json, sys, ast, re, collections
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import verify, stats
-R = "/home/amit/.cache/vidyalai-scratch/e08/runs/"; D = "/home/amit/.cache/vidyalai-scratch/evals/data/"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/e08/runs/"); D = os.path.expanduser("~/.cache/vidyalai-scratch/evals/data/")
 he = json.load(open(D + "e08-humaneval.json")); hp = json.load(open(D + "e08-humanevalplus.json"))
 # tests per problem: asserts in the original check(), inputs in the HumanEval+ check()
 base_n = [len(re.findall(r"^\s*assert", t["test"], re.M)) for t in he]

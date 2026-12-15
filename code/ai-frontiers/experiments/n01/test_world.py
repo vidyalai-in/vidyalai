@@ -1,4 +1,5 @@
-import sys; sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+import os
+import sys; sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 from craftworld import World, SITES
 def play(seed, verbose=False):
     w = World(seed, ["solo"], actions_each=500)

@@ -1,6 +1,7 @@
 """Compare grader v1 (Answer: at line start, key number only) with v2 on every reply."""
+import os
 import sys, json, copy
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab"); import own_eval as oe
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab")); import own_eval as oe
 items = {json.loads(l)["id"]: json.loads(l) for l in open("data/items.jsonl")}
 for tag in sys.argv[1:]:
     n = d = 0; diffs = []

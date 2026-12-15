@@ -2,13 +2,14 @@
 direction for the same concept vs a random direction, added at the residual stream after layer 12
 (= input of layer 13, the Gemma Scope layer_12 SAE's site), with a dose-response sweep.
 usage: egypt.py"""
+import os
 import sys, json, re, time
 import numpy as np, torch
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
 from lab.steering import Steerer, repetition, wilson, paired_boot
 from lab import sae as SA
 torch.set_grad_enabled(False)
-R = "/home/amit/.cache/vidyalai-scratch/p09"
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p09")
 P7 = ["I went to the store and", "My favorite thing about weekends is", "The best way to start the day is",
       "Yesterday my friend told me that", "In the middle of the night, I", "The teacher asked the class to",
       "When I opened the door, I saw", "The most important lesson I learned was", "Here is a short story:",
@@ -36,7 +37,7 @@ TEMPL = ["Last summer we traveled to {X}.", "My history class is studying {X} th
          "The exhibition included maps of {X}.", "There is a famous monument in {X}."]
 CTRL = ["France", "Japan", "Brazil", "Canada", "India", "Mexico", "Kenya", "Norway"]
 t0 = time.time()
-s = Steerer("/home/amit/.cache/vidyalai-scratch/interp/models/gemma-2-2b-bf16")
+s = Steerer(os.path.expanduser("~/.cache/vidyalai-scratch/interp/models/gemma-2-2b-bf16"))
 sae = SA.load_gemma_scope(12, "16k", 82)
 lat = 7498
 d_sae = sae.W_dec[lat].float().cpu()
@@ -65,7 +66,7 @@ print("cos(meandiff, SAE latent)", cos, "meandiff norm", d_md.norm().item(), flu
 # random-direction cosine baseline
 rc = [abs(torch.nn.functional.cosine_similarity(torch.randn(d_md.shape), d_sae, dim=0).item()) for _ in range(1000)]
 
-docs = torch.load("/home/amit/.cache/vidyalai-scratch/interp/data/p07/gemma-tokens.pt")["eval"].long()[:100]
+docs = torch.load(os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p07/gemma-tokens.pt"))["eval"].long()[:100]
 # typical residual norm at this site on real text (positions after <bos>)
 A = s.collect([s.tok.decode(docs[i, 1:].tolist()) for i in range(20)], layers=[13], n_last=200, add_special_tokens=True)
 res_norm = A.norm(dim=-1).mean().item()

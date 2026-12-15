@@ -1,11 +1,12 @@
 """Score one open model on e01's item sets by letter log-probability (zero-shot, raw text prompt,
 bf16 on the GPU). Usage: run_open.py <hf model id>. Writes runs/open-<name>.json."""
+import os
 import json, sys, time
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import validity as V
-D = "/home/amit/.cache/vidyalai-scratch/evals/data"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/evals/data")
 SETS = {"arce": "e01-arc-easy.json", "arcc": "e01-arc-challenge.json", "mmlu": "mmlu-1140.json",
         "pro": "e01-mmlu-pro-840.json"}
 mid = sys.argv[1]
@@ -24,5 +25,5 @@ for s, f in SETS.items():
         print(mid, s, kind, len(items), round(acc, 4), round(time.time() - t0), flush=True)
 out["seconds"] = round(time.time() - t0)
 out["max_mem_gb"] = round(torch.cuda.max_memory_allocated() / 1e9, 2)
-json.dump(out, open(f"/home/amit/.cache/vidyalai-scratch/e01/runs/open-{mid.split('/')[-1]}.json", "w"))
+json.dump(out, open(os.path.expanduser(f"~/.cache/vidyalai-scratch/e01/runs/open-{mid.split('/')[-1]}.json"), "w"))
 print("done", out["seconds"], "s", out["max_mem_gb"], "GB")

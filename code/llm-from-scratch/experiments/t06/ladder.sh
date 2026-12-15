@@ -1,6 +1,6 @@
 #!/bin/bash
 # Part 6 main ladder and side studies: each configuration is its own short locked command.
-D=/home/amit/.cache/vidyalai-scratch/t06
+D=$HOME/.cache/vidyalai-scratch/t06
 run() {  # run <name> <args...>
   name=$1; shift
   if grep -q '^RESULT' $D/logs/$name.out 2>/dev/null; then echo "skip $name"; return; fi

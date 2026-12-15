@@ -1,14 +1,15 @@
 """BERTScore F1 (roberta-large, layer 17, bf16 on the RTX 4060 Laptop GPU) for SummEval's 1,600
 summaries, against the original reference and against all 11 (max). Cross-checks our
 implementation against the bert-score package (0.3.13) on 64 pairs. Writes runs/bertscore.json."""
+import os
 import json
 import sys
 import time
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab"))
 import grading as G
 
-D = "/home/amit/.cache/vidyalai-scratch/e06/"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/e06/")
 docs = json.load(open(D + "data/summeval.json"))
 t0 = time.time()
 bs = G.BertScorer("FacebookAI/roberta-large", layer=17)

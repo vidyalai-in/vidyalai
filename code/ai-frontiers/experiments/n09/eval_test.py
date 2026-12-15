@@ -2,6 +2,7 @@
 the non-LLM baselines, and every finished agent run (damaged copy + its saved edits).
 Results append to results/test_eval.jsonl; variants already scored are skipped (resumable).
 Written for AI Frontiers Part 9 by the AI writing agent."""
+import os
 import json
 import sys
 import time
@@ -10,7 +11,7 @@ from pathlib import Path
 import torch
 from safetensors.torch import load_file
 
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/frontiers/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/frontiers/lab"))
 import selfrewrite as sr  # noqa: E402
 
 N09 = sr.N09

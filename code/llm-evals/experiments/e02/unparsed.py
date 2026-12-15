@@ -1,8 +1,9 @@
 """Share of Haiku replies that did not start with a letter, and that objected to the question
 ("I can't ..."), by Redux error type. Per-item means over 3 samples, bootstrap CIs over items."""
+import os
 import json, sys, collections, re
 import numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab"); import items
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab")); import items
 data = items.load_redux(); et = np.array([d["error_type"] for d in data])
 un = collections.defaultdict(list); obj = collections.defaultdict(list); ex = collections.defaultdict(list)
 for l in open("runs/haiku-k3.jsonl"):

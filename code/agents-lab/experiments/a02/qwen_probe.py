@@ -2,6 +2,7 @@
 
 Runs on CPU in bfloat16. No API calls.
 """
+import os
 import json, torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
@@ -83,4 +84,4 @@ g = model.generate(ids, max_new_tokens=40, do_sample=False)
 out["greedy"] = tok.decode(g[0, ids.shape[1]:], skip_special_tokens=False)
 out["greedy_ids"] = g[0, ids.shape[1]:].tolist()
 print(repr(out["greedy"]))
-json.dump(out, open("/home/amit/.cache/vidyalai-scratch/a02/runs/qwen_probe.json", "w"), indent=1)
+json.dump(out, open(os.path.expanduser("~/.cache/vidyalai-scratch/a02/runs/qwen_probe.json"), "w"), indent=1)

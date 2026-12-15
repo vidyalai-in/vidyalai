@@ -1,5 +1,5 @@
 import json, sys, os
-sys.path.insert(0,'/home/amit/.cache/vidyalai-scratch/fromscratch')
+sys.path.insert(0,os.path.expanduser('~/.cache/vidyalai-scratch/fromscratch'))
 from evals import load_task
 d=json.load(open('post/results/main88.json'))
 items=load_task('arc_easy')

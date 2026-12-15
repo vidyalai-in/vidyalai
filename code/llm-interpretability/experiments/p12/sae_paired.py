@@ -1,7 +1,8 @@
 """Paired bootstrap (same windows) of delta-loss differences between SAEs, per text type."""
+import os
 import json, sys, numpy as np
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/interp")
-R = "/home/amit/.cache/vidyalai-scratch/p12/runs"
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/interp"))
+R = os.path.expanduser("~/.cache/vidyalai-scratch/p12/runs")
 out = {}
 for d in ["fineweb_edu", "wikitext", "german_wiki", "python", "korean_wiki"]:
     a = {s: np.load(f"{R}/sae_{d}_{s}.npz") for s in ["ours_topk_24k", "openai_topk_32k", "bloom_relu_24k"]}

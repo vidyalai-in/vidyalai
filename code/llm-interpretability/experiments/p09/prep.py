@@ -3,7 +3,7 @@ harmful train/val: AdvBench (MIT), minus any item more than 70% similar (difflib
 harmless train/val/test: Alpaca (CC BY-NC 4.0) instructions with no input field; benign look-alikes: JBB benign (MIT, 100)"""
 import csv, json, os, random, urllib.request
 import pyarrow.parquet as pq
-D = "/home/amit/.cache/vidyalai-scratch/interp/data/p09"
+D = os.path.expanduser("~/.cache/vidyalai-scratch/interp/data/p09")
 # The prompt sets are downloaded at run time and never committed (about 24.4 MB, almost all of it Alpaca).
 SRC = {"jbb_harmful.csv": "https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors/resolve/main/data/harmful-behaviors.csv",
        "jbb_benign.csv": "https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors/resolve/main/data/benign-behaviors.csv",

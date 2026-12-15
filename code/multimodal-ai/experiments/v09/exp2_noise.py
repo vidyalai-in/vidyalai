@@ -1,8 +1,9 @@
 """Exp 2: WER vs SNR with white and babble noise on the first 200 utterances of the test-clean subset.
 Usage: exp2_noise.py <model>. Babble: 6 talkers summed from 60 test-other utterances outside its subset.
 The same seeded noise is used for every model. Writes runs/exp2_<model>.jsonl."""
+import os
 import sys, json, time
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/mm/lab")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/mm/lab"))
 import numpy as np, torch
 import asr
 name = sys.argv[1]; N = int(sys.argv[2]) if len(sys.argv) > 2 else 200

@@ -1,6 +1,7 @@
 """List validation-pass disagreements for hand checking, plus a random 20% of agreed items."""
+import os
 import sys, json, random
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/evals/lab"); import own_eval as oe
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/evals/lab")); import own_eval as oe
 items = {json.loads(l)["id"]: json.loads(l) for l in open("data/candidates_fixed.jsonl")}
 res = {}
 for l in open("runs/val.jsonl"):
