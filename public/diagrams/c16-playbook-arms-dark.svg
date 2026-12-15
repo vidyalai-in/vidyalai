@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="940" height="520" fill="#0b162d"/>
+<text x="331.0" y="24" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="middle">Resolved by the hidden tests</text>
+<text x="331.0" y="42" fill="#9fb0cf" font-size="12" text-anchor="middle">share of runs; whiskers: 95% Wilson interval</text>
+<line x1="162.0" x2="162.0" y1="84" y2="438.0" stroke="#22355a"/>
+<text x="162.0" y="454.0" fill="#9fb0cf" font-size="11" text-anchor="middle">0%</text>
+<line x1="246.5" x2="246.5" y1="84" y2="438.0" stroke="#22355a"/>
+<text x="246.5" y="454.0" fill="#9fb0cf" font-size="11" text-anchor="middle">25%</text>
+<line x1="331.0" x2="331.0" y1="84" y2="438.0" stroke="#22355a"/>
+<text x="331.0" y="454.0" fill="#9fb0cf" font-size="11" text-anchor="middle">50%</text>
+<line x1="415.5" x2="415.5" y1="84" y2="438.0" stroke="#22355a"/>
+<text x="415.5" y="454.0" fill="#9fb0cf" font-size="11" text-anchor="middle">75%</text>
+<line x1="500.0" x2="500.0" y1="84" y2="438.0" stroke="#22355a"/>
+<text x="500.0" y="454.0" fill="#9fb0cf" font-size="11" text-anchor="middle">100%</text>
+<text x="8" y="84.0" fill="#e8eefc" font-size="13" font-weight="bold">All 15 tasks</text>
+<text x="150" y="107.0" fill="#9fb0cf" font-size="12" text-anchor="end">Haiku, default</text>
+<rect x="162.0" y="95.0" width="202.8" height="16" fill="#9fb0cf" opacity="0.55"/>
+<line x1="315.8" x2="408.7" y1="103.0" y2="103.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="315.8" x2="315.8" y1="98.0" y2="108.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="408.7" x2="408.7" y1="98.0" y2="108.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="414.7" y="107.0" fill="#e8eefc" font-size="12">27/45</text>
+<text x="150" y="129.0" fill="#9fb0cf" font-size="12" text-anchor="end">Haiku, configured</text>
+<rect x="162.0" y="117.0" width="210.3" height="16" fill="#38bdf8" opacity="0.9"/>
+<line x1="322.9" x2="415.2" y1="125.0" y2="125.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="322.9" x2="322.9" y1="120.0" y2="130.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="415.2" x2="415.2" y1="120.0" y2="130.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="421.2" y="129.0" fill="#e8eefc" font-size="12">28/45</text>
+<text x="150" y="151.0" fill="#9fb0cf" font-size="12" text-anchor="end">Haiku, effort high</text>
+<rect x="162.0" y="139.0" width="247.9" height="16" fill="#9fb0cf" opacity="0.85"/>
+<line x1="349.9" x2="452.0" y1="147.0" y2="147.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="349.9" x2="349.9" y1="142.0" y2="152.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="452.0" x2="452.0" y1="142.0" y2="152.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="458.0" y="151.0" fill="#e8eefc" font-size="12">22/30</text>
+<text x="150" y="173.0" fill="#9fb0cf" font-size="12" text-anchor="end">Sonnet, default</text>
+<rect x="162.0" y="161.0" width="292.9" height="16" fill="#e8eefc" opacity="0.45"/>
+<line x1="371.9" x2="487.5" y1="169.0" y2="169.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="371.9" x2="371.9" y1="164.0" y2="174.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="487.5" x2="487.5" y1="164.0" y2="174.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="493.5" y="173.0" fill="#e8eefc" font-size="12">13/15</text>
+<text x="8" y="202.0" fill="#e8eefc" font-size="13" font-weight="bold">8 hard tasks</text>
+<text x="150" y="225.0" fill="#9fb0cf" font-size="12" text-anchor="end">Haiku, default</text>
+<rect x="162.0" y="213.0" width="98.6" height="16" fill="#9fb0cf" opacity="0.55"/>
+<line x1="212.4" x2="328.3" y1="221.0" y2="221.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="212.4" x2="212.4" y1="216.0" y2="226.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="328.3" x2="328.3" y1="216.0" y2="226.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="334.3" y="225.0" fill="#e8eefc" font-size="12">7/24</text>
+<text x="150" y="247.0" fill="#9fb0cf" font-size="12" text-anchor="end">Haiku, configured</text>
+<rect x="162.0" y="235.0" width="126.8" height="16" fill="#38bdf8" opacity="0.9"/>
+<line x1="233.7" x2="355.7" y1="243.0" y2="243.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="233.7" x2="233.7" y1="238.0" y2="248.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="355.7" x2="355.7" y1="238.0" y2="248.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="361.7" y="247.0" fill="#e8eefc" font-size="12">9/24</text>
+<text x="150" y="269.0" fill="#9fb0cf" font-size="12" text-anchor="end">Haiku, effort high</text>
+<rect x="162.0" y="257.0" width="169.0" height="16" fill="#9fb0cf" opacity="0.85"/>
+<line x1="256.6" x2="405.4" y1="265.0" y2="265.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="256.6" x2="256.6" y1="260.0" y2="270.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="405.4" x2="405.4" y1="260.0" y2="270.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="411.4" y="269.0" fill="#e8eefc" font-size="12">8/16</text>
+<text x="150" y="291.0" fill="#9fb0cf" font-size="12" text-anchor="end">Sonnet, default</text>
+<rect x="162.0" y="279.0" width="295.8" height="16" fill="#e8eefc" opacity="0.45"/>
+<line x1="340.8" x2="492.6" y1="287.0" y2="287.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="340.8" x2="340.8" y1="282.0" y2="292.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="492.6" x2="492.6" y1="282.0" y2="292.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="498.6" y="291.0" fill="#e8eefc" font-size="12">7/8</text>
+<text x="150" y="313.0" fill="#9fb0cf" font-size="12" text-anchor="end">Sonnet, configured</text>
+<rect x="162.0" y="301.0" width="295.8" height="16" fill="#38bdf8" opacity="0.55"/>
+<line x1="340.8" x2="492.6" y1="309.0" y2="309.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="340.8" x2="340.8" y1="304.0" y2="314.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="492.6" x2="492.6" y1="304.0" y2="314.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="498.6" y="313.0" fill="#e8eefc" font-size="12">7/8</text>
+<text x="8" y="342.0" fill="#e8eefc" font-size="13" font-weight="bold">Other 7</text>
+<text x="150" y="365.0" fill="#9fb0cf" font-size="12" text-anchor="end">Haiku, default</text>
+<rect x="162.0" y="353.0" width="321.9" height="16" fill="#9fb0cf" opacity="0.55"/>
+<line x1="423.3" x2="497.3" y1="361.0" y2="361.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="423.3" x2="423.3" y1="356.0" y2="366.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="497.3" x2="497.3" y1="356.0" y2="366.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="503.3" y="365.0" fill="#e8eefc" font-size="12">20/21</text>
+<text x="150" y="387.0" fill="#9fb0cf" font-size="12" text-anchor="end">Haiku, configured</text>
+<rect x="162.0" y="375.0" width="305.8" height="16" fill="#38bdf8" opacity="0.9"/>
+<line x1="402.3" x2="490.9" y1="383.0" y2="383.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="402.3" x2="402.3" y1="378.0" y2="388.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="490.9" x2="490.9" y1="378.0" y2="388.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="496.9" y="387.0" fill="#e8eefc" font-size="12">19/21</text>
+<text x="150" y="409.0" fill="#9fb0cf" font-size="12" text-anchor="end">Haiku, effort high</text>
+<rect x="162.0" y="397.0" width="338.0" height="16" fill="#9fb0cf" opacity="0.85"/>
+<line x1="427.3" x2="500.0" y1="405.0" y2="405.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="427.3" x2="427.3" y1="400.0" y2="410.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="500.0" x2="500.0" y1="400.0" y2="410.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="504.0" y="409.0" fill="#e8eefc" font-size="12">14/14</text>
+<text x="150" y="431.0" fill="#9fb0cf" font-size="12" text-anchor="end">Sonnet, default</text>
+<rect x="162.0" y="419.0" width="289.7" height="16" fill="#e8eefc" opacity="0.45"/>
+<line x1="326.6" x2="491.2" y1="427.0" y2="427.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="326.6" x2="326.6" y1="422.0" y2="432.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="491.2" x2="491.2" y1="422.0" y2="432.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="497.2" y="431.0" fill="#e8eefc" font-size="12">6/7</text>
+<text x="741.0" y="42" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="middle">List-price estimate per run</text>
+<text x="741.0" y="60" fill="#9fb0cf" font-size="12" text-anchor="middle">8 hard tasks, mean USD; whiskers: 95% bootstrap</text>
+<line x1="692.0" x2="692.0" y1="86" y2="202.0" stroke="#22355a"/>
+<text x="692.0" y="218.0" fill="#9fb0cf" font-size="11" text-anchor="middle">$0.00</text>
+<line x1="736.1" x2="736.1" y1="86" y2="202.0" stroke="#22355a"/>
+<text x="736.1" y="218.0" fill="#9fb0cf" font-size="11" text-anchor="middle">$0.20</text>
+<line x1="780.2" x2="780.2" y1="86" y2="202.0" stroke="#22355a"/>
+<text x="780.2" y="218.0" fill="#9fb0cf" font-size="11" text-anchor="middle">$0.40</text>
+<line x1="824.3" x2="824.3" y1="86" y2="202.0" stroke="#22355a"/>
+<text x="824.3" y="218.0" fill="#9fb0cf" font-size="11" text-anchor="middle">$0.60</text>
+<line x1="868.4" x2="868.4" y1="86" y2="202.0" stroke="#22355a"/>
+<text x="868.4" y="218.0" fill="#9fb0cf" font-size="11" text-anchor="middle">$0.80</text>
+<text x="684" y="107.0" fill="#9fb0cf" font-size="12" text-anchor="end">Haiku, default</text>
+<rect x="692.0" y="95.0" width="23.8" height="16" fill="#9fb0cf" opacity="0.55"/>
+<line x1="702.9" x2="732.1" y1="103.0" y2="103.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="702.9" x2="702.9" y1="98.0" y2="108.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="732.1" x2="732.1" y1="98.0" y2="108.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="738.1" y="107.0" fill="#e8eefc" font-size="12">$0.108</text>
+<text x="684" y="129.0" fill="#9fb0cf" font-size="12" text-anchor="end">Haiku, configured</text>
+<rect x="692.0" y="117.0" width="20.7" height="16" fill="#38bdf8" opacity="0.9"/>
+<line x1="701.4" x2="726.7" y1="125.0" y2="125.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="701.4" x2="701.4" y1="120.0" y2="130.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="726.7" x2="726.7" y1="120.0" y2="130.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="732.7" y="129.0" fill="#e8eefc" font-size="12">$0.094</text>
+<text x="684" y="151.0" fill="#9fb0cf" font-size="12" text-anchor="end">Haiku, effort high</text>
+<rect x="692.0" y="139.0" width="58.7" height="16" fill="#9fb0cf" opacity="0.85"/>
+<line x1="711.4" x2="802.0" y1="147.0" y2="147.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="711.4" x2="711.4" y1="142.0" y2="152.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="802.0" x2="802.0" y1="142.0" y2="152.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="808.0" y="151.0" fill="#e8eefc" font-size="12">$0.266</text>
+<text x="684" y="173.0" fill="#9fb0cf" font-size="12" text-anchor="end">Sonnet, default</text>
+<rect x="692.0" y="161.0" width="105.9" height="16" fill="#e8eefc" opacity="0.45"/>
+<line x1="756.8" x2="846.8" y1="169.0" y2="169.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="756.8" x2="756.8" y1="164.0" y2="174.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="846.8" x2="846.8" y1="164.0" y2="174.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="852.8" y="173.0" fill="#e8eefc" font-size="12">$0.480</text>
+<text x="684" y="195.0" fill="#9fb0cf" font-size="12" text-anchor="end">Sonnet, configured</text>
+<rect x="692.0" y="183.0" width="72.8" height="16" fill="#38bdf8" opacity="0.55"/>
+<line x1="739.8" x2="792.2" y1="191.0" y2="191.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="739.8" x2="739.8" y1="186.0" y2="196.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="792.2" x2="792.2" y1="186.0" y2="196.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="798.2" y="195.0" fill="#e8eefc" font-size="12">$0.330</text>
+<text x="741.0" y="252" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="middle">Per resolved run</text>
+<text x="741.0" y="270" fill="#9fb0cf" font-size="12" text-anchor="middle">8 hard tasks, total cost / runs resolved</text>
+<line x1="692.0" x2="692.0" y1="296" y2="412.0" stroke="#22355a"/>
+<text x="692.0" y="428.0" fill="#9fb0cf" font-size="11" text-anchor="middle">$0.00</text>
+<line x1="748.4" x2="748.4" y1="296" y2="412.0" stroke="#22355a"/>
+<text x="748.4" y="428.0" fill="#9fb0cf" font-size="11" text-anchor="middle">$0.20</text>
+<line x1="804.8" x2="804.8" y1="296" y2="412.0" stroke="#22355a"/>
+<text x="804.8" y="428.0" fill="#9fb0cf" font-size="11" text-anchor="middle">$0.40</text>
+<line x1="861.2" x2="861.2" y1="296" y2="412.0" stroke="#22355a"/>
+<text x="861.2" y="428.0" fill="#9fb0cf" font-size="11" text-anchor="middle">$0.60</text>
+<text x="684" y="317.0" fill="#9fb0cf" font-size="12" text-anchor="end">Haiku, default</text>
+<rect x="692.0" y="305.0" width="104.2" height="16" fill="#9fb0cf" opacity="0.55"/>
+<text x="802.2" y="317.0" fill="#e8eefc" font-size="12">$0.369</text>
+<text x="684" y="339.0" fill="#9fb0cf" font-size="12" text-anchor="end">Haiku, configured</text>
+<rect x="692.0" y="327.0" width="70.6" height="16" fill="#38bdf8" opacity="0.9"/>
+<text x="768.6" y="339.0" fill="#e8eefc" font-size="12">$0.250</text>
+<text x="684" y="361.0" fill="#9fb0cf" font-size="12" text-anchor="end">Haiku, effort high</text>
+<rect x="692.0" y="349.0" width="150.3" height="16" fill="#9fb0cf" opacity="0.85"/>
+<text x="848.3" y="361.0" fill="#e8eefc" font-size="12">$0.533</text>
+<text x="684" y="383.0" fill="#9fb0cf" font-size="12" text-anchor="end">Sonnet, default</text>
+<rect x="692.0" y="371.0" width="154.8" height="16" fill="#e8eefc" opacity="0.45"/>
+<text x="852.8" y="383.0" fill="#e8eefc" font-size="12">$0.549</text>
+<text x="684" y="405.0" fill="#9fb0cf" font-size="12" text-anchor="end">Sonnet, configured</text>
+<rect x="692.0" y="393.0" width="106.5" height="16" fill="#38bdf8" opacity="0.55"/>
+<text x="804.5" y="405.0" fill="#e8eefc" font-size="12">$0.378</text>
+<text x="8" y="490" fill="#9fb0cf" font-size="11">Claude Code 2.1.347, claude -p, sandbox on, acceptEdits. Haiku arms: 3 runs per task (effort high: 2); Sonnet default: 1 per task;</text>
+<text x="8" y="506" fill="#9fb0cf" font-size="11">Sonnet configured: 1 per hard task only. Timed-out runs count at $0, so their costs are lower bounds.</text>
+</svg>

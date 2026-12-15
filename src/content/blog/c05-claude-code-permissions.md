@@ -63,7 +63,7 @@ The mode only handles calls no rule matched, which is why the same allow list be
 
 Bash rules understand shell operators: `Bash(safe-cmd *)` doesn't approve `safe-cmd && other-cmd`, because every part of a compound command must be allowed. Before matching, Claude Code strips wrappers such as `timeout`, `nice` and `nohup`, and leading variable assignments, with a catch the demo below runs into: "an allow rule matches past only certain known-safe variables, so `Bash(npm test *)` matches `NODE_ENV=test npm test`. A deny or ask rule matches past any leading assignment." A built-in set of read-only commands (`ls`, `cat`, `grep`, `head`, `git status` and others) runs inside your working directories without any rule.
 
-Because a Bash rule matches the text Claude writes, the docs say it "isn't a security boundary around the program." Rules stop accidents and skip prompts for routine commands; limits that must hold belong in the sandbox.
+Because a Bash rule matches the text Claude writes, the docs say it "isn't a security boundary around the program." Rules stop accidents and skip prompts for routine commands. Limits that must hold belong in the sandbox, and for code you don't trust, in a container or VM (below).
 
 ## Layer 3: the six permission modes
 

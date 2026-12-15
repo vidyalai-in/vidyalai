@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="900" height="360" fill="#ffffff"/>
+<rect x="330.0" y="334" width="14" height="14" fill="#0b5fd6"/>
+<text x="350.0" y="346" fill="#0b1a33" font-size="13">Java SDK 0.2.9</text>
+<rect x="470.0" y="334" width="14" height="14" fill="#4a5b78"/>
+<text x="490.0" y="346" fill="#0b1a33" font-size="13">Python SDK 0.2.193</text>
+<text x="290.0" y="22" fill="#0b1a33" font-size="14" font-weight="bold" text-anchor="middle">Runs resolved (95% Wilson interval)</text>
+<line x1="170.0" x2="170.0" y1="48" y2="296" stroke="#dde5f2"/>
+<text x="170.0" y="312" fill="#4a5b78" font-size="12" text-anchor="middle">0%</text>
+<line x1="290.0" x2="290.0" y1="48" y2="296" stroke="#dde5f2"/>
+<text x="290.0" y="312" fill="#4a5b78" font-size="12" text-anchor="middle">50%</text>
+<line x1="410.0" x2="410.0" y1="48" y2="296" stroke="#dde5f2"/>
+<text x="410.0" y="312" fill="#4a5b78" font-size="12" text-anchor="middle">100%</text>
+<text x="162" y="103.3" fill="#0b1a33" font-size="13" text-anchor="end">All 12 tasks</text>
+<rect x="170.0" y="86.3" width="150.0" height="11" fill="#0b5fd6" opacity="0.9"/>
+<line x1="272.5" x2="359.1" y1="91.8" y2="91.8" stroke="#0b1a33" stroke-width="1.4"/>
+<line x1="272.5" x2="272.5" y1="87.3" y2="96.3" stroke="#0b1a33" stroke-width="1.4"/>
+<line x1="359.1" x2="359.1" y1="87.3" y2="96.3" stroke="#0b1a33" stroke-width="1.4"/>
+<text x="365.1" y="96.3" fill="#0b1a33" font-size="12">15/24</text>
+<rect x="170.0" y="101.3" width="140.0" height="11" fill="#4a5b78" opacity="0.9"/>
+<line x1="263.1" x2="351.2" y1="106.8" y2="106.8" stroke="#0b1a33" stroke-width="1.4"/>
+<line x1="263.1" x2="263.1" y1="102.3" y2="111.3" stroke="#0b1a33" stroke-width="1.4"/>
+<line x1="351.2" x2="351.2" y1="102.3" y2="111.3" stroke="#0b1a33" stroke-width="1.4"/>
+<text x="357.2" y="111.3" fill="#0b1a33" font-size="12">14/24</text>
+<text x="162" y="182.0" fill="#0b1a33" font-size="13" text-anchor="end">Hard five</text>
+<rect x="170.0" y="165.0" width="48.0" height="11" fill="#0b5fd6" opacity="0.9"/>
+<line x1="183.7" x2="292.4" y1="170.5" y2="170.5" stroke="#0b1a33" stroke-width="1.4"/>
+<line x1="183.7" x2="183.7" y1="166.0" y2="175.0" stroke="#0b1a33" stroke-width="1.4"/>
+<line x1="292.4" x2="292.4" y1="166.0" y2="175.0" stroke="#0b1a33" stroke-width="1.4"/>
+<text x="298.4" y="175.0" fill="#0b1a33" font-size="12">2/10</text>
+<rect x="170.0" y="180.0" width="48.0" height="11" fill="#4a5b78" opacity="0.9"/>
+<line x1="183.7" x2="292.4" y1="185.5" y2="185.5" stroke="#0b1a33" stroke-width="1.4"/>
+<line x1="183.7" x2="183.7" y1="181.0" y2="190.0" stroke="#0b1a33" stroke-width="1.4"/>
+<line x1="292.4" x2="292.4" y1="181.0" y2="190.0" stroke="#0b1a33" stroke-width="1.4"/>
+<text x="298.4" y="190.0" fill="#0b1a33" font-size="12">2/10</text>
+<text x="162" y="260.7" fill="#0b1a33" font-size="13" text-anchor="end">Other seven</text>
+<rect x="170.0" y="243.7" width="222.9" height="11" fill="#0b5fd6" opacity="0.9"/>
+<line x1="334.4" x2="406.9" y1="249.2" y2="249.2" stroke="#0b1a33" stroke-width="1.4"/>
+<line x1="334.4" x2="334.4" y1="244.7" y2="253.7" stroke="#0b1a33" stroke-width="1.4"/>
+<line x1="406.9" x2="406.9" y1="244.7" y2="253.7" stroke="#0b1a33" stroke-width="1.4"/>
+<text x="412.9" y="253.7" fill="#0b1a33" font-size="12">13/14</text>
+<rect x="170.0" y="258.7" width="205.7" height="11" fill="#4a5b78" opacity="0.9"/>
+<line x1="314.2" x2="400.4" y1="264.2" y2="264.2" stroke="#0b1a33" stroke-width="1.4"/>
+<line x1="314.2" x2="314.2" y1="259.7" y2="268.7" stroke="#0b1a33" stroke-width="1.4"/>
+<line x1="400.4" x2="400.4" y1="259.7" y2="268.7" stroke="#0b1a33" stroke-width="1.4"/>
+<text x="406.4" y="268.7" fill="#0b1a33" font-size="12">12/14</text>
+<text x="760.0" y="22" fill="#0b1a33" font-size="14" font-weight="bold" text-anchor="middle">Seconds: median, line = range</text>
+<line x1="640.0" x2="640.0" y1="48" y2="296" stroke="#dde5f2"/>
+<text x="640.0" y="312" fill="#4a5b78" font-size="12" text-anchor="middle">0</text>
+<line x1="688.0" x2="688.0" y1="48" y2="296" stroke="#dde5f2"/>
+<text x="688.0" y="312" fill="#4a5b78" font-size="12" text-anchor="middle">2</text>
+<line x1="736.0" x2="736.0" y1="48" y2="296" stroke="#dde5f2"/>
+<text x="736.0" y="312" fill="#4a5b78" font-size="12" text-anchor="middle">4</text>
+<line x1="784.0" x2="784.0" y1="48" y2="296" stroke="#dde5f2"/>
+<text x="784.0" y="312" fill="#4a5b78" font-size="12" text-anchor="middle">6</text>
+<line x1="832.0" x2="832.0" y1="48" y2="296" stroke="#dde5f2"/>
+<text x="832.0" y="312" fill="#4a5b78" font-size="12" text-anchor="middle">8</text>
+<line x1="880.0" x2="880.0" y1="48" y2="296" stroke="#dde5f2"/>
+<text x="880.0" y="312" fill="#4a5b78" font-size="12" text-anchor="middle">10</text>
+<text x="632.0" y="87.6" fill="#4a5b78" font-size="12" font-style="italic" text-anchor="end">Connect-only probe:</text>
+<text x="632.0" y="134.8" fill="#0b1a33" font-size="13" text-anchor="end">process start to exit</text>
+<rect x="640.0" y="118.8" width="63.6" height="10" fill="#0b5fd6" opacity="0.9"/>
+<line x1="692.4" x2="712.4" y1="123.8" y2="123.8" stroke="#0b1a33" stroke-width="1.2"/>
+<text x="718.4" y="127.8" fill="#0b1a33" font-size="11">2.7</text>
+<rect x="640.0" y="131.8" width="59.9" height="10" fill="#4a5b78" opacity="0.9"/>
+<line x1="693.3" x2="705.1" y1="136.8" y2="136.8" stroke="#0b1a33" stroke-width="1.2"/>
+<text x="711.1" y="140.8" fill="#0b1a33" font-size="11">2.5</text>
+<text x="632.0" y="182.0" fill="#4a5b78" font-size="12" font-style="italic" text-anchor="end">Fixbot runs:</text>
+<text x="632.0" y="229.2" fill="#0b1a33" font-size="13" text-anchor="end">start to init message</text>
+<rect x="640.0" y="213.2" width="21.1" height="10" fill="#0b5fd6" opacity="0.9"/>
+<line x1="653.3" x2="789.5" y1="218.2" y2="218.2" stroke="#0b1a33" stroke-width="1.2"/>
+<text x="795.5" y="222.2" fill="#0b1a33" font-size="11">0.9</text>
+<rect x="640.0" y="226.2" width="18.4" height="10" fill="#4a5b78" opacity="0.9"/>
+<line x1="650.7" x2="809.3" y1="231.2" y2="231.2" stroke="#0b1a33" stroke-width="1.2"/>
+<text x="815.3" y="235.2" fill="#0b1a33" font-size="11">0.8</text>
+<text x="632.0" y="276.4" fill="#0b1a33" font-size="13" text-anchor="end">start to first reply</text>
+<rect x="640.0" y="260.4" width="69.3" height="10" fill="#0b5fd6" opacity="0.9"/>
+<line x1="692.7" x2="836.0" y1="265.4" y2="265.4" stroke="#0b1a33" stroke-width="1.2"/>
+<text x="842.0" y="269.4" fill="#0b1a33" font-size="11">2.9</text>
+<rect x="640.0" y="273.4" width="73.0" height="10" fill="#4a5b78" opacity="0.9"/>
+<line x1="687.2" x2="847.6" y1="278.4" y2="278.4" stroke="#0b1a33" stroke-width="1.2"/>
+<text x="853.6" y="282.4" fill="#0b1a33" font-size="11">3.0</text>
+</svg>

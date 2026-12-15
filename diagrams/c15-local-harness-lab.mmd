@@ -1,0 +1,15 @@
+flowchart TD
+    subgraph SB["bwrap: no network, /home hidden"]
+        OC["opencode 2.2.5<br/>headless run"]
+        BR["socat bridge<br/>to the proxy"]
+    end
+    CC["Claude Code 2.1.346<br/>dummy token,<br/>no login"]
+    PX["Logging proxy<br/>credentials, tokens"]
+    OL["Ollama 0.40.22<br/>ornith:9b<br/>8 GB laptop GPU"]
+    HK["Claude Code 2.1.346<br/>Haiku 5.5<br/>(reference)"]
+    AN["Anthropic API<br/>subscription login"]
+    OC --> BR
+    BR -- "OpenAI-style<br/>chat API" --> PX
+    CC -- "Anthropic<br/>Messages API" --> PX
+    PX --> OL
+    HK --> AN

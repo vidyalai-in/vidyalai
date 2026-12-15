@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="820" height="300" fill="#ffffff"/>
+<text x="345.0" y="20" fill="#0b1a33" font-size="14" font-weight="bold" text-anchor="middle">Runs resolved (95% CI)</text>
+<text x="665.0" y="20" fill="#0b1a33" font-size="14" font-weight="bold" text-anchor="middle">Mean wall time per run (s, log scale)</text>
+<line x1="210.0" x2="210.0" y1="34" y2="242" stroke="#dde5f2"/>
+<text x="210.0" y="260" fill="#4a5b78" font-size="12" text-anchor="middle">0%</text>
+<line x1="277.5" x2="277.5" y1="34" y2="242" stroke="#dde5f2"/>
+<text x="277.5" y="260" fill="#4a5b78" font-size="12" text-anchor="middle">25%</text>
+<line x1="345.0" x2="345.0" y1="34" y2="242" stroke="#dde5f2"/>
+<text x="345.0" y="260" fill="#4a5b78" font-size="12" text-anchor="middle">50%</text>
+<line x1="412.5" x2="412.5" y1="34" y2="242" stroke="#dde5f2"/>
+<text x="412.5" y="260" fill="#4a5b78" font-size="12" text-anchor="middle">75%</text>
+<line x1="480.0" x2="480.0" y1="34" y2="242" stroke="#dde5f2"/>
+<text x="480.0" y="260" fill="#4a5b78" font-size="12" text-anchor="middle">100%</text>
+<line x1="540.0" x2="540.0" y1="34" y2="242" stroke="#dde5f2"/>
+<text x="540.0" y="260" fill="#4a5b78" font-size="12" text-anchor="middle">10</text>
+<line x1="594.8" x2="594.8" y1="34" y2="242" stroke="#dde5f2"/>
+<text x="594.8" y="260" fill="#4a5b78" font-size="12" text-anchor="middle">30</text>
+<line x1="654.9" x2="654.9" y1="34" y2="242" stroke="#dde5f2"/>
+<text x="654.9" y="260" fill="#4a5b78" font-size="12" text-anchor="middle">100</text>
+<line x1="709.7" x2="709.7" y1="34" y2="242" stroke="#dde5f2"/>
+<text x="709.7" y="260" fill="#4a5b78" font-size="12" text-anchor="middle">300</text>
+<line x1="769.8" x2="769.8" y1="34" y2="242" stroke="#dde5f2"/>
+<text x="769.8" y="260" fill="#4a5b78" font-size="12" text-anchor="middle">1000</text>
+<text x="200" y="73.7" fill="#0b1a33" font-size="13" text-anchor="end">Claude Code + Haiku 5.5</text>
+<rect x="210" y="49.3" width="270.0" height="38.8" fill="#2a78d6"/>
+<line x1="447.4" x2="480.0" y1="68.7" y2="68.7" stroke="#0b1a33" stroke-width="2"/>
+<line x1="447.4" x2="447.4" y1="62.7" y2="74.7" stroke="#0b1a33" stroke-width="2"/>
+<line x1="480.0" x2="480.0" y1="62.7" y2="74.7" stroke="#0b1a33" stroke-width="2"/>
+<text x="441.4" y="59.7" fill="#0b1a33" font-size="12" font-weight="bold" text-anchor="end">28/28</text>
+<rect x="540" y="49.3" width="33.0" height="38.8" fill="#2a78d6"/>
+<line x1="568.1" x2="577.3" y1="68.7" y2="68.7" stroke="#0b1a33" stroke-width="2"/>
+<line x1="568.1" x2="568.1" y1="62.7" y2="74.7" stroke="#0b1a33" stroke-width="2"/>
+<line x1="577.3" x2="577.3" y1="62.7" y2="74.7" stroke="#0b1a33" stroke-width="2"/>
+<text x="583.3" y="59.7" fill="#0b1a33" font-size="12" font-weight="bold" text-anchor="start">19 s</text>
+<text x="200" y="143.0" fill="#0b1a33" font-size="13" text-anchor="end">Claude Code + ornith:9b</text>
+<rect x="210" y="118.6" width="183.2" height="38.8" fill="#eb6834"/>
+<line x1="343.2" x2="431.6" y1="138.0" y2="138.0" stroke="#0b1a33" stroke-width="2"/>
+<line x1="343.2" x2="343.2" y1="132.0" y2="144.0" stroke="#0b1a33" stroke-width="2"/>
+<line x1="431.6" x2="431.6" y1="132.0" y2="144.0" stroke="#0b1a33" stroke-width="2"/>
+<text x="437.6" y="129.0" fill="#0b1a33" font-size="12" font-weight="bold" text-anchor="start">19/28</text>
+<rect x="540" y="118.6" width="190.5" height="38.8" fill="#eb6834"/>
+<line x1="711.2" x2="745.7" y1="138.0" y2="138.0" stroke="#0b1a33" stroke-width="2"/>
+<line x1="711.2" x2="711.2" y1="132.0" y2="144.0" stroke="#0b1a33" stroke-width="2"/>
+<line x1="745.7" x2="745.7" y1="132.0" y2="144.0" stroke="#0b1a33" stroke-width="2"/>
+<text x="705.2" y="129.0" fill="#0b1a33" font-size="12" font-weight="bold" text-anchor="end">455 s</text>
+<text x="200" y="212.3" fill="#0b1a33" font-size="13" text-anchor="end">OpenCode + ornith:9b</text>
+<rect x="210" y="187.9" width="241.1" height="38.8" fill="#1f9e74"/>
+<line x1="406.6" x2="470.0" y1="207.3" y2="207.3" stroke="#0b1a33" stroke-width="2"/>
+<line x1="406.6" x2="406.6" y1="201.3" y2="213.3" stroke="#0b1a33" stroke-width="2"/>
+<line x1="470.0" x2="470.0" y1="201.3" y2="213.3" stroke="#0b1a33" stroke-width="2"/>
+<text x="400.6" y="198.3" fill="#0b1a33" font-size="12" font-weight="bold" text-anchor="end">25/28</text>
+<rect x="540" y="187.9" width="155.8" height="38.8" fill="#1f9e74"/>
+<line x1="679.8" x2="710.1" y1="207.3" y2="207.3" stroke="#0b1a33" stroke-width="2"/>
+<line x1="679.8" x2="679.8" y1="201.3" y2="213.3" stroke="#0b1a33" stroke-width="2"/>
+<line x1="710.1" x2="710.1" y1="201.3" y2="213.3" stroke="#0b1a33" stroke-width="2"/>
+<text x="716.1" y="198.3" fill="#0b1a33" font-size="12" font-weight="bold" text-anchor="start">227 s</text>
+<line x1="210" x2="210" y1="34" y2="242" stroke="#4a5b78"/>
+<line x1="540" x2="540" y1="34" y2="242" stroke="#4a5b78"/>
+<text x="410.0" y="288" fill="#4a5b78" font-size="12" text-anchor="middle">14 bugs from 9 Python libraries; Haiku 2 runs per bug, local model 2 runs per bug; 1,200 s limit per run</text>
+</svg>

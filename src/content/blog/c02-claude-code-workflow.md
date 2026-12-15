@@ -187,16 +187,16 @@ Each task ran twice per arm with the prompts from the table above: 72 sessions, 
 | Arm (11 tasks, 2 runs each) | Resolved (95% CI) | 5 hardest tasks | Other 6 tasks | Turns | List-price per task | Median wall time | Hit the 20-minute limit |
 |---|---|---|---|---|---|---|---|
 | Full issue | 17/22, 77.3% (56.6-89.9) | 6/10 | 11/12 | 22.0 | $0.0447 | 253 s | 2 |
-| Full issue + verify | 16/22, 72.7% (51.8-86.8) | 5/10 | 11/12 | 32.6 | $0.1281 | 297 s | 4 |
-| Full issue + plan mode | 14/22, 63.6% (43.0-80.3) | 4/10 | 10/12 | 32.8 | $0.0776 | 211 s | 0 |
+| Full issue + verify | 16/22, 72.7% (51.8-86.8) | 5/10 | 11/12 | 34.2 | $0.1313 | 297 s | 4 |
+| Full issue + plan mode | 14/22, 63.6% (43.0-80.3) | 4/10 | 10/12 | 35.4 | $0.0840 | 211 s | 0 |
 
 The 5 hardest are the tasks Haiku failed most in calibration: four from sqlglot and the tomlkit composite.
 
-Neither extra step raised the resolved rate. The plain prompt came out ahead, but the intervals overlap almost completely: plan mode resolved fewer runs than it on 3 tasks and more on 1. Cost separated further than on the main set. The verify sentence cost 2.9 times the plain prompt here, against 1.18 times on the small bugs, and plan mode 1.7 times. Timed-out runs report no cost or turns, so the verify figures are lower bounds.
+Neither extra step raised the resolved rate. The plain prompt came out ahead, but the intervals overlap almost completely: plan mode resolved fewer runs than it on 3 tasks and more on 1. Cost separated further than on the main set. The verify sentence cost 2.9 times the plain prompt here, against 1.18 times on the small bugs, and plan mode 1.9 times. Timed-out runs report no cost or turns, so the verify figures are lower bounds.
 
 The verify sentence caused its arm's time-outs. On SymPy, "run the test suite" means a suite that outlasts the runner's 20-minute limit. All four verify time-outs were SymPy runs waiting on long test runs they had started in the background, three of them the full suite, one with `sleep 600`. Three had already left a correct fix in place when the run was stopped. On a large repo, name the tests to run.
 
-As on the main set, the misses were partial fixes that read one detail of the report differently. One `tsql-extract-dow-doy` run reported the time-zone warning for a value the query had already converted with `AT TIME ZONE`. A `clickhouse-array-join-exprs` run dropped `INNER` from `INNER ARRAY JOIN`, though the report says statements must round-trip unchanged. A `dollar-param-vs-heredoc` run still failed to tokenize `SELECT $1, ''`, which the report's tag rule reads as a parameter and an empty string. The two plan runs on the tomlkit composite each missed one of its 22 checks: one swapped two comments when re-emitting an array, the other couldn't parse a badly formatted one. Sonnet 5.5, run once per task with Part 1's prompt during calibration, resolved all 12. All 98 runs, the pilot included, came to $6.25 at list price.
+As on the main set, the misses were partial fixes that read one detail of the report differently. One `tsql-extract-dow-doy` run reported the time-zone warning for a value the query had already converted with `AT TIME ZONE`. A `clickhouse-array-join-exprs` run dropped `INNER` from `INNER ARRAY JOIN`, though the report says statements must round-trip unchanged. A `dollar-param-vs-heredoc` run still failed to tokenize `SELECT $1, ''`, which the report's tag rule reads as a parameter and an empty string. The two plan runs on the tomlkit composite each missed one of its 22 checks: one swapped two comments when re-emitting an array, the other couldn't parse a badly formatted one. Sonnet 5.5, run once per task with Part 1's prompt during calibration, resolved all 12. All 98 runs, the pilot included, came to $6.46 at list price.
 
 ## When to use it and when not
 

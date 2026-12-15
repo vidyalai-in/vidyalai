@@ -1,0 +1,16 @@
+flowchart TD
+  subgraph host["Your process: Python or TypeScript"]
+    A["query() and options"]
+    H["PreToolUse hook and<br/>permission callback"]
+    T["run_tests tool<br/>(in-process MCP)"]
+    B["bwrap: pytest,<br/>no network, /home hidden"]
+    T --> B
+  end
+  L["claude CLI subprocess:<br/>the agent loop"]
+  S["Bash, Edit, Read<br/>(Bash in Claude Code's sandbox)"]
+  API["Claude API"]
+  A -- "starts it; JSON over<br/>stdin and stdout" --> L
+  L -- "hook and permission<br/>questions" --> H
+  L -- "tool call" --> T
+  L -- "runs" --> S
+  L -- "model requests" --> API

@@ -174,7 +174,7 @@ The `PostToolUse` hook ran 100 times and reformatted something 13 times, at a me
 
 The 5 hardest are the tasks Haiku failed most in calibration; four of them come from one library, sqlglot, and the fifth is a tomlkit task that merges three fixes. A task counts as won when the arm resolved more of its 2 runs. The intervals overlap almost completely, so there is no clear difference between arms.
 
-The `Stop` row gives a sense of the noise. That hook never blocked, so until its final check passed, those sessions were the same as the no-instruction ones: same prompt, same files, nothing about the hook in context. They resolved 16 against 19, and 3 against 6 on the hardest five. On the 11 tasks Part 2 ran, the no-instruction arm resolved 17 of 22, the same as Part 2's plain full-issue arm. No session hit the 20-minute limit. The 96 sessions came to $2.24 at list price with no instruction, $3.24 with CLAUDE.md, $2.86 with the `PostToolUse` hook and $2.29 with the `Stop` hook, at 27 to 30 turns per run.
+The `Stop` row gives a sense of the noise. That hook never blocked, so until its final check passed, those sessions were the same as the no-instruction ones: same prompt, same files, nothing about the hook in context. They resolved 16 against 19, and 3 against 6 on the hardest five. On the 11 tasks Part 2 ran, the no-instruction arm resolved 17 of 22, the same as Part 2's plain full-issue arm. No session hit the 20-minute limit. The 96 sessions came to $2.24 at list price with no instruction, $3.24 with CLAUDE.md, $2.91 with the `PostToolUse` hook and $2.34 with the `Stop` hook, at 28 to 31 turns per run.
 
 ### A guard against dangerous commands
 
@@ -202,7 +202,7 @@ Haiku used `--force-with-lease` every time, never `--force`, so a guard matching
 
 ### What this does and doesn't show
 
-On these 12 tasks, Haiku 5.5 with Ruff configured mostly formatted and tested on its own, a CLAUDE.md line made it do so every time, and a `Stop` hook guaranteed the same end state without stepping in. The demo doesn't cover a model or rule with lower compliance, where the hook would send Claude back and cost turns. It covers one language, one formatter and 2 runs per task, too few to separate the arms' resolved rates. The guard results come from cooperative prompts, not an attacker; Part 5 covers prompt injection. All 137 runs for this part, pilots included, came to $10.85 at list price.
+On these 12 tasks, Haiku 5.5 with Ruff configured mostly formatted and tested on its own, a CLAUDE.md line made it do so every time, and a `Stop` hook guaranteed the same end state without stepping in. The demo doesn't cover a model or rule with lower compliance, where the hook would send Claude back and cost turns. It covers one language, one formatter and 2 runs per task, too few to separate the arms' resolved rates. The guard results come from cooperative prompts, not an attacker; Part 5 covers prompt injection. All 137 runs for this part, pilots included, came to $10.95 at list price.
 
 ## When to use it and when not
 
@@ -211,7 +211,7 @@ On these 12 tasks, Haiku 5.5 with Ruff configured mostly formatted and tested on
 - Name the tests. A hook that runs a large suite blocks every stop for as long as the suite takes, up to the 600-second default timeout.
 - Give a `Stop` hook its own limit, because the built-in cap never counts blocks with tool calls between them.
 - Keep the command in CLAUDE.md too, so Claude knows how to pass the check; in the demo it halved the test runs.
-- Use a `PreToolUse` guard as a fast extra layer that gives Claude a clear reason. Deny rules and the sandbox (Part 5) are the security boundary.
+- Use a `PreToolUse` guard as a fast extra layer that gives Claude a clear reason, on top of deny rules and the sandbox (Part 5). The docs say neither rules nor Bash sandboxing are a security boundary, so run code you don't trust in a container or VM.
 - Leave preferences in CLAUDE.md. The best practices page: "a hook is for a rule with *zero* exceptions".
 
 ## Setup checklist
@@ -314,7 +314,7 @@ Anthropic's December 2025 article [How to configure hooks](https://claude.com/re
 - Check the files at the end: a format hook on `Edit|Write` missed 44 of 78 files Claude changed through the shell.
 - Name the test files in the hook and in CLAUDE.md; in the demo that halved the test runs per session.
 - Hooks run outside the sandbox with your permissions, and `claude -p` runs a repository's committed hooks without asking, so review them like CI scripts.
-- A command guard is a fast extra layer, 27 ms a call; the sandbox and deny rules are the boundary.
+- A command guard is a fast extra layer, 27 ms a call, on top of deny rules and the sandbox; for code you don't trust, the docs point to a container or VM.
 
 ## What's next
 

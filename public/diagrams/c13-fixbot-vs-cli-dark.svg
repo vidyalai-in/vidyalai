@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="920" height="380" fill="#0b162d"/>
+<text x="317.0" y="22" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="middle">Resolved by the hidden tests</text>
+<text x="317.0" y="40" fill="#9fb0cf" font-size="12" text-anchor="middle">share of runs; whiskers: 95% Wilson interval</text>
+<line x1="164.0" x2="164.0" y1="78" y2="332.0" stroke="#22355a"/>
+<text x="164.0" y="348.0" fill="#9fb0cf" font-size="11" text-anchor="middle">0%</text>
+<line x1="240.5" x2="240.5" y1="78" y2="332.0" stroke="#22355a"/>
+<text x="240.5" y="348.0" fill="#9fb0cf" font-size="11" text-anchor="middle">25%</text>
+<line x1="317.0" x2="317.0" y1="78" y2="332.0" stroke="#22355a"/>
+<text x="317.0" y="348.0" fill="#9fb0cf" font-size="11" text-anchor="middle">50%</text>
+<line x1="393.5" x2="393.5" y1="78" y2="332.0" stroke="#22355a"/>
+<text x="393.5" y="348.0" fill="#9fb0cf" font-size="11" text-anchor="middle">75%</text>
+<line x1="470.0" x2="470.0" y1="78" y2="332.0" stroke="#22355a"/>
+<text x="470.0" y="348.0" fill="#9fb0cf" font-size="11" text-anchor="middle">100%</text>
+<text x="8" y="76.0" fill="#e8eefc" font-size="13" font-weight="bold">All 12 tasks</text>
+<text x="150" y="103.0" fill="#9fb0cf" font-size="12" text-anchor="end">fixbot (Agent SDK)</text>
+<rect x="164.0" y="90.0" width="178.5" height="18" fill="#38bdf8" opacity="0.9"/>
+<line x1="282.7" x2="395.0" y1="99.0" y2="99.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="282.7" x2="282.7" y1="94.0" y2="104.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="395.0" x2="395.0" y1="94.0" y2="104.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="401.0" y="103.0" fill="#e8eefc" font-size="12">14/24</text>
+<text x="150" y="133.0" fill="#9fb0cf" font-size="12" text-anchor="end">claude -p</text>
+<rect x="164.0" y="120.0" width="229.5" height="18" fill="#9fb0cf" opacity="0.6"/>
+<line x1="332.6" x2="433.3" y1="129.0" y2="129.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="332.6" x2="332.6" y1="124.0" y2="134.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="433.3" x2="433.3" y1="124.0" y2="134.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="439.3" y="133.0" fill="#e8eefc" font-size="12">18/24</text>
+<text x="8" y="170.0" fill="#e8eefc" font-size="13" font-weight="bold">5 hardest</text>
+<text x="150" y="197.0" fill="#9fb0cf" font-size="12" text-anchor="end">fixbot (Agent SDK)</text>
+<rect x="164.0" y="184.0" width="61.2" height="18" fill="#38bdf8" opacity="0.9"/>
+<line x1="181.4" x2="320.1" y1="193.0" y2="193.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="181.4" x2="181.4" y1="188.0" y2="198.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="320.1" x2="320.1" y1="188.0" y2="198.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="326.1" y="197.0" fill="#e8eefc" font-size="12">2/10</text>
+<text x="150" y="227.0" fill="#9fb0cf" font-size="12" text-anchor="end">claude -p</text>
+<rect x="164.0" y="214.0" width="122.4" height="18" fill="#9fb0cf" opacity="0.6"/>
+<line x1="215.4" x2="374.2" y1="223.0" y2="223.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="215.4" x2="215.4" y1="218.0" y2="228.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="374.2" x2="374.2" y1="218.0" y2="228.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="380.2" y="227.0" fill="#e8eefc" font-size="12">4/10</text>
+<text x="8" y="264.0" fill="#e8eefc" font-size="13" font-weight="bold">Other 7</text>
+<text x="150" y="291.0" fill="#9fb0cf" font-size="12" text-anchor="end">fixbot (Agent SDK)</text>
+<rect x="164.0" y="278.0" width="262.3" height="18" fill="#38bdf8" opacity="0.9"/>
+<line x1="347.9" x2="457.8" y1="287.0" y2="287.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="347.9" x2="347.9" y1="282.0" y2="292.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="457.8" x2="457.8" y1="282.0" y2="292.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="463.8" y="291.0" fill="#e8eefc" font-size="12">12/14</text>
+<text x="150" y="321.0" fill="#9fb0cf" font-size="12" text-anchor="end">claude -p</text>
+<rect x="164.0" y="308.0" width="306.0" height="18" fill="#9fb0cf" opacity="0.6"/>
+<line x1="404.2" x2="470.0" y1="317.0" y2="317.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="404.2" x2="404.2" y1="312.0" y2="322.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="470.0" x2="470.0" y1="312.0" y2="322.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="474.0" y="321.0" fill="#e8eefc" font-size="12">14/14</text>
+<text x="730.0" y="22" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="middle">List-price estimate per run</text>
+<text x="730.0" y="40" fill="#9fb0cf" font-size="12" text-anchor="middle">mean USD; whiskers: 95% bootstrap</text>
+<line x1="650.0" x2="650.0" y1="54" y2="120.0" stroke="#22355a"/>
+<text x="650.0" y="136.0" fill="#9fb0cf" font-size="11" text-anchor="middle">$0.00</text>
+<line x1="734.4" x2="734.4" y1="54" y2="120.0" stroke="#22355a"/>
+<text x="734.4" y="136.0" fill="#9fb0cf" font-size="11" text-anchor="middle">$0.05</text>
+<text x="642" y="79.0" fill="#9fb0cf" font-size="12" text-anchor="end">fixbot (Agent SDK)</text>
+<rect x="650.0" y="66.0" width="77.5" height="18" fill="#38bdf8" opacity="0.9"/>
+<line x1="693.7" x2="773.6" y1="75.0" y2="75.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="693.7" x2="693.7" y1="70.0" y2="80.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="773.6" x2="773.6" y1="70.0" y2="80.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="779.6" y="79.0" fill="#e8eefc" font-size="12">$0.046</text>
+<text x="642" y="109.0" fill="#9fb0cf" font-size="12" text-anchor="end">claude -p</text>
+<rect x="650.0" y="96.0" width="72.8" height="18" fill="#9fb0cf" opacity="0.6"/>
+<line x1="688.2" x2="778.0" y1="105.0" y2="105.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="688.2" x2="688.2" y1="100.0" y2="110.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="778.0" x2="778.0" y1="100.0" y2="110.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="784.0" y="109.0" fill="#e8eefc" font-size="12">$0.043</text>
+<text x="730.0" y="212" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="middle">Wall time per run</text>
+<text x="730.0" y="230" fill="#9fb0cf" font-size="12" text-anchor="middle">mean seconds; whiskers: 95% bootstrap</text>
+<line x1="650.0" x2="650.0" y1="244" y2="310.0" stroke="#22355a"/>
+<text x="650.0" y="326.0" fill="#9fb0cf" font-size="11" text-anchor="middle">0 s</text>
+<line x1="708.2" x2="708.2" y1="244" y2="310.0" stroke="#22355a"/>
+<text x="708.2" y="326.0" fill="#9fb0cf" font-size="11" text-anchor="middle">120 s</text>
+<line x1="766.5" x2="766.5" y1="244" y2="310.0" stroke="#22355a"/>
+<text x="766.5" y="326.0" fill="#9fb0cf" font-size="11" text-anchor="middle">240 s</text>
+<text x="642" y="269.0" fill="#9fb0cf" font-size="12" text-anchor="end">fixbot (Agent SDK)</text>
+<rect x="650.0" y="256.0" width="75.8" height="18" fill="#38bdf8" opacity="0.9"/>
+<line x1="706.7" x2="746.7" y1="265.0" y2="265.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="706.7" x2="706.7" y1="260.0" y2="270.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="746.7" x2="746.7" y1="260.0" y2="270.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="752.7" y="269.0" fill="#e8eefc" font-size="12">156 s</text>
+<text x="642" y="299.0" fill="#9fb0cf" font-size="12" text-anchor="end">claude -p</text>
+<rect x="650.0" y="286.0" width="88.8" height="18" fill="#9fb0cf" opacity="0.6"/>
+<line x1="707.6" x2="778.0" y1="295.0" y2="295.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="707.6" x2="707.6" y1="290.0" y2="300.0" stroke="#e8eefc" stroke-width="1.5"/>
+<line x1="778.0" x2="778.0" y1="290.0" y2="300.0" stroke="#e8eefc" stroke-width="1.5"/>
+<text x="784.0" y="299.0" fill="#e8eefc" font-size="12">183 s</text>
+</svg>

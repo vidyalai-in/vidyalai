@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant J as Your JVM (Java SDK)
+    participant C as claude CLI
+    participant A as Claude API
+    J->>C: spawn: --input-format stream-json, --permission-prompt-tool stdio
+    J->>C: control_request initialize (hook callback ids)
+    J->>C: user message (the issue)
+    C->>A: model request
+    A-->>C: tool_use: Bash
+    C->>J: control_request hook_callback (PreToolUse)
+    J-->>C: control_response: {} or deny
+    C->>J: control_request can_use_tool (run_tests)
+    J-->>C: control_response: allow
+    C->>J: control_request mcp_message (tools/call)
+    J-->>C: control_response: pytest output
+    C-->>J: assistant, user and result messages
