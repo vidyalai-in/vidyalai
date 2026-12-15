@@ -1,7 +1,7 @@
 # Generates public/diagrams/v05-forward-fmnist.png: one Fashion-MNIST test image (index 0, an ankle boot;
 # Xiao et al. 2017, MIT license, Zalando Research) noised with the closed form x_t = sqrt(abar_t) x_0 + sqrt(1 - abar_t) eps
 # under the linear schedule (top row) and the cosine noise schedule (bottom row), same noise eps (seed 0), T = 1000.
-# Usage: python3 diagrams/v05-forward-fmnist.py /home/amit/.cache/vidyalai-scratch/mm/data/fmnist.npz public/diagrams/v05-forward-fmnist
+# Usage: python3 diagrams/v05-forward-fmnist.py ~/.cache/vidyalai-scratch/mm/data/fmnist.npz public/diagrams/v05-forward-fmnist
 import sys, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont

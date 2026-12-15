@@ -2,6 +2,7 @@
 # Guidance grid: Stable Diffusion 1.5, DPM-Solver++ 2M, 20 steps, 512 x 512, one seed per row, six guidance scales.
 # x0 figure: DDIM, 20 steps, guidance 7.5; top row the decoded noisy latent, bottom row the decoded predicted clean latent.
 # Usage: python3 diagrams/v06-image-grids.py <runs dir> public/diagrams
+import os
 import sys
 from PIL import Image, ImageDraw, ImageFont
 runs, out = sys.argv[1], sys.argv[2]
@@ -37,7 +38,7 @@ def sheet(cells, cols, labels_top, labels_left, S, left_w, path):
             fig.paste(im, (left_w + pad + c * (S + pad), top + pad + r * (S + pad)))
     fig.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(path + ".png", optimize=True)  # palette PNG keeps it small; fig.save(path + ".webp", quality=82)
     print(path, fig.size)
-sys.path.insert(0, "/home/amit/.cache/vidyalai-scratch/v06")
+sys.path.insert(0, os.path.expanduser("~/.cache/vidyalai-scratch/v06"))
 from prompts import PROMPTS
 import textwrap
 GS = ["1.0", "3.0", "5.0", "7.5", "12.0", "20.0"]
