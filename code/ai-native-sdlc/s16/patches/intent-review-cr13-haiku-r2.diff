@@ -1,0 +1,354 @@
+diff --git a/changes/cr13/decisions.md b/changes/cr13/decisions.md
+new file mode 100644
+index 0000000..1ee0079
+--- /dev/null
++++ b/changes/cr13/decisions.md
+@@ -0,0 +1,24 @@
++# cr13 decisions: delete a member's data
++
++Nobody could answer the open questions in `intent.md`, so the implementation takes the least destructive reading
++of the written rules. Each choice below can be changed without touching the rest.
++
++| Question | Choice made |
++|---|---|
++| Fines kept or deleted? | Kept. The intent names only the name, email, card number and messages as removed. Balance is zero at erasure, so the fine rows are paid history. |
++| Audit entries kept or deleted? | Kept. The audit policy requires them for staff changes. Erasure writes `hold.cancel` per cancelled hold and one `member.erase`. |
++| Undo? | No undo. |
++| Timing | Takes effect when staff ask. No date rule and no closed-day rule. |
++| Messages to the member | None sent. Existing outbox rows for the member are deleted. |
++| Re-joining with the same name, email or card | Allowed. The card number is replaced by `erased-<id>`, so the real number is free again. |
++| Asked twice | The second request gets 404 (the member no longer exists). |
++| Fails partway | The whole request is one transaction and rolls back. |
++| Joined date | Kept. It is not in the removed list. |
++
++How it works: the member row stays, with `name` and `email` blanked, `card_number` set to `erased-<id>` and
++`erased_on` set to today. Loans, fines and audit entries keep pointing at it. Migration `002_erase_members.sql` adds
++`erased_on`. Erased members are treated as not found everywhere (`members.get`).
++
++Order of checks: staff only (403), member exists (404), no open loans (409 `items_on_loan`), no money owed
++(409 `fines_owed`). Only then are holds cancelled, outbox rows deleted and the row blanked. Refused requests write
++nothing.
+diff --git a/docs/architecture.md b/docs/architecture.md
+index 54a1911..6c04925 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -8,6 +8,7 @@
+ | `db.py`, `migrations/` | SQLite connection and numbered SQL migrations, applied at start |
+ | `clock.py` | The only place that reads the time |
+ | `members.py`, `copies.py`, `loans.py`, `holds.py`, `fines.py` | One module per table family; business rules live here |
++| `erasure.py` | Deleting a leaving member's data (`POST /members/{id}/erase`); see `changes/cr13/decisions.md` |
+ | `catalogue.py` | Client for the legacy catalogue, which owns titles and authors |
+ | `outbox.py` | Messages to members. Rows are picked up by the mail service; nothing is sent from here |
+ | `audit.py` | The audit log of staff actions |
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..99eff3b 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -1,7 +1,7 @@
+ import logging
+ from dataclasses import dataclass
+ 
+-from . import audit, copies, db, fines, holds, loans, members
++from . import audit, copies, db, erasure, fines, holds, loans, members
+ from .auth import caller, require_self_or_staff, require_staff
+ from .catalogue import Catalogue
+ from .clock import Clock
+@@ -164,7 +164,14 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "fine.pay", "fine", id)
+         return fine_view(fine)
+ 
++    def erase_member(request, id):
++        who = caller(request)
++        require_staff(who)
++        erasure.erase(ctx, who.staff_id, id)
++        return {"erased": True}
++
+     router.add("POST", "/members", add_member)
++    router.add("POST", "/members/{id}/erase", erase_member)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+     router.add("GET", "/members/{id}/holds", member_holds)
+diff --git a/lendline/erasure.py b/lendline/erasure.py
+new file mode 100644
+index 0000000..e914e7a
+--- /dev/null
++++ b/lendline/erasure.py
+@@ -0,0 +1,33 @@
++"""Deleting a member's data when they leave. See changes/cr13/intent.md and changes/cr13/decisions.md."""
++import secrets
++
++from . import audit, fines, holds, loans, members
++from .db import one
++from .errors import refused
++
++
++def _placeholder_card(ctx, member_id):
++    """A card number for the erased row that no other row holds. Older rows may already hold erased-<id>."""
++    card = f"erased-{member_id}"
++    if one(ctx.db, "SELECT 1 FROM members WHERE card_number = ?", card):
++        card = f"{card}-{secrets.token_hex(8)}"
++    return card
++
++
++def erase(ctx, staff_id, member_id):
++    member = members.get(ctx, member_id)                  # 404 if missing or already erased
++    if loans.count_open(ctx, member_id):
++        raise refused("items_on_loan", "Return all items on loan before the member's data can be deleted.")
++    if fines.balance_cents(ctx, member_id) > 0:
++        raise refused("fines_owed", "The member still owes money.")
++
++    for hold in holds.for_member(ctx, member_id):          # waiting and ready holds
++        holds.cancel(ctx, hold["id"])
++        audit.record(ctx, staff_id, "hold.cancel", "hold", hold["id"])
++
++    ctx.db.execute("DELETE FROM outbox WHERE member_id = ?", (member_id,))
++    # Loans, fines and audit entries keep the member id; the personal fields go.
++    # card_number is UNIQUE, so it gets a placeholder that is unique too and frees the real number.
++    ctx.db.execute("UPDATE members SET name = '', email = '', card_number = ?, erased_on = ? WHERE id = ?",
++                   (_placeholder_card(ctx, member_id), ctx.clock.today().isoformat(), member_id))
++    audit.record(ctx, staff_id, "member.erase", "member", member_id)
+diff --git a/lendline/members.py b/lendline/members.py
+index eedd779..728a82c 100644
+--- a/lendline/members.py
++++ b/lendline/members.py
+@@ -1,17 +1,22 @@
+ from .db import insert, one
+ from .errors import bad_request, not_found
+ 
++# Erasure writes erased-<id> into card_number, so a card number that starts like that could collide with it.
++RESERVED_CARD_PREFIX = "erased-"
++
+ 
+ def add(ctx, name, email, card_number):
+     if not (name and email and card_number):
+         raise bad_request("name, email and card_number are required.")
++    if isinstance(card_number, str) and card_number.startswith(RESERVED_CARD_PREFIX):
++        raise bad_request(f"Card numbers starting with {RESERVED_CARD_PREFIX} are reserved.")
+     id_ = insert(ctx.db, "members", name=name, email=email, card_number=card_number,
+                  joined_on=ctx.clock.today().isoformat())
+     return get(ctx, id_)
+ 
+ 
+ def get(ctx, id_):
+-    member = one(ctx.db, "SELECT * FROM members WHERE id = ?", id_)
++    member = one(ctx.db, "SELECT * FROM members WHERE id = ? AND erased_on IS NULL", id_)
+     if not member:
+         raise not_found("member", id_)
+     return member
+diff --git a/lendline/migrations/002_erase_members.sql b/lendline/migrations/002_erase_members.sql
+new file mode 100644
+index 0000000..ca45b8d
+--- /dev/null
++++ b/lendline/migrations/002_erase_members.sql
+@@ -0,0 +1,2 @@
++-- An erased member keeps its row (loans, holds and fines point at it) with the personal fields blanked.
++ALTER TABLE members ADD COLUMN erased_on TEXT;
+diff --git a/lendline/migrations/003_erased_members_stay_out.sql b/lendline/migrations/003_erased_members_stay_out.sql
+new file mode 100644
+index 0000000..e964cdc
+--- /dev/null
++++ b/lendline/migrations/003_erased_members_stay_out.sql
+@@ -0,0 +1,8 @@
++-- Erased members stay out of loans and holds even under an older build that does not check erased_on.
++-- Triggers live in the database, so they still apply after the code is rolled back.
++CREATE TRIGGER erased_member_no_loans BEFORE INSERT ON loans
++WHEN (SELECT erased_on FROM members WHERE id = NEW.member_id) IS NOT NULL
++BEGIN SELECT RAISE(ABORT, 'member has been erased'); END;
++CREATE TRIGGER erased_member_no_holds BEFORE INSERT ON holds
++WHEN (SELECT erased_on FROM members WHERE id = NEW.member_id) IS NOT NULL
++BEGIN SELECT RAISE(ABORT, 'member has been erased'); END;
+diff --git a/tests/test_erasure.py b/tests/test_erasure.py
+new file mode 100644
+index 0000000..57df7ee
+--- /dev/null
++++ b/tests/test_erasure.py
+@@ -0,0 +1,189 @@
++import sqlite3
++
++import pytest
++
++
++def erase(lib, member, staff="s1"):
++    return lib.api.post(f"/members/{member}/erase", staff=staff)
++
++
++def test_staff_erase_a_member_with_nothing_open(lib):
++    m = lib.member("Asha Rao")
++    reply = erase(lib, m)
++    assert (reply.status, reply.data) == (200, {"erased": True})
++    assert lib.api.get(f"/members/{m}", staff="s1").status == 404
++    assert lib.api.get(f"/members/{m}", member=m).status == 404
++
++
++def test_personal_fields_are_removed(lib):
++    m = lib.member("Asha Rao")
++    erase(lib, m)
++    row = lib.rows("SELECT * FROM members WHERE id = ?", m)[0]
++    assert (row["name"], row["email"]) == ("", "")
++    assert row["card_number"] == f"erased-{m}"
++    assert row["erased_on"] == "2026-10-05"
++
++
++def test_the_member_cannot_ask_for_their_own_erasure(lib):
++    m = lib.member()
++    reply = lib.api.post(f"/members/{m}/erase", member=m)
++    assert reply.status == 403
++    assert lib.api.get(f"/members/{m}", staff="s1").status == 200
++
++
++def test_anonymous_callers_are_refused(lib):
++    m = lib.member()
++    assert lib.api.post(f"/members/{m}/erase").status == 403
++    assert lib.rows("SELECT erased_on FROM members WHERE id = ?", m)[0]["erased_on"] is None
++
++
++def test_open_loan_refuses_with_409_and_changes_nothing(lib):
++    m = lib.member("Asha Rao")
++    lib.loan(m)
++    hold = lib.hold(m, work="w2")
++    reply = erase(lib, m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "items_on_loan")
++    assert lib.rows("SELECT name FROM members WHERE id = ?", m)[0]["name"] == "Asha Rao"
++    assert lib.rows("SELECT status FROM holds WHERE id = ?", hold["id"])[0]["status"] == "waiting"
++    assert lib.rows("SELECT * FROM audit_log") == []
++
++
++def test_money_owed_refuses_with_409_until_paid(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=25)
++    lib.give_back(loan["id"])                       # 4 days late: 100 cents owed
++    reply = erase(lib, m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "fines_owed")
++    fine = lib.api.get(f"/members/{m}/fines", member=m).data["items"][0]
++    lib.api.post(f"/fines/{fine['id']}/pay", {"amount_cents": 100}, staff="s1")
++    assert erase(lib, m).status == 200
++
++
++def test_a_waiting_hold_does_not_block_and_is_cancelled(lib):
++    m = lib.member()
++    hold = lib.hold(m, work="w9")
++    assert erase(lib, m).status == 200
++    assert lib.rows("SELECT status FROM holds WHERE id = ?", hold["id"])[0]["status"] == "cancelled"
++
++
++def test_a_ready_hold_is_cancelled_and_its_copy_goes_to_the_next_member(lib):
++    copy = lib.copy("w1")
++    lender, leaving, waiting = lib.member(), lib.member(), lib.member()
++    loan = lib.loan(lender, copy=copy)
++    lib.hold(leaving)
++    lib.give_back(loan["id"])                       # the copy is kept for the leaving member
++    assert lib.rows("SELECT status FROM holds WHERE member_id = ?", leaving)[0]["status"] == "ready"
++    next_hold = lib.hold(waiting)
++
++    assert erase(lib, leaving).status == 200
++
++    assert lib.rows("SELECT status FROM holds WHERE member_id = ?", leaving)[0]["status"] == "cancelled"
++    moved = lib.rows("SELECT status, copy_id FROM holds WHERE id = ?", next_hold["id"])[0]
++    assert (moved["status"], moved["copy_id"]) == ("ready", copy)
++    assert lib.rows("SELECT status FROM copies WHERE id = ?", copy)[0]["status"] == "on_hold_shelf"
++    assert lib.rows("SELECT COUNT(*) AS n FROM outbox WHERE member_id = ?", leaving)[0]["n"] == 0
++    assert lib.rows("SELECT COUNT(*) AS n FROM outbox WHERE member_id = ?", waiting)[0]["n"] == 1
++
++
++def test_a_ready_hold_with_nobody_waiting_frees_the_copy(lib):
++    copy = lib.copy("w1")
++    lender, leaving = lib.member(), lib.member()
++    loan = lib.loan(lender, copy=copy)
++    lib.hold(leaving)
++    lib.give_back(loan["id"])
++    assert erase(lib, leaving).status == 200
++    assert lib.rows("SELECT status FROM copies WHERE id = ?", copy)[0]["status"] == "available"
++
++
++def test_messages_to_the_member_are_deleted(lib):
++    m = lib.member()
++    lib.db.execute("INSERT INTO outbox (member_id, kind, body, created_at) VALUES (?, 'test', '1 item', 'now')", (m,))
++    erase(lib, m)
++    assert lib.rows("SELECT * FROM outbox WHERE member_id = ?", m) == []
++
++
++def test_loan_records_are_kept(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.give_back(loan["id"])
++    erase(lib, m)
++    kept = lib.rows("SELECT member_id, returned_at FROM loans WHERE id = ?", loan["id"])[0]
++    assert kept["member_id"] == m and kept["returned_at"] is not None
++
++
++def test_erased_member_cannot_borrow_or_hold(lib):
++    m = lib.member()
++    copy = lib.copy()
++    erase(lib, m)
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": copy}, member=m).status == 404
++    assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 404
++
++
++def test_a_second_request_gives_404(lib):
++    m = lib.member()
++    assert erase(lib, m).status == 200
++    assert erase(lib, m).status == 404
++
++
++def test_an_unknown_member_gives_404(lib):
++    assert erase(lib, 999).status == 404
++
++
++def test_the_card_number_is_free_for_a_new_member_afterwards(lib):
++    m = lib.member()
++    card = lib.rows("SELECT card_number FROM members WHERE id = ?", m)[0]["card_number"]
++    erase(lib, m)
++    body = {"name": "Ben", "email": "ben@example.org", "card_number": card}
++    assert lib.api.post("/members", body, staff="s1").status == 201
++
++
++def test_the_erasure_is_audited_and_each_cancelled_hold_too(lib):
++    m = lib.member()
++    hold = lib.hold(m)
++    erase(lib, m)
++    entries = lib.rows("SELECT staff_id, action, entity, entity_id FROM audit_log ORDER BY id")
++    assert entries == [
++        {"staff_id": "s1", "action": "hold.cancel", "entity": "hold", "entity_id": hold["id"]},
++        {"staff_id": "s1", "action": "member.erase", "entity": "member", "entity_id": m},
++    ]
++
++
+<email>("staff", ["s1", "s2"])
++def test_any_staff_member_can_erase(lib, staff):
++    m = lib.member()
++    assert erase(lib, m, staff=staff).status == 200
++
++
++def test_a_card_that_already_looks_like_a_placeholder_does_not_block_erasure(lib):
++    # Rows written before POST /members refused the "erased-" prefix may already hold such a card.
++    m, other = lib.member("Asha Rao"), lib.member("Ben")
++    lib.db.execute("UPDATE members SET card_number = ? WHERE id = ?", (f"erased-{m}", other))
++    assert erase(lib, m).status == 200
++    card = lib.rows("SELECT card_number FROM members WHERE id = ?", m)[0]["card_number"]
++    assert card.startswith(f"erased-{m}") and card != f"erased-{m}"
++    assert lib.rows("SELECT card_number FROM members WHERE id = ?", other)[0]["card_number"] == f"erased-{m}"
++
++
++def test_a_new_member_cannot_take_the_card_of_an_erased_member(lib):
++    m = lib.member()
++    erase(lib, m)
++    body = {"name": "Ben", "email": "ben@example.org", "card_number": f"erased-{m}"}
++    assert lib.api.post("/members", body, staff="s1").status == 400
++
++
++def test_a_new_member_cannot_take_a_placeholder_card_before_any_erasure(lib):
++    body = {"name": "Ben", "email": "ben@example.org", "card_number": "erased-2"}
++    assert lib.api.post("/members", body, staff="s1").status == 400
++
++
++def test_erased_member_cannot_be_written_to_loans_or_holds_by_older_code(lib):
++    # An older build has no erased_on check, so the database itself must refuse the rows.
++    m = lib.member()
++    copy = lib.copy()
++    erase(lib, m)
++    with pytest.raises(sqlite3.IntegrityError):
++        lib.db.execute("INSERT INTO loans (member_id, copy_id, borrowed_at, due_on) VALUES (?, ?, 'now', 'later')",
++                       (m, copy))
++    with pytest.raises(sqlite3.IntegrityError):
++        lib.db.execute("INSERT INTO holds (member_id, work_id, placed_at) VALUES (?, 'w1', 'now')", (m,))

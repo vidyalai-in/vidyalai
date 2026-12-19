@@ -1,0 +1,49 @@
+# Intent: Which titles need more copies
+
+Status: draft
+
+## Problem
+
+Staff who buy copies for the library can't see, in one place, which titles have more people waiting for them than the
+library has copies. They have no way to tell which titles need more copies, or how many.
+
+## Who it affects
+
+Library staff who decide what to buy. Whether anyone else sees the report is an open question.
+
+## What they want
+
+A report that lists the titles that need more copies. For each title it shows:
+
+- the title and its id in the catalogue,
+- how many people are waiting for it,
+- how many copies the library has,
+- how many more copies to get, called "buy".
+
+The ticket describes this as one report that returns a list of those entries.
+
+## Rules and limits
+
+- `buy` is the number of extra copies needed to bring the title down to 3 people per copy.
+- Missing copies don't count as copies.
+- Holds placed more than 180 days ago are ignored.
+
+## Out of scope
+
+- Designing or building the report, and writing its spec. This note says what is wanted; the spec comes after it is
+  accepted.
+
+## Open questions
+
+- Do copies on loan count as copies? The requester doesn't know.
+- Do holds whose copy is already on the hold shelf count as waiting? The requester doesn't know.
+- Who may see the report: staff only, or members too? The requester doesn't know.
+- How exactly is `buy` worked out when the number of people per copy doesn't divide evenly? Is a fraction rounded up to a
+  whole copy?
+- What happens when the library already has enough copies for a title: does `buy` show zero, go negative, or is the
+  title left out?
+- Which titles appear in the list: only those where `buy` is more than zero, or every title someone is waiting for?
+- Is the report a live figure at the moment it is asked for, or a figure taken once a day?
+- For the 180-day cutoff: from which day is it counted, and what happens to holds older than that: do they stay open, or
+  are they closed?
+- In what order should the titles be listed?

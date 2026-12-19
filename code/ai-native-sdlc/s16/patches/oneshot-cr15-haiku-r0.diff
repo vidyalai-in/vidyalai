@@ -1,0 +1,172 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..6c0e20e 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -93,7 +93,8 @@ def routes(router, ctx):
+ 
+     def add_copy(request):
+         require_staff(caller(request))
+-        return Response(201, copies.add(ctx, request.json().get("work_id")))
++        data = request.json()
++        return Response(201, copies.add(ctx, data.get("kind", "book"), data.get("work_id")))
+ 
+     def show_copy(request, id):
+         caller(request)
+diff --git a/lendline/copies.py b/lendline/copies.py
+index 33965a4..7b85929 100644
+--- a/lendline/copies.py
++++ b/lendline/copies.py
+@@ -1,11 +1,17 @@
+ from .db import insert, one
+ from .errors import bad_request, not_found
+ 
++KINDS = ("book", "equipment")
+ 
+-def add(ctx, work_id):
+-    if not work_id:
+-        raise bad_request("work_id is required.")
+-    return get(ctx, insert(ctx.db, "copies", work_id=work_id))
++
++def add(ctx, kind, work_id):
++    if kind not in KINDS:
++        raise bad_request("kind must be \"book\" or \"equipment\".")
++    if kind == "book" and not work_id:
++        raise bad_request("work_id is required for a book.")
++    if kind == "equipment" and work_id is not None:
++        raise bad_request("equipment has no work_id.")
++    return get(ctx, insert(ctx.db, "copies", kind=kind, work_id=work_id))
+ 
+ 
+ def get(ctx, id_):
+diff --git a/lendline/migrations/002_equipment.sql b/lendline/migrations/002_equipment.sql
+new file mode 100644
+index 0000000..fc930e0
+--- /dev/null
++++ b/lendline/migrations/002_equipment.sql
+@@ -0,0 +1,16 @@
++-- Equipment (laptops and the like) has no title in the catalogue, so copies.work_id becomes optional for it.
++-- SQLite can't drop a NOT NULL constraint in place, so the table is rebuilt. Foreign keys are off only while
++-- that happens, because loans and holds point at copies.
++PRAGMA foreign_keys = OFF;
++CREATE TABLE copies_new (
++  id INTEGER PRIMARY KEY,
++  kind TEXT NOT NULL DEFAULT 'book' CHECK (kind IN ('book', 'equipment')),
++  work_id TEXT,                       -- the title's id in the legacy catalogue; books only
++  status TEXT NOT NULL DEFAULT 'available'
++    CHECK (status IN ('available', 'on_loan', 'on_hold_shelf', 'missing')),
++  CHECK (kind = 'equipment' OR work_id IS NOT NULL)
++);
++INSERT INTO copies_new (id, kind, work_id, status) SELECT id, 'book', work_id, status FROM copies;
++DROP TABLE copies;
++ALTER TABLE copies_new RENAME TO copies;
++PRAGMA foreign_keys = ON;
+diff --git a/tests/conftest.py b/tests/conftest.py
+index feb8b64..59c1221 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -42,6 +42,9 @@ class Library:
+     def copy(self, work="w1"):
+         return self.api.post("/copies", {"work_id": work}, staff="s1").data["id"]
+ 
++    def equipment(self):
++        return self.api.post("/copies", {"kind": "equipment"}, staff="s1").data["id"]
++
+     def loan(self, member, copy=None, work="w1"):
+         copy = copy or self.copy(work)
+         reply = self.api.post("/loans", {"member_id": member, "copy_id": copy}, member=member)
+diff --git a/tests/test_copies.py b/tests/test_copies.py
+new file mode 100644
+index 0000000..344399d
+--- /dev/null
++++ b/tests/test_copies.py
+@@ -0,0 +1,90 @@
++import sqlite3
++
++from lendline import db
++from lendline.db import MIGRATIONS
++
++
++def test_a_book_copy_is_the_default_kind(lib):
++    reply = lib.api.post("/copies", {"work_id": "w1"}, staff="s1")
++    assert reply.status == 201 and reply.data["kind"] == "book"
++    shown = lib.api.get(f"/copies/{reply.data['id']}", member=1).data
++    assert shown["kind"] == "book" and shown["work_id"] == "w1"
++
++
++def test_a_book_copy_needs_a_work_id(lib):
++    reply = lib.api.post("/copies", {"kind": "book"}, staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request")
++
++
++def test_equipment_needs_no_work_id(lib):
++    reply = lib.api.post("/copies", {"kind": "equipment"}, staff="s1")
++    assert reply.status == 201
++    shown = lib.api.get(f"/copies/{reply.data['id']}", member=1).data
++    assert shown["kind"] == "equipment" and shown["work_id"] is None and shown["status"] == "available"
++
++
++def test_equipment_cannot_have_a_work_id(lib):
++    reply = lib.api.post("/copies", {"kind": "equipment", "work_id": "w1"}, staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request")
++
++
++def test_an_unknown_kind_is_refused(lib):
++    for kind in ("laptop", "", None, 3):
++        reply = lib.api.post("/copies", {"kind": kind, "work_id": "w1"}, staff="s1")
++        assert reply.status == 400, kind
++
++
++def test_equipment_is_only_added_by_staff(lib):
++    assert lib.api.post("/copies", {"kind": "equipment"}, member=lib.member()).status == 403
++
++
++def test_a_laptop_can_be_borrowed_and_returned(lib):
++    m = lib.member()
++    laptop = lib.equipment()
++    loan = lib.loan(m, laptop)
++    assert lib.api.get(f"/copies/{laptop}", member=m).data["status"] == "on_loan"
++    lib.give_back(loan["id"])
++    assert lib.api.get(f"/copies/{laptop}", member=m).data["status"] == "available"
++
++
++def test_a_returned_laptop_is_not_given_to_a_book_hold(lib):
++    a, b = lib.member(), lib.member()
++    laptop = lib.equipment()
++    loan = lib.loan(a, laptop)
++    lib.hold(b, work="w1")
++    lib.give_back(loan["id"])
++    assert lib.api.get(f"/copies/{laptop}", member=b).data["status"] == "available"
++    assert lib.api.get(f"/members/{b}/holds", member=b).data["items"][0]["status"] == "waiting"
++
++
++def test_the_same_laptop_cannot_be_borrowed_twice(lib):
++    a, b = lib.member(), lib.member()
++    laptop = lib.equipment()
++    lib.loan(a, laptop)
++    assert lib.api.post("/loans", {"member_id": b, "copy_id": laptop}, member=b).status == 409
++
++
++def test_the_migration_keeps_existing_book_copies(tmp_path):
++    path = tmp_path / "old.db"
++    old = sqlite3.connect(path, isolation_level=None)
++    old.execute("CREATE TABLE schema_version (name TEXT PRIMARY KEY)")
++    old.executescript((MIGRATIONS / "001_init.sql").read_text())
++    old.execute("INSERT INTO schema_version VALUES ('001_init.sql')")
++    old.execute("INSERT INTO copies (id, work_id, status) VALUES (7, 'w9', 'on_loan')")
++    old.close()
++
++    conn = sqlite3.connect(path, isolation_level=None)
++    conn.row_factory = sqlite3.Row
++    conn.execute("PRAGMA foreign_keys = ON")
++    db.migrate(conn)
++    row = dict(conn.execute("SELECT * FROM copies WHERE id = 7").fetchone())
++    assert row == {"id": 7, "kind": "book", "work_id": "w9", "status": "on_loan"}
++    assert conn.execute("PRAGMA foreign_key_check").fetchall() == []
++
++
++def test_the_database_refuses_a_book_without_a_work_id(lib):
++    try:
++        lib.db.execute("INSERT INTO copies (kind, work_id) VALUES ('book', NULL)")
++    except sqlite3.IntegrityError:
++        return
++    raise AssertionError("a book without a work_id was stored")

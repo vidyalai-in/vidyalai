@@ -1,0 +1,621 @@
+diff --git a/changes/cr15/plan.md b/changes/cr15/plan.md
+index a763926..ad2ee6c 100644
+--- a/changes/cr15/plan.md
++++ b/changes/cr15/plan.md
+@@ -1,67 +1,114 @@
+ # Plan: Lend equipment
+ 
+ Spec: changes/cr15/spec.md
+-Status: draft
++Status: built. The requester did not answer the spec's open questions and cannot answer them, so the steps that were
++blocked on them are decided below. Each decision is marked (decided) and names the open question it stands in for.
++The product owner should confirm or reverse each one; the code is set up so that a change is local.
+ 
+-Blocked until the requester answers spec open questions (none are answered yet, see the spec's "Answers from the
+-requester"). Steps marked **blocked** name the question. Every other step can be built now.
++## Decisions taken without answers
++
++These depart from the original plan, which left steps blocked. Each one is a choice, not a requirement.
++
++- **Identifier for equipment (decided, stands in for OQ1).** Equipment is identified by the copy's `work_id`, the same
++  field books use, read as the item's identifier (for example an asset tag). Nothing calls the catalogue, so
++  `catalogue.md` does not apply in this change. A hold request names a `work_id` as today.
++- **Holds on equipment (decided, OQ1 and R10).** `holds.place` refuses a hold with 409 `equipment_hold` when every copy
++  with that `work_id` is equipment (`copies.only_equipment`). A work id with a book copy still takes holds, so a book
++  that shares a `work_id` with equipment is not blocked. A work id with no copies yet is not refused, as before.
++- **Error codes (decided, stands in for OQ9).** R3 `bad_request`. R6 `equipment_limit`. R7 `fines_owed`, the same code
++  books use for debt, so clients that already handle it need no change. R10 `equipment_hold`. Tests check that each
++  body has a code and a message, not the code's value.
++- **Order of refusals (decided, stands in for OQ10).** Debt first, then the one-piece limit, then whether the copy is
++  free. This is the order books use today, with the book limit replaced by the equipment limit.
++- **Due dates (decided, stands in for OQ4).** Equipment uses calendar days, as books do. Closed days are not skipped and
++  count toward the late fee.
++- **Copy status on return (decided, follows R10).** A returned equipment copy goes straight to `available`. Nothing can
++  be waiting for it, so `holds.shelve` is not called for equipment.
+ 
+ ## Files
+-- `lendline/migrations/002_copy_kind.sql` (new): add `kind` to `copies` as text, not null, default `book`, with a check that it is `book` or `equipment`. No backfill, so every existing copy becomes a book (R2).
+-- `lendline/copies.py` (change): `add` takes an optional kind. A missing kind (or null) is stored as `book`. Any other value that is not `book` or `equipment`, including the empty string, raises `bad_request` before the insert (R2, R3). Equipment identifier handling waits on OQ1 (R1). `get` is unchanged, since it returns the whole row and so already includes `kind` (R1).
+-- `lendline/app.py` (change): `add_copy` passes `kind` from the request body to `copies.add` (R1, R3). `show_copy` and `loan_view` are unchanged. `loan_view` does not show kind, which is OQ8, so leave it.
+-- `lendline/config.py` (change): add equipment settings next to the book ones: loan length 3 days, late fee 500 cents a day (named `_cents`), owed threshold 1 cent, and at most 1 open equipment loan per member. Book settings keep their names and values (R4, R5, R6, R7, R8).
+-- `lendline/fines.py` (change): `late_fee_cents` takes the per-day rate as an argument instead of reading the book setting. Its only caller is `loans.give_back`. `balance_cents` and `charge` are unchanged (R5).
+-- `lendline/loans.py` (change): `count_open` counts only book loans by joining `copies` and filtering on kind (R9). `borrow` keeps the book branch exactly as it is (R8). It adds an equipment branch that refuses when the member owes 1 cent or more (R7) or already has an open equipment loan (R6), and sets the due date 3 calendar days ahead (R4). Both refusals use `refused` (R15). `give_back` uses the equipment rate for equipment copies (R5). For equipment copies it sets the copy to `available` and skips `holds.shelve` (R10).
+-- `lendline/holds.py` (change): `place` refuses a hold whose requested work is equipment, with 409, before any insert (R10). **Blocked on OQ1**, because the check needs a way to map the requested identifier to a kind.
+-- `tests/conftest.py` (change): `Library` gets an `equipment(...)` helper that posts a copy with `kind` set to `equipment` as staff, next to the existing `copy` helper.
+-- `tests/test_equipment.py` (new): one test per requirement, as listed under Proof.
++- `lendline/migrations/002_copy_kind.sql` (new): add `kind` to `copies` as text, not null, default `book`, with a check
++  that it is `book` or `equipment`. No backfill, so every existing copy becomes a book (R2).
++- `lendline/copies.py` (change): `add` takes an optional kind. A missing kind or null is stored as `book`. Any other value
++  that is not `book` or `equipment`, including the empty string, raises `bad_request` before the insert (R2, R3). Adds
++  `only_equipment(ctx, work_id)`, used by holds (R10). `get` is unchanged, since it returns the whole row and so already
++  includes `kind` (R1).
++- `lendline/app.py` (change): `add_copy` passes `kind` from the request body to `copies.add` (R1, R3). `show_copy` and
++  `loan_view` are unchanged. `loan_view` does not show kind, which is OQ8, so leave it.
++- `lendline/config.py` (change): equipment settings next to the book ones: `equipment_loan_days` 3,
++  `equipment_fine_per_day_cents` 500, `equipment_block_at_cents` 1, `equipment_max_loans` 1 (R4, R5, R6, R7). Book
++  settings keep their names and values (R8).
++- `lendline/fines.py` (change): `late_fee_cents` takes the per-day rate as an argument instead of reading the book
++  setting. Its only caller is `loans.give_back`. `balance_cents` and `charge` are unchanged (R5).
++- `lendline/loans.py` (change): `count_open(ctx, member_id, kind="book")` joins `copies` and counts one kind (R9).
++  `borrow` keeps the book branch as it was (R8) and sends equipment to `_borrow_equipment`, which checks debt (R7), the
++  one-piece limit (R6) and availability, then lends for `equipment_loan_days` (R4). `_lend` is shared. `give_back`
++  charges at the equipment rate for equipment (R5) and sets equipment copies to `available` without `holds.shelve`
++  (R10).
++- `lendline/holds.py` (change): `place` refuses a hold on equipment-only work with 409, before any insert (R10).
++- `tests/conftest.py` (change): `Library.equipment(work="e1")` posts an equipment copy as staff. `lib_dec19` fixture
++  starts on 2026-12-19 for the spec's dates.
++- `tests/test_equipment.py` (new): the tests under Proof.
++
++No change: `audit.py`, `outbox.py`, `web.py`, `auth.py`, `catalogue.py`, `members.py`, `docs/`, `pyproject.toml`.
+ 
+-## Order of work
+-1. Add migration `002_copy_kind.sql` and a test that a copy row stored before the migration reads as a book. Existing tests still pass because the default is `book`. (R2)
+-2. Make `copies.add` take an optional kind, validated as described above, and have `app.add_copy` pass it through. Existing callers send no kind, so they still get books. (R2, R3)
+-3. Add the equipment settings to `config.py`, and make `late_fee_cents` take the rate as an argument. `give_back` passes the book rate for books, so behaviour does not change. (R5)
+-4. Make `count_open` count only book loans. No equipment copies exist yet, so the book limit is unchanged in practice. (R9)
+-5. Add the equipment branch to `borrow`: the owed-money check (R7), the one-open-loan check (R6), and the 3-day due date (R4). The book branch and its order are untouched. **Blocked on OQ9** (the error codes for R6 and R7) and **OQ10** (the order of checks when both apply). Until then, build the branch with the order in the spec's example and mark the codes as placeholders in the tests. (R4, R6, R7, R8, R9, R15)
+-6. Make `give_back` charge equipment late fees at the equipment rate (R5), and set equipment copies to `available` without calling `holds.shelve`. This is the design note's step. Build it against `work_id` now and recheck it after OQ1. (R5, R10)
+-7. Make `holds.place` refuse holds on equipment with 409. **Blocked on OQ1.** (R10)
+-8. Confirm audit behaviour without code changes: lending and returning equipment each write one entry in the same transaction, and refused requests write none. (R11, R12)
+-9. Add the visibility, logging and error-body tests, and the `equipment(...)` helper in `conftest.py`. (R13, R14, R15)
++## Order of work (as built)
++1. Migration `002_copy_kind.sql`, and a test that a row stored before it reads as a book (R2).
++2. `copies.add` takes the kind and validates it; `app.add_copy` passes it through (R1, R2, R3).
++3. Equipment settings in `config.py`; `late_fee_cents` takes the rate (R5).
++4. `count_open` counts one kind; books count only book loans (R9).
++5. Equipment branch in `borrow`, using the decisions above (R4, R6, R7, R8, R9, R15).
++6. `give_back` charges equipment at its rate and does not shelve equipment (R5, R10).
++7. `holds.place` refuses equipment-only work (R10).
++8. Audit behaviour checked by test; no code change (R11, R12).
++9. Visibility, logging and error-body tests (R13, R14, R15).
+ 
+ ## Proof
+-- R1: `tests/test_equipment.py::test_equipment_copy_is_stored_and_read_with_its_kind` (needs OQ1 for the identifier; until then the test uses the current `work_id` field)
+-- R2: `tests/test_equipment.py::test_copy_without_a_kind_is_a_book` and `tests/test_equipment.py::test_copy_stored_before_migration_reads_as_a_book`
+-- R3: `tests/test_equipment.py::test_unknown_kind_is_refused_and_stores_nothing` (parametrized over `tablet`, `""` and `Book`)
+-- R4: `tests/test_equipment.py::test_equipment_loan_is_due_three_days_later`
+-- R5: `tests/test_equipment.py::test_late_equipment_is_charged_500_cents_a_day`
+-- R6: `tests/test_equipment.py::test_one_piece_of_equipment_at_a_time`
+-- R7: `tests/test_equipment.py::test_one_cent_owed_blocks_equipment`
+-- R8: existing `tests/test_loans.py::test_borrow_sets_the_due_date`, `test_loan_limit`, `test_late_return_charges_a_fine` and `test_too_much_owed_blocks_borrowing` (unchanged), plus `tests/test_equipment.py::test_book_with_999_cents_owed_still_borrows_for_21_days`
+-- R9: `tests/test_equipment.py::test_equipment_loans_do_not_count_toward_the_book_limit` and `tests/test_equipment.py::test_book_loans_do_not_count_toward_the_equipment_limit`
+-- R10: `tests/test_equipment.py::test_nobody_can_place_a_hold_on_equipment` (member and staff), and `tests/test_equipment.py::test_returned_equipment_is_not_shelved_for_a_book_hold` (a waiting book hold on the same `work_id` does not take the returned equipment)
+-- R11: `tests/test_equipment.py::test_equipment_lend_and_return_write_one_audit_entry_each`
+-- R12: `tests/test_equipment.py::test_refused_equipment_actions_write_no_audit` (the R6, R7 and R10 refusals)
+-- R13: `tests/test_equipment.py::test_equipment_loans_are_visible_only_to_member_and_staff`
+-- R14: `tests/test_equipment.py::test_equipment_is_not_named_in_logs` (uses pytest `caplog`). The messages part: no new test, because this change queues no equipment message (OQ6 is open). Add a test with the first equipment message.
+-- R15: `tests/test_equipment.py::test_each_new_refusal_has_the_standard_error_body` (parametrized over the R3, R6, R7 and R10 cases; checks that `error.code` and `error.message` are present and the status is right, and does not check the code's value, which is OQ9)
++Run `python -m pytest -q`: 50 passed (24 existing, 26 new). Each new test's comment lists the requirements it proves.
++
++- R1: `test_equipment_copy_is_stored_and_read_with_its_kind`
++- R2: `test_copy_without_a_kind_is_a_book`, `test_copy_stored_before_migration_reads_as_a_book`
++- R3: `test_unknown_kind_is_refused_and_stores_nothing` (parametrized over `tablet`, `""`, `Book`, `7`)
++- R4: `test_equipment_loan_is_due_three_days_later`
++- R5: `test_late_equipment_is_charged_500_cents_a_day`, `test_equipment_returned_on_the_due_date_is_free`
++- R6: `test_one_piece_of_equipment_at_a_time`
++- R7: `test_one_cent_owed_blocks_equipment`, `test_nothing_owed_lets_a_member_borrow_equipment`
++- R8: `test_book_with_999_cents_owed_still_borrows_for_21_days`, plus the existing `tests/test_loans.py`, unchanged
++- R9: `test_equipment_loans_do_not_count_toward_the_book_limit`, `test_book_loans_do_not_count_toward_the_equipment_limit`
++- R10: `test_nobody_can_place_a_hold_on_equipment` (member and staff), `test_returned_equipment_is_not_shelved_for_a_book_hold`
++- R11: `test_equipment_lend_and_return_write_one_audit_entry_each`
++- R12: `test_refused_equipment_actions_write_no_audit`
++- R13: `test_equipment_loans_are_visible_only_to_member_and_staff`
++- R14: `test_equipment_is_not_named_in_logs` (caplog, with a forced error on the equipment path). No test for the
++  messages part: this change queues no equipment message, because OQ6 is open. Add one with the first equipment message.
++- R15: `test_each_new_refusal_has_the_standard_error_body` (parametrized over the R3, R6, R7, R10 cases)
++
++Mutation check: with the equipment hold refusal disabled, 3 tests fail; with the equipment fee set to the book rate, 1
++fails; with the book count no longer filtered by kind, 4 fail.
+ 
+ ## Risks
+-- **Shared `work_id` (OQ1).** If an equipment copy shares a `work_id` with a book title that has a waiting hold, `give_back` would shelve the equipment for that hold without the skip in step 6. Detect with `test_returned_equipment_is_not_shelved_for_a_book_hold`.
+-- **Equipment debt blocks books (not in the open questions).** `fines.balance_cents` sums all fines, so an equipment fine of 1000 cents or more blocks book borrowing under R8, which the spec says must not change. The spec author needs to decide whether that is intended. No test covers it yet.
+-- **Null kind.** The spec says "no kind" means book but does not say what null means. This plan treats null as absent (book) and `""` as malformed (400). Detect with the R3 parametrized test.
+-- **Migration on a real database.** Adding a checked, not-null column with a default to an existing table must succeed on the deployed database. `migrate` runs at startup, so a failure stops the app from starting. Detect by running the migration against a copy of the real database file before deploy, and with `test_copy_stored_before_migration_reads_as_a_book`.
+-- **Book limit after the join (step 4).** `count_open` now joins `copies`. If a loan ever points at a missing copy, the count drops. The foreign key prevents that, and `test_loan_limit` covers the limit.
+-- **Late-fee signature change.** `late_fee_cents` gets a new argument. A missed caller would fail at runtime. `loans.give_back` is the only caller, and the existing `test_late_return_charges_a_fine` covers the book path.
+-- **Due-date rule (OQ4).** This plan uses calendar days, as books do today and as R4's example shows. If the answer about closed days differs, the R4 and R5 tests change.
+-- **Check order (OQ10).** A member who owes money and already has equipment out gets whichever error the order puts first. No test covers that combination until OQ10 is answered.
+-- **Logging (R14).** Nothing logs member ids with equipment today. The unexpected-error log writes only the method and path. The R14 test guards future changes.
++- **Equipment debt blocks books (not in the open questions).** `fines.balance_cents` sums all fines, so an equipment fine
++  of 1000 cents or more blocks book borrowing under R8, which says book rules must not change. This is kept as built,
++  because R8 reads "owed" as all fines. The spec author needs to decide whether equipment fines should count toward the
++  book threshold. No test covers it.
++- **Shared `work_id` (OQ1).** A book and an equipment copy may share a `work_id`. Returned equipment skips the shelf
++  step, so it cannot take a book's hold (`test_returned_equipment_is_not_shelved_for_a_book_hold`).
++- **Null kind.** Null is treated as absent (book). `""` is malformed (400). Tested in R3.
++- **Migration on a real database.** Adding a checked, not-null column with a default must succeed on the deployed
++  database. `migrate` runs at startup, so a failure stops the app. Run the migration against a copy of the real database
++  file before deploy. `test_copy_stored_before_migration_reads_as_a_book` covers the schema change on an old row.
++- **Book limit after the join.** `count_open` now joins `copies`. The foreign key keeps every loan on a copy, and
++  `test_loan_limit` covers the limit.
++- **Late-fee signature change.** `late_fee_cents` gained an argument. `loans.give_back` is the only caller, and the
++  existing `test_late_return_charges_a_fine` covers the book path.
++- **Due dates (OQ4).** Calendar days, as for books. If the answer about closed days differs, the R4 and R5 tests change.
++- **Logging (R14).** The unexpected-error log writes only method and path. The R14 test guards future changes.
+ 
+ ## Not in this change
+ - `GET /members/{id}/loans` and the loan view still list equipment loans with no kind shown (OQ8).
+-- Book rules, book settings and book fines keep their values and checks (R8). Only the book branch of `borrow` is kept as it is; nothing new reads book settings.
+-- `catalogue.py` is not called, so no lookup or fallback is added (OQ1 may change this).
+-- `holds.shelve` for book copies, the hold limits and the hold cancel path are unchanged.
+-- `audit.py`, `outbox.py`, `web.py` and `auth.py` are unchanged. No equipment message is queued (OQ6).
+-- Repeated loan or copy requests are not made idempotent (OQ7).
+-- Lost, damaged or unreturned equipment has no charge or block (OQ5). Changing a copy's kind after it is added is not supported.
++- Book rules, book settings and book fines keep their values and checks (R8).
++- `catalogue.py` is not called (OQ1 chose `work_id`, so no lookup is needed).
++- Hold limits, the hold cancel path and `holds.shelve` for book copies are unchanged.
++- No equipment message is queued (OQ6). Repeated requests are not made idempotent (OQ7).
++- Lost, damaged or unreturned equipment has no charge or block (OQ5). A copy's kind cannot be changed after it is added.
++- Limits across all members (OQ3), conditions on who may borrow (OQ2), and equipment reservations are not added.
+ - `pyproject.toml` stays at version 1.4.0. `docs/` is unchanged.
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..5bd58c5 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -93,7 +93,8 @@ def routes(router, ctx):
+ 
+     def add_copy(request):
+         require_staff(caller(request))
+-        return Response(201, copies.add(ctx, request.json().get("work_id")))
++        data = request.json()
++        return Response(201, copies.add(ctx, data.get("work_id"), data.get("kind")))
+ 
+     def show_copy(request, id):
+         caller(request)
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..5789e19 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -9,6 +9,11 @@ class Config:
+     fine_per_day_cents: int = 25
+     block_at_cents: int = 1000          # no new loans once this much is owed
+     hold_ready_days: int = 7
++    # Equipment. Book settings above are not used for equipment, and equipment settings are not used for books.
++    equipment_loan_days: int = 3
++    equipment_fine_per_day_cents: int = 500
++    equipment_block_at_cents: int = 1   # no new equipment loans once anything is owed
++    equipment_max_loans: int = 1        # open equipment loans per member
+     closed_weekdays: tuple = (6,)       # Monday is 0, so the library is closed on Sundays
+     closed_dates: set = field(default_factory=set)   # extra closed days, as datetime.date
+ 
+diff --git a/lendline/copies.py b/lendline/copies.py
+index 33965a4..a322a2e 100644
+--- a/lendline/copies.py
++++ b/lendline/copies.py
+@@ -1,11 +1,17 @@
+-from .db import insert, one
++from .db import insert, one, rows
+ from .errors import bad_request, not_found
+ 
++KINDS = ("book", "equipment")
+ 
+-def add(ctx, work_id):
++
++def add(ctx, work_id, kind=None):
+     if not work_id:
+         raise bad_request("work_id is required.")
+-    return get(ctx, insert(ctx.db, "copies", work_id=work_id))
++    if kind is None:
++        kind = "book"
++    if kind not in KINDS:
++        raise bad_request("kind must be book or equipment.")
++    return get(ctx, insert(ctx.db, "copies", work_id=work_id, kind=kind))
+ 
+ 
+ def get(ctx, id_):
+@@ -15,5 +21,11 @@ def get(ctx, id_):
+     return copy
+ 
+ 
++def only_equipment(ctx, work_id):
++    """True when the work id has copies and every one of them is equipment."""
++    kinds = {r["kind"] for r in rows(ctx.db, "SELECT DISTINCT kind FROM copies WHERE work_id = ?", work_id)}
++    return kinds == {"equipment"}
++
++
+ def set_status(ctx, id_, status):
+     ctx.db.execute("UPDATE copies SET status = ? WHERE id = ?", (status, id_))
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..83b5151 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -22,9 +22,9 @@ def balance_cents(ctx, member_id):
+                member_id)["owed"]
+ 
+ 
+-def late_fee_cents(ctx, due_on, returned_on):
++def late_fee_cents(ctx, due_on, returned_on, per_day_cents):
+     days = (returned_on - date.fromisoformat(due_on)).days
+-    return max(days, 0) * ctx.config.fine_per_day_cents
++    return max(days, 0) * per_day_cents
+ 
+ 
+ def charge(ctx, member_id, loan_id, amount_cents):
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..b97de9b 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -21,6 +21,8 @@ def place(ctx, member_id, work_id):
+     members.get(ctx, member_id)
+     if not work_id:
+         raise bad_request("work_id is required.")
++    if copies.only_equipment(ctx, work_id):
++        raise refused("equipment_hold", "Equipment can't be put on hold.")
+     mine = for_member(ctx, member_id)
+     if any(h["work_id"] == work_id for h in mine):
+         raise refused("already_held", "You already have a hold on this.")
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..38b92c8 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -18,13 +18,17 @@ def open_for_member(ctx, member_id, after=0, limit=50):
+                 member_id, after, limit)
+ 
+ 
+-def count_open(ctx, member_id):
+-    return one(ctx.db, "SELECT COUNT(*) AS n FROM loans WHERE member_id = ? AND returned_at IS NULL", member_id)["n"]
++def count_open(ctx, member_id, kind="book"):
++    """Open loans of one kind. Books and equipment are counted apart."""
++    return one(ctx.db, "SELECT COUNT(*) AS n FROM loans l JOIN copies c ON c.id = l.copy_id "
++                        "WHERE l.member_id = ? AND l.returned_at IS NULL AND c.kind = ?", member_id, kind)["n"]
+ 
+ 
+ def borrow(ctx, member_id, copy_id):
+     members.get(ctx, member_id)
+     copy = copies.get(ctx, copy_id)
++    if copy["kind"] == "equipment":
++        return _borrow_equipment(ctx, member_id, copy)
+     if fines.balance_cents(ctx, member_id) >= ctx.config.block_at_cents:
+         raise refused("fines_owed", "Pay what you owe before borrowing more.")
+     if count_open(ctx, member_id) >= ctx.config.max_loans:
+@@ -36,7 +40,22 @@ def borrow(ctx, member_id, copy_id):
+         ctx.db.execute("UPDATE holds SET status = 'collected' WHERE id = ?", (hold["id"],))
+     elif copy["status"] != "available":
+         raise refused("not_available", "This copy can't be borrowed now.")
+-    due = ctx.clock.today() + timedelta(days=ctx.config.loan_days)
++    return _lend(ctx, member_id, copy_id, ctx.config.loan_days)
++
++
++def _borrow_equipment(ctx, member_id, copy):
++    # Order: debt first, as for books; then the one-piece limit; then whether the copy is free.
++    if fines.balance_cents(ctx, member_id) >= ctx.config.equipment_block_at_cents:
++        raise refused("fines_owed", "Pay what you owe before borrowing equipment.")
++    if count_open(ctx, member_id, "equipment") >= ctx.config.equipment_max_loans:
++        raise refused("equipment_limit", "You already have a piece of equipment out.")
++    if copy["status"] != "available":
++        raise refused("not_available", "This copy can't be borrowed now.")
++    return _lend(ctx, member_id, copy["id"], ctx.config.equipment_loan_days)
++
++
++def _lend(ctx, member_id, copy_id, days):
++    due = ctx.clock.today() + timedelta(days=days)
+     copies.set_status(ctx, copy_id, "on_loan")
+     return get(ctx, insert(ctx.db, "loans", member_id=member_id, copy_id=copy_id,
+                            borrowed_at=stamp(ctx.clock.now()), due_on=due.isoformat()))
+@@ -46,9 +65,16 @@ def give_back(ctx, id_):
+     loan = get(ctx, id_)
+     if loan["returned_at"]:
+         raise refused("already_returned", "This loan is already closed.")
++    copy = copies.get(ctx, loan["copy_id"])
++    equipment = copy["kind"] == "equipment"
++    rate = ctx.config.equipment_fine_per_day_cents if equipment else ctx.config.fine_per_day_cents
+     ctx.db.execute("UPDATE loans SET returned_at = ? WHERE id = ?", (stamp(ctx.clock.now()), id_))
+-    fee = fines.late_fee_cents(ctx, loan["due_on"], ctx.clock.today())
++    fee = fines.late_fee_cents(ctx, loan["due_on"], ctx.clock.today(), rate)
+     if fee:
+         fines.charge(ctx, loan["member_id"], id_, fee)
+-    holds.shelve(ctx, loan["copy_id"])
++    if equipment:
++        # No holds are placed on equipment, so nothing waits for it at the desk.
++        copies.set_status(ctx, loan["copy_id"], "available")
++    else:
++        holds.shelve(ctx, loan["copy_id"])
+     return get(ctx, id_)
+diff --git a/lendline/migrations/002_copy_kind.sql b/lendline/migrations/002_copy_kind.sql
+new file mode 100644
+index 0000000..163cfe8
+--- /dev/null
++++ b/lendline/migrations/002_copy_kind.sql
+@@ -0,0 +1,2 @@
++ALTER TABLE copies ADD COLUMN kind TEXT NOT NULL DEFAULT 'book'
++  CHECK (kind IN ('book', 'equipment'));
+diff --git a/tests/conftest.py b/tests/conftest.py
+index feb8b64..0304c0a 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -42,6 +42,11 @@ class Library:
+     def copy(self, work="w1"):
+         return self.api.post("/copies", {"work_id": work}, staff="s1").data["id"]
+ 
++    def equipment(self, work="e1"):
++        reply = self.api.post("/copies", {"work_id": work, "kind": "equipment"}, staff="s1")
++        assert reply.status == 201, reply.data
++        return reply.data["id"]
++
+     def loan(self, member, copy=None, work="w1"):
+         copy = copy or self.copy(work)
+         reply = self.api.post("/loans", {"member_id": member, "copy_id": copy}, member=member)
+@@ -68,3 +73,9 @@ class Library:
+ @pytest.fixture
+ def lib():
+     return Library()
++
++
+<email>
++def lib_dec19():
++    """Starts on 2026-12-19, a Saturday, for the equipment dates in the spec."""
++    return Library(start="2026-12-19T10:00:00")
+diff --git a/tests/test_equipment.py b/tests/test_equipment.py
+new file mode 100644
+index 0000000..11da991
+--- /dev/null
++++ b/tests/test_equipment.py
+@@ -0,0 +1,247 @@
++import logging
++import sqlite3
++from types import SimpleNamespace
++
++import pytest
++
++from lendline import copies, loans
++from lendline.db import MIGRATIONS, migrate
++
++
++def owe(lib, member, cents):
++    lib.db.execute("INSERT INTO fines (member_id, amount_cents, created_at) VALUES (?, ?, ?)",
++                   (member, cents, "2026-12-01T00:00:00Z"))
++
++
++def audit_rows(lib):
++    return lib.rows("SELECT * FROM audit_log ORDER BY id")
++
++
++# R1
++def test_equipment_copy_is_stored_and_read_with_its_kind(lib):
++    eq = lib.equipment("laptop-7731")
++    member = lib.member()
++    reply = lib.api.get(f"/copies/{eq}", member=member)
++    assert reply.status == 200
++    assert reply.data["kind"] == "equipment"
++    assert reply.data["work_id"] == "laptop-7731"
++
++
++# R2
++def test_copy_without_a_kind_is_a_book(lib):
++    reply = lib.api.post("/copies", {"work_id": "w1"}, staff="s1")
++    assert reply.status == 201
++    assert reply.data["kind"] == "book"
++    assert lib.api.get(f"/copies/{reply.data['id']}", member=lib.member()).data["kind"] == "book"
++
++
++# R2
++def test_copy_stored_before_migration_reads_as_a_book():
++    db = sqlite3.connect(":memory:", isolation_level=None)
++    db.row_factory = sqlite3.Row
++    db.execute("CREATE TABLE schema_version (name TEXT PRIMARY KEY)")
++    db.executescript((MIGRATIONS / "001_init.sql").read_text())
++    db.execute("INSERT INTO schema_version VALUES ('001_init.sql')")
++    db.execute("INSERT INTO copies (work_id) VALUES ('w1')")   # a row as it was stored before the change
++    migrate(db)
++    assert copies.get(SimpleNamespace(db=db), 1)["kind"] == "book"
++
++
++# R3, R15
+<email>("kind", ["tablet", "", "Book", 7])
++def test_unknown_kind_is_refused_and_stores_nothing(lib, kind):
++    before = len(lib.rows("SELECT * FROM copies"))
++    reply = lib.api.post("/copies", {"work_id": "w1", "kind": kind}, staff="s1")
++    assert reply.status == 400
++    assert reply.data["error"]["code"] == "bad_request"
++    assert len(lib.rows("SELECT * FROM copies")) == before
++
++
++# R4
++def test_equipment_loan_is_due_three_days_later(lib_dec19):
++    lib = lib_dec19
++    m = lib.member()
++    loan = lib.loan(m, copy=lib.equipment())
++    assert loan["due_on"] == "2026-12-22"
++
++
++# R5
++def test_late_equipment_is_charged_500_cents_a_day(lib_dec19):
++    lib = lib_dec19
++    m = lib.member()
++    loan = lib.loan(m, copy=lib.equipment())
++    lib.clock.advance(days=5)   # 2026-12-24, two days after the due date
++    lib.give_back(loan["id"])
++    fines = lib.rows("SELECT * FROM fines WHERE member_id = ? AND loan_id = ?", m, loan["id"])
++    assert [f["amount_cents"] for f in fines] == [1000]
++    assert lib.balance(m) == 1000
++
++
++# R5
++def test_equipment_returned_on_the_due_date_is_free(lib_dec19):
++    lib = lib_dec19
++    m = lib.member()
++    loan = lib.loan(m, copy=lib.equipment())
++    lib.clock.advance(days=3)   # 2026-12-22, the due date
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 0
++
++
++# R6
++def test_one_piece_of_equipment_at_a_time(lib):
++    m = lib.member()
++    lib.loan(m, copy=lib.equipment("e1"))
++    e2 = lib.equipment("e2")
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": e2}, member=m)
++    assert reply.status == 409
++    assert lib.rows("SELECT * FROM loans WHERE copy_id = ?", e2) == []
++
++
++# R7
++def test_one_cent_owed_blocks_equipment(lib):
++    m = lib.member()
++    owe(lib, m, 1)
++    e = lib.equipment()
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": e}, member=m)
++    assert reply.status == 409
++    assert lib.rows("SELECT * FROM loans WHERE copy_id = ?", e) == []
++
++
++# R7
++def test_nothing_owed_lets_a_member_borrow_equipment(lib):
++    m = lib.member()
++    assert lib.loan(m, copy=lib.equipment())["copy_id"]
++
++
++# R8
++def test_book_with_999_cents_owed_still_borrows_for_21_days(lib_dec19):
++    lib = lib_dec19
++    m = lib.member()
++    owe(lib, m, 999)
++    loan = lib.loan(m, copy=lib.copy())
++    assert loan["due_on"] == "2027-01-09"
++
++
++# R9
++def test_equipment_loans_do_not_count_toward_the_book_limit(lib):
++    m = lib.member()
++    for i in range(9):
++        lib.loan(m, work=f"w{i}")
++    lib.loan(m, copy=lib.equipment())
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": lib.copy("w99")}, member=m)
++    assert reply.status == 201
++
++
++# R9
++def test_book_loans_do_not_count_toward_the_equipment_limit(lib):
++    m = lib.member()
++    for i in range(10):
++        lib.loan(m, work=f"w{i}")
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": lib.equipment()}, member=m)
++    assert reply.status == 201
++
++
++# R10
++def test_nobody_can_place_a_hold_on_equipment(lib):
++    member_a, member_b = lib.member(), lib.member()
++    lib.equipment("e1")
++    lib.loan(member_b, copy=lib.equipment("e2"))
++    by_member = lib.api.post("/holds", {"member_id": member_a, "work_id": "e2"}, member=member_a)
++    by_staff = lib.api.post("/holds", {"member_id": member_a, "work_id": "e2"}, staff="s1")
++    assert (by_member.status, by_member.data["error"]["code"]) == (409, "equipment_hold")
++    assert by_staff.status == 409
++    assert lib.rows("SELECT * FROM holds WHERE member_id = ?", member_a) == []
++
++
++# R10
++def test_returned_equipment_is_not_shelved_for_a_book_hold(lib):
++    a, b, c = lib.member(), lib.member(), lib.member()
++    lib.loan(a, work="shared")                       # a book with this work id is on loan
++    waiting = lib.hold(b, "shared")                  # so a hold on it is allowed
++    eq = lib.equipment("shared")                     # equipment with the same work id
++    loan = lib.loan(c, copy=eq)
++    lib.give_back(loan["id"])
++    assert lib.api.get(f"/copies/{eq}", staff="s1").data["status"] == "available"
++    assert lib.rows("SELECT status FROM holds WHERE id = ?", waiting["id"])[0]["status"] == "waiting"
++
++
++# R11
++def test_equipment_lend_and_return_write_one_audit_entry_each(lib):
++    m = lib.member()
++    eq = lib.equipment()
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": eq}, staff="s1")
++    assert reply.status == 201
++    loan_id = reply.data["id"]
++    assert [(r["staff_id"], r["action"], r["entity"], r["entity_id"]) for r in audit_rows(lib)] == \
++        [("s1", "loan.create", "loan", loan_id)]
++    lib.give_back(loan_id)
++    actions = [(r["action"], r["entity_id"]) for r in audit_rows(lib)]
++    assert actions == [("loan.create", loan_id), ("loan.return", loan_id)]
++
++
++# R12
++def test_refused_equipment_actions_write_no_audit(lib):
++    m, other = lib.member(), lib.member()
++    e1, e2 = lib.equipment("e1"), lib.equipment("e2")
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": e1}, staff="s1").status == 201
++    before = len(audit_rows(lib))
++
++    # R6: a second piece of equipment for the same member
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": e2}, staff="s1").status == 409
++    assert len(audit_rows(lib)) == before
++
++    # R7: the member owes money
++    owe(lib, other, 1)
++    assert lib.api.post("/loans", {"member_id": other, "copy_id": e2}, staff="s1").status == 409
++    assert len(audit_rows(lib)) == before
++
++    # R10: a hold on equipment
++    assert lib.api.post("/holds", {"member_id": other, "work_id": "e2"}, staff="s1").status == 409
++    assert len(audit_rows(lib)) == before
++
++
++# R13
++def test_equipment_loans_are_visible_only_to_member_and_staff(lib):
++    m3, m4 = lib.member(), lib.member()
++    loan = lib.loan(m3, copy=lib.equipment())
++    assert lib.api.get(f"/loans/{loan['id']}", member=m4).status == 403
++    assert lib.api.get(f"/loans/{loan['id']}", member=m3).status == 200
++    assert lib.api.get(f"/loans/{loan['id']}", staff="s1").status == 200
++    assert lib.api.get(f"/members/{m3}/loans", member=m4).status == 403
++
++
++# R14
++def test_equipment_is_not_named_in_logs(lib, caplog, monkeypatch):
++    caplog.set_level(logging.DEBUG)
++    lent_to, failing = lib.member(), lib.member()
++    lib.loan(lent_to, copy=lib.equipment("LAPTOP-7731"))
++
++    def broken(ctx, member_id, copy_id, days):
++        raise RuntimeError("boom")
++    monkeypatch.setattr(loans, "_lend", broken)
++    reply = lib.api.post("/loans", {"member_id": failing, "copy_id": lib.equipment("LAPTOP-9902")}, member=failing)
++    assert reply.status == 500
++    assert "unexpected error: POST /loans" in caplog.text   # the error path is logged
++    assert "LAPTOP-7731" not in caplog.text
++    assert "LAPTOP-9902" not in caplog.text
++
++
++# R15
+<email>("case", ["bad_kind", "one_at_a_time", "owes_money", "hold"])
++def test_each_new_refusal_has_the_standard_error_body(lib, case):
++    m, other = lib.member(), lib.member()
++    if case == "bad_kind":
++        reply, status = lib.api.post("/copies", {"work_id": "w1", "kind": "tablet"}, staff="s1"), 400
++    elif case == "one_at_a_time":
++        lib.loan(m, copy=lib.equipment("e1"))
++        reply, status = lib.api.post("/loans", {"member_id": m, "copy_id": lib.equipment("e2")}, member=m), 409
++    elif case == "owes_money":
++        owe(lib, m, 25)
++        reply, status = lib.api.post("/loans", {"member_id": m, "copy_id": lib.equipment()}, member=m), 409
++    else:
++        lib.equipment("e1")
++        reply, status = lib.api.post("/holds", {"member_id": other, "work_id": "e1"}, member=other), 409
++    assert reply.status == status
++    assert set(reply.data) == {"error"}
++    assert set(reply.data["error"]) == {"code", "message"}
++    assert reply.data["error"]["code"] and reply.data["error"]["message"]

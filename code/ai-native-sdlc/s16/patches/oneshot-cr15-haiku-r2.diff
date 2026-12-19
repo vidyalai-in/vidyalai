@@ -1,0 +1,117 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..321a42a 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -93,7 +93,8 @@ def routes(router, ctx):
+ 
+     def add_copy(request):
+         require_staff(caller(request))
+-        return Response(201, copies.add(ctx, request.json().get("work_id")))
++        data = request.json()
++        return Response(201, copies.add(ctx, data.get("work_id"), data.get("kind", "book")))
+ 
+     def show_copy(request, id):
+         caller(request)
+diff --git a/lendline/copies.py b/lendline/copies.py
+index 33965a4..8126f7a 100644
+--- a/lendline/copies.py
++++ b/lendline/copies.py
+@@ -1,11 +1,15 @@
+ from .db import insert, one
+ from .errors import bad_request, not_found
+ 
++KINDS = ("book", "equipment")
+ 
+-def add(ctx, work_id):
++
++def add(ctx, work_id, kind="book"):
+     if not work_id:
+         raise bad_request("work_id is required.")
+-    return get(ctx, insert(ctx.db, "copies", work_id=work_id))
++    if kind not in KINDS:
++        raise bad_request(f"kind must be one of: {', '.join(KINDS)}.")
++    return get(ctx, insert(ctx.db, "copies", work_id=work_id, kind=kind))
+ 
+ 
+ def get(ctx, id_):
+diff --git a/lendline/migrations/002_copy_kind.sql b/lendline/migrations/002_copy_kind.sql
+new file mode 100644
+index 0000000..3e3e739
+--- /dev/null
++++ b/lendline/migrations/002_copy_kind.sql
+@@ -0,0 +1,3 @@
++-- What a copy is: a book, or a piece of equipment such as a laptop. Existing copies are books.
++ALTER TABLE copies ADD COLUMN kind TEXT NOT NULL DEFAULT 'book'
++  CHECK (kind IN ('book', 'equipment'));
+diff --git a/tests/test_copies.py b/tests/test_copies.py
+new file mode 100644
+index 0000000..8b76f64
+--- /dev/null
++++ b/tests/test_copies.py
+@@ -0,0 +1,66 @@
++import sqlite3
++from pathlib import Path
++
++from lendline import db
++
++
++def test_a_copy_is_a_book_unless_told_otherwise(lib):
++    reply = lib.api.post("/copies", {"work_id": "w1"}, staff="s1")
++    assert reply.status == 201
++    assert reply.data["kind"] == "book"
++    assert lib.api.get(f"/copies/{reply.data['id']}", member=1).data["kind"] == "book"
++
++
++def test_equipment_is_added_and_shown_with_its_kind(lib):
++    reply = lib.api.post("/copies", {"work_id": "laptop-7", "kind": "equipment"}, staff="s1")
++    assert reply.status == 201
++    assert reply.data["kind"] == "equipment"
++    shown = lib.api.get(f"/copies/{reply.data['id']}", member=1)
++    assert shown.status == 200
++    assert (shown.data["kind"], shown.data["work_id"], shown.data["status"]) == ("equipment", "laptop-7", "available")
++
++
++def test_an_unknown_kind_is_a_400_and_adds_nothing(lib):
++    for kind in ("laptop", "", None, ["book"]):
++        reply = lib.api.post("/copies", {"work_id": "w1", "kind": kind}, staff="s1")
++        assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request"), kind
++    assert lib.rows("SELECT * FROM copies") == []
++
++
++def test_only_staff_can_add_equipment(lib):
++    reply = lib.api.post("/copies", {"work_id": "laptop-7", "kind": "equipment"}, member=lib.member())
++    assert reply.status == 403
++    assert lib.rows("SELECT * FROM copies") == []
++
++
++def test_equipment_is_lent_and_returned_like_a_book(lib):
++    m = lib.member()
++    copy = lib.api.post("/copies", {"work_id": "laptop-7", "kind": "equipment"}, staff="s1").data["id"]
++    loan = lib.loan(m, copy)
++    assert loan["copy_id"] == copy
++    assert lib.api.get(f"/copies/{copy}", member=m).data["status"] == "on_loan"
++    lib.give_back(loan["id"])
++    assert lib.api.get(f"/copies/{copy}", member=m).data["status"] == "available"
++
++
++def test_a_copy_without_a_work_id_is_still_refused(lib):
++    reply = lib.api.post("/copies", {"kind": "equipment"}, staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request")
++
++
++def test_existing_copies_become_books_when_the_migration_runs(tmp_path):
++    """A database made before migration 002 keeps its copies and they read as books."""
++    path = tmp_path / "old.db"
++    old = sqlite3.connect(path, isolation_level=None)
++    old.row_factory = sqlite3.Row
++    old.execute("CREATE TABLE schema_version (name TEXT PRIMARY KEY)")
++    old.executescript((Path(db.MIGRATIONS) / "001_init.sql").read_text())
++    old.execute("INSERT INTO schema_version VALUES ('001_init.sql')")
++    old.execute("INSERT INTO copies (work_id) VALUES ('w-old')")
++    old.close()
++
++    upgraded = db.connect(str(path))
++    row = upgraded.execute("SELECT * FROM copies WHERE work_id = 'w-old'").fetchone()
++    assert (row["kind"], row["status"]) == ("book", "available")
++    upgraded.execute("INSERT INTO copies (work_id, kind) VALUES ('laptop', 'equipment')")
++    assert upgraded.execute("SELECT COUNT(*) FROM copies").fetchone()[0] == 2

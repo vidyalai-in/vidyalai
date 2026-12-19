@@ -1,0 +1,17 @@
+[
+ {
+  "commit": "3a16cdcea0",
+  "live_since": "2026-11-02T00:00",
+  "title": "One payment for everything a member owes"
+ },
+ {
+  "commit": "4f32e4ca99",
+  "live_since": "2026-12-15T18:00",
+  "title": "Recognize a retried payment by its receipt number alone"
+ },
+ {
+  "commit": "0f3fcc1fd8",
+  "live_since": "2026-12-16T08:00",
+  "title": "Show the number of open loans on the member page"
+ }
+]

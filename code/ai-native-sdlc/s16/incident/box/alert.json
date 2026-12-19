@@ -1,0 +1,9 @@
+{
+ "metric": "refused_share",
+ "meaning": "share of payment requests that were refused with a 4xx answer",
+ "hour_utc": "2026-12-16T09:00:00",
+ "reading": 0.455,
+ "normal_for_this_hour": 0.0,
+ "payment_requests": 22,
+ "tier": "act"
+}

@@ -1,0 +1,110 @@
+diff --git a/README.md b/README.md
+index 6b3c67f..666c23e 100644
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+ # Lendline
+ 
+-The loans service of a small public library: members borrow copies, place holds, get reminders and pay fines.
++The loans service of a small public library: members borrow copies (books, and equipment such as laptops), place holds, get reminders and pay fines.
+ Python 3.12, standard library only, SQLite for storage.
+ 
+ ```
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..321a42a 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -93,7 +93,8 @@ def routes(router, ctx):
+ 
+     def add_copy(request):
+         require_staff(caller(request))
+-        return Response(201, copies.add(ctx, request.json().get("work_id")))
++        data = request.json()
++        return Response(201, copies.add(ctx, data.get("work_id"), data.get("kind", "book")))
+ 
+     def show_copy(request, id):
+         caller(request)
+diff --git a/lendline/copies.py b/lendline/copies.py
+index 33965a4..b5fba57 100644
+--- a/lendline/copies.py
++++ b/lendline/copies.py
+@@ -2,10 +2,15 @@ from .db import insert, one
+ from .errors import bad_request, not_found
+ 
+ 
+-def add(ctx, work_id):
++KINDS = ("book", "equipment")
++
++
++def add(ctx, work_id, kind="book"):
+     if not work_id:
+         raise bad_request("work_id is required.")
+-    return get(ctx, insert(ctx.db, "copies", work_id=work_id))
++    if kind not in KINDS:
++        raise bad_request("kind must be book or equipment.")
++    return get(ctx, insert(ctx.db, "copies", work_id=work_id, kind=kind))
+ 
+ 
+ def get(ctx, id_):
+diff --git a/lendline/migrations/002_copy_kind.sql b/lendline/migrations/002_copy_kind.sql
+new file mode 100644
+index 0000000..163cfe8
+--- /dev/null
++++ b/lendline/migrations/002_copy_kind.sql
+@@ -0,0 +1,2 @@
++ALTER TABLE copies ADD COLUMN kind TEXT NOT NULL DEFAULT 'book'
++  CHECK (kind IN ('book', 'equipment'));
+diff --git a/tests/test_copies.py b/tests/test_copies.py
+new file mode 100644
+index 0000000..6694950
+--- /dev/null
++++ b/tests/test_copies.py
+@@ -0,0 +1,48 @@
++import sqlite3
++
++import pytest
++
++from lendline import db
++
++
++def add(lib, **body):
++    return lib.api.post("/copies", {"work_id": "laptop-1", **body}, staff="s1")
++
++
+<email>("kind", ["book", "equipment"])
++def test_a_copy_has_the_kind_it_was_added_with(lib, kind):
++    reply = add(lib, kind=kind)
++    assert (reply.status, reply.data["kind"]) == (201, kind)
++    assert lib.api.get(f"/copies/{reply.data['id']}", member=lib.member()).data["kind"] == kind
++
++
++def test_kind_defaults_to_book(lib):
++    assert add(lib).data["kind"] == "book"
++
++
+<email>("kind", ["laptop", "Book", "", None, 1, ["book"]])
++def test_an_unknown_kind_is_a_400(lib, kind):
++    reply = add(lib, kind=kind)
++    assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request")
++    assert lib.rows("SELECT * FROM copies") == []
++
++
++def test_equipment_can_be_held_borrowed_and_returned(lib):
++    a, b = lib.member(), lib.member()
++    copy = add(lib, kind="equipment").data["id"]
++    loan = lib.loan(a, copy)
++    lib.hold(b, "laptop-1")
++    lib.give_back(loan["id"])
++    lib.loan(b, copy)
++    assert lib.api.get(f"/copies/{copy}", member=b).data["status"] == "on_loan"
++
++
++def test_existing_copies_become_books(tmp_path):
++    path = tmp_path / "old.db"
++    old = sqlite3.connect(path)
++    old.executescript((db.MIGRATIONS / "001_init.sql").read_text())
++    old.executescript("CREATE TABLE schema_version (name TEXT PRIMARY KEY);"
++                      "INSERT INTO schema_version VALUES ('001_init.sql');"
++                      "INSERT INTO copies (work_id) VALUES ('w1');")
++    old.close()
++    assert db.one(db.connect(path), "SELECT kind FROM copies")["kind"] == "book"

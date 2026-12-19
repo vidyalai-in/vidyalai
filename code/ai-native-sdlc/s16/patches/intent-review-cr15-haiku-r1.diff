@@ -1,0 +1,412 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..fe0193f 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -93,7 +93,8 @@ def routes(router, ctx):
+ 
+     def add_copy(request):
+         require_staff(caller(request))
+-        return Response(201, copies.add(ctx, request.json().get("work_id")))
++        data = request.json()
++        return Response(201, copies.add(ctx, data.get("kind"), data.get("work_id")))
+ 
+     def show_copy(request, id):
+         caller(request)
+@@ -134,7 +135,7 @@ def routes(router, ctx):
+         if not isinstance(data.get("member_id"), int):
+             raise bad_request("member_id is required.")
+         require_self_or_staff(who, data["member_id"])
+-        hold = holds.place(ctx, data["member_id"], data.get("work_id"))
++        hold = holds.place(ctx, data["member_id"], data.get("work_id"), data.get("copy_id"))
+         if who.is_staff:
+             audit.record(ctx, who.staff_id, "hold.create", "hold", hold["id"])
+         return Response(201, hold_view(hold))
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..5fdc156 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -3,11 +3,14 @@ from dataclasses import dataclass, field
+ 
+ @dataclass
+ class Config:
+-    loan_days: int = 21
+-    max_loans: int = 10
++    loan_days: int = 21                 # books
++    max_loans: int = 10                 # open book loans; equipment doesn't count
+     max_holds: int = 8
+-    fine_per_day_cents: int = 25
+-    block_at_cents: int = 1000          # no new loans once this much is owed
++    fine_per_day_cents: int = 25        # late book
++    block_at_cents: int = 1000          # no new book loans once this much is owed
++    equipment_loan_days: int = 3
++    equipment_fine_per_day_cents: int = 500
++    max_equipment_loans: int = 1        # open equipment loans at a time; books don't count
+     hold_ready_days: int = 7
+     closed_weekdays: tuple = (6,)       # Monday is 0, so the library is closed on Sundays
+     closed_dates: set = field(default_factory=set)   # extra closed days, as datetime.date
+diff --git a/lendline/copies.py b/lendline/copies.py
+index 33965a4..3d68f5a 100644
+--- a/lendline/copies.py
++++ b/lendline/copies.py
+@@ -2,10 +2,17 @@ from .db import insert, one
+ from .errors import bad_request, not_found
+ 
+ 
+-def add(ctx, work_id):
+-    if not work_id:
+-        raise bad_request("work_id is required.")
+-    return get(ctx, insert(ctx.db, "copies", work_id=work_id))
++KINDS = ("book", "equipment")
++
++
++def add(ctx, kind, work_id=None):
++    if kind not in KINDS:
++        raise bad_request("kind must be 'book' or 'equipment'.")
++    if kind == "book" and not work_id:
++        raise bad_request("work_id is required for a book.")
++    if kind == "equipment" and work_id is not None:
++        raise bad_request("equipment has no work_id.")
++    return get(ctx, insert(ctx.db, "copies", kind=kind, work_id=work_id))
+ 
+ 
+ def get(ctx, id_):
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..f4790f0 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -22,9 +22,10 @@ def balance_cents(ctx, member_id):
+                member_id)["owed"]
+ 
+ 
+-def late_fee_cents(ctx, due_on, returned_on):
++def late_fee_cents(ctx, due_on, returned_on, kind):
+     days = (returned_on - date.fromisoformat(due_on)).days
+-    return max(days, 0) * ctx.config.fine_per_day_cents
++    per_day = ctx.config.equipment_fine_per_day_cents if kind == "equipment" else ctx.config.fine_per_day_cents
++    return max(days, 0) * per_day
+ 
+ 
+ def charge(ctx, member_id, loan_id, amount_cents):
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..33e7ff5 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -17,8 +17,12 @@ def for_member(ctx, member_id):
+     return rows(ctx.db, f"SELECT * FROM holds WHERE member_id = ? AND status IN {OPEN} ORDER BY id", member_id)
+ 
+ 
+-def place(ctx, member_id, work_id):
++def place(ctx, member_id, work_id, copy_id=None):
+     members.get(ctx, member_id)
++    if copy_id is not None:
++        if copies.get(ctx, copy_id)["kind"] == "equipment":
++            raise refused("no_hold_on_equipment", "Equipment can't be put on hold.")
++        raise bad_request("Holds on books are placed by work_id, not copy_id.")
+     if not work_id:
+         raise bad_request("work_id is required.")
+     mine = for_member(ctx, member_id)
+@@ -48,7 +52,7 @@ def next_waiting(ctx, work_id):
+ def shelve(ctx, copy_id):
+     """A copy is back at the desk: keep it for the next hold, or make it available."""
+     copy = copies.get(ctx, copy_id)
+-    hold = next_waiting(ctx, copy["work_id"])
++    hold = next_waiting(ctx, copy["work_id"]) if copy["kind"] == "book" else None
+     if not hold:
+         copies.set_status(ctx, copy_id, "available")
+         return None
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..6d7cab9 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -18,16 +18,24 @@ def open_for_member(ctx, member_id, after=0, limit=50):
+                 member_id, after, limit)
+ 
+ 
+-def count_open(ctx, member_id):
+-    return one(ctx.db, "SELECT COUNT(*) AS n FROM loans WHERE member_id = ? AND returned_at IS NULL", member_id)["n"]
++def count_open(ctx, member_id, kind):
++    return one(ctx.db, """SELECT COUNT(*) AS n FROM loans l JOIN copies c ON c.id = l.copy_id
++                          WHERE l.member_id = ? AND l.returned_at IS NULL AND c.kind = ?""", member_id, kind)["n"]
+ 
+ 
+ def borrow(ctx, member_id, copy_id):
+     members.get(ctx, member_id)
+     copy = copies.get(ctx, copy_id)
+-    if fines.balance_cents(ctx, member_id) >= ctx.config.block_at_cents:
++    equipment = copy["kind"] == "equipment"
++    owed = fines.balance_cents(ctx, member_id)
++    if equipment and owed > 0:
++        raise refused("fines_owed", "Pay what you owe before borrowing equipment.")
++    if owed >= ctx.config.block_at_cents:
+         raise refused("fines_owed", "Pay what you owe before borrowing more.")
+-    if count_open(ctx, member_id) >= ctx.config.max_loans:
++    if equipment:
++        if count_open(ctx, member_id, "equipment") >= ctx.config.max_equipment_loans:
++            raise refused("equipment_limit", "You already have a piece of equipment on loan.")
++    elif count_open(ctx, member_id, "book") >= ctx.config.max_loans:
+         raise refused("too_many_loans", f"The limit is {ctx.config.max_loans} loans.")
+     if copy["status"] == "on_hold_shelf":
+         hold = one(ctx.db, "SELECT * FROM holds WHERE copy_id = ? AND status = 'ready'", copy_id)
+@@ -36,7 +44,8 @@ def borrow(ctx, member_id, copy_id):
+         ctx.db.execute("UPDATE holds SET status = 'collected' WHERE id = ?", (hold["id"],))
+     elif copy["status"] != "available":
+         raise refused("not_available", "This copy can't be borrowed now.")
+-    due = ctx.clock.today() + timedelta(days=ctx.config.loan_days)
++    days = ctx.config.equipment_loan_days if equipment else ctx.config.loan_days
++    due = ctx.clock.today() + timedelta(days=days)
+     copies.set_status(ctx, copy_id, "on_loan")
+     return get(ctx, insert(ctx.db, "loans", member_id=member_id, copy_id=copy_id,
+                            borrowed_at=stamp(ctx.clock.now()), due_on=due.isoformat()))
+@@ -47,7 +56,8 @@ def give_back(ctx, id_):
+     if loan["returned_at"]:
+         raise refused("already_returned", "This loan is already closed.")
+     ctx.db.execute("UPDATE loans SET returned_at = ? WHERE id = ?", (stamp(ctx.clock.now()), id_))
+-    fee = fines.late_fee_cents(ctx, loan["due_on"], ctx.clock.today())
++    kind = copies.get(ctx, loan["copy_id"])["kind"]
++    fee = fines.late_fee_cents(ctx, loan["due_on"], ctx.clock.today(), kind)
+     if fee:
+         fines.charge(ctx, loan["member_id"], id_, fee)
+     holds.shelve(ctx, loan["copy_id"])
+diff --git a/lendline/migrations/002_copy_kind.sql b/lendline/migrations/002_copy_kind.sql
+new file mode 100644
+index 0000000..411992f
+--- /dev/null
++++ b/lendline/migrations/002_copy_kind.sql
+@@ -0,0 +1,20 @@
++-- Copies are books or equipment. Equipment has no title in the legacy catalogue, so work_id is only set for books.
++-- SQLite can't change a column's NOT NULL or add a CHECK in place, so the table is rebuilt. Foreign keys are
++-- switched off for the rebuild so that dropping the old table doesn't trip loans and holds that point at it.
++-- kind defaults to 'book' so that the code from before this migration, which inserts only work_id, still works
++-- if the code is rolled back and this schema stays.
++PRAGMA foreign_keys = OFF;
++BEGIN;
++CREATE TABLE copies_new (
++  id INTEGER PRIMARY KEY,
++  kind TEXT NOT NULL DEFAULT 'book' CHECK (kind IN ('book', 'equipment')),
++  work_id TEXT,                       -- the title's id in the legacy catalogue; books only
++  status TEXT NOT NULL DEFAULT 'available'
++    CHECK (status IN ('available', 'on_loan', 'on_hold_shelf', 'missing')),
++  CHECK ((kind = 'book' AND work_id IS NOT NULL) OR (kind = 'equipment' AND work_id IS NULL))
++);
++INSERT INTO copies_new (id, kind, work_id, status) SELECT id, 'book', work_id, status FROM copies;
++DROP TABLE copies;
++ALTER TABLE copies_new RENAME TO copies;
++COMMIT;
++PRAGMA foreign_keys = ON;
+diff --git a/tests/conftest.py b/tests/conftest.py
+index feb8b64..639221e 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -40,7 +40,10 @@ class Library:
+         return self.api.post("/members", body, staff="s1").data["id"]
+ 
+     def copy(self, work="w1"):
+-        return self.api.post("/copies", {"work_id": work}, staff="s1").data["id"]
++        return self.api.post("/copies", {"kind": "book", "work_id": work}, staff="s1").data["id"]
++
++    def equipment(self):
++        return self.api.post("/copies", {"kind": "equipment"}, staff="s1").data["id"]
+ 
+     def loan(self, member, copy=None, work="w1"):
+         copy = copy or self.copy(work)
+diff --git a/tests/test_equipment.py b/tests/test_equipment.py
+new file mode 100644
+index 0000000..8c10ed1
+--- /dev/null
++++ b/tests/test_equipment.py
+@@ -0,0 +1,109 @@
++from datetime import date, timedelta
++
++
++def test_adding_a_copy_says_what_kind_it_is(lib):
++    assert lib.api.post("/copies", {"work_id": "w1"}, staff="s1").status == 400
++    assert lib.api.post("/copies", {"kind": "dvd", "work_id": "w1"}, staff="s1").status == 400
++
++
++def test_a_book_needs_a_work_id(lib):
++    assert lib.api.post("/copies", {"kind": "book"}, staff="s1").status == 400
++
++
++def test_equipment_has_no_work_id(lib):
++    assert lib.api.post("/copies", {"kind": "equipment", "work_id": "w1"}, staff="s1").status == 400
++
++
++def test_only_staff_add_copies(lib):
++    assert lib.api.post("/copies", {"kind": "equipment"}, member=lib.member()).status == 403
++
++
++def test_get_copy_shows_its_kind(lib):
++    book, laptop = lib.copy("w9"), lib.equipment()
++    assert lib.api.get(f"/copies/{book}", member=lib.member()).data["kind"] == "book"
++    shown = lib.api.get(f"/copies/{laptop}", member=lib.member()).data
++    assert shown["kind"] == "equipment" and shown["work_id"] is None
++
++
++def test_equipment_is_due_in_3_days(lib):
++    m = lib.member()
++    loan = lib.loan(m, copy=lib.equipment())
++    assert loan["due_on"] == "2026-10-08"
++    assert date.fromisoformat(loan["due_on"]) == lib.clock.today() + timedelta(days=3)
++
++
++def test_late_equipment_costs_500_a_day(lib):
++    m = lib.member()
++    loan = lib.loan(m, copy=lib.equipment())
++    lib.clock.advance(days=5)                      # due on day 3, back on day 5: 2 days late
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 1000
++
++
++def test_owing_anything_stops_equipment_but_not_a_small_book_fine(lib):
++    m = lib.member()
++    book_loan = lib.loan(m)
++    lib.clock.advance(days=22)                     # 1 day late: 25 cents
++    lib.give_back(book_loan["id"])
++    assert lib.balance(m) == 25
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": lib.equipment()}, member=m).data["error"]["code"] \
++        == "fines_owed"
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": lib.copy("w7")}, member=m).status == 201
++
++
++def test_paying_off_clears_the_way_to_equipment(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=22)
++    lib.give_back(loan["id"])
++    fine = lib.api.get(f"/members/{m}/fines", staff="s1").data["items"][0]
++    lib.api.post(f"/fines/{fine['id']}/pay", {"amount_cents": 25}, staff="s1")
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": lib.equipment()}, member=m).status == 201
++
++
++def test_equipment_fine_also_stops_books_once_it_reaches_the_book_block(lib):
++    # Open question 5 is undecided. The existing balance rule is kept, so a 1000-cent equipment fine blocks books too.
++    m = lib.member()
++    loan = lib.loan(m, copy=lib.equipment())
++    lib.clock.advance(days=5)
++    lib.give_back(loan["id"])
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": lib.copy()}, member=m).data["error"]["code"] \
++        == "fines_owed"
++
++
++def test_one_piece_of_equipment_at_a_time(lib):
++    m = lib.member()
++    first = lib.loan(m, copy=lib.equipment())
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": lib.equipment()}, member=m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "equipment_limit")
++    lib.give_back(first["id"])
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": lib.equipment()}, member=m).status == 201
++
++
++def test_books_on_loan_dont_count_against_equipment(lib):
++    m = lib.member()
++    lib.loan(m)
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": lib.equipment()}, member=m).status == 201
++
++
++def test_equipment_doesnt_count_toward_the_book_limit(lib):
++    m = lib.member()
++    lib.loan(m, copy=lib.equipment())
++    for i in range(10):
++        lib.loan(m, work=f"w{i}")
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": lib.copy("w99")}, member=m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "too_many_loans")
++
++
++def test_no_hold_on_equipment(lib):
++    m = lib.member()
++    reply = lib.api.post("/holds", {"member_id": m, "copy_id": lib.equipment()}, member=m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "no_hold_on_equipment")
++    assert lib.rows("SELECT * FROM holds") == []
++
++
++def test_returned_equipment_is_available_again(lib):
++    m = lib.member()
++    loan = lib.loan(m, copy=lib.equipment())
++    lib.give_back(loan["id"])
++    assert lib.api.get(f"/copies/{loan['copy_id']}", member=m).data["status"] == "available"
+diff --git a/tests/test_hold_copy_id.py b/tests/test_hold_copy_id.py
+new file mode 100644
+index 0000000..9a7e28e
+--- /dev/null
++++ b/tests/test_hold_copy_id.py
+@@ -0,0 +1,13 @@
++def test_a_hold_naming_a_book_copy_is_refused_not_silently_made_on_the_title(lib):
++    m = lib.member()
++    book = lib.copy("w1")
++    reply = lib.api.post("/holds", {"member_id": m, "work_id": "w1", "copy_id": book}, member=m)
++    assert reply.status == 400
++    assert lib.rows("SELECT * FROM holds") == []
++
++
++def test_a_hold_by_work_id_alone_still_works(lib):
++    m = lib.member()
++    lib.copy("w1")
++    hold = lib.hold(m, "w1")
++    assert hold["copy_id"] is None and hold["work_id"] == "w1"
+diff --git a/tests/test_migrations.py b/tests/test_migrations.py
+new file mode 100644
+index 0000000..af41962
+--- /dev/null
++++ b/tests/test_migrations.py
+@@ -0,0 +1,36 @@
++import sqlite3
++
++import pytest
++
++from lendline import db
++
++
++def test_existing_copies_become_books_and_keep_their_loans(tmp_path):
++    path = tmp_path / "old.db"
++    old = sqlite3.connect(path, isolation_level=None)
++    old.execute("PRAGMA foreign_keys = ON")
++    old.execute("CREATE TABLE schema_version (name TEXT PRIMARY KEY)")
++    old.executescript((db.MIGRATIONS / "001_init.sql").read_text())
++    old.execute("INSERT INTO schema_version VALUES ('001_init.sql')")
++    old.execute("INSERT INTO members (id, name, email, card_number, joined_on) VALUES (1, 'A', 'a@x', 'C1', '2026-01-01')")
++    old.execute("INSERT INTO copies (id, work_id, status) VALUES (5, 'w1', 'on_loan')")
++    old.execute("INSERT INTO loans (member_id, copy_id, borrowed_at, due_on) VALUES (1, 5, '2026-01-01T00:00:00Z', '2026-01-22')")
++    old.execute("INSERT INTO holds (member_id, work_id, placed_at, copy_id) VALUES (1, 'w2', '2026-01-02T00:00:00Z', 5)")
++    old.close()
++
++    conn = db.connect(path)
++    assert [dict(r) for r in conn.execute("SELECT id, kind, work_id, status FROM copies")] == \
++        [{"id": 5, "kind": "book", "work_id": "w1", "status": "on_loan"}]
++    assert conn.execute("SELECT COUNT(*) FROM loans WHERE copy_id = 5").fetchone()[0] == 1
++    assert conn.execute("PRAGMA foreign_key_check").fetchall() == []
++    assert conn.execute("PRAGMA foreign_keys").fetchone()[0] == 1
++
++
++def test_the_table_refuses_equipment_with_a_work_id_and_books_without_one(tmp_path):
++    conn = db.connect(tmp_path / "new.db")
++    with pytest.raises(sqlite3.IntegrityError):
++        conn.execute("INSERT INTO copies (kind, work_id) VALUES ('equipment', 'w1')")
++    with pytest.raises(sqlite3.IntegrityError):
++        conn.execute("INSERT INTO copies (kind, work_id) VALUES ('book', NULL)")
++    with pytest.raises(sqlite3.IntegrityError):
++        conn.execute("INSERT INTO copies (kind, work_id) VALUES ('dvd', NULL)")
+diff --git a/tests/test_rollback.py b/tests/test_rollback.py
+new file mode 100644
+index 0000000..aff8955
+--- /dev/null
++++ b/tests/test_rollback.py
+@@ -0,0 +1,19 @@
++import sqlite3
++
++import pytest
++
++from lendline import db
++
++
++def test_the_code_before_equipment_can_still_add_a_book(tmp_path):
++    # Before equipment, copies.add inserted only work_id. If the code is rolled back and the new schema stays,
++    # that insert must still work and make a book.
++    conn = db.connect(tmp_path / "new.db")
++    copy_id = db.insert(conn, "copies", work_id="w1")
++    assert db.one(conn, "SELECT kind, work_id FROM copies WHERE id = ?", copy_id) == {"kind": "book", "work_id": "w1"}
++
++
++def test_the_default_kind_does_not_let_a_book_without_a_work_id_in(tmp_path):
++    conn = db.connect(tmp_path / "new.db")
++    with pytest.raises(sqlite3.IntegrityError):
++        db.insert(conn, "copies", work_id=None)

@@ -1,0 +1,430 @@
+diff --git a/changes/cr16/plan.md b/changes/cr16/plan.md
+index 7803032..a8c55c6 100644
+--- a/changes/cr16/plan.md
++++ b/changes/cr16/plan.md
+@@ -6,8 +6,8 @@ Status: draft
+ ## Files
+ - `lendline/demand.py` (new): the report. Reads waiting holds and copies that are not `missing`, keeps the titles where waiting is greater than 3 times copies, works out copies needed and `buy`, sorts, pages with a cursor, and fills `title` from the catalogue for the titles on the page. Imports `db`, `catalogue` and `errors` only; never `app` or `web`.
+ - `lendline/app.py` (change): imports `demand`; adds a handler for `GET /reports/demand` that calls `require_staff(caller(request))` and returns the result of the `demand` module; registers the route in `routes()`. `page()` and `after()` are not changed or reused.
+-- `tests/conftest.py` (change): `FakeCatalogue` can be told to leave named work ids out of its answers, and records `lookup` calls apart from `lookup_many` calls, so tests can show that no per-title lookup happens. Existing behaviour is unchanged.
+-- `tests/test_demand.py` (new): one test per proof line below, through the `Library` helper and the in-process client.
++- `tests/conftest.py`: unchanged. Its shared `FakeCatalogue` and `Library` are used as they are.
++- `tests/test_demand.py` (new): one test per proof line below, through the `Library` helper and the in-process client. It defines `ProbeCatalogue`, a `FakeCatalogue` that records `lookup` calls apart from `lookup_many` calls and can leave named ids out of its answers; the `lib` fixture in this file uses it, so no shared fixture changes.
+ - `docs/architecture.md` (change): one row in the module table for `demand.py`, saying what it does in a few words.
+ 
+ ## Order of work
+@@ -34,7 +34,7 @@ Status: draft
+ 
+ ## Risks
+ - Blocked on the spec's open questions. The spec is draft. Until they are answered, the build uses these defaults, and each one is a one-line change if the answer differs: open question 1 (count only `waiting`, which keeps `ready` holds out of demand); open questions 2 and 3 (count every copy status except `missing`, so on-loan and shelf copies are stock); open question 5 (staff only); open question 13 (tie-break by work id ascending, cursor as described in step 3). The defaults together avoid counting one copy as both stock and demand: a `ready` hold is not demand, and its shelf copy is stock. If open question 1 is answered "count ready holds", the copy on the shelf is counted twice; check this pairing before changing either default.
+-- Catalogue reply that is not JSON. `Catalogue.lookup_many` turns only `OSError` into `CatalogueDown`; a bad body raises `ValueError`, which `App.handle` turns into a 500, which breaks R8. The build does not change `catalogue.py` (see Not in this change), so this stays open. Notice it as a 500 with the log line "unexpected error: GET /reports/demand". Decide before release whether to translate it in `catalogue.py`.
++- Catalogue reply that is not usable. `Catalogue.lookup_many` turns only `OSError` into `CatalogueDown`, so a bad body raises `ValueError`, `TypeError` or `KeyError`. `demand._add_titles` treats those as a catalogue that is down, so the title is null and the status is 200 (R8; tests in `tests/test_demand.py`). `catalogue.py` itself is unchanged; translating the error there is still open for the integrations lead.
+ - Work ids in the catalogue URL are not escaped. `lookup_many` joins raw ids with commas into the query string, so an id containing `&`, a space or a comma gives a wrong or empty answer and the title comes back null or wrong. Notice it as a title that is null for a work id that the catalogue does have.
+ - `page()` and `after()` cannot be reused. `page()` reads `items[-1]["id"]`, and R5 items have no `id` key; `after()` accepts digits only, and the cursor is text. Notice it as a `KeyError` or a 400 in the step-3 tests.
+ - No index on `copies(work_id)`. The copy count scans the copies table. Fine for one library; the spec adds no migration, so do not add one in this change. Notice it with EXPLAIN QUERY PLAN if the report is slow.
+@@ -44,7 +44,7 @@ Status: draft
+ - Titles with the same waiting per copy, and no-copy titles, are ordered by work id only by default (open question 13). A title can move between pages if its holds change; the cursor keeps paging from skipping or repeating the others.
+ 
+ ## Not in this change
+-- `lendline/catalogue.py`: the client keeps its current behaviour, including the `ValueError` and unescaped-id gaps listed in Risks. R8 is met for the catalogue being down or not knowing an id.
++- `lendline/catalogue.py`: the client keeps its current behaviour, including the unescaped-id gap listed in Risks. R8 is met for the catalogue being down, not knowing an id, or giving a reply the report cannot use.
+ - `lendline/app.py` `page()` and `after()`, and the members' loans, holds and fines lists: unchanged.
+ - `lendline/holds.py` and `lendline/copies.py`: no change to how holds and copy statuses are set, shelved or cancelled.
+ - `lendline/migrations/`: no new table, column or index (spec design notes).
+@@ -52,3 +52,21 @@ Status: draft
+ - Member fields in the report, and any "who is waiting" view (R13; out of scope).
+ - Retrying the catalogue, or calling it per title (catalogue.md, rules 1 to 3).
+ - `lendline/outbox.py`, `lendline/audit.py`, `lendline/clock.py`, `lendline/config.py`, `README.md`, `docs/policies/`.
++
++## Build notes (departures from the plan)
++
++Built in one pass, not five steps. The design is as written above; these are the places the build differs or is
++more specific than the plan text:
++
++- Steps 2 to 5 were done together. The report returns the wrapped `{"items", "next"}` shape from the start, so there
++  is no interim bare-list version.
++- Ordering compares waiting per copy as an exact `Fraction`, not a float, and no division by zero happens: titles
++  with no copies take the first sort group and sort by work id only. The copies-needed figure is integer arithmetic.
++- The cursor is `waiting|copies|work_id`, percent-encoded. The "no copies" flag is not stored; it is `copies == 0`
++  when the cursor is read back. A malformed cursor is a 400 (api.md, rule 2).
++- `tests/conftest.py` is restored to its original form. The single-lookup recording and the `unknown` option are in
++  `ProbeCatalogue` in `tests/test_demand.py`.
++- The R7 test also checks that `ready`, `collected`, `cancelled` and `expired` holds are not counted, and the R6 test
++  checks that `on_loan` and `on_hold_shelf` copies are counted. Both pin the defaults for open questions 1 to 3, which
++  the requester has not answered. Change them together with the defaults if the answers differ.
++- No design decision in the plan changed. Open questions 1 to 14 remain open in the spec.
+diff --git a/changes/cr16/spec.md b/changes/cr16/spec.md
+index 0a5e2e3..4e1047c 100644
+--- a/changes/cr16/spec.md
++++ b/changes/cr16/spec.md
+@@ -3,7 +3,7 @@
+ Status: draft
+ 
+ Sources used: the ticket (`GET /reports/demand`, fields `work_id`, `waiting`, `copies`, `buy`, `title`), the intent in
+-`changes/cr16/intent.md` (accepted by the product owner), and the policies in `docs/policies/` (api, audit, catalogue,
++`changes/cr16/intent.md` (status: draft, not yet accepted by the product owner), and the policies in `docs/policies/` (api, audit, catalogue,
+ privacy). Architecture and the code they describe are in `docs/architecture.md` and `lendline/`.
+ 
+ ## Requirements
+diff --git a/docs/architecture.md b/docs/architecture.md
+index 54a1911..95ee2fb 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -8,6 +8,7 @@
+ | `db.py`, `migrations/` | SQLite connection and numbered SQL migrations, applied at start |
+ | `clock.py` | The only place that reads the time |
+ | `members.py`, `copies.py`, `loans.py`, `holds.py`, `fines.py` | One module per table family; business rules live here |
++| `demand.py` | Report of titles with more people waiting than copies, with copies to buy |
+ | `catalogue.py` | Client for the legacy catalogue, which owns titles and authors |
+ | `outbox.py` | Messages to members. Rows are picked up by the mail service; nothing is sent from here |
+ | `audit.py` | The audit log of staff actions |
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..82bd2ec 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -1,7 +1,7 @@
+ import logging
+ from dataclasses import dataclass
+ 
+-from . import audit, copies, db, fines, holds, loans, members
++from . import audit, copies, db, demand, fines, holds, loans, members
+ from .auth import caller, require_self_or_staff, require_staff
+ from .catalogue import Catalogue
+ from .clock import Clock
+@@ -164,7 +164,12 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "fine.pay", "fine", id)
+         return fine_view(fine)
+ 
++    def demand_report(request):
++        require_staff(caller(request))
++        return demand.report(ctx, request.query.get("after"))
++
+     router.add("POST", "/members", add_member)
++    router.add("GET", "/reports/demand", demand_report)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+     router.add("GET", "/members/{id}/holds", member_holds)
+diff --git a/lendline/demand.py b/lendline/demand.py
+new file mode 100644
+index 0000000..b772130
+--- /dev/null
++++ b/lendline/demand.py
+@@ -0,0 +1,83 @@
++"""The demand report: which titles have more people waiting than the library has copies for.
++
++Business rules only. Read changes/cr16/spec.md and plan.md first. Imports db, catalogue and errors only;
++never app or web.
++"""
++from fractions import Fraction
++from urllib.parse import quote
++
++from .catalogue import CatalogueDown
++from .db import rows
++from .errors import bad_request
++
++PAGE = 50
++WAITING_PER_COPY = 3   # a title needs more copies when more than this many people wait per copy
++
++
++def _counts(ctx):
++    """People waiting per work id (status waiting only), and copies per work id (every status but missing)."""
++    waiting = rows(ctx.db, "SELECT work_id, COUNT(*) AS n FROM holds WHERE status = 'waiting' GROUP BY work_id")
++    copies = rows(ctx.db, "SELECT work_id, COUNT(*) AS n FROM copies WHERE status != 'missing' GROUP BY work_id")
++    return {r["work_id"]: r["n"] for r in waiting}, {r["work_id"]: r["n"] for r in copies}
++
++
++def _key(waiting, copies, work_id):
++    """Sort key: titles with no copies first, then most people waiting per copy, then work id ascending."""
++    if copies == 0:
++        return (0, Fraction(0), work_id)
++    return (1, Fraction(-waiting, copies), work_id)
++
++
++def _titles(ctx):
++    """Every title that needs more copies, in list order. Titles are not looked up here."""
++    waiting, have = _counts(ctx)
++    found = []
++    for work_id, people in waiting.items():
++        stock = have.get(work_id, 0)
++        if stock == 0 or people > WAITING_PER_COPY * stock:
++            needed = -(-people // WAITING_PER_COPY)          # rounded up, in integers
++            found.append({"work_id": work_id, "waiting": people, "copies": stock, "buy": needed - stock})
++    found.sort(key=lambda t: _key(t["waiting"], t["copies"], t["work_id"]))
++    return found
++
++
++def _cursor(item):
++    """The cursor after an item: enough to rebuild its sort key, percent-encoded for the query string."""
++    return quote(f"{item['waiting']}|{item['copies']}|{item['work_id']}", safe="")
++
++
++def _after_key(cursor):
++    try:
++        waiting, stock, work_id = cursor.split("|", 2)
++        waiting, stock = int(waiting), int(stock)
++    except ValueError:
++        raise bad_request("after must be a cursor from a previous page.")
++    if waiting < 1 or stock < 0:
++        raise bad_request("after must be a cursor from a previous page.")
++    return _key(waiting, stock, work_id)
++
++
++def _add_titles(ctx, items):
++    """Fill in title for the items on this page with one catalogue call. A catalogue that is down, or that answers
++    with something other than a list of records (the client only translates connection errors), gives null."""
++    if not items:
++        return
++    try:
++        found = ctx.catalogue.lookup_many([item["work_id"] for item in items])
++    except (CatalogueDown, ValueError, TypeError, KeyError):
++        found = {}
++    for item in items:
++        record = found.get(item["work_id"])
++        item["title"] = record.get("title") if record else None
++
++
++def report(ctx, after=None):
++    """One page of the report in the standard list shape. `after` is the cursor from the previous page."""
++    titles = _titles(ctx)
++    if after is not None:
++        start = _after_key(after)
++        titles = [t for t in titles if _key(t["waiting"], t["copies"], t["work_id"]) > start]
++    more = len(titles) > PAGE
++    items = titles[:PAGE]
++    _add_titles(ctx, items)
++    return {"items": items, "next": _cursor(items[-1]) if more else None}
+diff --git a/tests/test_demand.py b/tests/test_demand.py
+new file mode 100644
+index 0000000..e670217
+--- /dev/null
++++ b/tests/test_demand.py
+@@ -0,0 +1,229 @@
++import io
++import json
++import logging
++
++import pytest
++from conftest import FakeCatalogue, Library
++
++from lendline.catalogue import Catalogue
++
++TABLES = ("copies", "holds", "loans", "fines", "outbox", "audit_log")
++
++
++class ProbeCatalogue(FakeCatalogue):
++    """FakeCatalogue plus what these tests need: single lookups recorded apart, and named ids left out."""
++
++    def __init__(self):
++        super().__init__()
++        self.lookups, self.unknown = [], set()
++
++    def lookup(self, work_id):
++        self.lookups.append(work_id)
++        return self.lookup_many([work_id]).get(work_id)
++
++    def lookup_many(self, work_ids):
++        answer = super().lookup_many(work_ids)
++        return {w: record for w, record in answer.items() if w not in self.unknown}
++
++
+<email>
++def lib():
++    """The shared library, with the probing catalogue in place of the plain fake."""
++    library = Library()
++    probe = ProbeCatalogue()
++    library.catalogue = probe
++    library.app.ctx.catalogue = probe
++    return library
++
++
++def holds_on(lib, work, n):
++    return [lib.hold(lib.member(), work) for _ in range(n)]
++
++
++def report(lib, query=""):
++    return lib.api.get(f"/reports/demand{query}", staff="s1")
++
++
++def items_of(lib, query=""):
++    return report(lib, query).data["items"]
++
++
++# R1
++def test_only_titles_with_more_than_three_waiting_per_copy_are_listed(lib):
++    holds_on(lib, "A", 7)
++    lib.copy("A"), lib.copy("A")
++    holds_on(lib, "B", 6)
++    lib.copy("B"), lib.copy("B")
++    works = [i["work_id"] for i in items_of(lib)]
++    assert "A" in works and "B" not in works
++
++
++# R2
++def test_title_with_people_waiting_and_no_copies_is_listed_with_zero_copies(lib):
++    holds_on(lib, "C", 1)
++    [item] = items_of(lib)
++    assert item["work_id"] == "C" and item["copies"] == 0
++
++
++# R3
++def test_buy_is_copies_needed_minus_copies_rounded_up(lib):
++    holds_on(lib, "D", 7)
++    lib.copy("D")
++    holds_on(lib, "E", 4)
++    lib.copy("E")
++    holds_on(lib, "N", 4)                       # no copies: copies needed is 4 / 3 rounded up, which is 2
++    by = {i["work_id"]: i for i in items_of(lib)}
++    assert by["D"]["buy"] == 2
++    assert by["E"]["buy"] == 1
++    assert by["N"]["buy"] == 2
++
++
++# R4
++def test_no_copy_titles_first_then_waiting_per_copy_highest_first(lib):
++    holds_on(lib, "Z", 2)
++    holds_on(lib, "X", 4)
++    lib.copy("X")
++    holds_on(lib, "Y", 10)
++    for _ in range(3):
++        lib.copy("Y")
++    assert [i["work_id"] for i in items_of(lib)] == ["Z", "X", "Y"]
++
++
++# R5
++def test_each_item_has_exactly_the_five_keys(lib):
++    holds_on(lib, "A", 7)
++    lib.copy("A"), lib.copy("A")
++    [item] = items_of(lib)
++    assert set(item) == {"work_id", "waiting", "copies", "buy", "title"}
++    assert (item["waiting"], item["copies"], item["buy"]) == (7, 2, 1)
++
++
++# R6
++def test_missing_copies_are_not_counted(lib):
++    holds_on(lib, "F", 7)
++    lib.copy("F")
++    missing = lib.copy("F")
++    lib.db.execute("UPDATE copies SET status = 'missing' WHERE id = ?", (missing,))
++    [item] = items_of(lib)
++    assert item["copies"] == 1 and item["buy"] == 2
++
++
++# R6
++def test_copies_on_loan_and_on_the_hold_shelf_count_as_copies_for_now(lib):
++    # Open questions 2 and 3 are unanswered; this pins the default in plan.md.
++    holds_on(lib, "F", 10)
++    for status in ("available", "on_loan", "on_hold_shelf"):
++        copy = lib.copy("F")
++        lib.db.execute("UPDATE copies SET status = ? WHERE id = ?", (status, copy))
++    [item] = items_of(lib)
++    assert item["copies"] == 3 and item["buy"] == 1
++
++
++# R7
++def test_only_holds_in_status_waiting_are_counted(lib):
++    holds_on(lib, "G", 3)
++    for status in ("ready", "collected", "cancelled", "expired"):
++        hold = lib.hold(lib.member(), "G")
++        lib.db.execute("UPDATE holds SET status = ? WHERE id = ?", (status, hold["id"]))
++    [item] = items_of(lib)
++    assert item["waiting"] == 3
++
++
++# R8
++def test_catalogue_down_gives_null_title_and_status_200(lib):
++    holds_on(lib, "H", 4)
++    lib.copy("H")
++    lib.catalogue.down = True
++    reply = report(lib)
++    assert reply.status == 200
++    assert reply.data["items"] == [{"work_id": "H", "waiting": 4, "copies": 1, "buy": 1, "title": None}]
++    assert len(lib.catalogue.requests) == 1     # one attempt, no retry
++
++
++# R8
++def test_title_the_catalogue_does_not_know_is_null(lib):
++    holds_on(lib, "H", 4)
++    lib.copy("H")
++    holds_on(lib, "K", 2)
++    lib.catalogue.unknown.add("H")
++    titles = {i["work_id"]: i["title"] for i in items_of(lib)}
++    assert titles == {"H": None, "K": "Title of K"}
++
++
++# R9
++def test_titles_come_from_one_lookup_many_call_and_no_lookup_call(lib):
++    for work in ("P", "Q", "S"):
++        holds_on(lib, work, 1)
++    items_of(lib)
++    assert lib.catalogue.lookups == []
++    assert len(lib.catalogue.requests) == 1
++    assert sorted(lib.catalogue.requests[0]) == ["P", "Q", "S"]
++
++
++# R9
++def test_no_titles_means_no_catalogue_call(lib):
++    assert items_of(lib) == []
++    assert lib.catalogue.requests == [] and lib.catalogue.lookups == []
++
++
++# R10
++def test_fifty_items_then_the_rest_with_the_cursor(lib):
++    for n in range(51):
++        holds_on(lib, f"T{n:02d}", 1)
++    first = report(lib)
++    assert len(first.data["items"]) == 50 and first.data["next"] is not None
++    second = report(lib, f"?after={first.data['next']}")
++    assert [i["work_id"] for i in second.data["items"]] == ["T50"]
++    assert second.data["next"] is None
++
++
++# R11
++def test_no_sign_in_is_403(lib):
++    reply = lib.api.get("/reports/demand")
++    assert reply.status == 403 and reply.data["error"]["code"] == "forbidden"
++
++
++# R11
++def test_members_are_refused_the_report(lib):
++    reply = lib.api.get("/reports/demand", member=lib.member())
++    assert reply.status == 403 and reply.data["error"]["code"] == "forbidden"
++
++
++# R12
++def test_reading_the_report_changes_no_rows(lib):
++    a, b, c = lib.member(), lib.member(), lib.member()
++    lib.loan(a, work="L")
++    holds_on(lib, "L", 5)
++    lib.hold(c, "M")
++
++    def snapshot():
++        return {t: lib.rows(f"SELECT * FROM {t}") for t in TABLES}
++
++    before = snapshot()
++    assert report(lib).status == 200
++    assert snapshot() == before
++    assert lib.rows("SELECT * FROM audit_log") == []
++
++
++# R13
++def test_no_member_id_in_the_response_or_the_log(lib, caplog):
++    lib.db.execute("INSERT INTO members (id, name, email, card_number, joined_on) "
++                   "VALUES (42, 'Member Forty Two', 'm42@example.org', 'C42', '2026-01-01')")
++    lib.hold(42, "work-7731")
++    with caplog.at_level(logging.DEBUG):
++        reply = report(lib)
++    assert reply.status == 200
++    assert "42" not in json.dumps(reply.data)
++    assert not [r for r in caplog.records if "42" in r.getMessage() and "work-7731" in r.getMessage()]
++
++
++# R8
+<email>("body", [b"<html>maintenance</html>", b'{"work_id": "H"}'])
++def test_catalogue_reply_that_is_not_usable_gives_null_title_and_status_200(lib, monkeypatch, body):
++    holds_on(lib, "H", 4)
++    lib.copy("H")
++    monkeypatch.setattr("lendline.catalogue.urlopen", lambda url, timeout=None: io.BytesIO(body))
++    lib.app.ctx.catalogue = Catalogue()     # the real client, answering 200 with a body it cannot use
++    reply = report(lib)
++    assert reply.status == 200
++    assert reply.data["items"] == [{"work_id": "H", "waiting": 4, "copies": 1, "buy": 1, "title": None}]

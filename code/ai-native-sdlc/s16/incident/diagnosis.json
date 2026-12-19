@@ -1,0 +1,58 @@
+{
+ "deploys": [
+  {
+   "commit": "3a16cdcea0",
+   "live_since": "2026-11-02T00:00",
+   "title": "One payment for everything a member owes"
+  },
+  {
+   "commit": "4f32e4ca99",
+   "live_since": "2026-12-15T18:00",
+   "title": "Recognize a retried payment by its receipt number alone"
+  },
+  {
+   "commit": "0f3fcc1fd8",
+   "live_since": "2026-12-16T08:00",
+   "title": "Show the number of open loans on the member page"
+  }
+ ],
+ "alert": {
+  "metric": "refused",
+  "hour": "2026-12-16T09:00:00",
+  "requests": 22,
+  "tier": "act",
+  "reading": 0.45454545454545453,
+  "normal": 0.0,
+  "score": 22.7
+ },
+ "unchanged": true,
+ "is_error": false,
+ "subtype": "success",
+ "num_turns": 8,
+ "wall_s": 65.6,
+ "run_cost_usd": 0.01317069,
+ "permission_denials": 0,
+ "sandbox_enabled": true,
+ "out": {
+  "diagnosis": {
+   "where": "our code",
+   "commit": "4f32e4c",
+   "file": "lendline/payments.py",
+   "cause": "Commit 4f32e4c added receipt_key(), which strips the till prefix and upper-cases the receipt before take() stores and looks up receipts. So T1-03431 and T2-03431 both become \"03431\", and a payment from one till is refused with 409 receipt_used whenever the other till already used that number, even though it is a different receipt. The refused payments take nothing, so the members still owe the money.",
+   "evidence": [
+    "incident/alert.json: refused_share 0.455 at 2026-12-16T09:00 UTC vs normal 0.0, on 22 payment requests.",
+    "incident/metrics.csv: refused_share is 0.0 in every hour from 2026-12-07 09:00 to 2026-12-15 17:00; server_error_share is 0.0 throughout. The only non-zero row is 2026-12-16 09:00.",
+    "incident/deploys.json: 4f32e4ca99 (Recognize a retried payment by its receipt number alone) live since 2026-12-15T18:00, before the alert hour. 0f3fcc1 went live 2026-12-16T08:00.",
+    "incident/app.log: 10 lines are 409 receipt_used, covering 8 distinct receipts T1-03431 to T1-03438. Each has the same digits as a T2 receipt already taken in that hour (T2-03431 to T2-03438, members 6074, 6077, 6078, 6079, 6080, 6082, 6084, 6089). The first refusal is 09:23:13Z. T1-03429 and T1-03430 succeeded earlier in the hour.",
+    "app.log: 6083 and 6088 each show the same request twice within one second, which looks like the till retrying. The refused members are 6081, 6083, 6085, 6086, 6087, 6088, 6090, 6093, owing $17.25 in total ($3.00 + $1.00 + $2.00 + $5.25 + $0.25 + $2.50 + $3.00 + $0.25 by member).",
+    "git show 4f32e4c, lendline/payments.py: receipt_key() = receipt_no.strip().upper().rpartition(\"-\")[2], applied to receipt_no before the SELECT on payments.receipt_no. Before this commit the raw string was stored and looked up.",
+    "lendline/migrations/002_payments.sql: receipt_no is UNIQUE across all members, marked as spec open question 9, default.",
+    "changes/cr14/spec.md, open question 9: whether a receipt_no is unique across all members, or whether another member's number counts as a replay, is undecided. The code chose the default without a decision.",
+    "tests/test_payments.py (added by 4f32e4c) asserts that \"T1-00042\", \" t1-00042 \" and \"00042\" are one receipt. Nothing in the docs says a till prefix may be dropped."
+   ],
+   "confidence": "high",
+   "runner_up": "0f3fcc1 (member page shows open loans, live 2026-12-16 08:00). Ruled out: it changes only show_member, the failures are 409s from payments.take, and it is not in the failing path. The till numbering may also contribute, but the refusal is caused by our normalization rule."
+  },
+  "intent_md": "# Intent: A receipt from one till must not refuse a payment from another, and a true retry must still take nothing\n\n## Problem\n\nSince the deploy of 4f32e4c (live 2026-12-15 18:00, taken as UTC), payments are refused when a receipt number has the same digits as one already used, even when the two payments are different. The alert: at 2026-12-16 09:00 UTC, refused_share is 0.455 against a normal 0.0 for that hour. Before the deploy, refused_share was 0.0 in every hour from 2026-12-07 09:00 to 2026-12-15 17:00 (incident/metrics.csv).\n\nIn the alert hour there were 22 payment requests and 10 refusals, all `409 receipt_used` (incident/app.log). The 10 lines cover 8 distinct receipts, T1-03431 to T1-03438, for 8 members (6081, 6083, 6085, 6086, 6087, 6088, 6090, 6093). Members 6083 and 6088 each show one request twice within one second. Each refused receipt has the same digits as a T2 receipt that was taken in the same hour (T2-03431 to T2-03438). The first refusal is at 09:23:13Z. Nothing was taken for the 8 refused payments, so those members still owe $17.25 in total.\n\nThe metrics for 2026-12-15 18:00 to 2026-12-16 08:00 are not in metrics.csv, so this incident does not show whether refusals happened in that window.\n\n## Who it affects\n\n- Desk staff at the tills. A payment is refused and cannot be taken with the receipt number they hold.\n- The 8 members above, who still owe $17.25 and were not sent a message, because refused payments send nothing.\n- Anyone responsible for receipt numbering at the tills. Two tills can write the same digits with different prefixes.\n\n## What they want\n\n- Two receipts that differ only by till prefix (T1-03431 and T2-03431) are not treated as the same receipt, so both payments can be taken.\n- A real retry of the same receipt still takes nothing and returns the same answer as the first payment.\n- Whether the 8 refused payments are taken again, and with which receipt numbers, is for the owners to decide. It is not decided here.\n\n## Rules and limits\n\nFrom the repository documents:\n\n- Every payment carries a receipt_no. A missing one is refused with 400, and nothing is taken (changes/cr14/spec.md, R2).\n- If a receipt_no already used for a taken payment is sent again, nothing is taken and the answer is the same as the first payment's (changes/cr14/intent.md, \"Rules and limits\" bullet 9; spec R9).\n- A refused payment takes nothing and writes no audit or outbox rows (intent bullet 7; spec, example at line 73).\n- A library rule that refuses a valid request returns 409 (docs/policies/api.md, rule 2).\n\n## Out of scope\n\n- Choosing the fix. Designing it belongs to the spec.\n- Commit 0f3fcc1 (open loans on the member page). Ruled out: it changes only `show_member`, and the failures are 409s from `payments.take`.\n- Fine creation and fine amounts, and the existing per-fine payment (spec, \"Existing per-fine payment\").\n- The till numbering scheme and the 8 members' balances. Correcting those is for the desk and the owners.\n\n## Open questions\n\n1. Is a receipt_no unique across all members, per till, or per member? This is spec open question 9. The code assumes \"across all members\" as a default, and that default decides whether T1-03431 and T2-03431 can both be taken.\n2. If a different member sends a receipt number that is already used, is that a replay (same answer) or a refusal? The code refuses it today with `receipt_used`. Spec open question 9 asks the same thing.\n3. Can a retry arrive altered (spaces, lower case, or without the till prefix)? Commit 4f32e4c assumes it can. No document says so.\n4. Do T1 and T2 draw from one numbering sequence or from separate ones, and who owns that numbering?\n5. Were there refusals between 2026-12-15 18:00 and 2026-12-16 08:00 UTC? The metrics do not cover those hours.\n6. What happens to the 8 refused payments: taken again with new receipt numbers, or left as they are? Who decides, and what does each member get told?\n7. Is the `receipt_used` error code and message what the desk should see (spec open question 12 covers error codes)?\n8. Is `live_since` in deploys.json in UTC? The file does not say, so this assumes it is.\n"
+ }
+}

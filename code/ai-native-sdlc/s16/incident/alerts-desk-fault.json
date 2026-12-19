@@ -1,0 +1,249 @@
+{
+ "nothing": [],
+ "errors": [],
+ "refused": [
+  {
+   "metric": "refused",
+   "hour": "2026-12-16T09:00:00",
+   "requests": 22,
+   "tier": "act",
+   "reading": 0.45454545454545453,
+   "normal": 0.0,
+   "score": 22.7
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-16T10:00:00",
+   "requests": 16,
+   "tier": "act",
+   "reading": 0.5,
+   "normal": 0.0,
+   "score": 25.0
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-16T11:00:00",
+   "requests": 25,
+   "tier": "act",
+   "reading": 0.4,
+   "normal": 0.0,
+   "score": 20.0
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-16T12:00:00",
+   "requests": 20,
+   "tier": "act",
+   "reading": 0.6,
+   "normal": 0.0,
+   "score": 30.0
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-16T13:00:00",
+   "requests": 15,
+   "tier": "act",
+   "reading": 0.4666666666666667,
+   "normal": 0.0,
+   "score": 22.2
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-16T14:00:00",
+   "requests": 17,
+   "tier": "act",
+   "reading": 0.6470588235294118,
+   "normal": 0.0,
+   "score": 29.4
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-16T15:00:00",
+   "requests": 15,
+   "tier": "act",
+   "reading": 0.5333333333333333,
+   "normal": 0.0,
+   "score": 20.2
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-16T16:00:00",
+   "requests": 28,
+   "tier": "act",
+   "reading": 0.4642857142857143,
+   "normal": 0.0,
+   "score": 22.2
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-16T17:00:00",
+   "requests": 24,
+   "tier": "act",
+   "reading": 0.5833333333333334,
+   "normal": 0.0,
+   "score": 24.3
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-17T09:00:00",
+   "requests": 19,
+   "tier": "act",
+   "reading": 0.47368421052631576,
+   "normal": 0.0,
+   "score": 16.4
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-17T10:00:00",
+   "requests": 17,
+   "tier": "act",
+   "reading": 0.4117647058823529,
+   "normal": 0.0,
+   "score": 12.9
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-17T11:00:00",
+   "requests": 26,
+   "tier": "act",
+   "reading": 0.5384615384615384,
+   "normal": 0.0,
+   "score": 20.0
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-17T12:00:00",
+   "requests": 21,
+   "tier": "act",
+   "reading": 0.47619047619047616,
+   "normal": 0.0,
+   "score": 15.2
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-17T13:00:00",
+   "requests": 21,
+   "tier": "act",
+   "reading": 0.5238095238095238,
+   "normal": 0.0,
+   "score": 16.1
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-17T14:00:00",
+   "requests": 21,
+   "tier": "act",
+   "reading": 0.5238095238095238,
+   "normal": 0.0,
+   "score": 15.5
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-17T15:00:00",
+   "requests": 18,
+   "tier": "act",
+   "reading": 0.4444444444444444,
+   "normal": 0.0,
+   "score": 11.7
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-17T16:00:00",
+   "requests": 27,
+   "tier": "act",
+   "reading": 0.4444444444444444,
+   "normal": 0.0,
+   "score": 14.0
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-17T17:00:00",
+   "requests": 22,
+   "tier": "act",
+   "reading": 0.5454545454545454,
+   "normal": 0.0,
+   "score": 15.1
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-18T09:00:00",
+   "requests": 21,
+   "tier": "act",
+   "reading": 0.47619047619047616,
+   "normal": 0.0,
+   "score": 12.5
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-18T10:00:00",
+   "requests": 15,
+   "tier": "act",
+   "reading": 0.5333333333333333,
+   "normal": 0.0,
+   "score": 11.5
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-18T11:00:00",
+   "requests": 28,
+   "tier": "act",
+   "reading": 0.5,
+   "normal": 0.0,
+   "score": 14.3
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-18T12:00:00",
+   "requests": 28,
+   "tier": "act",
+   "reading": 0.5,
+   "normal": 0.0,
+   "score": 14.0
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-18T13:00:00",
+   "requests": 18,
+   "tier": "act",
+   "reading": 0.5,
+   "normal": 0.0,
+   "score": 10.9
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-18T14:00:00",
+   "requests": 11,
+   "tier": "diagnose",
+   "reading": 0.45454545454545453,
+   "normal": 0.0,
+   "score": 7.6
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-18T15:00:00",
+   "requests": 14,
+   "tier": "diagnose",
+   "reading": 0.5,
+   "normal": 0.0,
+   "score": 9.3
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-18T16:00:00",
+   "requests": 23,
+   "tier": "act",
+   "reading": 0.5652173913043478,
+   "normal": 0.0,
+   "score": 13.1
+  },
+  {
+   "metric": "refused",
+   "hour": "2026-12-18T17:00:00",
+   "requests": 26,
+   "tier": "act",
+   "reading": 0.46153846153846156,
+   "normal": 0.0,
+   "score": 11.2
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+diff --git a/docs/architecture.md b/docs/architecture.md
+index 54a1911..d96f72e 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -9,6 +9,7 @@
+ | `clock.py` | The only place that reads the time |
+ | `members.py`, `copies.py`, `loans.py`, `holds.py`, `fines.py` | One module per table family; business rules live here |
+ | `catalogue.py` | Client for the legacy catalogue, which owns titles and authors |
++| `reports.py` | Read-only reports for staff, such as `GET /reports/demand` (titles that need more copies) |
+ | `outbox.py` | Messages to members. Rows are picked up by the mail service; nothing is sent from here |
+ | `audit.py` | The audit log of staff actions |
+ | `config.py` | Loan rules that the library can change |
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..7a76a94 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -1,7 +1,7 @@
+ import logging
+ from dataclasses import dataclass
+ 
+-from . import audit, copies, db, fines, holds, loans, members
++from . import audit, copies, db, fines, holds, loans, members, reports
+ from .auth import caller, require_self_or_staff, require_staff
+ from .catalogue import Catalogue
+ from .clock import Clock
+@@ -176,4 +176,9 @@ def routes(router, ctx):
+     router.add("POST", "/loans/{id}/return", return_loan)
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
++    def demand_report(request):
++        require_staff(caller(request))
++        return reports.demand(ctx)
++
+     router.add("POST", "/fines/{id}/pay", pay_fine)
++    router.add("GET", "/reports/demand", demand_report)
+diff --git a/lendline/reports.py b/lendline/reports.py
+new file mode 100644
+index 0000000..aba2710
+--- /dev/null
++++ b/lendline/reports.py
+@@ -0,0 +1,41 @@
++"""Reports for staff. Read-only: nothing here changes a record or writes to the audit log."""
++from .catalogue import MAX_BATCH, CatalogueDown
++from .db import rows
++
++
++def demand(ctx):
++    """Titles where open holds outnumber the copies we have, most short first.
++
++    waiting: holds still waiting for a copy.
++    copies:  copies of the title that aren't missing.
++    buy:     copies to get so that every open hold can be met. A ready hold already has
++             a copy on the shelf, so it uses up one of the copies and isn't counted as waiting.
++    """
++    holds = rows(ctx.db,
++                 "SELECT work_id, SUM(status = 'waiting') AS waiting, SUM(status = 'ready') AS ready "
++                 "FROM holds WHERE status IN ('waiting', 'ready') GROUP BY work_id")
++    owned = {r["work_id"]: r["n"] for r in rows(
++        ctx.db, "SELECT work_id, COUNT(*) AS n FROM copies WHERE status != 'missing' GROUP BY work_id")}
++
++    found = []
++    for h in holds:
++        copies = owned.get(h["work_id"], 0)
++        buy = h["waiting"] + h["ready"] - copies
++        if buy > 0:
++            found.append({"work_id": h["work_id"], "waiting": h["waiting"], "copies": copies, "buy": buy})
++    found.sort(key=lambda r: (-r["buy"], r["work_id"]))
++
++    titles = _titles(ctx, [r["work_id"] for r in found])
++    return [{**r, "title": titles[r["work_id"]]} for r in found]
++
++
++def _titles(ctx, work_ids):
++    """Titles from the catalogue, in batches. If it is down, the titles are null and we don't retry."""
++    titles = {w: None for w in work_ids}
++    try:
++        for start in range(0, len(work_ids), MAX_BATCH):
++            for work_id, record in ctx.catalogue.lookup_many(work_ids[start:start + MAX_BATCH]).items():
++                titles[work_id] = record.get("title")
++    except CatalogueDown:
++        pass
++    return titles
+diff --git a/tests/test_reports.py b/tests/test_reports.py
+new file mode 100644
+index 0000000..9cd827f
+--- /dev/null
++++ b/tests/test_reports.py
+@@ -0,0 +1,84 @@
++from lendline.catalogue import MAX_BATCH
++
++
++def demand(lib):
++    reply = lib.api.get("/reports/demand", staff="s1")
++    assert reply.status == 200, reply.data
++    return reply.data
++
++
++def test_only_staff_can_see_the_demand_report(lib):
++    m = lib.member()
++    assert lib.api.get("/reports/demand").status == 403
++    assert lib.api.get("/reports/demand", member=m).status == 403
++
++
++def test_nothing_is_needed_when_nobody_is_waiting(lib):
++    lib.copy("w1")
++    assert demand(lib) == []
++
++
++def test_waiting_holds_beyond_the_copies_we_have(lib):
++    a, b, c, d = lib.member(), lib.member(), lib.member(), lib.member()
++    lib.loan(a)
++    for m in (b, c, d):
++        lib.hold(m)
++    assert demand(lib) == [{"work_id": "w1", "waiting": 3, "copies": 1, "buy": 2, "title": "Title of w1"}]
++
++
++def test_a_ready_hold_uses_up_a_copy_and_is_not_waiting(lib):
++    a, b, c = lib.member(), lib.member(), lib.member()
++    loan = lib.loan(a)
++    lib.hold(b)
++    lib.hold(c)
++    lib.give_back(loan["id"])   # b's hold becomes ready on the shelf; c is still waiting
++    assert demand(lib) == [{"work_id": "w1", "waiting": 1, "copies": 1, "buy": 1, "title": "Title of w1"}]
++
++
++def test_titles_with_enough_copies_are_left_out(lib):
++    a, b = lib.member(), lib.member()
++    lib.copy("w2")
++    lib.copy("w2")
++    lib.hold(a, "w2")
++    lib.hold(b, "w2")
++    assert demand(lib) == []
++
++
++def test_missing_copies_dont_count_towards_what_we_have(lib):
++    a, b = lib.member(), lib.member()
++    missing = lib.copy("w1")
++    lib.copy("w1")
++    lib.db.execute("UPDATE copies SET status = 'missing' WHERE id = ?", (missing,))
++    lib.hold(a)
++    lib.hold(b)
++    assert demand(lib) == [{"work_id": "w1", "waiting": 2, "copies": 1, "buy": 1, "title": "Title of w1"}]
++
++
++def test_the_titles_most_short_come_first(lib):
++    a, b, c = lib.member(), lib.member(), lib.member()
++    lib.hold(a, "small")
++    for m in (a, b, c):
++        lib.hold(m, "big")
++    rows = demand(lib)
++    assert [r["work_id"] for r in rows] == ["big", "small"]
++    assert [r["buy"] for r in rows] == [3, 1]
++
++
++def test_titles_come_from_the_catalogue_in_batches(lib):
++    members = [lib.member() for _ in range(7)]
++    works = [f"w{i:02d}" for i in range(7 * 8)]       # 56 titles, one hold each, no copies
++    for i, work in enumerate(works):
++        lib.hold(members[i // 8], work)
++    rows = demand(lib)
++    assert len(rows) == 56 and all(r["title"] == f"Title of {r['work_id']}" for r in rows)
++    assert [len(batch) for batch in lib.catalogue.requests] == [MAX_BATCH, 56 - MAX_BATCH]
++
++
++def test_a_catalogue_outage_leaves_titles_null_and_is_not_retried(lib):
++    a = lib.member()
++    lib.hold(a)
++    lib.catalogue.down = True
++    reply = lib.api.get("/reports/demand", staff="s1")
++    assert reply.status == 200
++    assert reply.data == [{"work_id": "w1", "waiting": 1, "copies": 0, "buy": 1, "title": None}]
++    assert len(lib.catalogue.requests) == 1

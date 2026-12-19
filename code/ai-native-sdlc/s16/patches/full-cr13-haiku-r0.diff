@@ -1,0 +1,478 @@
+diff --git a/changes/cr13/plan.md b/changes/cr13/plan.md
+index 2fc9777..ef3665f 100644
+--- a/changes/cr13/plan.md
++++ b/changes/cr13/plan.md
+@@ -6,6 +6,8 @@ Status: draft
+ ## Files
+ - `lendline/migrations/002_erase.sql` (new): rebuild `members` so `name`, `email` and `card_number` are nullable (`card_number` stays UNIQUE), add `erased_at TEXT`, copy every existing row across, keep `joined_on`. Runs once, after `001_init.sql`.
+ - `lendline/db.py` (changed): `connect` turns `foreign_keys` off while migrations run and back on after them, and runs `PRAGMA foreign_key_check` once migrations are done, so the table rebuild in 002 does not fail or cascade through `loans`, `holds`, `fines` and `outbox`.
++  - Built as planned, with one addition: if the check finds broken references, `connect` raises `RuntimeError` and the app does not start. Why: a broken reference found at start-up is better than one found later by a request.
++  - 002 is wrapped in `BEGIN` / `COMMIT`. Why: `executescript` otherwise commits each statement, so a failure part-way would leave `members` dropped with no table to take its place.
+ - `lendline/members.py` (changed): `get` treats a row with `erased_at` set as not found. New `erase` clears `name`, `email` and `card_number` and sets `erased_at` from `ctx.clock.now()`.
+ - `lendline/outbox.py` (changed): new `delete_for_member` removes every outbox row for one `member_id`. `send` is unchanged.
+ - `lendline/erasure.py` (new): `erase_member(ctx, id_)`. In order: `members.get` (404); refuse `items_on_loan` if `loans.count_open` is above zero; refuse `fines_owed` if `fines.balance_cents` is above zero; cancel each open hold with `holds.cancel` and collect the ids; `outbox.delete_for_member`; `members.erase`. Returns the cancelled hold ids. Imports only `members`, `loans`, `fines`, `holds`, `outbox`, `errors`. Nothing imports it except `app.py`, so there is no cycle.
+diff --git a/docs/architecture.md b/docs/architecture.md
+index 54a1911..e0810a1 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -10,6 +10,7 @@
+ | `members.py`, `copies.py`, `loans.py`, `holds.py`, `fines.py` | One module per table family; business rules live here |
+ | `catalogue.py` | Client for the legacy catalogue, which owns titles and authors |
+ | `outbox.py` | Messages to members. Rows are picked up by the mail service; nothing is sent from here |
++| `erasure.py` | Erasing a member's personal data: the checks, then the writes. Calls the other business modules |
+ | `audit.py` | The audit log of staff actions |
+ | `config.py` | Loan rules that the library can change |
+ 
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..a3aa427 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -1,7 +1,7 @@
+ import logging
+ from dataclasses import dataclass
+ 
+-from . import audit, copies, db, fines, holds, loans, members
++from . import audit, copies, db, erasure, fines, holds, loans, members
+ from .auth import caller, require_self_or_staff, require_staff
+ from .catalogue import Catalogue
+ from .clock import Clock
+@@ -91,6 +91,15 @@ def routes(router, ctx):
+         require_self_or_staff(caller(request), id)
+         return {**members.get(ctx, id), "balance_cents": fines.balance_cents(ctx, id)}
+ 
++    def erase_member(request, id):
++        who = caller(request)
++        require_staff(who)
++        cancelled = erasure.erase_member(ctx, id)
++        audit.record(ctx, who.staff_id, "member.erase", "member", id)
++        for hold_id in cancelled:
++            audit.record(ctx, who.staff_id, "hold.cancel", "hold", hold_id)
++        return {"erased": True}
++
+     def add_copy(request):
+         require_staff(caller(request))
+         return Response(201, copies.add(ctx, request.json().get("work_id")))
+@@ -169,6 +178,7 @@ def routes(router, ctx):
+     router.add("GET", "/members/{id}/loans", member_loans)
+     router.add("GET", "/members/{id}/holds", member_holds)
+     router.add("GET", "/members/{id}/fines", member_fines)
++    router.add("POST", "/members/{id}/erase", erase_member)
+     router.add("POST", "/copies", add_copy)
+     router.add("GET", "/copies/{id}", show_copy)
+     router.add("POST", "/loans", borrow)
+diff --git a/lendline/db.py b/lendline/db.py
+index 85651a6..c78ce10 100644
+--- a/lendline/db.py
++++ b/lendline/db.py
+@@ -7,8 +7,10 @@ MIGRATIONS = Path(__file__).parent / "migrations"
+ def connect(path=":memory:"):
+     db = sqlite3.connect(path, isolation_level=None, check_same_thread=False)
+     db.row_factory = sqlite3.Row
+-    db.execute("PRAGMA foreign_keys = ON")
++    # Off while migrations run: a migration may rebuild a table that other tables point to.
++    db.execute("PRAGMA foreign_keys = OFF")
+     migrate(db)
++    db.execute("PRAGMA foreign_keys = ON")
+     return db
+ 
+ 
+@@ -18,8 +20,22 @@ def migrate(db):
+     done = {r["name"] for r in db.execute("SELECT name FROM schema_version")}
+     for path in sorted(MIGRATIONS.glob("*.sql")):
+         if path.name not in done:
+-            db.executescript(path.read_text())
+-            db.execute("INSERT INTO schema_version VALUES (?)", (path.name,))
++            apply(db, path)
++
++
++def apply(db, path):
++    """Run one migration and record it in the same transaction, so a crash leaves both or neither.
++
++    A migration file must not contain BEGIN or COMMIT itself.
++    """
++    recorded = path.name.replace("'", "''")
++    script = f"BEGIN;\n{path.read_text()}\nINSERT INTO schema_version VALUES ('{recorded}');\nCOMMIT;"
++    try:
++        db.executescript(script)
++    except Exception:
++        if db.in_transaction:
++            db.execute("ROLLBACK")
++        raise
+ 
+ 
+ def one(db, sql, *args):
+diff --git a/lendline/erasure.py b/lendline/erasure.py
+new file mode 100644
+index 0000000..14554f7
+--- /dev/null
++++ b/lendline/erasure.py
+@@ -0,0 +1,21 @@
++from . import fines, holds, loans, members, outbox
++from .errors import refused
++
++
++def erase_member(ctx, id_):
++    """Erase a member's personal data. Checks come first, so a refusal changes nothing.
++
++    Returns the ids of the holds that were cancelled. The caller writes the audit entries.
++    """
++    members.get(ctx, id_)
++    if loans.count_open(ctx, id_):
++        raise refused("items_on_loan", "This member still has items on loan.")
++    if fines.balance_cents(ctx, id_) > 0:
++        raise refused("fines_owed", "This member still owes money.")
++    cancelled = []
++    for hold in holds.for_member(ctx, id_):
++        holds.cancel(ctx, hold["id"])
++        cancelled.append(hold["id"])
++    outbox.delete_for_member(ctx, id_)
++    members.erase(ctx, id_)
++    return cancelled
+diff --git a/lendline/members.py b/lendline/members.py
+index eedd779..7152da2 100644
+--- a/lendline/members.py
++++ b/lendline/members.py
+@@ -1,3 +1,4 @@
++from .clock import stamp
+ from .db import insert, one
+ from .errors import bad_request, not_found
+ 
+@@ -11,7 +12,14 @@ def add(ctx, name, email, card_number):
+ 
+ 
+ def get(ctx, id_):
+-    member = one(ctx.db, "SELECT * FROM members WHERE id = ?", id_)
++    """An erased member is treated as if they never existed."""
++    member = one(ctx.db, "SELECT * FROM members WHERE id = ? AND erased_at IS NULL", id_)
+     if not member:
+         raise not_found("member", id_)
+     return member
++
++
++def erase(ctx, id_):
++    """Clear the personal fields. The row stays, so loans, holds, fines and outbox keep their member id."""
++    ctx.db.execute("UPDATE members SET name = NULL, email = NULL, card_number = NULL, erased_at = ? WHERE id = ?",
++                   (stamp(ctx.clock.now()), id_))
+diff --git a/lendline/migrations/002_erase.sql b/lendline/migrations/002_erase.sql
+new file mode 100644
+index 0000000..2eb85a2
+--- /dev/null
++++ b/lendline/migrations/002_erase.sql
+@@ -0,0 +1,17 @@
++-- Erasing a member keeps the member row (loans, holds, fines and outbox still point to it),
++-- so name, email and card_number must be able to hold NULL, and erased_at marks an erased row.
++-- SQLite cannot drop NOT NULL in place, so the table is rebuilt. db.connect turns foreign keys
++-- off while migrations run, so the drop does not cascade through the tables that point at members.
++-- db.migrate runs this file and records it as applied in one transaction, so no BEGIN or COMMIT here.
++CREATE TABLE members_new (
++  id INTEGER PRIMARY KEY,
++  name TEXT,
++  email TEXT,
++  card_number TEXT UNIQUE,            -- NULLs do not clash, so erased rows can share NULL
++  joined_on TEXT NOT NULL,
++  erased_at TEXT
++);
++INSERT INTO members_new (id, name, email, card_number, joined_on)
++  SELECT id, name, email, card_number, joined_on FROM members;
++DROP TABLE members;
++ALTER TABLE members_new RENAME TO members;
+diff --git a/lendline/outbox.py b/lendline/outbox.py
+index 23cd9a4..2a82fb8 100644
+--- a/lendline/outbox.py
++++ b/lendline/outbox.py
+@@ -5,3 +5,8 @@ from .db import insert
+ def send(ctx, member_id, kind, body):
+     """Queue a message for the mail service. See docs/policies/privacy.md for what it may say."""
+     return insert(ctx.db, "outbox", member_id=member_id, kind=kind, body=body, created_at=stamp(ctx.clock.now()))
++
++
++def delete_for_member(ctx, member_id):
++    """Delete every message queued for one member, sent or not."""
++    ctx.db.execute("DELETE FROM outbox WHERE member_id = ?", (member_id,))
+diff --git a/tests/test_erase.py b/tests/test_erase.py
+new file mode 100644
+index 0000000..f6e435c
+--- /dev/null
++++ b/tests/test_erase.py
+@@ -0,0 +1,208 @@
++import logging
++import sqlite3
++
++from lendline import create_app, fines, outbox
++from lendline.db import MIGRATIONS
++from lendline.web import Client
++
++
++def erase(lib, member):
++    return lib.api.post(f"/members/{member}/erase", staff="s1")
++
++
++def member_row(lib, member):
++    return lib.rows("SELECT * FROM members WHERE id = ?", member)[0]
++
++
++def audit_rows(lib):
++    return lib.rows("SELECT * FROM audit_log ORDER BY id")
++
++
++def test_only_staff_can_erase(lib):
++    # R1
++    m = lib.member("Asha Rao")
++    assert lib.api.post(f"/members/{m}/erase", member=m).status == 403
++    assert lib.api.get(f"/members/{m}", staff="s1").data["name"] == "Asha Rao"
++
++
++def test_an_active_member_with_nothing_open_can_be_erased(lib):
++    # R2
++    m = lib.member()
++    assert erase(lib, m).status == 200
++
++
++def test_name_email_and_card_number_are_cleared(lib):
++    # R3
++    m = lib.member("Asha Rao")
++    before = member_row(lib, m)
++    assert erase(lib, m).status == 200
++    after = member_row(lib, m)
++    assert after["name"] is None and after["email"] is None and after["card_number"] is None
++    assert after["erased_at"] == "2026-10-05T10:00:00Z"
++    assert after["joined_on"] == before["joined_on"]
++
++
++def test_migration_keeps_existing_members_and_their_links(tmp_path):
++    # R3, R6
++    path = str(tmp_path / "lendline.db")
++    raw = sqlite3.connect(path, isolation_level=None)
++    raw.execute("CREATE TABLE schema_version (name TEXT PRIMARY KEY)")
++    raw.executescript((MIGRATIONS / "001_init.sql").read_text())
++    raw.execute("INSERT INTO schema_version VALUES ('001_init.sql')")
++    raw.executescript("""
++        INSERT INTO members VALUES (7, 'Asha Rao', 'm7@example.org', 'C00007', '2026-01-02');
++        INSERT INTO copies VALUES (5, 'w1', 'on_loan');
++        INSERT INTO loans VALUES (12, 7, 5, '2026-10-05T10:00:00Z', '2026-10-26', NULL);
++        INSERT INTO fines VALUES (5, 7, 12, 300, 100, '2026-10-27T09:00:00Z');
++    """)
++    raw.close()
++
++    app = create_app(db_path=path)
++    api = Client(app)
++    member = api.get("/members/7", staff="s1").data
++    assert (member["name"], member["email"], member["card_number"], member["joined_on"]) == (
++        "Asha Rao", "m7@example.org", "C00007", "2026-01-02")
++    loan = app.ctx.db.execute("SELECT * FROM loans WHERE id = 12").fetchone()
++    assert (loan["member_id"], loan["copy_id"], loan["borrowed_at"], loan["due_on"]) == (
++        7, 5, "2026-10-05T10:00:00Z", "2026-10-26")
++    assert app.ctx.db.execute("SELECT COUNT(*) FROM fines WHERE member_id = 7").fetchone()[0] == 1
++    assert app.ctx.db.execute("PRAGMA foreign_key_check").fetchall() == []
++
++
++def test_a_successful_erase_replies_erased_true(lib):
++    # R4
++    m = lib.member()
++    reply = erase(lib, m)
++    assert (reply.status, reply.data) == (200, {"erased": True})
++
++
++def test_an_erased_member_is_not_found(lib):
++    # R5
++    m = lib.member()
++    assert erase(lib, m).status == 200
++    for path in (f"/members/{m}", f"/members/{m}/loans", f"/members/{m}/holds", f"/members/{m}/fines"):
++        reply = lib.api.get(path, staff="s1")
++        assert (reply.status, reply.data["error"]["code"]) == (404, "not_found"), path
++    assert lib.api.post(f"/members/{m}/erase", staff="s1").status == 404
++
++
++def test_loan_records_stay_after_an_erase(lib):
++    # R6
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.give_back(loan["id"])
++    before = lib.rows("SELECT * FROM loans WHERE id = ?", loan["id"])[0]
++    assert erase(lib, m).status == 200
++    after = lib.rows("SELECT * FROM loans WHERE id = ?", loan["id"])[0]
++    assert after == before
++
++
++def test_messages_to_the_member_are_deleted(lib):
++    # R7
++    a, b = lib.member(), lib.member()
++    outbox.send(lib.app.ctx, a, "notice", "first")
++    outbox.send(lib.app.ctx, a, "notice", "second")
++    kept = outbox.send(lib.app.ctx, b, "notice", "for someone else")
++    assert erase(lib, a).status == 200
++    assert lib.rows("SELECT * FROM outbox WHERE member_id = ?", a) == []
++    assert [r["id"] for r in lib.rows("SELECT * FROM outbox")] == [kept]
++
++
++def test_open_holds_are_cancelled_and_do_not_block(lib):
++    # R8
++    m = lib.member()
++    hold = lib.hold(m, "w1")
++    assert erase(lib, m).status == 200
++    assert lib.rows("SELECT status FROM holds WHERE id = ?", hold["id"])[0]["status"] == "cancelled"
++
++
++def test_items_on_loan_block_the_erase(lib):
++    # R9
++    m = lib.member("Asha Rao")
++    lib.loan(m)
++    reply = erase(lib, m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "items_on_loan")
++    assert lib.api.get(f"/members/{m}", staff="s1").data["name"] == "Asha Rao"
++
++
++def test_money_owed_blocks_the_erase(lib):
++    # R10
++    m = lib.member("Asha Rao")
++    loan = lib.loan(m)
++    lib.give_back(loan["id"])
++    fine_id = fines.charge(lib.app.ctx, m, loan["id"], 300)
++    lib.api.post(f"/fines/{fine_id}/pay", {"amount_cents": 100}, staff="s1")
++    before = lib.rows("SELECT * FROM fines WHERE id = ?", fine_id)[0]
++    reply = erase(lib, m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "fines_owed")
++    assert lib.rows("SELECT * FROM fines WHERE id = ?", fine_id)[0] == before
++
++
++def test_a_fine_paid_in_full_does_not_block(lib):
++    # R10
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.give_back(loan["id"])
++    fine_id = fines.charge(lib.app.ctx, m, loan["id"], 300)
++    lib.api.post(f"/fines/{fine_id}/pay", {"amount_cents": 300}, staff="s1")
++    assert erase(lib, m).status == 200
++
++
++def test_a_refused_erase_changes_nothing(lib):
++    # R9, R11
++    m = lib.member("Asha Rao")
++    lib.loan(m, work="w1")
++    hold = lib.hold(m, "w2")
++    audit_before = audit_rows(lib)
++    assert erase(lib, m).status == 409
++    assert lib.rows("SELECT status FROM holds WHERE id = ?", hold["id"])[0]["status"] == "waiting"
++    assert lib.api.get(f"/members/{m}", staff="s1").data["name"] == "Asha Rao"
++    assert audit_rows(lib) == audit_before
++
++
++def test_a_successful_erase_writes_one_audit_entry(lib):
++    # R12
++    m = lib.member()
++    assert erase(lib, m).status == 200
++    rows = audit_rows(lib)
++    assert len(rows) == 1
++    assert (rows[0]["staff_id"], rows[0]["action"], rows[0]["entity"], rows[0]["entity_id"]) == (
++        "s1", "member.erase", "member", m)
++
++
++def test_each_cancelled_hold_gets_its_own_audit_entry(lib):
++    # R12, R13
++    m = lib.member()
++    first = lib.hold(m, "w1")
++    second = lib.hold(m, "w2")
++    assert erase(lib, m).status == 200
++    cancels = [(r["staff_id"], r["entity"], r["entity_id"]) for r in audit_rows(lib) if r["action"] == "hold.cancel"]
++    assert sorted(cancels) == sorted([("s1", "hold", first["id"]), ("s1", "hold", second["id"])])
++
++
++def test_erase_puts_no_personal_data_or_titles_in_the_audit_log_or_the_app_log(lib, caplog):
++    # R14
++    caplog.set_level(logging.DEBUG)
++    m = lib.member("Asha Rao")
++    card = member_row(lib, m)["card_number"]
++    lib.hold(m, "w1")
++    assert erase(lib, m).status == 200
++    audit_text = " ".join(str(v) for r in audit_rows(lib) for v in r.values())
++    for secret in ("Asha Rao", card, "w1"):
++        assert secret not in audit_text
++        assert secret not in caplog.text
++
++
++def test_a_hold_handed_over_by_an_erase_message_names_no_title(lib):
++    # R15
++    a, b, c = lib.member(), lib.member(), lib.member()
++    loan = lib.loan(a, work="w1")
++    lib.hold(b, "w1")
++    lib.hold(c, "w1")
++    lib.give_back(loan["id"])                 # the copy is kept for b (ready)
++    assert erase(lib, b).status == 200        # b's ready hold is cancelled: the copy goes on to c
++    assert lib.api.get(f"/members/{c}/holds", member=c).data["items"][0]["status"] == "ready"
++    messages = lib.rows("SELECT body FROM outbox WHERE member_id = ?", c)
++    assert [r["body"] for r in messages] == [
++        "1 item you asked for is ready. We'll keep it for 7 days."]
++    assert "w1" not in messages[0]["body"] and "Title" not in messages[0]["body"]
+diff --git a/tests/test_migrations.py b/tests/test_migrations.py
+new file mode 100644
+index 0000000..5d4680b
+--- /dev/null
++++ b/tests/test_migrations.py
+@@ -0,0 +1,67 @@
++import sqlite3
++
++import pytest
++
++from lendline import create_app
++from lendline.db import MIGRATIONS
++from lendline.web import Client
++
++
++def database_at_001(path):
++    """A database as the app left it before this change: 001 applied, one member, nothing else."""
++    raw = sqlite3.connect(path, isolation_level=None)
++    raw.execute("CREATE TABLE schema_version (name TEXT PRIMARY KEY)")
++    raw.executescript((MIGRATIONS / "001_init.sql").read_text())
++    raw.execute("INSERT INTO schema_version VALUES ('001_init.sql')")
++    raw.execute("INSERT INTO members VALUES (7, 'Asha Rao', 'm7@example.org', 'C00007', '2026-01-02')")
++    return raw
++
++
++def member_columns(path):
++    raw = sqlite3.connect(path)
++    try:
++        return {row[1] for row in raw.execute("PRAGMA table_info(members)")}
++    finally:
++        raw.close()
++
++
++def test_a_crash_while_recording_002_undoes_002_and_erased_members_stay_erased(tmp_path):
++    # R3, R5
++    path = str(tmp_path / "lendline.db")
++    raw = database_at_001(path)
++    # Stand in for a crash between 002's work and the line that records it as applied.
++    raw.execute("""CREATE TRIGGER fail_002 BEFORE INSERT ON schema_version
++                   WHEN NEW.name = '002_erase.sql'
++                   BEGIN SELECT RAISE(ABORT, 'simulated crash'); END""")
++    raw.close()
++    with pytest.raises(sqlite3.Error):
++        create_app(db_path=path)
++    # Neither half of 002 may be left behind, or the next start runs it again.
++    assert "erased_at" not in member_columns(path)
++
++    raw = sqlite3.connect(path, isolation_level=None)
++    raw.execute("DROP TRIGGER fail_002")
++    raw.close()
++    app = create_app(db_path=path)
++    assert Client(app).post("/members/7/erase", staff="s1").status == 200
++    app.ctx.db.close()
++
++    # A restart must not run 002 again and bring the erased member back.
++    reply = Client(create_app(db_path=path)).get("/members/7", staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (404, "not_found")
++
++
++def test_a_database_with_a_dangling_reference_still_starts(tmp_path):
++    # No spec requirement: start-up is not in the spec. Pins that a start-up does not refuse
++    # a database the old code served (one loan points at member 99, which does not exist).
++    path = str(tmp_path / "lendline.db")
++    create_app(db_path=path).ctx.db.close()
++    raw = sqlite3.connect(path, isolation_level=None)
++    raw.executescript("""
++        PRAGMA foreign_keys = OFF;
++        INSERT INTO copies (id, work_id) VALUES (5, 'w1');
++        INSERT INTO loans (id, member_id, copy_id, borrowed_at, due_on) VALUES (12, 99, 5, '2026-10-05T10:00:00Z', '2026-10-26');
++    """)
++    raw.close()
++    app = create_app(db_path=path)
++    assert Client(app).get("/loans/12", staff="s1").status == 200

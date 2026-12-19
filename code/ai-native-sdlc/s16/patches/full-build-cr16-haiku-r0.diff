@@ -1,0 +1,333 @@
+diff --git a/changes/cr16/plan.md b/changes/cr16/plan.md
+index 1828d43..0b9796f 100644
+--- a/changes/cr16/plan.md
++++ b/changes/cr16/plan.md
+@@ -50,3 +50,10 @@ Not changed, though they are used: `lendline/web.py` (`Client` already passes th
+ - Opening the catalogue call outside the request transaction (see Risks). This is a change to `app.handle`, so it is left for its own change.
+ - `holds.py`, `copies.py` and `config.py`: unchanged.
+ - Orders, changes to holds, copies or loans, messages to members, the per-member view, exports, and the daily job: out of scope in the intent and the spec.
++
++## Departures made during the build
++
++- **Ratio ordering (R9).** `reports.py` compares waiting-per-copy with `fractions.Fraction`. It is exact integer arithmetic, with no floats, so it keeps the "whole numbers" rule of the Design notes.
++- **Copies query (R4).** The copies count is limited with a subquery on the waiting holds' work ids, not a Python-side filter. The counted set is the same as the plan's "those work ids only".
++- **51-title test (R2).** It uses 51 members with one hold each, not one member with `Library(max_holds=60)`. The counts are identical, so the test is the same as planned.
++- **Access (R1).** The report is staff-only, as the plan's default. A test checks that a member gets 403. Open question 3 is still open.
+diff --git a/docs/architecture.md b/docs/architecture.md
+index 54a1911..0a84c19 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -12,6 +12,7 @@
+ | `outbox.py` | Messages to members. Rows are picked up by the mail service; nothing is sent from here |
+ | `audit.py` | The audit log of staff actions |
+ | `config.py` | Loan rules that the library can change |
++| `reports.py` | Read-only reports over holds and copies, such as the demand report of titles that need more copies |
+ 
+ A request goes `web` -> `app` (route) -> a business module -> `db`. Handlers stay thin: they read the request,
+ call one function and return its result. Business modules never import `app` or `web`.
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..25476af 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -1,9 +1,9 @@
+ import logging
+ from dataclasses import dataclass
+ 
+-from . import audit, copies, db, fines, holds, loans, members
++from . import audit, copies, db, fines, holds, loans, members, reports
+ from .auth import caller, require_self_or_staff, require_staff
+-from .catalogue import Catalogue
++from .catalogue import Catalogue, CatalogueDown
+ from .clock import Clock
+ from .config import Config
+ from .errors import Problem, bad_request
+@@ -164,6 +164,18 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "fine.pay", "fine", id)
+         return fine_view(fine)
+ 
++    def demand_report(request):
++        require_staff(caller(request))
++        items, next_cursor = reports.page(ctx, request.query.get("after"))
++        titles = {}
++        if items:
++            try:
++                found = ctx.catalogue.lookup_many([row["work_id"] for row in items])
++                titles = {work_id: record["title"] for work_id, record in found.items()}
++            except CatalogueDown:
++                pass                                # the page still works, with null titles
++        return {"items": [{**row, "title": titles.get(row["work_id"])} for row in items], "next": next_cursor}
++
+     router.add("POST", "/members", add_member)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+@@ -177,3 +189,4 @@ def routes(router, ctx):
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
++    router.add("GET", "/reports/demand", demand_report)
+diff --git a/lendline/reports.py b/lendline/reports.py
+new file mode 100644
+index 0000000..ac55957
+--- /dev/null
++++ b/lendline/reports.py
+@@ -0,0 +1,71 @@
++"""The demand report: which titles need more copies. Read only. Rules: changes/cr16/spec.md.
++
++Business rules for the report live here. This module must not import app or web.
++"""
++import base64
++import json
++from fractions import Fraction
++
++from .db import rows
++from .errors import bad_request
++
++PAGE = 50              # API policy rule 5
++PEOPLE_PER_COPY = 3    # intent: at most 3 people waiting per copy. A fixed rule, so not in config.py.
++BAD_CURSOR = "after must be a cursor from a previous page."
++
++WAITING = "SELECT work_id, COUNT(*) AS waiting FROM holds WHERE status = 'waiting' GROUP BY work_id"
++# Only titles that have someone waiting are counted, so no other title's copies are read.
++COPIES = ("SELECT work_id, COUNT(*) AS copies FROM copies WHERE status != 'missing' "
++          "AND work_id IN (SELECT work_id FROM holds WHERE status = 'waiting') GROUP BY work_id")
++
++
++def listed(ctx):
++    """Every title that needs more copies, in no particular order: work_id, waiting, copies, buy."""
++    waiting = {r["work_id"]: r["waiting"] for r in rows(ctx.db, WAITING)}
++    owned = {r["work_id"]: r["copies"] for r in rows(ctx.db, COPIES)}
++    out = []
++    for work_id, people in waiting.items():
++        have = owned.get(work_id, 0)
++        if people <= PEOPLE_PER_COPY * have:        # not more than 3 per copy: left out
++            continue
++        target = -(-people // PEOPLE_PER_COPY)      # waiting over 3, rounded up
++        out.append({"work_id": work_id, "waiting": people, "copies": have, "buy": target - have})
++    return out
++
++
++def order_key(row):
++    """No copies first; then most people waiting per copy; ties by work id.
++    Fractions are exact, so the order never depends on float rounding."""
++    if row["copies"] == 0:
++        return (0, Fraction(0), row["work_id"])
++    return (1, -Fraction(row["waiting"], row["copies"]), row["work_id"])
++
++
++def encode_cursor(row):
++    raw = json.dumps([row["waiting"], row["copies"], row["work_id"]]).encode()
++    return base64.urlsafe_b64encode(raw).decode().rstrip("=")
++
++
++def decode_cursor(text):
++    """The sort position a cursor names. Anything this report did not issue is a 400."""
++    try:
++        waiting, copies, work_id = json.loads(base64.urlsafe_b64decode(text + "=" * (-len(text) % 4)))
++    except (ValueError, TypeError):
++        raise bad_request(BAD_CURSOR)
++    valid = (type(waiting) is int and type(copies) is int and isinstance(work_id, str)
++             and waiting >= 1 and copies >= 0)
++    if not valid:
++        raise bad_request(BAD_CURSOR)
++    return {"waiting": waiting, "copies": copies, "work_id": work_id}
++
++
++def page(ctx, after=None):
++    """One page of rows in report order, and the cursor for the next page (None on the last page)."""
++    items = listed(ctx)
++    items.sort(key=order_key)
++    if after is not None:
++        start = order_key(decode_cursor(after))
++        items = [r for r in items if order_key(r) > start]
++    more = len(items) > PAGE
++    items = items[:PAGE]
++    return items, (encode_cursor(items[-1]) if more else None)
+diff --git a/tests/test_reports.py b/tests/test_reports.py
+new file mode 100644
+index 0000000..327d4d6
+--- /dev/null
++++ b/tests/test_reports.py
+@@ -0,0 +1,183 @@
++import base64
++import json
++import logging
++
++from lendline import reports
++
++
++def hold_on(lib, work, times):
++    """`times` waiting holds on a work, each from a different member."""
++    for _ in range(times):
++        lib.hold(lib.member(), work)
++
++
++def set_status(lib, copy_id, status):
++    lib.db.execute("UPDATE copies SET status = ? WHERE id = ?", (status, copy_id))
++
++
++def listed_rows(lib):
++    """The first page, straight from the module."""
++    return reports.page(lib.app.ctx)[0]
++
++
++def by_work(items):
++    return {r["work_id"]: r for r in items}
++
++
++def get_report(lib, **query):
++    reply = lib.api.get("/reports/demand", staff="s1", **query)
++    assert reply.status == 200, reply.data
++    return reply.data
++
++
++def test_empty_library_gives_the_list_shape(lib):  # R1
++    assert lib.api.get("/reports/demand", staff="s1").data == {"items": [], "next": None}
++
++
++def test_rows_carry_the_five_fields(lib):  # R1
++    hold_on(lib, "W1", 4)
++    assert set(get_report(lib)["items"][0]) == {"work_id", "waiting", "copies", "buy", "title"}
++
++
++def test_only_staff_can_read_the_report(lib):  # R1 (access follows the plan; open question 3)
++    m = lib.member()
++    assert lib.api.get("/reports/demand", member=m).status == 403
++
++
++def test_pages_hold_50_and_the_next_cursor_continues(lib):  # R2
++    works = [f"W{i:02d}" for i in range(1, 52)]
++    for work in works:
++        hold_on(lib, work, 1)
++    first = get_report(lib)
++    assert len(first["items"]) == 50 and first["next"] is not None
++    second = get_report(lib, after=first["next"])
++    assert len(second["items"]) == 1 and second["next"] is None
++    assert [r["work_id"] for r in first["items"] + second["items"]] == works
++
++
++def test_malformed_cursor_is_400(lib):  # R2
++    assert lib.api.get("/reports/demand", staff="s1", after="abc").status == 400
++    wrong_shape = base64.urlsafe_b64encode(json.dumps([1, 2]).encode()).decode()
++    assert lib.api.get("/reports/demand", staff="s1", after=wrong_shape).status == 400
++
++
++def test_only_waiting_holds_count(lib):  # R3
++    hold_on(lib, "W1", 4)
++    cancelled = lib.hold(lib.member(), "W1")
++    assert lib.api.delete(f"/holds/{cancelled['id']}", member=cancelled["member_id"]).status == 200
++    assert by_work(listed_rows(lib))["W1"]["waiting"] == 4
++
++
++def test_missing_copies_are_not_counted(lib):  # R4, R5, R6
++    lib.copy("W2")
++    lib.copy("W2")
++    set_status(lib, lib.copy("W2"), "missing")
++    hold_on(lib, "W2", 8)
++    row = by_work(listed_rows(lib))["W2"]
++    assert (row["copies"], row["buy"]) == (2, 1)
++
++
++def test_target_is_waiting_over_three_rounded_up(lib):  # R5, R6
++    hold_on(lib, "W3", 7)
++    assert by_work(listed_rows(lib))["W3"]["buy"] == 3
++
++
++def test_buy_is_target_minus_copies(lib):  # R6
++    lib.copy("W4")
++    hold_on(lib, "W4", 4)
++    assert by_work(listed_rows(lib))["W4"]["buy"] == 1
++
++
++def test_exactly_three_per_copy_is_left_out(lib):  # R7
++    lib.copy("W5")
++    hold_on(lib, "W5", 3)
++    lib.copy("W6")
++    hold_on(lib, "W6", 4)
++    rows = by_work(listed_rows(lib))
++    assert "W5" not in rows and rows["W6"]["buy"] == 1
++
++
++def test_waiting_with_no_copies_is_always_listed(lib):  # R8
++    hold_on(lib, "W7", 1)
++    row = by_work(listed_rows(lib))["W7"]
++    assert (row["copies"], row["buy"]) == (0, 1)
++
++
++def test_no_copies_first_then_most_waiting_per_copy(lib):  # R9
++    hold_on(lib, "W8", 1)
++    lib.copy("W9")
++    hold_on(lib, "W9", 5)
++    lib.copy("W10")
++    lib.copy("W10")
++    hold_on(lib, "W10", 8)
++    assert [r["work_id"] for r in listed_rows(lib)] == ["W8", "W9", "W10"]
++
++
++def test_equal_ratios_are_ordered_by_work_id(lib):  # R9
++    lib.copy("W12")
++    hold_on(lib, "W12", 4)
++    lib.copy("W11")
++    lib.copy("W11")
++    hold_on(lib, "W11", 8)
++    assert [r["work_id"] for r in listed_rows(lib)] == ["W11", "W12"]
++
++
++def test_title_is_the_catalogue_name(lib, monkeypatch):  # R10
++    hold_on(lib, "W9", 1)
++    names = {"W9": "Dune"}
++    monkeypatch.setattr(lib.catalogue, "lookup_many",
++                        lambda ids: {w: {"work_id": w, "title": names[w]} for w in ids if w in names})
++    assert get_report(lib)["items"][0]["title"] == "Dune"
++
++
++def test_each_page_makes_one_catalogue_lookup(lib):  # R2, R10
++    works = [f"W{i:02d}" for i in range(1, 52)]
++    for work in works:
++        hold_on(lib, work, 1)
++    first = get_report(lib)
++    get_report(lib, after=first["next"])
++    assert lib.catalogue.requests == [works[:50], works[50:]]
++
++
++def test_unknown_work_has_null_title(lib, monkeypatch):  # R10
++    hold_on(lib, "W9", 1)
++    hold_on(lib, "W10", 1)
++    monkeypatch.setattr(lib.catalogue, "lookup_many",
++                        lambda ids: {w: {"work_id": w, "title": "Dune"} for w in ids if w == "W9"})
++    titles = {r["work_id"]: r["title"] for r in get_report(lib)["items"]}
++    assert titles == {"W9": "Dune", "W10": None}
++
++
++def test_catalogue_down_gives_null_titles(lib):  # R10
++    hold_on(lib, "W9", 1)
++    lib.catalogue.down = True
++    reply = lib.api.get("/reports/demand", staff="s1")
++    assert reply.status == 200
++    assert (reply.data["items"][0]["title"], reply.data["items"][0]["buy"]) == (None, 1)
++
++
++def test_report_changes_no_rows(lib):  # R11
++    hold_on(lib, "W1", 4)
++    lib.copy("W2")
++    hold_on(lib, "W2", 8)
++    tables = ["holds", "copies", "audit_log", "outbox"]
++    before = {t: lib.rows(f"SELECT * FROM {t}") for t in tables}
++    reports.page(lib.app.ctx)
++    assert {t: lib.rows(f"SELECT * FROM {t}") for t in tables} == before
++
++
++def test_rows_have_no_member_fields(lib):  # R12
++    m = lib.member()
++    lib.hold(m, "W9")
++    for row in get_report(lib)["items"]:
++        assert "member_id" not in row
++
++
++def test_log_never_pairs_a_work_id_with_a_member_id(lib, caplog):  # R12
++    caplog.set_level(logging.DEBUG)
++    m = lib.member()
++    lib.hold(m, "W9")
++    get_report(lib)
++    for record in caplog.records:
++        text = record.getMessage()
++        assert not ("W9" in text and str(m) in text)

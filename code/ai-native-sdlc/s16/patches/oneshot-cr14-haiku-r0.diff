@@ -1,0 +1,180 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..c2909ce 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -1,7 +1,7 @@
+ import logging
+ from dataclasses import dataclass
+ 
+-from . import audit, copies, db, fines, holds, loans, members
++from . import audit, copies, db, fines, holds, loans, members, payments
+ from .auth import caller, require_self_or_staff, require_staff
+ from .catalogue import Catalogue
+ from .clock import Clock
+@@ -164,6 +164,14 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "fine.pay", "fine", id)
+         return fine_view(fine)
+ 
++    def pay_member(request, id):
++        who = caller(request)
++        require_staff(who)
++        data = request.json()
++        payment_id, balance = payments.take(ctx, id, data.get("amount_cents"), data.get("receipt_no"))
++        audit.record(ctx, who.staff_id, "payment.create", "payment", payment_id)
++        return Response(201, {"paid_cents": data["amount_cents"], "balance_cents": balance})
++
+     router.add("POST", "/members", add_member)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+@@ -177,3 +185,4 @@ def routes(router, ctx):
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
++    router.add("POST", "/members/{id}/payments", pay_member)
+diff --git a/lendline/migrations/002_payments.sql b/lendline/migrations/002_payments.sql
+new file mode 100644
+index 0000000..32cf7a1
+--- /dev/null
++++ b/lendline/migrations/002_payments.sql
+@@ -0,0 +1,7 @@
++CREATE TABLE payments (
++  id INTEGER PRIMARY KEY,
++  member_id INTEGER NOT NULL REFERENCES members(id),
++  receipt_no TEXT NOT NULL UNIQUE,
++  amount_cents INTEGER NOT NULL,
++  created_at TEXT NOT NULL
++);
+diff --git a/lendline/payments.py b/lendline/payments.py
+new file mode 100644
+index 0000000..8279b4e
+--- /dev/null
++++ b/lendline/payments.py
+@@ -0,0 +1,35 @@
++from . import fines, members
++from .clock import stamp
++from .db import insert, one, rows
++from .errors import bad_request, refused
++
++
++def take(ctx, member_id, amount_cents, receipt_no):
++    """Take one payment against everything a member owes.
++
++    The money goes to the member's fines, oldest first, so each fine is paid off before the next.
++    Returns (payment_id, balance_cents_after).
++    """
++    members.get(ctx, member_id)
++    if not isinstance(amount_cents, int) or isinstance(amount_cents, bool) or amount_cents <= 0:
++        raise bad_request("amount_cents must be a positive integer.")
++    if not isinstance(receipt_no, str) or not receipt_no.strip():
++        raise bad_request("receipt_no is required.")
++    if one(ctx.db, "SELECT id FROM payments WHERE receipt_no = ?", receipt_no):
++        raise refused("duplicate_receipt", "That receipt number has already been used.")
++    if amount_cents > fines.balance_cents(ctx, member_id):
++        raise refused("too_much", "That is more than the member owes.")
++
++    remaining = amount_cents
++    unpaid = rows(ctx.db, "SELECT id, amount_cents, paid_cents FROM fines "
++                          "WHERE member_id = ? AND paid_cents < amount_cents ORDER BY id", member_id)
++    for fine in unpaid:
++        if remaining == 0:
++            break
++        part = min(remaining, fine["amount_cents"] - fine["paid_cents"])
++        ctx.db.execute("UPDATE fines SET paid_cents = paid_cents + ? WHERE id = ?", (part, fine["id"]))
++        remaining -= part
++
++    payment_id = insert(ctx.db, "payments", member_id=member_id, receipt_no=receipt_no,
++                        amount_cents=amount_cents, created_at=stamp(ctx.clock.now()))
++    return payment_id, fines.balance_cents(ctx, member_id)
+diff --git a/tests/test_payments.py b/tests/test_payments.py
+new file mode 100644
+index 0000000..9ae220e
+--- /dev/null
++++ b/tests/test_payments.py
+@@ -0,0 +1,87 @@
++import pytest
++
++
+<email>
++def owing(lib):
++    """A member with two fines: 100 cents (older) and 100 cents (newer)."""
++    m = lib.member()
++    for _ in range(2):
++        loan = lib.loan(m)
++        lib.clock.advance(days=25)
++        lib.give_back(loan["id"])
++    return m
++
++
++def pay(lib, member, amount, receipt="R-1", staff="s1"):
++    return lib.api.post(f"/members/{member}/payments", {"amount_cents": amount, "receipt_no": receipt}, staff=staff)
++
++
++def test_one_payment_covers_several_fines_oldest_first(lib, owing):
++    reply = pay(lib, owing, 150)
++    assert reply.status == 201
++    assert reply.data == {"paid_cents": 150, "balance_cents": 50}
++    fines = lib.api.get(f"/members/{owing}/fines", member=owing).data["items"]
++    assert [f["paid_cents"] for f in fines] == [100, 50]
++    assert lib.balance(owing) == 50
++
++
++def test_payment_that_clears_everything(lib, owing):
++    assert pay(lib, owing, 200).data == {"paid_cents": 200, "balance_cents": 0}
++    assert lib.balance(owing) == 0
++
++
++def test_payment_is_recorded_with_its_receipt(lib, owing):
++    pay(lib, owing, 60, receipt="R-42")
++    rows = lib.rows("SELECT member_id, receipt_no, amount_cents FROM payments")
++    assert rows == [{"member_id": owing, "receipt_no": "R-42", "amount_cents": 60}]
++
++
++def test_payment_writes_one_audit_entry_for_the_staff_member(lib, owing):
++    pay(lib, owing, 60, staff="desk-7")
++    entries = lib.rows("SELECT staff_id, action, entity, entity_id FROM audit_log WHERE action = 'payment.create'")
++    assert len(entries) == 1
++    assert entries[0]["staff_id"] == "desk-7" and entries[0]["entity"] == "payment"
++
++
+<email>("amount", [0, -5, "60", None, True, 1.5])
++def test_bad_amounts_are_400(lib, owing, amount):
++    assert pay(lib, owing, amount).status == 400
++    assert lib.balance(owing) == 200
++    assert lib.rows("SELECT * FROM payments") == []
++
++
+<email>("receipt", [None, "", "   ", 7])
++def test_receipt_number_is_required(lib, owing, receipt):
++    reply = lib.api.post(f"/members/{owing}/payments", {"amount_cents": 50, "receipt_no": receipt}, staff="s1")
++    assert reply.status == 400
++    assert lib.balance(owing) == 200
++
++
++def test_overpaying_is_409_and_takes_nothing(lib, owing):
++    reply = pay(lib, owing, 201)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "too_much")
++    assert lib.balance(owing) == 200
++    assert lib.rows("SELECT * FROM payments") == []
++    assert lib.rows("SELECT * FROM audit_log WHERE action = 'payment.create'") == []
++
++
++def test_paying_a_member_who_owes_nothing_is_409(lib):
++    m = lib.member()
++    assert pay(lib, m, 10).status == 409
++
++
++def test_a_reused_receipt_number_is_refused_and_takes_no_money(lib, owing):
++    assert pay(lib, owing, 50, receipt="R-9").status == 201
++    reply = pay(lib, owing, 50, receipt="R-9")
++    assert (reply.status, reply.data["error"]["code"]) == (409, "duplicate_receipt")
++    assert lib.balance(owing) == 150
++
++
++def test_unknown_member_is_404(lib):
++    assert pay(lib, 999, 10).status == 404
++
++
++def test_members_cannot_take_payments(lib, owing):
++    reply = lib.api.post(f"/members/{owing}/payments", {"amount_cents": 10, "receipt_no": "R-2"}, member=owing)
++    assert reply.status == 403
++    assert lib.balance(owing) == 200

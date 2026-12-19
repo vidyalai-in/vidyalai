@@ -1,0 +1,133 @@
+{
+ "haiku oneshot": {
+  "runs": 12,
+  "lenient_per_request": {
+   "cr13": 7.333333333333333,
+   "cr14": 7.0,
+   "cr15": 3.0,
+   "cr16": 3.3333333333333335
+  },
+  "lenient_per_change": 5.166666666666667,
+  "frozen_without_cr15": 5.222222222222222
+ },
+ "haiku intent": {
+  "runs": 12,
+  "lenient_per_request": {
+   "cr13": 9.333333333333334,
+   "cr14": 10.0,
+   "cr15": 7.333333333333333,
+   "cr16": 8.333333333333334
+  },
+  "lenient_per_change": 8.75,
+  "frozen_without_cr15": 9.222222222222223
+ },
+ "haiku intent-review": {
+  "runs": 12,
+  "lenient_per_request": {
+   "cr13": 9.333333333333334,
+   "cr14": 10.0,
+   "cr15": 7.333333333333333,
+   "cr16": 8.333333333333334
+  },
+  "lenient_per_change": 8.75,
+  "frozen_without_cr15": 9.222222222222223
+ },
+ "haiku full-build": {
+  "runs": 12,
+  "lenient_per_request": {
+   "cr13": 9.333333333333334,
+   "cr14": 10.0,
+   "cr15": 7.666666666666667,
+   "cr16": 8.333333333333334
+  },
+  "lenient_per_change": 8.833333333333334,
+  "frozen_without_cr15": 9.222222222222223
+ },
+ "haiku full": {
+  "runs": 12,
+  "lenient_per_request": {
+   "cr13": 9.666666666666666,
+   "cr14": 10.0,
+   "cr15": 9.0,
+   "cr16": 8.333333333333334
+  },
+  "lenient_per_change": 9.25,
+  "frozen_without_cr15": 9.333333333333334
+ },
+ "sonnet oneshot": {
+  "runs": 4,
+  "lenient_per_request": {
+   "cr13": 8.0,
+   "cr14": 7.0,
+   "cr15": 3.0,
+   "cr16": 4.0
+  },
+  "lenient_per_change": 5.5,
+  "frozen_without_cr15": 6.333333333333333
+ },
+ "sonnet intent": {
+  "runs": 4,
+  "lenient_per_request": {
+   "cr13": 10.0,
+   "cr14": 10.0,
+   "cr15": 9.0,
+   "cr16": 8.0
+  },
+  "lenient_per_change": 9.25,
+  "frozen_without_cr15": 9.333333333333334
+ },
+ "sonnet full-build": {
+  "runs": 4,
+  "lenient_per_request": {
+   "cr13": 10.0,
+   "cr14": 10.0,
+   "cr15": 9.0,
+   "cr16": 8.0
+  },
+  "lenient_per_change": 9.25,
+  "frozen_without_cr15": 9.333333333333334
+ },
+ "sonnet full": {
+  "runs": 4,
+  "lenient_per_request": {
+   "cr13": 10.0,
+   "cr14": 10.0,
+   "cr15": 9.0,
+   "cr16": 8.0
+  },
+  "lenient_per_change": 9.25,
+  "frozen_without_cr15": 9.333333333333334
+ },
+ "fix rounds intent-review haiku": {
+  "reviews": 12,
+  "fix_rounds": 10,
+  "app_code_changed": 10,
+  "with_a_test_that_failed_before": 10,
+  "such_tests": 26,
+  "red_after": 2
+ },
+ "fix rounds intent-review sonnet": {
+  "reviews": 0,
+  "fix_rounds": 0,
+  "app_code_changed": 0,
+  "with_a_test_that_failed_before": 0,
+  "such_tests": 0,
+  "red_after": 0
+ },
+ "fix rounds full haiku": {
+  "reviews": 12,
+  "fix_rounds": 11,
+  "app_code_changed": 10,
+  "with_a_test_that_failed_before": 10,
+  "such_tests": 45,
+  "red_after": 0
+ },
+ "fix rounds full sonnet": {
+  "reviews": 4,
+  "fix_rounds": 4,
+  "app_code_changed": 1,
+  "with_a_test_that_failed_before": 1,
+  "such_tests": 10,
+  "red_after": 0
+ }
+}

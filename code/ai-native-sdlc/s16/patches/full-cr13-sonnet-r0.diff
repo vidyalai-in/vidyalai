@@ -1,0 +1,383 @@
+diff --git a/docs/architecture.md b/docs/architecture.md
+index 54a1911..1173d02 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -20,3 +20,7 @@ Scheduled work is exposed as `POST /jobs/<name>` and called by cron once a day,
+ A job can be called again after a failure.
+ 
+ Each request runs in one transaction. An error rolls the whole request back.
++
++Erasing a member (`POST /members/{id}/erase`) keeps their row, with `erased_on` set and the personal details
++overwritten, because loans, fines and holds point at it. Code that shows or acts for a member must go through
++`members.get`, which treats an erased member as not found. Don't read `members` directly.
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..74ccb34 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -91,6 +91,15 @@ def routes(router, ctx):
+         require_self_or_staff(caller(request), id)
+         return {**members.get(ctx, id), "balance_cents": fines.balance_cents(ctx, id)}
+ 
++    def erase_member(request, id):
++        who = caller(request)
++        require_staff(who)
++        cancelled = members.erase(ctx, id)
++        audit.record(ctx, who.staff_id, "member.erase", "member", id)
++        for hold_id in cancelled:
++            audit.record(ctx, who.staff_id, "hold.cancel", "hold", hold_id)
++        return {"erased": True}
++
+     def add_copy(request):
+         require_staff(caller(request))
+         return Response(201, copies.add(ctx, request.json().get("work_id")))
+@@ -169,6 +178,7 @@ def routes(router, ctx):
+     router.add("GET", "/members/{id}/loans", member_loans)
+     router.add("GET", "/members/{id}/holds", member_holds)
+     router.add("GET", "/members/{id}/fines", member_fines)
++    router.add("POST", "/members/{id}/erase", erase_member)
+     router.add("POST", "/copies", add_copy)
+     router.add("GET", "/copies/{id}", show_copy)
+     router.add("POST", "/loans", borrow)
+diff --git a/lendline/db.py b/lendline/db.py
+index 85651a6..0387a34 100644
+--- a/lendline/db.py
++++ b/lendline/db.py
+@@ -8,6 +8,7 @@ def connect(path=":memory:"):
+     db = sqlite3.connect(path, isolation_level=None, check_same_thread=False)
+     db.row_factory = sqlite3.Row
+     db.execute("PRAGMA foreign_keys = ON")
++    db.execute("PRAGMA secure_delete = ON")     # erased personal data must not stay in the file
+     migrate(db)
+     return db
+ 
+diff --git a/lendline/members.py b/lendline/members.py
+index eedd779..5c55810 100644
+--- a/lendline/members.py
++++ b/lendline/members.py
+@@ -1,5 +1,6 @@
++from . import fines, holds, loans, outbox
+ from .db import insert, one
+-from .errors import bad_request, not_found
++from .errors import bad_request, not_found, refused
+ 
+ 
+ def add(ctx, name, email, card_number):
+@@ -12,6 +13,23 @@ def add(ctx, name, email, card_number):
+ 
+ def get(ctx, id_):
+     member = one(ctx.db, "SELECT * FROM members WHERE id = ?", id_)
+-    if not member:
++    if not member or member.pop("erased_on"):
+         raise not_found("member", id_)
+     return member
++
++
++def erase(ctx, id_):
++    """Remove a leaving member's personal data. Returns the ids of the holds it cancelled."""
++    get(ctx, id_)
++    if loans.count_open(ctx, id_):
++        raise refused("items_on_loan", "Items are still on loan. Return them before erasing.")
++    if fines.balance_cents(ctx, id_) > 0:
++        raise refused("fines_owed", "Money is still owed. It must be paid before erasing.")
++    cancelled = [hold["id"] for hold in holds.for_member(ctx, id_)]
++    for hold_id in cancelled:
++        holds.cancel(ctx, hold_id)
++    outbox.delete_for_member(ctx, id_)
++    # The row stays for the records that point at it. card_number is required and unique.
++    ctx.db.execute("UPDATE members SET name = '', email = '', card_number = ?, erased_on = ? WHERE id = ?",
++                   (f"erased:{id_}", ctx.clock.today().isoformat(), id_))
++    return cancelled
+diff --git a/lendline/migrations/002_erase_members.sql b/lendline/migrations/002_erase_members.sql
+new file mode 100644
+index 0000000..4a1c1c6
+--- /dev/null
++++ b/lendline/migrations/002_erase_members.sql
+@@ -0,0 +1,2 @@
++-- An erased member's row stays, so their loans, fines and holds still point at it.
++ALTER TABLE members ADD COLUMN erased_on TEXT;
+diff --git a/lendline/outbox.py b/lendline/outbox.py
+index 23cd9a4..0e9ecc2 100644
+--- a/lendline/outbox.py
++++ b/lendline/outbox.py
+@@ -5,3 +5,7 @@ from .db import insert
+ def send(ctx, member_id, kind, body):
+     """Queue a message for the mail service. See docs/policies/privacy.md for what it may say."""
+     return insert(ctx.db, "outbox", member_id=member_id, kind=kind, body=body, created_at=stamp(ctx.clock.now()))
++
++
++def delete_for_member(ctx, member_id):
++    ctx.db.execute("DELETE FROM outbox WHERE member_id = ?", (member_id,))
+diff --git a/tests/test_erase.py b/tests/test_erase.py
+new file mode 100644
+index 0000000..139cde5
+--- /dev/null
++++ b/tests/test_erase.py
+@@ -0,0 +1,268 @@
++import logging
++
++import pytest
++from conftest import Library
++
++from lendline import audit, create_app
++from lendline.web import Client
++
++DETAILS = ("Asha Rao", "m1@example.org", "C00001")     # what Library.member() gives its first member
++
++
++def erase(lib, id_, **who):
++    return lib.api.post(f"/members/{id_}/erase", **(who or {"staff": "s1"}))
++
++
++def library_on_file(path):
++    """A Library whose database is a file, so that its bytes can be read."""
++    lib = Library()
++    lib.app = create_app(path, clock=lib.clock, catalogue=lib.catalogue)
++    lib.api, lib.db = Client(lib.app), lib.app.ctx.db
++    return lib
++
++
++def state(lib):
++    tables = ("members", "copies", "loans", "holds", "fines", "outbox", "audit_log")
++    return {t: lib.rows(f"SELECT * FROM {t} ORDER BY id") for t in tables}
++
++
++def message(lib, member):
++    lib.db.execute("INSERT INTO outbox (member_id, kind, body, created_at) VALUES (?, 'note', '1 item', 'now')",
++                   (member,))
++
++
++def late_return(lib, member):
++    """Leaves the member owing 75 cents. Returns the loan and the fine."""
++    loan = lib.loan(member, work="w9")
++    lib.clock.advance(days=24)
++    lib.give_back(loan["id"])
++    return loan, lib.rows("SELECT * FROM fines")[0]
++
++
++def ready_and_waiting(lib):
++    """A member with a ready hold on w1 and a waiting one on w2, and another member next in line for w1."""
++    lender, leaver, after = lib.member("Lender"), lib.member("Leaver"), lib.member("Next")
++    loan = lib.loan(lender)
++    ready, waiting, behind = lib.hold(leaver), lib.hold(leaver, "w2"), lib.hold(after)
++    lib.give_back(loan["id"])
++    return leaver, after, ready, waiting, behind
++
++
++def status(lib, hold):
++    return lib.rows("SELECT status FROM holds WHERE id = ?", hold["id"])[0]["status"]
++
++
++def fail_audit(monkeypatch):
++    def broken(*args, **kwargs):
++        raise RuntimeError("audit store unavailable")
++    monkeypatch.setattr(audit, "record", broken)
++
++
++def test_staff_erase_a_member(lib):
++    # R1
++    reply = erase(lib, lib.member())
++    assert (reply.status, reply.data) == (200, {"erased": True})
++
++
++def test_members_cant_erase_anyone(lib):
++    # R2
++    m, other = lib.member(), lib.member("Other")
++    before = lib.api.get(f"/members/{m}", staff="s1").data
++    for who in (m, other):
++        assert erase(lib, m, member=who).status == 403
++    assert erase(lib, 999, member=m).status == 403
++    assert lib.api.get(f"/members/{m}", staff="s1").data == before
++
++
++def test_personal_details_are_gone_from_the_database_file(tmp_path):
++    # R3
++    path = tmp_path / "lendline.db"
++    lib = library_on_file(path)
++    m = lib.member()
++    lib.member("Other")
++    assert all(value.encode() in path.read_bytes() for value in DETAILS)
++    assert erase(lib, m).status == 200
++    for file in tmp_path.iterdir():
++        assert not any(value.encode() in file.read_bytes() for value in DETAILS)
++
++
++def test_only_the_erased_members_messages_are_deleted(lib):
++    # R4
++    m, other = lib.member(), lib.member("Other")
++    for who in (m, m, other):
++        message(lib, who)
++    erase(lib, m)
++    assert [r["member_id"] for r in lib.rows("SELECT * FROM outbox")] == [other]
++
++
++def test_loan_records_are_unchanged(lib):
++    # R5
++    m = lib.member()
++    for i in range(3):
++        lib.give_back(lib.loan(m, work=f"w{i}")["id"])
++    before = lib.rows("SELECT * FROM loans ORDER BY id")
++    assert erase(lib, m).status == 200
++    assert len(before) == 3 and lib.rows("SELECT * FROM loans ORDER BY id") == before
++
++
++def test_refused_with_items_on_loan(lib):
++    # R6
++    m = lib.member()
++    lib.loan(m)
++    message(lib, m)
++    before = state(lib)
++    reply = erase(lib, m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "items_on_loan")
++    assert state(lib) == before
++
++
++def test_refused_with_money_owed(lib):
++    # R7
++    m = lib.member()
++    _, fine = late_return(lib, m)
++    before = state(lib)
++    reply = erase(lib, m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "fines_owed")
++    assert state(lib) == before
++    lib.api.post(f"/fines/{fine['id']}/pay", {"amount_cents": 75}, staff="s1")
++    assert erase(lib, m).status == 200
++
++
++def test_open_holds_dont_block(lib):
++    # R8
++    m = lib.member()
++    lib.hold(m)
++    reply = erase(lib, m)
++    assert (reply.status, reply.data) == (200, {"erased": True})
++
++
++def test_waiting_and_ready_holds_are_cancelled(lib):
++    # R9
++    leaver, after, ready, waiting, behind = ready_and_waiting(lib)
++    assert (status(lib, ready), status(lib, waiting)) == ("ready", "waiting")
++    assert erase(lib, leaver).status == 200
++    assert (status(lib, ready), status(lib, waiting), status(lib, behind)) == ("cancelled", "cancelled", "ready")
++
++
++def test_an_erased_member_is_not_found(lib):
++    # R10
++    m = lib.member()
++    copy = lib.copy()
++    erase(lib, m)
++    replies = [lib.api.get(f"/members/{m}{tail}", staff="s1") for tail in ("", "/loans", "/holds", "/fines")]
++    replies += [lib.api.post("/loans", {"member_id": m, "copy_id": copy}, staff="s1"),
++                lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, staff="s1"),
++                erase(lib, m)]
++    assert [(r.status, r.data["error"]["code"]) for r in replies] == [(404, "not_found")] * 7
++
++
++def test_unknown_member_is_not_found(lib):
++    # R11
++    assert erase(lib, 999).status == 404
++
++
++def test_refusals_use_the_standard_error_body(lib):
++    # R12
++    m = lib.member()
++    lib.loan(m)
++    for reply in (erase(lib, m), erase(lib, m, member=m), erase(lib, 999)):
++        assert set(reply.data) == {"error"} and set(reply.data["error"]) == {"code", "message"}
++
++
++def test_an_unknown_member_is_named_in_the_refusal(lib):
++    # R11
++    reply = erase(lib, 999)
++    assert (reply.status, reply.data) == (404, {"error": {"code": "not_found", "message": "No member 999."}})
++
++
++def test_each_refusal_of_the_erase_has_its_own_status_and_code(lib, monkeypatch):
++    # R2, R6, R7, R12
++    borrower, debtor, clear = lib.member(), lib.member("Debtor"), lib.member("Clear")
++    lib.loan(borrower)
++    late_return(lib, debtor)
++    replies = [erase(lib, borrower), erase(lib, debtor), erase(lib, clear, member=clear)]
++    fail_audit(monkeypatch)
++    replies.append(erase(lib, clear))
++    assert [(r.status, r.data["error"]["code"]) for r in replies] == [
++        (409, "items_on_loan"), (409, "fines_owed"), (403, "forbidden"), (500, "internal")]
++    assert all(set(r.data) == {"error"} and set(r.data["error"]) == {"code", "message"} for r in replies)
++
++
++def test_the_erase_is_audited(lib):
++    # R13
++    m = lib.member()
++    erase(lib, m)
++    entries = lib.rows("SELECT staff_id, action, entity, entity_id, reason FROM audit_log")
++    assert entries == [{"staff_id": "s1", "action": "member.erase", "entity": "member", "entity_id": m,
++                        "reason": None}]
++
++
++def test_each_cancelled_hold_is_audited(lib):
++    # R14
++    m = lib.member()
++    first, second = lib.hold(m), lib.hold(m, "w2")
++    erase(lib, m)
++    entries = lib.rows("SELECT staff_id, action, entity, entity_id FROM audit_log ORDER BY id")
++    assert [tuple(e.values()) for e in entries] == [
++        ("s1", "member.erase", "member", m),
++        ("s1", "hold.cancel", "hold", first["id"]),
++        ("s1", "hold.cancel", "hold", second["id"])]
++
++
++def test_a_refused_erase_writes_nothing(lib):
++    # R15
++    m = lib.member()
++    late_return(lib, m)
++    lib.hold(m)
++    before = state(lib)
++    assert erase(lib, m).status == 409
++    assert state(lib) == before
++
++
++def test_kept_history_stays_closed_to_other_members(lib):
++    # R16
++    m, other = lib.member(), lib.member("Other")
++    loan, fine = late_return(lib, m)
++    lib.api.post(f"/fines/{fine['id']}/pay", {"amount_cents": 75}, staff="s1")
++    hold = lib.hold(m)
++    assert erase(lib, m).status == 200
++    assert lib.api.get(f"/loans/{loan['id']}", member=other).status == 403
++    assert lib.api.delete(f"/holds/{hold['id']}", member=other).status == 403
++    for tail in ("", "/loans", "/holds", "/fines"):
++        assert lib.api.get(f"/members/{m}{tail}", member=other).status == 403
++
++
++def test_a_failed_erase_logs_no_personal_details_and_changes_nothing(lib, monkeypatch, caplog):
++    # R17
++    leaver = lib.member()
++    lib.hold(leaver)
++    message(lib, leaver)
++    before = state(lib)
++    fail_audit(monkeypatch)
++    with caplog.at_level(logging.DEBUG):
++        assert erase(lib, leaver).status == 500
++    assert "unexpected error" in caplog.text
++    assert not any(value in caplog.text for value in DETAILS)
++    assert state(lib) == before
++
++
+<email>("fails", [False, True])
++def test_no_work_details_in_logs_or_audit(lib, monkeypatch, caplog, fails):
++    # R18
++    m = lib.member()
++    lib.hold(m, "w1")
++    if fails:
++        fail_audit(monkeypatch)
++    with caplog.at_level(logging.DEBUG):
++        assert erase(lib, m).status == (500 if fails else 200)
++    written = caplog.text + str(lib.rows("SELECT * FROM audit_log"))
++    assert not any(value in written for value in ("w1", "Title of", "Author of"))
++
++
++def test_the_message_to_the_next_member_counts_items(lib):
++    # R19
++    leaver, after, *_ = ready_and_waiting(lib)
++    erase(lib, leaver)
++    [body] = [r["body"] for r in lib.rows("SELECT * FROM outbox WHERE member_id = ?", after)]
++    assert "1 item" in body
++    assert not any(value in body for value in ("w1", "Title of", "Author of"))

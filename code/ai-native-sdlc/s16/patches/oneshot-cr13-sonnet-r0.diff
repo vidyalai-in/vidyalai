@@ -1,0 +1,275 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..09f6954 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -91,6 +91,14 @@ def routes(router, ctx):
+         require_self_or_staff(caller(request), id)
+         return {**members.get(ctx, id), "balance_cents": fines.balance_cents(ctx, id)}
+ 
++    def erase_member(request, id):
++        who = caller(request)
++        require_self_or_staff(who, id)
++        members.erase(ctx, id)
++        if who.is_staff:
++            audit.record(ctx, who.staff_id, "member.erase", "member", id)
++        return {"erased": True}
++
+     def add_copy(request):
+         require_staff(caller(request))
+         return Response(201, copies.add(ctx, request.json().get("work_id")))
+@@ -166,6 +174,7 @@ def routes(router, ctx):
+ 
+     router.add("POST", "/members", add_member)
+     router.add("GET", "/members/{id}", show_member)
++    router.add("POST", "/members/{id}/erase", erase_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+     router.add("GET", "/members/{id}/holds", member_holds)
+     router.add("GET", "/members/{id}/fines", member_fines)
+diff --git a/lendline/db.py b/lendline/db.py
+index 85651a6..db8e3d5 100644
+--- a/lendline/db.py
++++ b/lendline/db.py
+@@ -8,6 +8,7 @@ def connect(path=":memory:"):
+     db = sqlite3.connect(path, isolation_level=None, check_same_thread=False)
+     db.row_factory = sqlite3.Row
+     db.execute("PRAGMA foreign_keys = ON")
++    db.execute("PRAGMA secure_delete = ON")     # overwrite deleted rows, so erased data doesn't linger in the file
+     migrate(db)
+     return db
+ 
+diff --git a/lendline/members.py b/lendline/members.py
+index eedd779..554fe82 100644
+--- a/lendline/members.py
++++ b/lendline/members.py
+@@ -1,5 +1,6 @@
++from . import fines, holds, loans
+ from .db import insert, one
+-from .errors import bad_request, not_found
++from .errors import bad_request, not_found, refused
+ 
+ 
+ def add(ctx, name, email, card_number):
+@@ -15,3 +16,19 @@ def get(ctx, id_):
+     if not member:
+         raise not_found("member", id_)
+     return member
++
++
++def erase(ctx, id_):
++    """Delete everything held about a member who is leaving. The audit log stays: it has ids, not names."""
++    get(ctx, id_)
++    if loans.count_open(ctx, id_):
++        raise refused("loans_open", "Everything borrowed has to be returned first.")
++    if fines.balance_cents(ctx, id_):
++        raise refused("fines_owed", "What is owed has to be paid first.")
++    # Cancel before deleting, so a copy kept for this member passes to the next person waiting.
++    for hold in holds.for_member(ctx, id_):
++        holds.cancel(ctx, hold["id"])
++    # Fines point at loans, and everything points at the member, so the order matters.
++    for table in ("outbox", "fines", "holds", "loans"):
++        ctx.db.execute(f"DELETE FROM {table} WHERE member_id = ?", (id_,))
++    ctx.db.execute("DELETE FROM members WHERE id = ?", (id_,))
+diff --git a/lendline/migrations/002_never_reuse_ids.sql b/lendline/migrations/002_never_reuse_ids.sql
+new file mode 100644
+index 0000000..aac84ed
+--- /dev/null
++++ b/lendline/migrations/002_never_reuse_ids.sql
+@@ -0,0 +1,71 @@
++-- Erasing a member deletes rows. Without AUTOINCREMENT, SQLite hands the highest deleted id out again, so audit
++-- entries (and anyone holding an old id) would point at somebody else's record. SQLite can only add it by
++-- rebuilding each table that rows are erased from.
++PRAGMA foreign_keys = OFF;
++BEGIN;
++
++CREATE TABLE members_new (
++  id INTEGER PRIMARY KEY AUTOINCREMENT,
++  name TEXT NOT NULL,
++  email TEXT NOT NULL,
++  card_number TEXT NOT NULL UNIQUE,
++  joined_on TEXT NOT NULL
++);
++INSERT INTO members_new SELECT * FROM members;
++DROP TABLE members;
++ALTER TABLE members_new RENAME TO members;
++
++CREATE TABLE loans_new (
++  id INTEGER PRIMARY KEY AUTOINCREMENT,
++  member_id INTEGER NOT NULL REFERENCES members(id),
++  copy_id INTEGER NOT NULL REFERENCES copies(id),
++  borrowed_at TEXT NOT NULL,
++  due_on TEXT NOT NULL,
++  returned_at TEXT
++);
++INSERT INTO loans_new SELECT * FROM loans;
++DROP TABLE loans;
++ALTER TABLE loans_new RENAME TO loans;
++CREATE INDEX loans_by_member ON loans(member_id, returned_at);
++
++CREATE TABLE holds_new (
++  id INTEGER PRIMARY KEY AUTOINCREMENT,
++  member_id INTEGER NOT NULL REFERENCES members(id),
++  work_id TEXT NOT NULL,
++  placed_at TEXT NOT NULL,
++  status TEXT NOT NULL DEFAULT 'waiting'
++    CHECK (status IN ('waiting', 'ready', 'collected', 'cancelled', 'expired')),
++  copy_id INTEGER REFERENCES copies(id),
++  ready_on TEXT
++);
++INSERT INTO holds_new SELECT * FROM holds;
++DROP TABLE holds;
++ALTER TABLE holds_new RENAME TO holds;
++CREATE INDEX holds_by_work ON holds(work_id, status, id);
++
++CREATE TABLE fines_new (
++  id INTEGER PRIMARY KEY AUTOINCREMENT,
++  member_id INTEGER NOT NULL REFERENCES members(id),
++  loan_id INTEGER REFERENCES loans(id),
++  amount_cents INTEGER NOT NULL,
++  paid_cents INTEGER NOT NULL DEFAULT 0,
++  created_at TEXT NOT NULL
++);
++INSERT INTO fines_new SELECT * FROM fines;
++DROP TABLE fines;
++ALTER TABLE fines_new RENAME TO fines;
++
++-- The mail service picks these up, so a reused id could be taken for a message it has already handled.
++CREATE TABLE outbox_new (
++  id INTEGER PRIMARY KEY AUTOINCREMENT,
++  member_id INTEGER NOT NULL REFERENCES members(id),
++  kind TEXT NOT NULL,
++  body TEXT NOT NULL,
++  created_at TEXT NOT NULL
++);
++INSERT INTO outbox_new SELECT * FROM outbox;
++DROP TABLE outbox;
++ALTER TABLE outbox_new RENAME TO outbox;
++
++COMMIT;
++PRAGMA foreign_keys = ON;
+diff --git a/tests/test_erase.py b/tests/test_erase.py
+new file mode 100644
+index 0000000..3bdf196
+--- /dev/null
++++ b/tests/test_erase.py
+@@ -0,0 +1,121 @@
++import sqlite3
++
++from lendline import db
++
++TABLES = ("members", "loans", "holds", "fines")
++
++
++def erase(lib, id_, **who):
++    return lib.api.post(f"/members/{id_}/erase", **(who or {"member": id_}))
++
++
++def history(lib, name="Asha Rao"):
++    """A member with a returned late loan, a paid fine and a waiting hold."""
++    m = lib.member(name)
++    loan = lib.loan(m)
++    lib.clock.advance(days=25)
++    lib.give_back(loan["id"])
++    fine = lib.api.get(f"/members/{m}/fines", member=m).data["items"][0]
++    lib.api.post(f"/fines/{fine['id']}/pay", {"amount_cents": fine["amount_cents"]}, staff="s1")
++    lib.hold(m, "w2")
++    return m
++
++
++def held(lib, member):
++    """How many rows each table has about a member."""
++    counts = [len(lib.rows(f"SELECT * FROM {t} WHERE member_id = ?", member))
++              for t in ("loans", "holds", "fines", "outbox")]
++    return counts + [len(lib.rows("SELECT * FROM members WHERE id = ?", member))]
++
++
++def test_erase_deletes_only_that_members_data(lib):
++    other = history(lib, "Ben Ode")
++    m = history(lib)
++    before = held(lib, other)
++    reply = erase(lib, m)
++    assert (reply.status, reply.data) == (200, {"erased": True})
++    assert held(lib, m) == [0, 0, 0, 0, 0]
++    assert held(lib, other) == before
++    assert lib.api.get(f"/members/{m}", staff="s1").status == 404
++    assert erase(lib, m, staff="s1").status == 404
++
++
++def test_who_may_erase(lib):
++    a, b = lib.member(), lib.member()
++    assert erase(lib, a, member=b).status == 403
++    assert lib.api.post(f"/members/{a}/erase").status == 403
++    assert erase(lib, a, staff="s1").status == 200
++
++
++def test_only_staff_erasures_are_audited(lib):
++    a, b = lib.member(), lib.member()
++    erase(lib, a)
++    erase(lib, b, staff="s7")
++    entries = lib.rows("SELECT * FROM audit_log")
++    assert [(e["staff_id"], e["action"], e["entity"], e["entity_id"]) for e in entries] == [
++        ("s7", "member.erase", "member", b)]
++
++
++def test_refused_while_something_is_borrowed(lib):
++    m = lib.member()
++    lib.loan(m)
++    lib.hold(m, "w2")
++    before = held(lib, m)
++    reply = erase(lib, m, staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (409, "loans_open")
++    assert held(lib, m) == before
++    assert lib.rows("SELECT * FROM audit_log") == []
++
++
++def test_refused_while_money_is_owed(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=22)
++    lib.give_back(loan["id"])
++    before = held(lib, m)
++    reply = erase(lib, m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "fines_owed")
++    assert held(lib, m) == before
++
++
++def test_a_kept_copy_passes_to_the_next_hold(lib):
++    a, b, c = lib.member(), lib.member(), lib.member()
++    loan = lib.loan(a)
++    lib.hold(b)
++    lib.hold(c)
++    lib.give_back(loan["id"])
++    assert erase(lib, b).status == 200
++    assert lib.api.get(f"/members/{c}/holds", member=c).data["items"][0]["status"] == "ready"
++    assert [r["member_id"] for r in lib.rows("SELECT * FROM outbox")] == [c]
++
++
++def test_ids_are_not_reused(lib):
++    first = history(lib)
++    old = [lib.rows(f"SELECT MAX(id) AS n FROM {t}")[0]["n"] for t in TABLES]
++    erase(lib, first)
++    history(lib)
++    new = [lib.rows(f"SELECT MIN(id) AS n FROM {t}")[0]["n"] for t in TABLES]
++    assert all(n > o for n, o in zip(new, old)), (old, new)
++
++
++def test_an_existing_database_is_upgraded_with_its_data(tmp_path):
++    path = tmp_path / "old.db"
++    old = sqlite3.connect(path)
++    old.executescript((db.MIGRATIONS / "001_init.sql").read_text())
++    old.executescript("""
++        CREATE TABLE schema_version (name TEXT PRIMARY KEY);
++        INSERT INTO schema_version VALUES ('001_init.sql');
++        INSERT INTO members VALUES (4, 'n', 'e', 'c', '2026-01-01');
++        INSERT INTO copies VALUES (1, 'w1', 'available');
++        INSERT INTO loans VALUES (7, 4, 1, 't', '2026-01-22', 't');
++        INSERT INTO holds VALUES (3, 4, 'w1', 't', 'cancelled', NULL, NULL);
++        INSERT INTO fines VALUES (5, 4, 7, 25, 25, 't');
++        INSERT INTO outbox VALUES (9, 4, 'k', 'b', 't');
++    """)
++    old.close()
++    new = db.connect(path)
++    for table, id_ in [("members", 4), ("loans", 7), ("holds", 3), ("fines", 5), ("outbox", 9)]:
++        assert [r["id"] for r in db.rows(new, f"SELECT id FROM {table}")] == [id_]
++    assert db.rows(new, "PRAGMA foreign_key_check") == []
++    assert db.rows(new, "PRAGMA foreign_keys")[0]["foreign_keys"] == 1
++    assert db.insert(new, "members", name="n", email="e", card_number="d", joined_on="x") == 5

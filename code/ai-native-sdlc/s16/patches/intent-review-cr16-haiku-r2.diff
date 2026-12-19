@@ -1,0 +1,280 @@
+diff --git a/docs/architecture.md b/docs/architecture.md
+index 54a1911..4c07c74 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -10,6 +10,7 @@
+ | `members.py`, `copies.py`, `loans.py`, `holds.py`, `fines.py` | One module per table family; business rules live here |
+ | `catalogue.py` | Client for the legacy catalogue, which owns titles and authors |
+ | `outbox.py` | Messages to members. Rows are picked up by the mail service; nothing is sent from here |
++| `demand.py` | Read-only report of titles that need more copies (`GET /reports/demand`, staff only). Reads holds and copies, titles from the catalogue |
+ | `audit.py` | The audit log of staff actions |
+ | `config.py` | Loan rules that the library can change |
+ 
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..9b2ec7d 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -1,7 +1,7 @@
+ import logging
+ from dataclasses import dataclass
+ 
+-from . import audit, copies, db, fines, holds, loans, members
++from . import audit, copies, db, demand, fines, holds, loans, members
+ from .auth import caller, require_self_or_staff, require_staff
+ from .catalogue import Catalogue
+ from .clock import Clock
+@@ -164,7 +164,21 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "fine.pay", "fine", id)
+         return fine_view(fine)
+ 
++    def demand_report(request):
++        require_staff(caller(request))
++        cursor = after(request) if "after" in request.query else None
++        try:
++            found = demand.short_titles(ctx, cursor, PAGE + 1)
++        except demand.UnknownCursor:
++            raise bad_request("after must be a cursor from a previous page.")
++        items = found[:PAGE]
++        names = demand.titles(ctx, [r["work_id"] for r in items])
++        return {"items": [{"work_id": r["work_id"], "waiting": r["waiting"], "copies": r["copies"], "buy": r["buy"],
++                           "title": names[r["work_id"]]} for r in items],
++                "next": items[-1]["cursor"] if len(found) > PAGE else None}
++
+     router.add("POST", "/members", add_member)
++    router.add("GET", "/reports/demand", demand_report)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+     router.add("GET", "/members/{id}/holds", member_holds)
+diff --git a/lendline/demand.py b/lendline/demand.py
+new file mode 100644
+index 0000000..9e416d8
+--- /dev/null
++++ b/lendline/demand.py
+@@ -0,0 +1,70 @@
++"""Which titles need more copies: more than 3 people waiting per copy. Read-only; see changes/cr16/intent.md.
++
++Counts used here (the intent leaves these open; these are the chosen defaults):
++- waiting: holds with status 'waiting', i.e. no copy yet. A hold whose copy is on the hold shelf is already served.
++- copies: the library's copies that are not 'missing'. Copies on loan and on the hold shelf count.
++"""
++from fractions import Fraction
++
++from .catalogue import MAX_BATCH, CatalogueDown
++from .db import rows
++
++PEOPLE_PER_COPY = 3
++
++
++class UnknownCursor(Exception):
++    """`after` is not the cursor of any title."""
++
++
++def _order(row):
++    """Titles with no copies first, then most people waiting per copy, then most waiting, then work id."""
++    per_copy = Fraction(row["waiting"], row["copies"]) if row["copies"] else 0
++    return (row["copies"] > 0, -per_copy, -row["waiting"], row["work_id"])
++
++
++def short_titles(ctx, after=None, limit=None):
++    """Titles that need more copies, in `_order`, from the title after `after` on.
++
++    Each row: work_id, waiting, copies, buy, cursor. No titles here; see `titles`.
++
++    The cursor is the id of the title's first hold. Holds are never deleted, so it never changes, even when the
++    title's counts do. Pass the last row's cursor as `after` to get the rows that follow it, however many titles
++    have dropped out of the list since. Order is recomputed from current counts, so a title whose counts move up
++    past the cursor can be shown again, and one that moves down past it can be missed.
++    """
++    waiting = {r["work_id"]: r["n"] for r in rows(
++        ctx.db, "SELECT work_id, COUNT(*) AS n FROM holds WHERE status = 'waiting' GROUP BY work_id")}
++    owned = {r["work_id"]: r["n"] for r in rows(
++        ctx.db, "SELECT work_id, COUNT(*) AS n FROM copies WHERE status != 'missing' GROUP BY work_id")}
++    first_hold = {r["work_id"]: r["id"] for r in rows(
++        ctx.db, "SELECT work_id, MIN(id) AS id FROM holds GROUP BY work_id")}
++
++    everything = []
++    for work_id, cursor in first_hold.items():
++        people, have = waiting.get(work_id, 0), owned.get(work_id, 0)
++        needed = -(-people // PEOPLE_PER_COPY)          # ceiling division, exact for integers
++        everything.append({"work_id": work_id, "waiting": people, "copies": have, "buy": needed - have,
++                           "cursor": cursor})
++    everything.sort(key=_order)
++
++    if after is not None:
++        if after not in first_hold.values():
++            raise UnknownCursor(after)
++        pivot = _order(next(r for r in everything if r["cursor"] == after))
++        everything = [r for r in everything if _order(r) > pivot]
++    shown = [r for r in everything if r["waiting"] > PEOPLE_PER_COPY * r["copies"]]
++    return shown[:limit] if limit is not None else shown
++
++
++def titles(ctx, work_ids):
++    """Title for each work id, from the catalogue, in at most one request per 50 ids (see docs/policies/catalogue.md).
++
++    If the catalogue is down, stop at once (no retry) and give None for every title it didn't supply.
++    """
++    found = {}
++    try:
++        for start in range(0, len(work_ids), MAX_BATCH):
++            found.update(ctx.catalogue.lookup_many(work_ids[start:start + MAX_BATCH]))
++    except CatalogueDown:
++        pass
++    return {w: (found[w]["title"] if w in found else None) for w in work_ids}
+diff --git a/tests/test_demand.py b/tests/test_demand.py
+new file mode 100644
+index 0000000..6f04b6a
+--- /dev/null
++++ b/tests/test_demand.py
+@@ -0,0 +1,151 @@
++from lendline.catalogue import MAX_BATCH
++
++URL = "/reports/demand"
++
++
++def report(lib, **query):
++    reply = lib.api.get(URL, staff="s1", **query)
++    assert reply.status == 200, reply.data
++    return reply.data
++
++
++def waiting(lib, work, n):
++    for _ in range(n):
++        lib.hold(lib.member(), work=work)
++
++
++def shown(lib, **query):
++    return {r["work_id"]: r for r in report(lib, **query)["items"]}
++
++
++def test_a_title_with_more_than_three_waiting_per_copy_is_shown(lib):
++    lib.copy("w1")
++    waiting(lib, "w1", 7)
++    row = report(lib)["items"][0]
++    assert row == {"work_id": "w1", "waiting": 7, "copies": 1, "buy": 2, "title": "Title of w1"}
++
++
++def test_three_waiting_per_copy_is_not_shown(lib):
++    lib.copy("w1")
++    waiting(lib, "w1", 3)
++    assert report(lib) == {"items": [], "next": None}
++
++
++def test_buy_is_copies_needed_minus_copies_owned(lib):
++    lib.copy("w1"), lib.copy("w1")          # 2 copies, 7 waiting: needs 3, buy 1
++    waiting(lib, "w1", 7)
++    assert shown(lib)["w1"]["buy"] == 1
++
++
++def test_a_title_with_no_copies_is_always_shown(lib):
++    waiting(lib, "w1", 1)
++    row = report(lib)["items"][0]
++    assert (row["copies"], row["waiting"], row["buy"]) == (0, 1, 1)
++
++
++def test_no_copies_buys_the_copies_needed_for_everyone_waiting(lib):
++    waiting(lib, "w1", 7)
++    assert shown(lib)["w1"]["buy"] == 3
++
++
++def test_titles_with_no_copies_come_first_then_most_waiting_per_copy(lib):
++    lib.copy("a")                            # 4 waiting for 1 copy: 4.0 per copy
++    waiting(lib, "a", 4)
++    lib.copy("b"), lib.copy("b")             # 7 waiting for 2 copies: 3.5 per copy
++    waiting(lib, "b", 7)
++    waiting(lib, "c", 1)                     # no copies
++    waiting(lib, "d", 2)                     # no copies, fewer waiting
++    order = [r["work_id"] for r in report(lib)["items"]]
++    assert order == ["d", "c", "a", "b"]     # no copies first (most waiting first), then 4.0 per copy, then 3.5
++
++
++def test_missing_copies_do_not_count_but_on_loan_and_shelf_copies_do(lib):
++    lib.loan(lib.member(), work="w1")                    # on loan: counts (loan makes its own copy)
++    shelf = lib.copy("w1")
++    lib.db.execute("UPDATE copies SET status = 'on_hold_shelf' WHERE id = ?", (shelf,))
++    lost = lib.copy("w1")
++    lib.db.execute("UPDATE copies SET status = 'missing' WHERE id = ?", (lost,))
++    waiting(lib, "w1", 7)
++    row = shown(lib)["w1"]
++    assert (row["copies"], row["buy"]) == (2, 1)
++
++
++def test_a_hold_with_a_copy_on_the_shelf_is_not_waiting(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a, work="w1")
++    lib.hold(b, work="w1")
++    lib.give_back(loan["id"])                            # b's hold is now 'ready', not 'waiting'
++    waiting(lib, "w1", 3)
++    # If b's ready hold were counted, waiting would be 4 (> 3 * 1 copy) and the title would show.
++    assert report(lib)["items"] == []
++
++
++def test_cancelled_holds_are_not_counted(lib):
++    holds = [lib.hold(lib.member(), work="w1") for _ in range(5)]
++    for h in holds[:2]:
++        lib.api.delete(f"/holds/{h['id']}", member=h["member_id"])
++    assert shown(lib)["w1"]["waiting"] == 3
++
++
++def test_only_staff_may_read_the_report(lib):
++    waiting(lib, "w1", 7)
++    m = lib.member()
++    assert lib.api.get(URL, member=m).status == 403
++    assert lib.api.get(URL).status == 403
++    assert lib.api.get(URL, staff="s1").status == 200
++
++
++def test_the_catalogue_is_asked_once_per_batch_not_per_title(lib):
++    for i in range(3):
++        waiting(lib, f"w{i}", 1)
++    lib.catalogue.requests.clear()
++    report(lib)
++    assert lib.catalogue.requests == [["w0", "w1", "w2"]]
++
++
++def test_catalogue_down_gives_null_titles_and_no_retry(lib):
++    waiting(lib, "w1", 4)
++    lib.catalogue.down = True
++    reply = lib.api.get(URL, staff="s1")
++    assert reply.status == 200
++    assert reply.data["items"][0]["title"] is None and reply.data["items"][0]["waiting"] == 4
++    assert len(lib.catalogue.requests) == 1
++
++
++def test_a_title_the_catalogue_does_not_know_has_a_null_title(lib):
++    waiting(lib, "unknown", 4)
++    lib.catalogue.lookup_many = lambda ids: {}
++    assert report(lib)["items"][0]["title"] is None
++
++
++def test_the_list_is_paged_fifty_at_a_time(lib):
++    for i in range(MAX_BATCH + 1):
++        waiting(lib, f"w{i:03d}", 1)
++    first = report(lib)
++    assert len(first["items"]) == MAX_BATCH and first["next"] == MAX_BATCH
++    rest = report(lib, after=first["next"])
++    assert len(rest["items"]) == 1 and rest["next"] is None
++    assert {r["work_id"] for r in first["items"]}.isdisjoint({r["work_id"] for r in rest["items"]})
++
++
++def test_a_bad_cursor_is_a_400(lib):
++    assert lib.api.get(URL, staff="s1", after="x").status == 400
++
++
++def test_the_report_writes_nothing(lib):
++    waiting(lib, "w1", 4)
++    before = (lib.rows("SELECT COUNT(*) AS n FROM audit_log")[0]["n"], lib.rows("SELECT COUNT(*) AS n FROM outbox")[0]["n"])
++    report(lib)
++    after = (lib.rows("SELECT COUNT(*) AS n FROM audit_log")[0]["n"], lib.rows("SELECT COUNT(*) AS n FROM outbox")[0]["n"])
++    assert before == after
++
++
++def test_a_title_leaving_an_earlier_page_does_not_hide_a_later_one(lib):
++    for i in range(MAX_BATCH + 1):
++        waiting(lib, f"w{i:03d}", 1)
++    first = report(lib)
++    assert first["items"][-1]["work_id"] == "w049" and first["next"] is not None
++    lib.copy("w000")                                     # w000's one person now has a copy: no longer short
++    rest = report(lib, after=first["next"])
++    assert [r["work_id"] for r in rest["items"]] == ["w050"]
++    assert rest["next"] is None

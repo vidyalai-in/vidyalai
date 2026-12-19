@@ -1,0 +1,503 @@
+diff --git a/changes/cr15/plan.md b/changes/cr15/plan.md
+index cb68fa7..0c072b7 100644
+--- a/changes/cr15/plan.md
++++ b/changes/cr15/plan.md
+@@ -23,7 +23,7 @@ No doc changes. `docs/architecture.md` still describes the modules correctly, si
+ 1. Add the migration, kind validation in `copies.add`, and the kind handling in `app.add_copy`, with `tests/test_copies.py` and the `conftest.py` helper. Existing tests pass, since copies default to books. (R1, R2, R3, R4, R5, R6)
+ 2. Add the equipment numbers to `config.py` and the per-day rate parameter to `fines.late_fee_cents`. Pass the book rate from `give_back`. Behaviour is unchanged, so existing tests pass. (R15)
+ 3. In `loans.py`, make `count_open` count only book loans, and add the equipment path to `borrow`: the balance check (any amount above 0), the one-open-equipment-loan check, the available-status check, and the 3-day due date. Keep the book path as it is. Put the clock at `Library(start="2026-12-14T10:00:00")` in the equipment tests, so the due dates match the spec examples. Add the `test_equipment.py` loan tests and the `test_loans.py` boundary test. (R7, R8, R10, R11, R14, R15)
+-4. In `give_back`, use the equipment rate for an equipment loan, and for an equipment copy set it to available without calling `holds.shelve`. The R13 test puts a book copy of the same work on the shelf first, so that the hold can be placed (R12 is not yet in place). (R9, R13)
++4. In `give_back`, use the equipment rate for an equipment loan, and for an equipment copy set it to available without calling `holds.shelve`. The R13 test first loans a book copy of the same work, so the work is not equipment-only and the hold can be placed; the hold waits behind that book. (R9, R13)
+ 5. Add `copies.work_kinds` and the refusal in `holds.place`, with the R12 test in `tests/test_holds.py`. (R12)
+ 6. Add the audit and privacy tests. These should pass against the code from steps 1 to 5 without code changes. If one fails, fix the code it exposes and record it here. (R16, R17, R18, R19, R20)
+ 
+@@ -47,7 +47,7 @@ Order of checks in `borrow`, a choice made because OQ9 is open: member and copy
+ - R13: `tests/test_equipment.py::test_returned_equipment_is_not_set_aside_for_a_hold` (also checks the outbox is empty)
+ - R14: `tests/test_equipment.py::test_owing_anything_blocks_equipment` (a 25-cent book fine, from one day late)
+ - R15: `tests/test_loans.py::test_book_block_starts_at_1000_cents` (new boundary test), together with the existing `test_borrow_sets_the_due_date` (21 days), `test_loan_limit` (10 loans), `test_late_return_charges_a_fine` (25 cents a day) and `test_too_much_owed_blocks_borrowing`
+-- R16: `tests/test_equipment.py::test_staff_equipment_actions_are_audited` (loan.create, loan.return and fine.pay, each one entry with the staff id and the loan or fine id)
++- R16: `tests/test_equipment.py::test_staff_equipment_changes_are_audited` (loan.create, loan.return and fine.pay, each one entry with the staff id and the loan or fine id)
+ - R17: `tests/test_equipment.py::test_refused_equipment_loan_is_not_audited`
+ - R18: `tests/test_equipment.py::test_another_member_cannot_read_an_equipment_loan`
+ - R19: `tests/test_equipment.py::test_application_log_has_no_name_email_or_card` (uses `caplog` after a borrow and a return)
+@@ -73,3 +73,12 @@ Order of checks in `borrow`, a choice made because OQ9 is open: member and copy
+ - The book rules, the book values in `config.py`, and existing copies. There is no backfill.
+ - The audit `reason` input.
+ - A pre-existing gap, not touched: in `borrow`, the `on_hold_shelf` branch assumes a ready hold exists for the copy and does not check for `None` before reading it.
++
++## Departures during the build
++
++Recorded when the change was built. None changes a requirement.
++
++- Step 4's R13 test loans a book of the same work rather than shelving one (see Order of work, step 4). The R16 test is named `test_staff_equipment_changes_are_audited`.
++- `count_open` counts book loans only, as planned. The one-piece check is a separate helper, `count_open_equipment`.
++- The kind refusal from `copies.add` carries the code `bad_kind` (400). The plan left the code open.
++- R21 has no test, as planned. Its wording covers messages, and this change queues none: the R13 test checks that the outbox stays empty.
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..321a42a 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -93,7 +93,8 @@ def routes(router, ctx):
+ 
+     def add_copy(request):
+         require_staff(caller(request))
+-        return Response(201, copies.add(ctx, request.json().get("work_id")))
++        data = request.json()
++        return Response(201, copies.add(ctx, data.get("work_id"), data.get("kind", "book")))
+ 
+     def show_copy(request, id):
+         caller(request)
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..79cdf14 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -7,6 +7,8 @@ class Config:
+     max_loans: int = 10
+     max_holds: int = 8
+     fine_per_day_cents: int = 25
++    equipment_loan_days: int = 3
++    equipment_fine_per_day_cents: int = 500
+     block_at_cents: int = 1000          # no new loans once this much is owed
+     hold_ready_days: int = 7
+     closed_weekdays: tuple = (6,)       # Monday is 0, so the library is closed on Sundays
+diff --git a/lendline/copies.py b/lendline/copies.py
+index 33965a4..5af7bb4 100644
+--- a/lendline/copies.py
++++ b/lendline/copies.py
+@@ -1,11 +1,15 @@
+-from .db import insert, one
++from .db import insert, one, rows
+ from .errors import bad_request, not_found
+ 
++KINDS = ("book", "equipment")
+ 
+-def add(ctx, work_id):
++
++def add(ctx, work_id, kind="book"):
+     if not work_id:
+         raise bad_request("work_id is required.")
+-    return get(ctx, insert(ctx.db, "copies", work_id=work_id))
++    if kind not in KINDS:
++        raise bad_request('kind must be "book" or "equipment".', code="bad_kind")
++    return get(ctx, insert(ctx.db, "copies", work_id=work_id, kind=kind))
+ 
+ 
+ def get(ctx, id_):
+@@ -15,5 +19,10 @@ def get(ctx, id_):
+     return copy
+ 
+ 
++def work_kinds(ctx, work_id):
++    """The kinds of the copies recorded under a work."""
++    return {r["kind"] for r in rows(ctx.db, "SELECT DISTINCT kind FROM copies WHERE work_id = ?", work_id)}
++
++
+ def set_status(ctx, id_, status):
+     ctx.db.execute("UPDATE copies SET status = ? WHERE id = ?", (status, id_))
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..83b5151 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -22,9 +22,9 @@ def balance_cents(ctx, member_id):
+                member_id)["owed"]
+ 
+ 
+-def late_fee_cents(ctx, due_on, returned_on):
++def late_fee_cents(ctx, due_on, returned_on, per_day_cents):
+     days = (returned_on - date.fromisoformat(due_on)).days
+-    return max(days, 0) * ctx.config.fine_per_day_cents
++    return max(days, 0) * per_day_cents
+ 
+ 
+ def charge(ctx, member_id, loan_id, amount_cents):
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..bc944f7 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -21,6 +21,8 @@ def place(ctx, member_id, work_id):
+     members.get(ctx, member_id)
+     if not work_id:
+         raise bad_request("work_id is required.")
++    if copies.work_kinds(ctx, work_id) == {"equipment"}:
++        raise refused("equipment_no_hold", "Nobody can place a hold on equipment.")
+     mine = for_member(ctx, member_id)
+     if any(h["work_id"] == work_id for h in mine):
+         raise refused("already_held", "You already have a hold on this.")
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..e6656e5 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -19,16 +19,34 @@ def open_for_member(ctx, member_id, after=0, limit=50):
+ 
+ 
+ def count_open(ctx, member_id):
+-    return one(ctx.db, "SELECT COUNT(*) AS n FROM loans WHERE member_id = ? AND returned_at IS NULL", member_id)["n"]
++    """Open book loans. Equipment loans don't count toward the loan limit."""
++    return one(ctx.db, """SELECT COUNT(*) AS n FROM loans JOIN copies ON copies.id = loans.copy_id
++                          WHERE loans.member_id = ? AND loans.returned_at IS NULL AND copies.kind = 'book'""",
++               member_id)["n"]
++
++
++def count_open_equipment(ctx, member_id):
++    return one(ctx.db, """SELECT COUNT(*) AS n FROM loans JOIN copies ON copies.id = loans.copy_id
++                          WHERE loans.member_id = ? AND loans.returned_at IS NULL AND copies.kind = 'equipment'""",
++               member_id)["n"]
+ 
+ 
+ def borrow(ctx, member_id, copy_id):
+     members.get(ctx, member_id)
+     copy = copies.get(ctx, copy_id)
+-    if fines.balance_cents(ctx, member_id) >= ctx.config.block_at_cents:
+-        raise refused("fines_owed", "Pay what you owe before borrowing more.")
+-    if count_open(ctx, member_id) >= ctx.config.max_loans:
+-        raise refused("too_many_loans", f"The limit is {ctx.config.max_loans} loans.")
++    if copy["kind"] == "equipment":
++        # Equipment rules apply instead of the book rules; the order of checks is OQ9.
++        if fines.balance_cents(ctx, member_id) > 0:
++            raise refused("fines_owed", "Pay what you owe before borrowing equipment.")
++        if count_open_equipment(ctx, member_id):
++            raise refused("already_has_equipment", "You can have only one piece of equipment at a time.")
++        loan_days = ctx.config.equipment_loan_days
++    else:
++        if fines.balance_cents(ctx, member_id) >= ctx.config.block_at_cents:
++            raise refused("fines_owed", "Pay what you owe before borrowing more.")
++        if count_open(ctx, member_id) >= ctx.config.max_loans:
++            raise refused("too_many_loans", f"The limit is {ctx.config.max_loans} loans.")
++        loan_days = ctx.config.loan_days
+     if copy["status"] == "on_hold_shelf":
+         hold = one(ctx.db, "SELECT * FROM holds WHERE copy_id = ? AND status = 'ready'", copy_id)
+         if hold["member_id"] != member_id:
+@@ -36,7 +54,7 @@ def borrow(ctx, member_id, copy_id):
+         ctx.db.execute("UPDATE holds SET status = 'collected' WHERE id = ?", (hold["id"],))
+     elif copy["status"] != "available":
+         raise refused("not_available", "This copy can't be borrowed now.")
+-    due = ctx.clock.today() + timedelta(days=ctx.config.loan_days)
++    due = ctx.clock.today() + timedelta(days=loan_days)
+     copies.set_status(ctx, copy_id, "on_loan")
+     return get(ctx, insert(ctx.db, "loans", member_id=member_id, copy_id=copy_id,
+                            borrowed_at=stamp(ctx.clock.now()), due_on=due.isoformat()))
+@@ -46,9 +64,16 @@ def give_back(ctx, id_):
+     loan = get(ctx, id_)
+     if loan["returned_at"]:
+         raise refused("already_returned", "This loan is already closed.")
++    copy = copies.get(ctx, loan["copy_id"])
++    equipment = copy["kind"] == "equipment"
+     ctx.db.execute("UPDATE loans SET returned_at = ? WHERE id = ?", (stamp(ctx.clock.now()), id_))
+-    fee = fines.late_fee_cents(ctx, loan["due_on"], ctx.clock.today())
++    rate = ctx.config.equipment_fine_per_day_cents if equipment else ctx.config.fine_per_day_cents
++    fee = fines.late_fee_cents(ctx, loan["due_on"], ctx.clock.today(), rate)
+     if fee:
+         fines.charge(ctx, loan["member_id"], id_, fee)
+-    holds.shelve(ctx, loan["copy_id"])
++    if equipment:
++        # Equipment is never set aside for a hold (no holds on equipment).
++        copies.set_status(ctx, loan["copy_id"], "available")
++    else:
++        holds.shelve(ctx, loan["copy_id"])
+     return get(ctx, id_)
+diff --git a/lendline/migrations/002_equipment.sql b/lendline/migrations/002_equipment.sql
+new file mode 100644
+index 0000000..163cfe8
+--- /dev/null
++++ b/lendline/migrations/002_equipment.sql
+@@ -0,0 +1,2 @@
++ALTER TABLE copies ADD COLUMN kind TEXT NOT NULL DEFAULT 'book'
++  CHECK (kind IN ('book', 'equipment'));
+diff --git a/tests/conftest.py b/tests/conftest.py
+index feb8b64..a03ba34 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -39,8 +39,8 @@ class Library:
+         body = {"name": name, "email": f"m{self._cards}@example.org", "card_number": f"C{self._cards:05d}"}
+         return self.api.post("/members", body, staff="s1").data["id"]
+ 
+-    def copy(self, work="w1"):
+-        return self.api.post("/copies", {"work_id": work}, staff="s1").data["id"]
++    def copy(self, work="w1", kind="book"):
++        return self.api.post("/copies", {"work_id": work, "kind": kind}, staff="s1").data["id"]
+ 
+     def loan(self, member, copy=None, work="w1"):
+         copy = copy or self.copy(work)
+@@ -68,3 +68,9 @@ class Library:
+ @pytest.fixture
+ def lib():
+     return Library()
++
++
+<email>
++def lib_dec():
++    """Monday 2026-12-14, the date the equipment examples in the spec use."""
++    return Library(start="2026-12-14T10:00:00")
+diff --git a/tests/test_copies.py b/tests/test_copies.py
+new file mode 100644
+index 0000000..bdc84d3
+--- /dev/null
++++ b/tests/test_copies.py
+@@ -0,0 +1,64 @@
++import sqlite3
++
++import pytest
++
++from lendline import create_app
++from lendline.clock import FixedClock
++from lendline.db import MIGRATIONS
++from lendline.web import Client
++
++
++# R1
++def test_staff_add_equipment_copy(lib):
++    reply = lib.api.post("/copies", {"work_id": "W-EQ-1", "kind": "equipment"}, staff="s1")
++    assert reply.status == 201
++    assert reply.data["kind"] == "equipment"
++
++
++# R2
++def test_copy_without_a_kind_is_a_book(lib):
++    reply = lib.api.post("/copies", {"work_id": "W-BK-1"}, staff="s1")
++    assert reply.status == 201
++    assert reply.data["kind"] == "book"
++
++
++# R3
++def test_copy_stored_before_the_migration_is_a_book(tmp_path):
++    path = str(tmp_path / "before.db")
++    old = sqlite3.connect(path, isolation_level=None)
++    old.execute("CREATE TABLE schema_version (name TEXT PRIMARY KEY)")
++    old.execute("INSERT INTO schema_version VALUES ('001_init.sql')")
++    old.executescript((MIGRATIONS / "001_init.sql").read_text())
++    old.execute("INSERT INTO copies (work_id) VALUES ('W-OLD-1')")
++    old.close()
++
++    app = create_app(db_path=path, clock=FixedClock("2026-10-05T10:00:00"))
++    reply = Client(app).get("/copies/1", member=1)
++    assert reply.status == 200
++    assert reply.data["kind"] == "book"
++
++
++# R4
+<email>("kind", ["laptop", "", "Book", 5, None])
++def test_other_kinds_are_refused(lib, kind):
++    before = len(lib.rows("SELECT * FROM copies"))
++    reply = lib.api.post("/copies", {"work_id": "W-X-1", "kind": kind}, staff="s1")
++    assert reply.status == 400
++    assert set(reply.data["error"]) == {"code", "message"}
++    assert len(lib.rows("SELECT * FROM copies")) == before
++
++
++# R5
++def test_show_copy_returns_the_kind(lib):
++    copy = lib.copy("W-EQ-7", kind="equipment")
++    reply = lib.api.get(f"/copies/{copy}", member=lib.member())
++    assert reply.status == 200
++    assert reply.data["kind"] == "equipment"
++
++
++# R6
++def test_members_cannot_add_equipment(lib):
++    m = lib.member()
++    reply = lib.api.post("/copies", {"work_id": "W-EQ-1", "kind": "equipment"}, member=m)
++    assert reply.status == 403
++    assert lib.rows("SELECT * FROM copies") == []
+diff --git a/tests/test_equipment.py b/tests/test_equipment.py
+new file mode 100644
+index 0000000..f5b6176
+--- /dev/null
++++ b/tests/test_equipment.py
+@@ -0,0 +1,147 @@
++import logging
++
++from lendline import fines
++
++
++# R7
++def test_member_borrows_available_equipment(lib_dec):
++    lib = lib_dec
++    m, copy = lib.member(), lib.copy("W-EQ-1", kind="equipment")
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": copy}, member=m)
++    assert reply.status == 201
++    assert lib.api.get(f"/copies/{copy}", member=m).data["status"] == "on_loan"
++
++
++# R8
++def test_equipment_loan_is_due_in_3_days(lib_dec):
++    lib = lib_dec
++    m = lib.member()
++    loan = lib.loan(m, lib.copy("W-EQ-1", kind="equipment"))
++    assert loan["due_on"] == "2026-12-17"
++
++
++# R9
++def test_late_equipment_return_costs_500_cents_a_day(lib_dec):
++    lib = lib_dec
++    m = lib.member()
++    loan = lib.loan(m, lib.copy("W-EQ-1", kind="equipment"))
++    lib.clock.advance(days=5)                      # returned 2026-12-19, two days late
++    lib.give_back(loan["id"])
++    charged = lib.rows("SELECT * FROM fines WHERE loan_id = ?", loan["id"])
++    assert [(f["member_id"], f["amount_cents"]) for f in charged] == [(m, 1000)]
++
++
++# R10
++def test_equipment_loans_do_not_count_toward_the_limit(lib_dec):
++    lib = lib_dec
++    m = lib.member()
++    for i in range(10):
++        lib.loan(m, work=f"w{i}")
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": lib.copy("W-EQ-1", kind="equipment")}, member=m)
++    assert reply.status == 201
++
++
++# R11
++def test_only_one_piece_of_equipment_at_a_time(lib_dec):
++    lib = lib_dec
++    m = lib.member()
++    first = lib.copy("W-EQ-1", kind="equipment")
++    second = lib.copy("W-EQ-2", kind="equipment")
++    lib.loan(m, first)
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": second}, member=m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "already_has_equipment")
++    assert lib.api.get(f"/copies/{second}", member=m).data["status"] == "available"
++    assert lib.rows("SELECT * FROM loans WHERE copy_id = ?", second) == []
++
++
++# R13
++def test_returned_equipment_is_not_set_aside_for_a_hold(lib_dec):
++    lib = lib_dec
++    a, m5, m6 = lib.member(), lib.member(), lib.member()
++    lib.loan(a, lib.copy("W-EQ-1", kind="book"))           # a book of the same work, so the work is not equipment-only
++    loan = lib.loan(m5, lib.copy("W-EQ-1", kind="equipment"))
++    lib.hold(m6, work="W-EQ-1")
++    lib.give_back(loan["id"])
++    assert lib.api.get(f"/copies/{loan['copy_id']}", member=m5).data["status"] == "available"
++    assert lib.api.get(f"/members/{m6}/holds", member=m6).data["items"][0]["status"] == "waiting"
++    assert lib.rows("SELECT * FROM outbox") == []
++
++
++# R14
++def test_owing_anything_blocks_equipment(lib_dec):
++    lib = lib_dec
++    m = lib.member()
++    book = lib.loan(m)
++    lib.clock.advance(days=22)                             # one day late: 25 cents
++    lib.give_back(book["id"])
++    assert lib.balance(m) == 25
++    copy = lib.copy("W-EQ-1", kind="equipment")
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": copy}, member=m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "fines_owed")
++    assert lib.rows("SELECT * FROM loans WHERE copy_id = ?", copy) == []
++
++
++# R16
++def test_staff_equipment_changes_are_audited(lib_dec):
++    lib = lib_dec
++    m = lib.member()
++    loan = lib.api.post("/loans", {"member_id": m, "copy_id": lib.copy("W-EQ-1", kind="equipment")},
++                        staff="st-1").data
++    lib.clock.advance(days=5)                              # two days late, so a fine is charged
++    lib.api.post(f"/loans/{loan['id']}/return", staff="st-1")
++    fine = lib.rows("SELECT * FROM fines WHERE loan_id = ?", loan["id"])[0]
++    assert lib.api.post(f"/fines/{fine['id']}/pay", {"amount_cents": 1000}, staff="st-1").status == 200
++    audit = lib.rows("SELECT staff_id, action, entity, entity_id FROM audit_log ORDER BY id")
++    assert audit == [
++        {"staff_id": "st-1", "action": "loan.create", "entity": "loan", "entity_id": loan["id"]},
++        {"staff_id": "st-1", "action": "loan.return", "entity": "loan", "entity_id": loan["id"]},
++        {"staff_id": "st-1", "action": "fine.pay", "entity": "fine", "entity_id": fine["id"]},
++    ]
++
++
++# R17
++def test_refused_equipment_loan_is_not_audited(lib_dec):
++    lib = lib_dec
++    m = lib.member()
++    fines.charge(lib.app.ctx, m, None, 25)                 # the member owes 25 cents
++    copy = lib.copy("W-EQ-1", kind="equipment")
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": copy}, staff="st-1")
++    assert reply.status == 409
++    assert lib.rows("SELECT * FROM audit_log") == []
++    assert lib.api.get(f"/copies/{copy}", staff="s1").data["status"] == "available"
++
++
++# R18
++def test_another_member_cannot_read_an_equipment_loan(lib_dec):
++    lib = lib_dec
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a, lib.copy("W-EQ-1", kind="equipment"))
++    assert lib.api.get(f"/loans/{loan['id']}", member=b).status == 403
++    assert lib.api.get(f"/members/{a}/loans", member=b).status == 403
++
++
++# R19
++def test_application_log_has_no_name_email_or_card(lib_dec, caplog):
++    caplog.set_level(logging.DEBUG)
++    lib = lib_dec
++    reply = lib.api.post("/members", {"name": "Ana Example", "email": "ana@example.org",
++                                      "card_number": "C-0042"}, staff="s1")
++    m = reply.data["id"]
++    loan = lib.loan(m, lib.copy("W-EQ-1", kind="equipment"))
++    lib.give_back(loan["id"])
++    assert "Ana Example" not in caplog.text
++    assert "ana@example.org" not in caplog.text
++    assert "C-0042" not in caplog.text
++
++
++# R20
++def test_no_entry_pairs_a_work_with_a_member(lib_dec, caplog):
++    caplog.set_level(logging.DEBUG)
++    lib = lib_dec
++    m = lib.member()
++    copy = lib.copy("W-EQ-1", kind="equipment")
++    loan = lib.api.post("/loans", {"member_id": m, "copy_id": copy}, staff="st-1").data
++    lib.api.post(f"/loans/{loan['id']}/return", staff="st-1")
++    for row in lib.rows("SELECT * FROM audit_log"):
++        assert not ("W-EQ-1" in str(row) and str(m) in str(row))
++    assert "W-EQ-1" not in caplog.text
+diff --git a/tests/test_holds.py b/tests/test_holds.py
+index b6e569b..b7bf740 100644
+--- a/tests/test_holds.py
++++ b/tests/test_holds.py
+@@ -27,6 +27,15 @@ def test_cancelling_a_ready_hold_passes_the_copy_on(lib):
+     assert lib.api.get(f"/members/{c}/holds", member=c).data["items"][0]["status"] == "ready"
+ 
+ 
++# R12
++def test_no_hold_on_an_equipment_only_work(lib):
++    m = lib.member()
++    lib.copy("W-EQ-1", kind="equipment")
++    reply = lib.api.post("/holds", {"member_id": m, "work_id": "W-EQ-1"}, member=m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "equipment_no_hold")
++    assert lib.rows("SELECT * FROM holds") == []
++
++
+ def test_one_hold_per_work(lib):
+     m = lib.member()
+     lib.hold(m)
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+index c39dfdb..dce59f5 100644
+--- a/tests/test_loans.py
++++ b/tests/test_loans.py
+@@ -1,5 +1,7 @@
+ from datetime import date
+ 
++from lendline import fines
++
+ 
+ def test_borrow_sets_the_due_date(lib):
+     m = lib.member()
+@@ -48,6 +50,17 @@ def test_too_much_owed_blocks_borrowing(lib):
+     assert reply.data["error"]["code"] == "fines_owed"
+ 
+ 
++# R15
++def test_book_block_starts_at_1000_cents(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    fines.charge(lib.app.ctx, m, loan["id"], 999)
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": lib.copy()}, member=m).status == 201
++    fines.charge(lib.app.ctx, m, loan["id"], 1)
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": lib.copy()}, member=m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "fines_owed")
++
++
+ def test_members_cant_see_each_others_loans(lib):
+     a, b = lib.member(), lib.member()
+     loan = lib.loan(a)

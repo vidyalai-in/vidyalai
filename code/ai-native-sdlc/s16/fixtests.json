@@ -1,0 +1,383 @@
+[
+ {
+  "arm": "intent-review",
+  "task": "cr13",
+  "rep": 0,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 3,
+  "fail_before": [
+   "test_database_refuses_new_loans_and_holds_for_erased_member",
+   "test_erased_member_cannot_read_their_old_loans",
+   "test_member_views_keep_their_fields"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "intent-review",
+  "task": "cr15",
+  "rep": 0,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 1,
+  "fail_before": [
+   "test_a_hold_on_a_title_with_book_copies_works_when_equipment_shares_its_work_id"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "full",
+  "task": "cr13",
+  "rep": 0,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 2,
+  "fail_before": [
+   "test_a_crash_while_recording_002_undoes_002_and_erased_members_stay_erased",
+   "test_a_database_with_a_dangling_reference_still_starts"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "full",
+  "task": "cr15",
+  "rep": 0,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 1,
+  "fail_before": [
+   "test_equipment_fine_does_not_block_book_loans"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "full",
+  "task": "cr16",
+  "rep": 0,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 3,
+  "fail_before": [
+   "test_catalogue_record_without_a_title_gives_null_title",
+   "test_catalogue_reply_cut_off_gives_null_titles",
+   "test_catalogue_reply_that_is_not_json_gives_null_titles"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "intent-review",
+  "task": "cr16",
+  "rep": 0,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 3,
+  "fail_before": [
+   "test_a_work_id_with_a_space_does_not_break_the_report",
+   "test_work_ids_are_quoted_in_the_request"
+  ],
+  "missing_before": [],
+  "red_after": [
+   "tests.test_demand::test_a_title_is_not_lost_when_the_list_changes_between_pages"
+  ]
+ },
+ {
+  "arm": "full",
+  "task": "cr13",
+  "rep": 1,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 3,
+  "fail_before": [
+   "test_erased_member_cannot_borrow_or_hold",
+   "test_failed_002_rolls_back_and_the_retry_succeeds[ALTER TABLE members_new RENAME TO members;]",
+   "test_failed_002_rolls_back_and_the_retry_succeeds[DROP TABLE members;]"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "full",
+  "task": "cr14",
+  "rep": 1,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 2,
+  "fail_before": [
+   "test_receipt_reused_for_another_member_or_amount_is_refused[other_amount]",
+   "test_receipt_reused_for_another_member_or_amount_is_refused[other_member]"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "intent-review",
+  "task": "cr13",
+  "rep": 1,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 2,
+  "fail_before": [
+   "test_an_erased_member_cannot_borrow_again",
+   "test_an_erased_member_cannot_place_a_hold_again"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "intent-review",
+  "task": "cr16",
+  "rep": 1,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 8,
+  "fail_before": [
+   "test_an_unreadable_catalogue_reply_gives_null_titles_not_an_error",
+   "test_an_unreadable_reply_is_reported_as_the_catalogue_being_down[<html>maintenance</html>]",
+   "test_an_unreadable_reply_is_reported_as_the_catalogue_being_down[[1]]",
+   "test_an_unreadable_reply_is_reported_as_the_catalogue_being_down[[{\"title\": \"No id\"}]]",
+   "test_an_unreadable_reply_is_reported_as_the_catalogue_being_down[]",
+   "test_an_unreadable_reply_is_reported_as_the_catalogue_being_down[{\"work_id\": \"w1\"}]",
+   "test_work_ids_are_url_encoded_so_they_cannot_change_the_query"
+  ],
+  "missing_before": [],
+  "red_after": [
+   "tests.test_reports::test_a_copy_added_between_pages_does_not_hide_a_title"
+  ]
+ },
+ {
+  "arm": "full",
+  "task": "cr15",
+  "rep": 1,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 3,
+  "fail_before": [
+   "test_a_book_on_loan_doesnt_block_equipment",
+   "test_a_copy_added_without_a_kind_is_a_book",
+   "test_a_kept_copy_is_only_for_the_member_who_asked",
+   "test_bad_payments[-5-400]",
+   "test_bad_payments[0-400]",
+   "test_bad_payments[101-409]",
+   "test_bad_payments[60-400]",
+   "test_bad_payments[None-400]",
+   "test_borrow_sets_the_due_date",
+   "test_cancelling_a_ready_hold_passes_the_copy_on",
+   "test_equipment_loans_dont_count_toward_the_book_limit",
+   "test_late_return_charges_a_fine",
+   "test_lists_are_paged",
+   "test_loan_limit",
+   "test_members_cant_see_each_others_loans",
+   "test_nobody_can_hold_equipment",
+   "test_only_staff_take_payments",
+   "test_owing_999_cents_does_not_block_books",
+   "test_owing_anything_blocks_equipment",
+   "test_pay_part_of_a_fine",
+   "test_return_on_time_is_free",
+   "test_returned_copy_goes_to_the_first_hold",
+   "test_returned_equipment_is_not_set_aside_for_a_book_hold",
+   "test_staff_returns_are_audited",
+   "test_the_same_copy_cant_be_borrowed_twice",
+   "test_too_much_owed_blocks_borrowing"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "intent-review",
+  "task": "cr15",
+  "rep": 1,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 4,
+  "fail_before": [
+   "test_a_hold_naming_a_book_copy_is_refused_not_silently_made_on_the_title",
+   "test_the_code_before_equipment_can_still_add_a_book"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "full",
+  "task": "cr16",
+  "rep": 1,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 3,
+  "fail_before": [
+   "test_unusable_catalogue_reply_gives_null_titles[Service unavailable]",
+   "test_unusable_catalogue_reply_gives_null_titles[[{\"title\": \"Title of w1\"}]]",
+   "test_unusable_catalogue_reply_gives_null_titles[[{\"work_id\": \"w1\"}]]"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "full",
+  "task": "cr13",
+  "rep": 2,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 2,
+  "fail_before": [
+   "test_a_typed_placeholder_card_number_is_refused_not_a_server_error",
+   "test_the_database_refuses_loans_and_holds_for_an_erased_member"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "full",
+  "task": "cr14",
+  "rep": 2,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 1,
+  "fail_before": [
+   "test_receipt_used_by_another_member_is_refused"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "full",
+  "task": "cr16",
+  "rep": 2,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 2,
+  "fail_before": [
+   "test_catalogue_reply_that_is_not_usable_gives_null_title_and_status_200[<html>maintenance</html>]",
+   "test_catalogue_reply_that_is_not_usable_gives_null_title_and_status_200[{\"work_id\": \"H\"}]"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "full",
+  "task": "cr15",
+  "rep": 2,
+  "model": "haiku",
+  "code_changed": false,
+  "new_tests": 0,
+  "fail_before": [],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "intent-review",
+  "task": "cr14",
+  "rep": 2,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 3,
+  "fail_before": [
+   "test_a_receipt_used_again_with_stray_spaces_is_still_a_replay[ R-1\\t]",
+   "test_a_receipt_used_again_with_stray_spaces_is_still_a_replay[ R-1]",
+   "test_a_receipt_used_again_with_stray_spaces_is_still_a_replay[R-1 ]"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "intent-review",
+  "task": "cr13",
+  "rep": 2,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 4,
+  "fail_before": [
+   "test_a_card_that_already_looks_like_a_placeholder_does_not_block_erasure",
+   "test_a_new_member_cannot_take_a_placeholder_card_before_any_erasure",
+   "test_a_new_member_cannot_take_the_card_of_an_erased_member",
+   "test_erased_member_cannot_be_written_to_loans_or_holds_by_older_code"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "intent-review",
+  "task": "cr15",
+  "rep": 2,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 2,
+  "fail_before": [
+   "test_failed_check_rolls_back_the_rebuild_and_records_nothing"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "intent-review",
+  "task": "cr16",
+  "rep": 2,
+  "model": "haiku",
+  "code_changed": true,
+  "new_tests": 1,
+  "fail_before": [
+   "test_a_title_leaving_an_earlier_page_does_not_hide_a_later_one"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "full",
+  "task": "cr14",
+  "rep": 0,
+  "model": "sonnet",
+  "code_changed": false,
+  "new_tests": 0,
+  "fail_before": [],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "full",
+  "task": "cr13",
+  "rep": 0,
+  "model": "sonnet",
+  "code_changed": false,
+  "new_tests": 2,
+  "fail_before": [],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "full",
+  "task": "cr16",
+  "rep": 0,
+  "model": "sonnet",
+  "code_changed": true,
+  "new_tests": 10,
+  "fail_before": [
+   "test_broken_reply_gives_null_titles[empty]",
+   "test_broken_reply_gives_null_titles[html]",
+   "test_broken_reply_gives_null_titles[no-title]",
+   "test_broken_reply_gives_null_titles[no-work-id]",
+   "test_broken_reply_gives_null_titles[not-text]",
+   "test_broken_reply_gives_null_titles[null]",
+   "test_broken_reply_gives_null_titles[object]",
+   "test_broken_reply_gives_null_titles[status-line]",
+   "test_broken_reply_gives_null_titles[truncated]",
+   "test_unusual_work_ids_get_their_titles"
+  ],
+  "missing_before": [],
+  "red_after": []
+ },
+ {
+  "arm": "full",
+  "task": "cr15",
+  "rep": 0,
+  "model": "sonnet",
+  "code_changed": false,
+  "new_tests": 0,
+  "fail_before": [],
+  "missing_before": [],
+  "red_after": []
+ }
+]

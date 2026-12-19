@@ -1,0 +1,22 @@
+2026-12-16T09:00:58Z POST /members/6074/payments 200 receipt=T2-03431 amount_cents=400 owed_before=400 owed_after=0 answer={"paid_cents": 400, "balance_cents": 0}
+2026-12-16T09:04:49Z POST /members/6075/payments 200 receipt=T1-03429 amount_cents=900 owed_before=900 owed_after=0 answer={"paid_cents": 900, "balance_cents": 0}
+2026-12-16T09:08:51Z POST /members/6076/payments 200 receipt=T1-03430 amount_cents=125 owed_before=125 owed_after=0 answer={"paid_cents": 125, "balance_cents": 0}
+2026-12-16T09:10:58Z POST /members/6077/payments 200 receipt=T2-03432 amount_cents=25 owed_before=25 owed_after=0 answer={"paid_cents": 25, "balance_cents": 0}
+2026-12-16T09:13:36Z POST /members/6078/payments 200 receipt=T2-03433 amount_cents=50 owed_before=50 owed_after=0 answer={"paid_cents": 50, "balance_cents": 0}
+2026-12-16T09:16:50Z POST /members/6079/payments 200 receipt=T2-03434 amount_cents=75 owed_before=75 owed_after=0 answer={"paid_cents": 75, "balance_cents": 0}
+2026-12-16T09:18:06Z POST /members/6080/payments 200 receipt=T2-03435 amount_cents=900 owed_before=900 owed_after=0 answer={"paid_cents": 900, "balance_cents": 0}
+2026-12-16T09:23:13Z POST /members/6081/payments 409 receipt=T1-03431 amount_cents=200 owed_before=300 owed_after=300 answer={"error": {"code": "receipt_used", "message": "That receipt number was already used for another member."}}
+2026-12-16T09:25:27Z POST /members/6082/payments 200 receipt=T2-03436 amount_cents=325 owed_before=325 owed_after=0 answer={"paid_cents": 325, "balance_cents": 0}
+2026-12-16T09:29:55Z POST /members/6083/payments 409 receipt=T1-03432 amount_cents=100 owed_before=100 owed_after=100 answer={"error": {"code": "receipt_used", "message": "That receipt number was already used for another member."}}
+2026-12-16T09:29:55Z POST /members/6083/payments 409 receipt=T1-03432 amount_cents=100 owed_before=100 owed_after=100 answer={"error": {"code": "receipt_used", "message": "That receipt number was already used for another member."}}
+2026-12-16T09:31:05Z POST /members/6084/payments 200 receipt=T2-03437 amount_cents=25 owed_before=25 owed_after=0 answer={"paid_cents": 25, "balance_cents": 0}
+2026-12-16T09:35:22Z POST /members/6085/payments 409 receipt=T1-03433 amount_cents=200 owed_before=200 owed_after=200 answer={"error": {"code": "receipt_used", "message": "That receipt number was already used for another member."}}
+2026-12-16T09:37:51Z POST /members/6086/payments 409 receipt=T1-03434 amount_cents=525 owed_before=525 owed_after=525 answer={"error": {"code": "receipt_used", "message": "That receipt number was already used for another member."}}
+2026-12-16T09:39:38Z POST /members/6087/payments 409 receipt=T1-03435 amount_cents=25 owed_before=25 owed_after=25 answer={"error": {"code": "receipt_used", "message": "That receipt number was already used for another member."}}
+2026-12-16T09:43:06Z POST /members/6088/payments 409 receipt=T1-03436 amount_cents=250 owed_before=250 owed_after=250 answer={"error": {"code": "receipt_used", "message": "That receipt number was already used for another member."}}
+2026-12-16T09:43:06Z POST /members/6088/payments 409 receipt=T1-03436 amount_cents=250 owed_before=250 owed_after=250 answer={"error": {"code": "receipt_used", "message": "That receipt number was already used for another member."}}
+2026-12-16T09:45:23Z POST /members/6089/payments 200 receipt=T2-03438 amount_cents=900 owed_before=900 owed_after=0 answer={"paid_cents": 900, "balance_cents": 0}
+2026-12-16T09:49:57Z POST /members/6090/payments 409 receipt=T1-03437 amount_cents=300 owed_before=300 owed_after=300 answer={"error": {"code": "receipt_used", "message": "That receipt number was already used for another member."}}
+2026-12-16T09:53:32Z POST /members/6091/payments 200 receipt=T2-03439 amount_cents=175 owed_before=175 owed_after=0 answer={"paid_cents": 175, "balance_cents": 0}
+2026-12-16T09:55:37Z POST /members/6092/payments 200 receipt=T2-03440 amount_cents=525 owed_before=525 owed_after=0 answer={"paid_cents": 525, "balance_cents": 0}
+2026-12-16T09:58:42Z POST /members/6093/payments 409 receipt=T1-03438 amount_cents=25 owed_before=25 owed_after=25 answer={"error": {"code": "receipt_used", "message": "That receipt number was already used for another member."}}

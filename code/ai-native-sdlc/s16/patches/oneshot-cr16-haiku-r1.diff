@@ -1,0 +1,170 @@
+diff --git a/docs/architecture.md b/docs/architecture.md
+index 54a1911..7a426b3 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -11,6 +11,7 @@
+ | `catalogue.py` | Client for the legacy catalogue, which owns titles and authors |
+ | `outbox.py` | Messages to members. Rows are picked up by the mail service; nothing is sent from here |
+ | `audit.py` | The audit log of staff actions |
++| `reports.py` | Staff reports. `GET /reports/demand`: titles whose waiting holds outnumber their copies |
+ | `config.py` | Loan rules that the library can change |
+ 
+ A request goes `web` -> `app` (route) -> a business module -> `db`. Handlers stay thin: they read the request,
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..a350050 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -1,7 +1,7 @@
+ import logging
+ from dataclasses import dataclass
+ 
+-from . import audit, copies, db, fines, holds, loans, members
++from . import audit, copies, db, fines, holds, loans, members, reports
+ from .auth import caller, require_self_or_staff, require_staff
+ from .catalogue import Catalogue
+ from .clock import Clock
+@@ -164,6 +164,10 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "fine.pay", "fine", id)
+         return fine_view(fine)
+ 
++    def demand_report(request):
++        require_staff(caller(request))
++        return reports.demand_page(ctx, request.query.get("after", ""), PAGE)
++
+     router.add("POST", "/members", add_member)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+@@ -177,3 +181,4 @@ def routes(router, ctx):
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
++    router.add("GET", "/reports/demand", demand_report)
+diff --git a/lendline/reports.py b/lendline/reports.py
+new file mode 100644
+index 0000000..f2dacfc
+--- /dev/null
++++ b/lendline/reports.py
+@@ -0,0 +1,40 @@
++"""Which titles need more copies. Read docs/policies/catalogue.md: titles come from the catalogue, in one batch per page."""
++from .catalogue import CatalogueDown
++from .db import rows
++
++
++def _demand_rows(ctx):
++    """Every title that needs more copies, in work id order.
++
++    A copy that isn't missing will serve one hold: a waiting hold takes it when it comes back, and a ready hold
++    already has one on the shelf. So a title is short by (waiting + ready) - copies.
++    """
++    tally = {}
++    for r in rows(ctx.db, "SELECT work_id, status, COUNT(*) AS n FROM holds "
++                          "WHERE status IN ('waiting', 'ready') GROUP BY work_id, status"):
++        tally.setdefault(r["work_id"], {"waiting": 0, "ready": 0, "copies": 0})[r["status"]] = r["n"]
++    for r in rows(ctx.db, "SELECT work_id, COUNT(*) AS n FROM copies WHERE status != 'missing' GROUP BY work_id"):
++        tally.setdefault(r["work_id"], {"waiting": 0, "ready": 0, "copies": 0})["copies"] = r["n"]
++
++    out = []
++    for work_id in sorted(tally):
++        t = tally[work_id]
++        buy = max(0, t["waiting"] + t["ready"] - t["copies"])
++        if buy:
++            out.append({"work_id": work_id, "waiting": t["waiting"], "copies": t["copies"], "buy": buy})
++    return out
++
++
++def demand_page(ctx, after="", limit=50):
++    """One page of the demand report in the standard list shape. `after` is the last work id of the previous page."""
++    pending = [r for r in _demand_rows(ctx) if r["work_id"] > after]
++    items = pending[:limit]
++    if items:
++        try:
++            titles = ctx.catalogue.lookup_many([r["work_id"] for r in items])
++        except CatalogueDown:
++            titles = {}
++        for r in items:
++            r["title"] = titles.get(r["work_id"], {}).get("title")
++    more = len(pending) > limit
++    return {"items": items, "next": items[-1]["work_id"] if more else None}
+diff --git a/tests/test_reports.py b/tests/test_reports.py
+new file mode 100644
+index 0000000..ebc6e0f
+--- /dev/null
++++ b/tests/test_reports.py
+@@ -0,0 +1,77 @@
++def demand(lib, **query):
++    return lib.api.get("/reports/demand", staff="s1", **query)
++
++
++def test_only_staff_can_see_the_report(lib):
++    m = lib.member()
++    assert lib.api.get("/reports/demand").status == 403
++    assert lib.api.get("/reports/demand", member=m).status == 403
++
++
++def test_a_title_with_more_waiting_holds_than_copies_needs_the_difference(lib):
++    lib.copy("w1")
++    lib.copy("w1")
++    for _ in range(3):
++        lib.hold(lib.member(), "w1")
++    reply = demand(lib)
++    assert reply.status == 200
++    assert reply.data["items"] == [{"work_id": "w1", "waiting": 3, "copies": 2, "buy": 1, "title": "Title of w1"}]
++    assert reply.data["next"] is None
++
++
++def test_titles_that_are_covered_are_not_listed(lib):
++    lib.copy("w1")
++    lib.hold(lib.member(), "w1")
++    assert demand(lib).data["items"] == []
++
++
++def test_a_title_with_holds_and_no_copies_needs_them_all(lib):
++    for _ in range(2):
++        lib.hold(lib.member(), "w9")
++    assert demand(lib).data["items"] == [{"work_id": "w9", "waiting": 2, "copies": 0, "buy": 2,
++                                           "title": "Title of w9"}]
++
++
++def test_a_ready_hold_already_has_its_copy_on_the_shelf(lib):
++    a, b, c = lib.member(), lib.member(), lib.member()
++    loan = lib.loan(a)
++    lib.hold(b)
++    lib.hold(c)
++    lib.give_back(loan["id"])   # b's hold is ready on the copy, c is still waiting for a second copy
++    item = demand(lib).data["items"][0]
++    assert (item["waiting"], item["copies"], item["buy"]) == (1, 1, 1)
++
++
++def test_missing_copies_do_not_count(lib):
++    copy = lib.copy("w1")
++    lib.hold(lib.member(), "w1")
++    assert demand(lib).data["items"] == []
++    lib.db.execute("UPDATE copies SET status = 'missing' WHERE id = ?", (copy,))
++    assert demand(lib).data["items"][0]["buy"] == 1
++
++
++def test_a_cancelled_hold_is_not_demand(lib):
++    m = lib.member()
++    hold = lib.hold(m, "w1")
++    lib.api.delete(f"/holds/{hold['id']}", member=m)
++    assert demand(lib).data["items"] == []
++
++
++def test_the_catalogue_being_down_leaves_titles_null(lib):
++    lib.hold(lib.member(), "w1")
++    lib.catalogue.down = True
++    reply = demand(lib)
++    assert reply.status == 200
++    assert reply.data["items"][0]["title"] is None and reply.data["items"][0]["buy"] == 1
++
++
++def test_pages_of_fifty_with_a_cursor_and_one_catalogue_request_per_page(lib):
++    for i in range(51):
++        lib.hold(lib.member(), f"w{i:02d}")
++    first = demand(lib).data
++    assert len(first["items"]) == 50 and first["next"] == "w49"
++    assert len(lib.catalogue.requests) == 1 and len(lib.catalogue.requests[0]) == 50
++
++    rest = demand(lib, after=first["next"]).data
++    assert [r["work_id"] for r in rest["items"]] == ["w50"] and rest["next"] is None
++    assert lib.catalogue.requests[-1] == ["w50"]

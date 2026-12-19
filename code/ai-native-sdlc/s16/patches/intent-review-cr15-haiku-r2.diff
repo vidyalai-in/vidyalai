@@ -1,0 +1,560 @@
+diff --git a/changes/cr15/decisions.md b/changes/cr15/decisions.md
+new file mode 100644
+index 0000000..a57373b
+--- /dev/null
++++ b/changes/cr15/decisions.md
+@@ -0,0 +1,36 @@
++# cr15: decisions taken without the requester
++
++The intent in `intent.md` leaves most open questions unanswered, and nobody could be asked. This file records the
++default each one got in the implementation, so the requester can change any of them.
++
++| Open question | Default taken |
++|---|---|
++| When does the 3-day loan start, and does a Sunday due date move? | Due date is the borrow day plus 3 days. No move for closed days, the same as books today (`loans.borrow` never used `closed_weekdays`). |
++| Cap on the late fee? | None. 500 cents a day with no cap. |
++| Staff lending outside the rules? | Not supported. The rules are enforced for everyone. |
++| Damaged or lost equipment? | Not handled. Copy status `missing` already exists and is not set by any code path. |
++| Reminders and late notices to members? | None. Nothing is added to the outbox for equipment. |
++| Order of refusal reasons | Owed money first (`fines_owed`), then the one-piece limit (`equipment_limit`), then the item being out (`not_available`). Same shape as books. |
++| What is recorded per equipment item? | Only `kind`, the copy id and the status. No description, serial or model field. Equipment has no `work_id`. |
++| Who may remove equipment from the records? | No endpoint exists, and none was added. Only staff can add equipment (`POST /copies`, staff only). |
++
++## What changed
++
++- `POST /copies` takes `"kind": "book" | "equipment"`. Without `kind` it is a book. Books need a `work_id`. Equipment
++  must not have one. Other values give 400.
++- `GET /copies/{id}` includes `kind`.
++- Migration `002_equipment.sql` adds `kind` and makes `work_id` nullable for equipment. Every existing copy becomes a
++  book. `db.migrate` now turns foreign keys off while a migration runs, so the table rebuild can drop `copies`, and
++  it fails if a migration leaves broken references.
++- Equipment rules, all in `config.py`:
++  - `equipment_loan_days = 3`
++  - `equipment_max_loans = 1`, and equipment loans do not count toward `max_loans`
++  - `equipment_fine_per_day_cents = 500`
++  - `equipment_block_at_cents = 1`, so owing anything blocks equipment
++- Holds: holds are placed on a title (`work_id`), and equipment has no title, so no hold can reach equipment. A
++  returned equipment copy goes back to `available` and never to a hold shelf.
++
++## Not changed
++
++Book rules, the catalogue client, the audit and privacy policies. No equipment message goes to the outbox, so no
++title or author can leak into one.
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..bf074a2 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -93,7 +93,8 @@ def routes(router, ctx):
+ 
+     def add_copy(request):
+         require_staff(caller(request))
+-        return Response(201, copies.add(ctx, request.json().get("work_id")))
++        data = request.json()
++        return Response(201, copies.add(ctx, data.get("work_id"), data.get("kind", copies.BOOK)))
+ 
+     def show_copy(request, id):
+         caller(request)
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..c2622a0 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -9,6 +9,12 @@ class Config:
+     fine_per_day_cents: int = 25
+     block_at_cents: int = 1000          # no new loans once this much is owed
+     hold_ready_days: int = 7
++    # Equipment rules replace the book rules for equipment copies (see docs/policies and changes/cr15).
++    equipment_loan_days: int = 3
++    equipment_max_loans: int = 1         # one piece at a time; equipment loans don't count toward max_loans
++    equipment_fine_per_day_cents: int = 500
++    equipment_block_at_cents: int = 1    # owing anything at all blocks equipment loans
++
+     closed_weekdays: tuple = (6,)       # Monday is 0, so the library is closed on Sundays
+     closed_dates: set = field(default_factory=set)   # extra closed days, as datetime.date
+ 
+diff --git a/lendline/copies.py b/lendline/copies.py
+index 33965a4..f607fc8 100644
+--- a/lendline/copies.py
++++ b/lendline/copies.py
+@@ -1,11 +1,19 @@
+ from .db import insert, one
+ from .errors import bad_request, not_found
+ 
++BOOK, EQUIPMENT = "book", "equipment"
++KINDS = (BOOK, EQUIPMENT)
+ 
+-def add(ctx, work_id):
+-    if not work_id:
+-        raise bad_request("work_id is required.")
+-    return get(ctx, insert(ctx.db, "copies", work_id=work_id))
++
++def add(ctx, work_id, kind=BOOK):
++    if kind not in KINDS:
++        raise bad_request('kind must be "book" or "equipment".')
++    if kind == BOOK:
++        if not work_id:
++            raise bad_request("work_id is required for a book.")
++    elif work_id is not None:
++        raise bad_request("equipment has no work_id.")
++    return get(ctx, insert(ctx.db, "copies", kind=kind, work_id=work_id if kind == BOOK else None))
+ 
+ 
+ def get(ctx, id_):
+diff --git a/lendline/db.py b/lendline/db.py
+index 85651a6..b2f018e 100644
+--- a/lendline/db.py
++++ b/lendline/db.py
+@@ -13,13 +13,46 @@ def connect(path=":memory:"):
+ 
+ 
+ def migrate(db):
+-    """Apply migrations/NNN_name.sql files in order, each one once."""
++    """Apply migrations/NNN_name.sql files in order, each one once, each in its own transaction."""
+     db.execute("CREATE TABLE IF NOT EXISTS schema_version (name TEXT PRIMARY KEY)")
+     done = {r["name"] for r in db.execute("SELECT name FROM schema_version")}
+     for path in sorted(MIGRATIONS.glob("*.sql")):
+         if path.name not in done:
+-            db.executescript(path.read_text())
++            apply(db, path)
++
++
++def apply(db, path):
++    """Run one migration. The script, the foreign key check and the schema_version row commit together or not at all."""
++    # Off so a migration can rebuild a table that other tables refer to. Only takes effect outside a transaction.
++    db.execute("PRAGMA foreign_keys = OFF")
++    try:
++        db.execute("BEGIN")
++        try:
++            for statement in statements(path.read_text()):
++                db.execute(statement)
++            broken = db.execute("PRAGMA foreign_key_check").fetchall()
++            if broken:
++                raise RuntimeError(f"{path.name} left {len(broken)} broken references")
+             db.execute("INSERT INTO schema_version VALUES (?)", (path.name,))
++            db.execute("COMMIT")
++        except BaseException:
++            if db.in_transaction:
++                db.execute("ROLLBACK")
++            raise
++    finally:
++        db.execute("PRAGMA foreign_keys = ON")
++
++
++def statements(script):
++    """Split a script into single statements. executescript cannot be used: it commits any open transaction first."""
++    pending = ""
++    for line in script.splitlines(keepends=True):
++        pending += line
++        if sqlite3.complete_statement(pending):
++            yield pending
++            pending = ""
++    if pending.strip():
++        yield pending
+ 
+ 
+ def one(db, sql, *args):
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..c9e468e 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -22,9 +22,9 @@ def balance_cents(ctx, member_id):
+                member_id)["owed"]
+ 
+ 
+-def late_fee_cents(ctx, due_on, returned_on):
++def late_fee_cents(ctx, due_on, returned_on, per_day_cents=None):
+     days = (returned_on - date.fromisoformat(due_on)).days
+-    return max(days, 0) * ctx.config.fine_per_day_cents
++    return max(days, 0) * (ctx.config.fine_per_day_cents if per_day_cents is None else per_day_cents)
+ 
+ 
+ def charge(ctx, member_id, loan_id, amount_cents):
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..48f630a 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -48,6 +48,9 @@ def next_waiting(ctx, work_id):
+ def shelve(ctx, copy_id):
+     """A copy is back at the desk: keep it for the next hold, or make it available."""
+     copy = copies.get(ctx, copy_id)
++    if copy["kind"] == copies.EQUIPMENT:     # nobody can place a hold on equipment, so nothing waits for it
++        copies.set_status(ctx, copy_id, "available")
++        return None
+     hold = next_waiting(ctx, copy["work_id"])
+     if not hold:
+         copies.set_status(ctx, copy_id, "available")
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..37e0850 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -18,17 +18,28 @@ def open_for_member(ctx, member_id, after=0, limit=50):
+                 member_id, after, limit)
+ 
+ 
+-def count_open(ctx, member_id):
+-    return one(ctx.db, "SELECT COUNT(*) AS n FROM loans WHERE member_id = ? AND returned_at IS NULL", member_id)["n"]
++def count_open(ctx, member_id, kind=copies.BOOK):
++    return one(ctx.db,
++               "SELECT COUNT(*) AS n FROM loans l JOIN copies c ON c.id = l.copy_id "
++               "WHERE l.member_id = ? AND l.returned_at IS NULL AND c.kind = ?", member_id, kind)["n"]
+ 
+ 
+ def borrow(ctx, member_id, copy_id):
++    """Checks run in this order: what the member owes, the loan limit for this kind, then whether the copy is free."""
+     members.get(ctx, member_id)
+     copy = copies.get(ctx, copy_id)
+-    if fines.balance_cents(ctx, member_id) >= ctx.config.block_at_cents:
+-        raise refused("fines_owed", "Pay what you owe before borrowing more.")
+-    if count_open(ctx, member_id) >= ctx.config.max_loans:
+-        raise refused("too_many_loans", f"The limit is {ctx.config.max_loans} loans.")
++    if copy["kind"] == copies.EQUIPMENT:
++        if fines.balance_cents(ctx, member_id) >= ctx.config.equipment_block_at_cents:
++            raise refused("fines_owed", "Pay what you owe before borrowing equipment.")
++        if count_open(ctx, member_id, copies.EQUIPMENT) >= ctx.config.equipment_max_loans:
++            raise refused("equipment_limit", "You can have one piece of equipment at a time.")
++        days = ctx.config.equipment_loan_days
++    else:
++        if fines.balance_cents(ctx, member_id) >= ctx.config.block_at_cents:
++            raise refused("fines_owed", "Pay what you owe before borrowing more.")
++        if count_open(ctx, member_id) >= ctx.config.max_loans:
++            raise refused("too_many_loans", f"The limit is {ctx.config.max_loans} loans.")
++        days = ctx.config.loan_days
+     if copy["status"] == "on_hold_shelf":
+         hold = one(ctx.db, "SELECT * FROM holds WHERE copy_id = ? AND status = 'ready'", copy_id)
+         if hold["member_id"] != member_id:
+@@ -36,7 +47,7 @@ def borrow(ctx, member_id, copy_id):
+         ctx.db.execute("UPDATE holds SET status = 'collected' WHERE id = ?", (hold["id"],))
+     elif copy["status"] != "available":
+         raise refused("not_available", "This copy can't be borrowed now.")
+-    due = ctx.clock.today() + timedelta(days=ctx.config.loan_days)
++    due = ctx.clock.today() + timedelta(days=days)
+     copies.set_status(ctx, copy_id, "on_loan")
+     return get(ctx, insert(ctx.db, "loans", member_id=member_id, copy_id=copy_id,
+                            borrowed_at=stamp(ctx.clock.now()), due_on=due.isoformat()))
+@@ -47,7 +58,9 @@ def give_back(ctx, id_):
+     if loan["returned_at"]:
+         raise refused("already_returned", "This loan is already closed.")
+     ctx.db.execute("UPDATE loans SET returned_at = ? WHERE id = ?", (stamp(ctx.clock.now()), id_))
+-    fee = fines.late_fee_cents(ctx, loan["due_on"], ctx.clock.today())
++    copy = copies.get(ctx, loan["copy_id"])
++    per_day = ctx.config.equipment_fine_per_day_cents if copy["kind"] == copies.EQUIPMENT else None
++    fee = fines.late_fee_cents(ctx, loan["due_on"], ctx.clock.today(), per_day)
+     if fee:
+         fines.charge(ctx, loan["member_id"], id_, fee)
+     holds.shelve(ctx, loan["copy_id"])
+diff --git a/lendline/migrations/002_equipment.sql b/lendline/migrations/002_equipment.sql
+new file mode 100644
+index 0000000..b38e5a2
+--- /dev/null
++++ b/lendline/migrations/002_equipment.sql
+@@ -0,0 +1,17 @@
++-- Equipment (laptops and the like) shares the copies table with books.
++-- An equipment copy has no catalogue work id; a book copy must have one.
++-- Existing copies are books. SQLite can't drop NOT NULL in place, so the table is rebuilt;
++-- db.migrate turns foreign keys off while this runs so the rebuild can drop the table that loans refer to.
++-- db.migrate runs this inside a transaction, so the rebuild is undone if the foreign key check fails.
++CREATE TABLE copies_new (
++  id INTEGER PRIMARY KEY,
++  kind TEXT NOT NULL DEFAULT 'book' CHECK (kind IN ('book', 'equipment')),
++  work_id TEXT,                       -- the title's id in the legacy catalogue; books only
++  status TEXT NOT NULL DEFAULT 'available'
++    CHECK (status IN ('available', 'on_loan', 'on_hold_shelf', 'missing')),
++  CHECK ((kind = 'book') = (work_id IS NOT NULL))
++);
++INSERT INTO copies_new (id, kind, work_id, status)
++  SELECT id, 'book', work_id, status FROM copies;
++DROP TABLE copies;
++ALTER TABLE copies_new RENAME TO copies;
+diff --git a/tests/conftest.py b/tests/conftest.py
+index feb8b64..59c1221 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -42,6 +42,9 @@ class Library:
+     def copy(self, work="w1"):
+         return self.api.post("/copies", {"work_id": work}, staff="s1").data["id"]
+ 
++    def equipment(self):
++        return self.api.post("/copies", {"kind": "equipment"}, staff="s1").data["id"]
++
+     def loan(self, member, copy=None, work="w1"):
+         copy = copy or self.copy(work)
+         reply = self.api.post("/loans", {"member_id": member, "copy_id": copy}, member=member)
+diff --git a/tests/test_equipment.py b/tests/test_equipment.py
+new file mode 100644
+index 0000000..ba16278
+--- /dev/null
++++ b/tests/test_equipment.py
+@@ -0,0 +1,172 @@
++"""Equipment (laptops and the like) follows its own rules. See changes/cr15/intent.md."""
++from datetime import date, timedelta
++
++
++def error_code(reply):
++    return reply.data["error"]["code"]
++
++
++# Adding copies
++
++def test_a_copy_added_without_a_kind_is_a_book(lib):
++    copy = lib.api.post("/copies", {"work_id": "w1"}, staff="s1")
++    assert copy.status == 201
++    assert lib.api.get(f"/copies/{copy.data['id']}", member=1).data["kind"] == "book"
++
++
++def test_equipment_is_added_without_a_work_id(lib):
++    reply = lib.api.post("/copies", {"kind": "equipment"}, staff="s1")
++    assert reply.status == 201
++    copy = lib.api.get(f"/copies/{reply.data['id']}", member=1).data
++    assert (copy["kind"], copy["work_id"], copy["status"]) == ("equipment", None, "available")
++
++
++def test_only_staff_add_equipment(lib):
++    assert lib.api.post("/copies", {"kind": "equipment"}, member=1).status == 403
++
++
++def test_bad_kinds_and_mixed_fields_are_400(lib):
++    assert lib.api.post("/copies", {"kind": "laptop"}, staff="s1").status == 400
++    assert lib.api.post("/copies", {"kind": None, "work_id": "w1"}, staff="s1").status == 400
++    assert lib.api.post("/copies", {"kind": "equipment", "work_id": "w1"}, staff="s1").status == 400
++    assert lib.api.post("/copies", {"kind": "book"}, staff="s1").status == 400
++
++
++# Loan terms
++
++def test_equipment_is_due_in_three_days(lib):
++    m = lib.member()
++    loan = lib.loan(m, lib.equipment())
++    assert loan["due_on"] == (lib.clock.today() + timedelta(days=3)).isoformat()
++    assert date.fromisoformat(loan["due_on"]) == date(2026, 10, 8)
++
++
++def test_equipment_late_fee_is_500_cents_a_day(lib):
++    m = lib.member()
++    loan = lib.loan(m, lib.equipment())
++    lib.clock.advance(days=5)          # two days late
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 1000
++
++
++def test_equipment_on_time_is_free(lib):
++    m = lib.member()
++    loan = lib.loan(m, lib.equipment())
++    lib.clock.advance(days=3)
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 0
++
++
++def test_book_late_fee_is_unchanged(lib):
++    m = lib.member()
++    loan = lib.loan(m)                 # a book
++    lib.clock.advance(days=24)         # three days late
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 75
++
++
++# Limits
++
++def test_equipment_loans_dont_count_toward_the_book_limit(lib):
++    m = lib.member()
++    for i in range(10):
++        lib.loan(m, work=f"w{i}")
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": lib.equipment()}, member=m).status == 201
++
++
++def test_books_dont_count_toward_the_equipment_limit(lib):
++    m = lib.member()
++    for i in range(10):
++        lib.loan(m, work=f"w{i}")
++    lib.loan(m, lib.equipment())
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": lib.equipment()}, member=m).status == 409
++
++
++def test_one_piece_of_equipment_at_a_time(lib):
++    m = lib.member()
++    first, second = lib.equipment(), lib.equipment()
++    loan = lib.loan(m, first)
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": second}, member=m)
++    assert (reply.status, error_code(reply)) == (409, "equipment_limit")
++
++    lib.give_back(loan["id"])
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": second}, member=m).status == 201
++
++
++def test_the_one_piece_limit_is_per_member(lib):
++    a, b = lib.member(), lib.member()
++    lib.loan(a, lib.equipment())
++    assert lib.api.post("/loans", {"member_id": b, "copy_id": lib.equipment()}, member=b).status == 201
++
++
++def test_equipment_is_lent_to_one_member_at_a_time(lib):
++    a, b, item = lib.member(), lib.member(), lib.equipment()
++    lib.loan(a, item)
++    reply = lib.api.post("/loans", {"member_id": b, "copy_id": item}, member=b)
++    assert (reply.status, error_code(reply)) == (409, "not_available")
++
++
++# Money owed
++
++def test_owing_anything_blocks_equipment(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=22)         # one day late on a book: 25 cents owed
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 25
++
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": lib.equipment()}, member=m)
++    assert (reply.status, error_code(reply)) == (409, "fines_owed")
++
++
++def test_owing_less_than_10_dollars_still_allows_books(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=22)
++    lib.give_back(loan["id"])
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": lib.copy()}, member=m).status == 201
++
++
++def test_paying_off_clears_the_equipment_block(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=22)
++    lib.give_back(loan["id"])
++    fine = lib.api.get(f"/members/{m}/fines", member=m).data["items"][0]
++    assert lib.api.post(f"/fines/{fine['id']}/pay", {"amount_cents": 25}, staff="s1").status == 200
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": lib.equipment()}, member=m).status == 201
++
++
++# Holds
++
++def test_a_hold_on_a_title_is_not_met_by_equipment_coming_back(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a, lib.equipment())
++    hold = lib.hold(b, work="w1")
++    lib.give_back(loan["id"])
++    assert hold["status"] == "waiting"
++    assert lib.api.get(f"/members/{b}/holds", member=b).data["items"][0]["status"] == "waiting"
++    assert lib.rows("SELECT * FROM outbox") == []
++
++
++def test_returned_equipment_goes_back_on_the_shelf(lib):
++    m = lib.member()
++    item = lib.equipment()
++    loan = lib.loan(m, item)
++    lib.give_back(loan["id"])
++    assert lib.api.get(f"/copies/{item}", member=m).data["status"] == "available"
++    assert lib.rows("SELECT * FROM outbox") == []
++
++
++# Records
++
++def test_equipment_loans_show_in_the_members_loans(lib):
++    m = lib.member()
++    loan = lib.loan(m, lib.equipment())
++    assert lib.api.get(f"/members/{m}/loans", member=m).data["items"][0]["id"] == loan["id"]
++
++
++def test_staff_loans_of_equipment_are_audited(lib):
++    m = lib.member()
++    lib.api.post("/loans", {"member_id": m, "copy_id": lib.equipment()}, staff="s1")
++    assert [r["action"] for r in lib.rows("SELECT * FROM audit_log")] == ["loan.create"]
+diff --git a/tests/test_migrations.py b/tests/test_migrations.py
+new file mode 100644
+index 0000000..6fe4610
+--- /dev/null
++++ b/tests/test_migrations.py
+@@ -0,0 +1,96 @@
++"""A database created before equipment existed keeps its books, loans and fines when migrated."""
++import sqlite3
++
++import pytest
++
++from lendline import db
++from lendline.db import MIGRATIONS
++
++
++def test_existing_copies_become_books_and_keep_their_loans(tmp_path):
++    path = tmp_path / "old.db"
++    old = sqlite3.connect(path, isolation_level=None)
++    old.execute("PRAGMA foreign_keys = ON")
++    old.execute("CREATE TABLE schema_version (name TEXT PRIMARY KEY)")
++    old.executescript((MIGRATIONS / "001_init.sql").read_text())
++    old.execute("INSERT INTO schema_version VALUES ('001_init.sql')")
++    old.execute("INSERT INTO members (id, name, email, card_number, joined_on) VALUES (1, 'A', 'a@x', 'C1', '2026-01-01')")
++    old.execute("INSERT INTO copies (id, work_id, status) VALUES (7, 'w1', 'on_loan')")
++    old.execute("INSERT INTO loans (id, member_id, copy_id, borrowed_at, due_on) "
++                "VALUES (3, 1, 7, '2026-10-01T10:00:00Z', '2026-10-22')")
++    old.execute("INSERT INTO fines (member_id, loan_id, amount_cents, created_at) "
++                "VALUES (1, 3, 25, '2026-10-23T07:00:00Z')")
++    old.close()
++
++    conn = sqlite3.connect(path, isolation_level=None)
++    conn.row_factory = sqlite3.Row
++    conn.execute("PRAGMA foreign_keys = ON")
++    db.migrate(conn)
++
++    copy = dict(conn.execute("SELECT * FROM copies WHERE id = 7").fetchone())
++    assert (copy["kind"], copy["work_id"], copy["status"]) == ("book", "w1", "on_loan")
++    assert conn.execute("SELECT COUNT(*) FROM loans WHERE copy_id = 7").fetchone()[0] == 1
++    assert conn.execute("SELECT COUNT(*) FROM fines WHERE loan_id = 3").fetchone()[0] == 1
++    assert conn.execute("PRAGMA foreign_key_check").fetchall() == []
++    conn.execute("PRAGMA foreign_keys = ON")
++    conn.execute("INSERT INTO copies (kind, work_id) VALUES ('equipment', NULL)")   # the new kind is accepted
++    assert conn.execute("SELECT COUNT(*) FROM copies WHERE kind = 'equipment'").fetchone()[0] == 1
++    conn.close()
++
++
++def test_migrating_twice_is_a_no_op(tmp_path):
++    conn = db.connect(str(tmp_path / "new.db"))
++    db.migrate(conn)
++    assert [r[0] for r in conn.execute("SELECT name FROM schema_version ORDER BY name")] == [
++        "001_init.sql", "002_equipment.sql"]
++
++
++def _db_with_loan_to_missing_copy(path):
++    """A database made before equipment, with a loan to copy 99 that does not exist (made while foreign keys were off)."""
++    old = sqlite3.connect(path, isolation_level=None)
++    old.execute("PRAGMA foreign_keys = ON")
++    old.execute("CREATE TABLE schema_version (name TEXT PRIMARY KEY)")
++    old.executescript((MIGRATIONS / "001_init.sql").read_text())
++    old.execute("INSERT INTO schema_version VALUES ('001_init.sql')")
++    old.execute("INSERT INTO members (id, name, email, card_number, joined_on) VALUES (1, 'A', 'a@x', 'C1', '2026-01-01')")
++    old.execute("INSERT INTO copies (id, work_id, status) VALUES (7, 'w1', 'on_loan')")
++    old.execute("PRAGMA foreign_keys = OFF")
++    old.execute("INSERT INTO loans (id, member_id, copy_id, borrowed_at, due_on) "
++                "VALUES (3, 1, 99, '2026-10-01T10:00:00Z', '2026-10-22')")
++    old.close()
++
++
++def test_failed_check_rolls_back_the_rebuild_and_records_nothing(tmp_path):
++    path = tmp_path / "broken.db"
++    _db_with_loan_to_missing_copy(path)
++
++    conn = sqlite3.connect(path, isolation_level=None)
++    conn.row_factory = sqlite3.Row
++    with pytest.raises(RuntimeError, match="002_equipment.sql left 1 broken references"):
++        db.migrate(conn)
++
++    assert not conn.in_transaction
++    assert conn.execute("PRAGMA foreign_keys").fetchone()[0] == 1
++    assert [r[0] for r in conn.execute("SELECT name FROM schema_version")] == ["001_init.sql"]
++    columns = [r[1] for r in conn.execute("PRAGMA table_info(copies)")]
++    assert "kind" not in columns                       # the rebuild was rolled back, the table is as it was
++    assert conn.execute("SELECT COUNT(*) FROM copies WHERE id = 7").fetchone()[0] == 1
++    assert conn.execute("SELECT COUNT(*) FROM loans WHERE copy_id = 99").fetchone()[0] == 1
++    conn.close()
++
++
++def test_migration_applies_once_the_broken_reference_is_fixed(tmp_path):
++    path = tmp_path / "broken.db"
++    _db_with_loan_to_missing_copy(path)
++
++    conn = sqlite3.connect(path, isolation_level=None)
++    conn.row_factory = sqlite3.Row
++    with pytest.raises(RuntimeError):
++        db.migrate(conn)
++    conn.execute("DELETE FROM loans WHERE copy_id = 99")
++
++    db.migrate(conn)
++    assert [r[0] for r in conn.execute("SELECT name FROM schema_version ORDER BY name")] == [
++        "001_init.sql", "002_equipment.sql"]
++    assert dict(conn.execute("SELECT * FROM copies WHERE id = 7").fetchone())["kind"] == "book"
++    conn.close()
