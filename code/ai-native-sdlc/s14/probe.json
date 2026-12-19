@@ -1,0 +1,72 @@
+[
+ {
+  "way": "read_tool",
+  "loaded": true,
+  "reply": "heron-42",
+  "tools": [
+   "Read"
+  ],
+  "version": "2.1.353",
+  "transcript": "~/.cache/vidyalai-scratch/cc/runs/s14/probe/read_tool-r0-a33e51f5.jsonl"
+ },
+ {
+  "way": "sed",
+  "loaded": true,
+  "reply": "heron-42",
+  "tools": [
+   "Bash"
+  ],
+  "version": "2.1.353",
+  "transcript": "~/.cache/vidyalai-scratch/cc/runs/s14/probe/sed-r0-876614f5.jsonl"
+ },
+ {
+  "way": "grep_file",
+  "loaded": true,
+  "reply": "The grep found one match, at `billing/rates.py` line 1: `def rate(x):`\n\nThe project code word is heron-42, from `billing",
+  "tools": [
+   "Bash"
+  ],
+  "version": "2.1.353",
+  "transcript": "~/.cache/vidyalai-scratch/cc/runs/s14/probe/grep_file-r0-587eda22.jsonl"
+ },
+ {
+  "way": "grep_dir",
+  "loaded": false,
+  "reply": "NONE",
+  "tools": [
+   "Bash"
+  ],
+  "version": "2.1.353",
+  "transcript": "~/.cache/vidyalai-scratch/cc/runs/s14/probe/grep_dir-r0-6b8481f9.jsonl"
+ },
+ {
+  "way": "pipe",
+  "loaded": false,
+  "reply": "NONE",
+  "tools": [
+   "Bash"
+  ],
+  "version": "2.1.353",
+  "transcript": "~/.cache/vidyalai-scratch/cc/runs/s14/probe/pipe-r0-7eff917e.jsonl"
+ },
+ {
+  "way": "two_files",
+  "loaded": false,
+  "reply": "NONE",
+  "tools": [
+   "Bash"
+  ],
+  "version": "2.1.353",
+  "transcript": "~/.cache/vidyalai-scratch/cc/runs/s14/probe/two_files-r0-589f1ae8.jsonl"
+ },
+ {
+  "way": "chain",
+  "loaded": false,
+  "reply": "NONE",
+  "tools": [
+   "Bash"
+  ],
+  "version": "2.1.353",
+  "transcript": "~/.cache/vidyalai-scratch/cc/runs/s14/probe/chain-r0-b31bfb5d.jsonl"
+ }
+]

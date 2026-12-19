@@ -1,0 +1,1147 @@
+{
+ "n_runs": 72,
+ "arms": {
+  "none": {
+   "runs": 24,
+   "resolved": {
+    "mean": 0.75,
+    "ci": [
+     0.5,
+     0.9167
+    ],
+    "median": 1.0
+   },
+   "wilson": [
+    55.1,
+    88.0
+   ],
+   "timeouts": 2,
+   "no_cost": 2,
+   "first_step": {
+    "mean": 1,
+    "ci": [
+     1,
+     1
+    ],
+    "median": 1.0
+   },
+   "first_s": {
+    "mean": 3.7708,
+    "ci": [
+     3.0125,
+     4.65
+    ],
+    "median": 3.3499999999999996
+   },
+   "files": {
+    "mean": 2.4583,
+    "ci": [
+     1.5833,
+     3.5833
+    ],
+    "median": 2.0
+   },
+   "steps": {
+    "mean": 20.4167,
+    "ci": [
+     16.4167,
+     25.8333
+    ],
+    "median": 20.0
+   },
+   "tests": {
+    "mean": 3.9583,
+    "ci": [
+     2.9167,
+     5.0
+    ],
+    "median": 3.5
+   },
+   "pytest_s": {
+    "mean": 114.7917,
+    "ci": [
+     57.625,
+     182.2083
+    ],
+    "median": 69.0
+   },
+   "context_tokens": {
+    "mean": 955796.6667,
+    "ci": [
+     684990.8333,
+     1317280.6667
+    ],
+    "median": 806708.5
+   },
+   "output_tokens": {
+    "mean": 22097.5,
+    "ci": [
+     15657.2917,
+     29917.125
+    ],
+    "median": 17765.5
+   },
+   "cost": {
+    "mean": 0.03,
+    "ci": [
+     0.0233,
+     0.0377
+    ],
+    "median": 0.0261572
+   },
+   "wall": {
+    "mean": 359.4958,
+    "ci": [
+     221.6375,
+     544.1167
+    ],
+    "median": 243.55
+   },
+   "diff_lines": {
+    "mean": 68.125,
+    "ci": [
+     43.9583,
+     94.875
+    ],
+    "median": 60.0
+   }
+  },
+  "map": {
+   "runs": 24,
+   "resolved": {
+    "mean": 0.8333,
+    "ci": [
+     0.6667,
+     0.9583
+    ],
+    "median": 1.0
+   },
+   "wilson": [
+    64.1,
+    93.3
+   ],
+   "timeouts": 1,
+   "no_cost": 1,
+   "first_step": {
+    "mean": 1,
+    "ci": [
+     1,
+     1
+    ],
+    "median": 1.0
+   },
+   "first_s": {
+    "mean": 3.0708,
+    "ci": [
+     2.775,
+     3.3833
+    ],
+    "median": 3.1500000000000004
+   },
+   "files": {
+    "mean": 2.375,
+    "ci": [
+     1.375,
+     3.5
+    ],
+    "median": 2.0
+   },
+   "steps": {
+    "mean": 18.2083,
+    "ci": [
+     15.125,
+     21.0417
+    ],
+    "median": 18.5
+   },
+   "tests": {
+    "mean": 3.2917,
+    "ci": [
+     2.5417,
+     4.125
+    ],
+    "median": 3.0
+   },
+   "pytest_s": {
+    "mean": 42.0417,
+    "ci": [
+     25.125,
+     62.3333
+    ],
+    "median": 31.0
+   },
+   "context_tokens": {
+    "mean": 850915.6667,
+    "ci": [
+     682418.4167,
+     1026358.7083
+    ],
+    "median": 749248.0
+   },
+   "output_tokens": {
+    "mean": 23550.625,
+    "ci": [
+     16967.2083,
+     30664.5
+    ],
+    "median": 21717.5
+   },
+   "cost": {
+    "mean": 0.0299,
+    "ci": [
+     0.0235,
+     0.0365
+    ],
+    "median": 0.027523260000000004
+   },
+   "wall": {
+    "mean": 243.2458,
+    "ci": [
+     155.4917,
+     388.9667
+    ],
+    "median": 169.2
+   },
+   "diff_lines": {
+    "mean": 73.6667,
+    "ci": [
+     49.4167,
+     98.4167
+    ],
+    "median": 70.0
+   }
+  },
+  "area": {
+   "runs": 24,
+   "resolved": {
+    "mean": 0.7917,
+    "ci": [
+     0.5,
+     1
+    ],
+    "median": 1.0
+   },
+   "wilson": [
+    59.5,
+    90.8
+   ],
+   "timeouts": 0,
+   "no_cost": 0,
+   "first_step": {
+    "mean": 1,
+    "ci": [
+     1,
+     1
+    ],
+    "median": 1.0
+   },
+   "first_s": {
+    "mean": 3.4542,
+    "ci": [
+     3.1,
+     3.8458
+    ],
+    "median": 3.1500000000000004
+   },
+   "files": {
+    "mean": 2.375,
+    "ci": [
+     1.2917,
+     3.7917
+    ],
+    "median": 2.0
+   },
+   "steps": {
+    "mean": 14.4583,
+    "ci": [
+     11.4167,
+     17.7917
+    ],
+    "median": 13.0
+   },
+   "tests": {
+    "mean": 2.9167,
+    "ci": [
+     2.375,
+     3.5417
+    ],
+    "median": 3.0
+   },
+   "pytest_s": {
+    "mean": 45.125,
+    "ci": [
+     23.8333,
+     72.125
+    ],
+    "median": 26.0
+   },
+   "context_tokens": {
+    "mean": 629924.75,
+    "ci": [
+     463935.75,
+     809703.0833
+    ],
+    "median": 561277.0
+   },
+   "output_tokens": {
+    "mean": 19198.6667,
+    "ci": [
+     14350.0833,
+     24315.5
+    ],
+    "median": 16806.5
+   },
+   "cost": {
+    "mean": 0.024,
+    "ci": [
+     0.0195,
+     0.0288
+    ],
+    "median": 0.022386790000000004
+   },
+   "wall": {
+    "mean": 187.3708,
+    "ci": [
+     123.0375,
+     259.5708
+    ],
+    "median": 122.1
+   },
+   "diff_lines": {
+    "mean": 69.9583,
+    "ci": [
+     43.0833,
+     96.875
+    ],
+    "median": 59.5
+   }
+  }
+ },
+ "vs_none": {
+  "map-none": {
+   "resolved": {
+    "diff": 0.0833,
+    "ci": [
+     0.0,
+     0.2083
+    ],
+    "pct": 11.1,
+    "pct_ci": [
+     0.0,
+     35.7
+    ]
+   },
+   "first_step": {
+    "diff": 0,
+    "ci": [
+     0,
+     0
+    ],
+    "pct": 0.0,
+    "pct_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "first_s": {
+    "diff": -0.7,
+    "ci": [
+     -1.3917,
+     -0.0125
+    ],
+    "pct": -18.6,
+    "pct_ci": [
+     -30.4,
+     -0.4
+    ]
+   },
+   "files": {
+    "diff": -0.0833,
+    "ci": [
+     -0.5833,
+     0.4167
+    ],
+    "pct": -3.4,
+    "pct_ci": [
+     -23.3,
+     18.4
+    ]
+   },
+   "steps": {
+    "diff": -2.2083,
+    "ci": [
+     -5.8333,
+     0.75
+    ],
+    "pct": -10.8,
+    "pct_ci": [
+     -23.6,
+     4.2
+    ]
+   },
+   "tests": {
+    "diff": -0.6667,
+    "ci": [
+     -1.9167,
+     0.3333
+    ],
+    "pct": -16.8,
+    "pct_ci": [
+     -40.3,
+     9.9
+    ]
+   },
+   "pytest_s": {
+    "diff": -72.75,
+    "ci": [
+     -130.2917,
+     -20.875
+    ],
+    "pct": -63.4,
+    "pct_ci": [
+     -78.0,
+     -34.9
+    ]
+   },
+   "context_tokens": {
+    "diff": -104881.0,
+    "ci": [
+     -307734.2917,
+     50853.9583
+    ],
+    "pct": -11.0,
+    "pct_ci": [
+     -24.0,
+     7.0
+    ]
+   },
+   "output_tokens": {
+    "diff": 1453.125,
+    "ci": [
+     -1184.375,
+     4930.1667
+    ],
+    "pct": 6.6,
+    "pct_ci": [
+     -5.1,
+     26.6
+    ]
+   },
+   "cost": {
+    "diff": -0.0001,
+    "ci": [
+     -0.0021,
+     0.0021
+    ],
+    "pct": -0.5,
+    "pct_ci": [
+     -6.3,
+     7.3
+    ]
+   },
+   "wall": {
+    "diff": -116.25,
+    "ci": [
+     -178.825,
+     -55.7875
+    ],
+    "pct": -32.3,
+    "pct_ci": [
+     -45.4,
+     -20.1
+    ]
+   },
+   "diff_lines": {
+    "diff": 5.5417,
+    "ci": [
+     -3.5417,
+     17.5
+    ],
+    "pct": 8.1,
+    "pct_ci": [
+     -4.7,
+     31.3
+    ]
+   }
+  },
+  "area-none": {
+   "resolved": {
+    "diff": 0.0417,
+    "ci": [
+     -0.125,
+     0.25
+    ],
+    "pct": 5.6,
+    "pct_ci": [
+     -16.7,
+     37.5
+    ]
+   },
+   "first_step": {
+    "diff": 0,
+    "ci": [
+     0,
+     0
+    ],
+    "pct": 0.0,
+    "pct_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "first_s": {
+    "diff": -0.3167,
+    "ci": [
+     -1.175,
+     0.4833
+    ],
+    "pct": -8.4,
+    "pct_ci": [
+     -25.8,
+     15.9
+    ]
+   },
+   "files": {
+    "diff": -0.0833,
+    "ci": [
+     -0.5417,
+     0.5
+    ],
+    "pct": -3.4,
+    "pct_ci": [
+     -26.1,
+     19.6
+    ]
+   },
+   "steps": {
+    "diff": -5.9583,
+    "ci": [
+     -10.0833,
+     -2.2083
+    ],
+    "pct": -29.2,
+    "pct_ci": [
+     -42.3,
+     -12.1
+    ]
+   },
+   "tests": {
+    "diff": -1.0417,
+    "ci": [
+     -2.2917,
+     0.125
+    ],
+    "pct": -26.3,
+    "pct_ci": [
+     -47.2,
+     3.6
+    ]
+   },
+   "pytest_s": {
+    "diff": -69.6667,
+    "ci": [
+     -141.5,
+     -7.2083
+    ],
+    "pct": -60.7,
+    "pct_ci": [
+     -81.7,
+     -10.8
+    ]
+   },
+   "context_tokens": {
+    "diff": -325871.9167,
+    "ci": [
+     -638473.2917,
+     -66237.8333
+    ],
+    "pct": -34.1,
+    "pct_ci": [
+     -51.4,
+     -8.9
+    ]
+   },
+   "output_tokens": {
+    "diff": -2898.8333,
+    "ci": [
+     -8474.2917,
+     4032.3333
+    ],
+    "pct": -13.1,
+    "pct_ci": [
+     -29.8,
+     22.8
+    ]
+   },
+   "cost": {
+    "diff": -0.006,
+    "ci": [
+     -0.0107,
+     -0.0027
+    ],
+    "pct": -20.0,
+    "pct_ci": [
+     -30.1,
+     -10.6
+    ]
+   },
+   "wall": {
+    "diff": -172.125,
+    "ci": [
+     -320.05,
+     -45.2167
+    ],
+    "pct": -47.9,
+    "pct_ci": [
+     -63.9,
+     -19.0
+    ]
+   },
+   "diff_lines": {
+    "diff": 1.8333,
+    "ci": [
+     -8.6667,
+     16.625
+    ],
+    "pct": 2.7,
+    "pct_ci": [
+     -13.5,
+     27.2
+    ]
+   }
+  },
+  "area-map": {
+   "resolved": {
+    "diff": -0.0417,
+    "ci": [
+     -0.1667,
+     0.0833
+    ],
+    "pct": -5.0,
+    "pct_ci": [
+     -25.0,
+     10.5
+    ]
+   },
+   "first_step": {
+    "diff": 0,
+    "ci": [
+     0,
+     0
+    ],
+    "pct": 0.0,
+    "pct_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "first_s": {
+    "diff": 0.3833,
+    "ci": [
+     0.075,
+     0.7375
+    ],
+    "pct": 12.5,
+    "pct_ci": [
+     2.3,
+     24.8
+    ]
+   },
+   "files": {
+    "diff": 0.0,
+    "ci": [
+     -0.625,
+     0.4167
+    ],
+    "pct": 0.0,
+    "pct_ci": [
+     -26.3,
+     16.4
+    ]
+   },
+   "steps": {
+    "diff": -3.75,
+    "ci": [
+     -6.7917,
+     -0.9167
+    ],
+    "pct": -20.6,
+    "pct_ci": [
+     -35.4,
+     -5.4
+    ]
+   },
+   "tests": {
+    "diff": -0.375,
+    "ci": [
+     -1.2917,
+     0.5833
+    ],
+    "pct": -11.4,
+    "pct_ci": [
+     -33.0,
+     20.6
+    ]
+   },
+   "pytest_s": {
+    "diff": 3.0833,
+    "ci": [
+     -26.625,
+     35.625
+    ],
+    "pct": 7.3,
+    "pct_ci": [
+     -48.3,
+     114.5
+    ]
+   },
+   "context_tokens": {
+    "diff": -220990.9167,
+    "ci": [
+     -383985.625,
+     -61306.2917
+    ],
+    "pct": -26.0,
+    "pct_ci": [
+     -42.0,
+     -7.7
+    ]
+   },
+   "output_tokens": {
+    "diff": -4351.9583,
+    "ci": [
+     -8447.4583,
+     -334.5
+    ],
+    "pct": -18.5,
+    "pct_ci": [
+     -29.3,
+     -1.7
+    ]
+   },
+   "cost": {
+    "diff": -0.0059,
+    "ci": [
+     -0.01,
+     -0.0025
+    ],
+    "pct": -19.6,
+    "pct_ci": [
+     -29.0,
+     -9.5
+    ]
+   },
+   "wall": {
+    "diff": -55.875,
+    "ci": [
+     -168.9958,
+     48.1125
+    ],
+    "pct": -23.0,
+    "pct_ci": [
+     -47.1,
+     29.9
+    ]
+   },
+   "diff_lines": {
+    "diff": -3.7083,
+    "ci": [
+     -14.8333,
+     3.25
+    ],
+    "pct": -5.0,
+    "pct_ci": [
+     -21.9,
+     4.8
+    ]
+   }
+  }
+ },
+ "by_task": {
+  "sympy-cse-bound-scopes": {
+   "none": {
+    "resolved": 0.3333,
+    "first_step": 1,
+    "first_s": 2.4667,
+    "files": 2.3333,
+    "steps": 22.6667,
+    "tests": 6.3333,
+    "pytest_s": 84.6667,
+    "context_tokens": 1367562.6667,
+    "output_tokens": 44388.3333,
+    "cost": 0.0483,
+    "wall": 302.7333,
+    "diff_lines": 100
+   },
+   "map": {
+    "resolved": 0.6667,
+    "first_step": 1,
+    "first_s": 2.3667,
+    "files": 3.3333,
+    "steps": 17,
+    "tests": 2,
+    "pytest_s": 14.3333,
+    "context_tokens": 1065193,
+    "output_tokens": 42810.6667,
+    "cost": 0.0449,
+    "wall": 224.9667,
+    "diff_lines": 93.3333
+   },
+   "area": {
+    "resolved": 0.3333,
+    "first_step": 1,
+    "first_s": 2.9333,
+    "files": 1.3333,
+    "steps": 10,
+    "tests": 2,
+    "pytest_s": 7.3333,
+    "context_tokens": 454381.3333,
+    "output_tokens": 27361.3333,
+    "cost": 0.0276,
+    "wall": 137.3,
+    "diff_lines": 97.6667
+   }
+  },
+  "sympy-mod-float-args": {
+   "none": {
+    "resolved": 0.3333,
+    "first_step": 1,
+    "first_s": 3.8,
+    "files": 2,
+    "steps": 13.3333,
+    "tests": 6.3333,
+    "pytest_s": 300.3333,
+    "context_tokens": 528307.3333,
+    "output_tokens": 12955,
+    "cost": 0.0175,
+    "wall": 495.6333,
+    "diff_lines": 35.6667
+   },
+   "map": {
+    "resolved": 0.3333,
+    "first_step": 1,
+    "first_s": 2.9667,
+    "files": 1,
+    "steps": 9.6667,
+    "tests": 4.6667,
+    "pytest_s": 101.6667,
+    "context_tokens": 421709.6667,
+    "output_tokens": 11007.3333,
+    "cost": 0.0154,
+    "wall": 242.1,
+    "diff_lines": 30
+   },
+   "area": {
+    "resolved": 0,
+    "first_step": 1,
+    "first_s": 3.0667,
+    "files": 1.3333,
+    "steps": 8.6667,
+    "tests": 3.3333,
+    "pytest_s": 28.3333,
+    "context_tokens": 283332.3333,
+    "output_tokens": 11320.3333,
+    "cost": 0.0143,
+    "wall": 86.1667,
+    "diff_lines": 35
+   }
+  },
+  "sympy-rsolve-hyper-divisors": {
+   "none": {
+    "resolved": 0.3333,
+    "first_step": 1,
+    "first_s": 4.2667,
+    "files": 1.6667,
+    "steps": 36.6667,
+    "tests": 4,
+    "pytest_s": 33.3333,
+    "context_tokens": 1999608,
+    "output_tokens": 13264.6667,
+    "cost": 0.0436,
+    "wall": 924.5333,
+    "diff_lines": 47.6667
+   },
+   "map": {
+    "resolved": 0.6667,
+    "first_step": 1,
+    "first_s": 2.8333,
+    "files": 1,
+    "steps": 24,
+    "tests": 2.6667,
+    "pytest_s": 48.3333,
+    "context_tokens": 1302846.6667,
+    "output_tokens": 25066.3333,
+    "cost": 0.0402,
+    "wall": 725.4,
+    "diff_lines": 67
+   },
+   "area": {
+    "resolved": 1,
+    "first_step": 1,
+    "first_s": 3.2,
+    "files": 1,
+    "steps": 21.3333,
+    "tests": 4.6667,
+    "pytest_s": 60,
+    "context_tokens": 925596.6667,
+    "output_tokens": 30813.3333,
+    "cost": 0.0347,
+    "wall": 357.5,
+    "diff_lines": 26.3333
+   }
+  },
+  "sympy-algebraic-conjugate": {
+   "none": {
+    "resolved": 1,
+    "first_step": 1,
+    "first_s": 4.5667,
+    "files": 5.6667,
+    "steps": 22,
+    "tests": 2.6667,
+    "pytest_s": 81,
+    "context_tokens": 877922.3333,
+    "output_tokens": 16112,
+    "cost": 0.0248,
+    "wall": 231.5667,
+    "diff_lines": 17
+   },
+   "map": {
+    "resolved": 1,
+    "first_step": 1,
+    "first_s": 3.1667,
+    "files": 4.6667,
+    "steps": 21.3333,
+    "tests": 3.3333,
+    "pytest_s": 33,
+    "context_tokens": 905622.6667,
+    "output_tokens": 13852.3333,
+    "cost": 0.0235,
+    "wall": 127.8667,
+    "diff_lines": 19
+   },
+   "area": {
+    "resolved": 1,
+    "first_step": 1,
+    "first_s": 4.5,
+    "files": 5.3333,
+    "steps": 19.6667,
+    "tests": 3.6667,
+    "pytest_s": 126,
+    "context_tokens": 942587.6667,
+    "output_tokens": 12473.3333,
+    "cost": 0.0239,
+    "wall": 322.4333,
+    "diff_lines": 19
+   }
+  },
+  "sympy-imageset-critical-points": {
+   "none": {
+    "resolved": 1,
+    "first_step": 1,
+    "first_s": 6.2,
+    "files": 3.6667,
+    "steps": 16.3333,
+    "tests": 2,
+    "pytest_s": 105,
+    "context_tokens": 632505,
+    "output_tokens": 18209,
+    "cost": 0.0224,
+    "wall": 247.9333,
+    "diff_lines": 62.6667
+   },
+   "map": {
+    "resolved": 1,
+    "first_step": 1,
+    "first_s": 3.8,
+    "files": 4.6667,
+    "steps": 16.6667,
+    "tests": 2.3333,
+    "pytest_s": 45,
+    "context_tokens": 695514.3333,
+    "output_tokens": 19855.3333,
+    "cost": 0.0247,
+    "wall": 152.9333,
+    "diff_lines": 60.6667
+   },
+   "area": {
+    "resolved": 1,
+    "first_step": 1,
+    "first_s": 3.6,
+    "files": 5.3333,
+    "steps": 13.6667,
+    "tests": 2,
+    "pytest_s": 40.3333,
+    "context_tokens": 595109.3333,
+    "output_tokens": 15025.6667,
+    "cost": 0.0204,
+    "wall": 127.5333,
+    "diff_lines": 61
+   }
+  },
+  "sympy-smtlib-equality-sorts": {
+   "none": {
+    "resolved": 1,
+    "first_step": 1,
+    "first_s": 2.3667,
+    "files": 1,
+    "steps": 14.6667,
+    "tests": 4,
+    "pytest_s": 28,
+    "context_tokens": 710861,
+    "output_tokens": 25535.3333,
+    "cost": 0.0284,
+    "wall": 155.7333,
+    "diff_lines": 137.6667
+   },
+   "map": {
+    "resolved": 1,
+    "first_step": 1,
+    "first_s": 2.8667,
+    "files": 1,
+    "steps": 18,
+    "tests": 5,
+    "pytest_s": 13.3333,
+    "context_tokens": 912464.3333,
+    "output_tokens": 30308.6667,
+    "cost": 0.0344,
+    "wall": 157.1667,
+    "diff_lines": 136.6667
+   },
+   "area": {
+    "resolved": 1,
+    "first_step": 1,
+    "first_s": 3.7,
+    "files": 1,
+    "steps": 12,
+    "tests": 2.6667,
+    "pytest_s": 12.3333,
+    "context_tokens": 497215,
+    "output_tokens": 21117,
+    "cost": 0.0237,
+    "wall": 114.2,
+    "diff_lines": 134.6667
+   }
+  },
+  "sympy-sympify-literal-fractions": {
+   "none": {
+    "resolved": 1,
+    "first_step": 1,
+    "first_s": 3.6333,
+    "files": 2,
+    "steps": 17.3333,
+    "tests": 2.3333,
+    "pytest_s": 225.3333,
+    "context_tokens": 847558,
+    "output_tokens": 32088,
+    "cost": 0.0348,
+    "wall": 377.3,
+    "diff_lines": 92.6667
+   },
+   "map": {
+    "resolved": 1,
+    "first_step": 1,
+    "first_s": 2.8667,
+    "files": 2,
+    "steps": 16.3333,
+    "tests": 2,
+    "pytest_s": 22,
+    "context_tokens": 794736.3333,
+    "output_tokens": 30516,
+    "cost": 0.0338,
+    "wall": 168.1,
+    "diff_lines": 89
+   },
+   "area": {
+    "resolved": 1,
+    "first_step": 1,
+    "first_s": 2.7333,
+    "files": 2,
+    "steps": 19.6667,
+    "tests": 2.6667,
+    "pytest_s": 58.3333,
+    "context_tokens": 939476.3333,
+    "output_tokens": 24371.6667,
+    "cost": 0.032,
+    "wall": 256.4667,
+    "diff_lines": 86.3333
+   }
+  },
+  "sympy-triangle-radii-polydist": {
+   "none": {
+    "resolved": 1,
+    "first_step": 1,
+    "first_s": 2.8667,
+    "files": 1.3333,
+    "steps": 20.3333,
+    "tests": 4,
+    "pytest_s": 60.6667,
+    "context_tokens": 682049,
+    "output_tokens": 14227.6667,
+    "cost": 0.0203,
+    "wall": 140.5333,
+    "diff_lines": 51.6667
+   },
+   "map": {
+    "resolved": 1,
+    "first_step": 1,
+    "first_s": 3.7,
+    "files": 1.3333,
+    "steps": 22.6667,
+    "tests": 4.3333,
+    "pytest_s": 58.6667,
+    "context_tokens": 709238.3333,
+    "output_tokens": 14988.3333,
+    "cost": 0.022,
+    "wall": 147.4333,
+    "diff_lines": 93.6667
+   },
+   "area": {
+    "resolved": 1,
+    "first_step": 1,
+    "first_s": 3.9,
+    "files": 1.6667,
+    "steps": 10.6667,
+    "tests": 2.3333,
+    "pytest_s": 28.3333,
+    "context_tokens": 401699.3333,
+    "output_tokens": 11106.6667,
+    "cost": 0.0156,
+    "wall": 97.3667,
+    "diff_lines": 99.6667
+   }
+  }
+ },
+ "area_notes": {
+  "before_first_edit": 11,
+  "loaded_by_rule": 20,
+  "opened_by_hand": 0,
+  "runs": 24
+ },
+ "foreign": [
+  [
+   "sympy-imageset-critical-points",
+   "map",
+   1,
+   [
+    "/tmp/cc-lab-1000/runs/sympy-scratch"
+   ]
+  ],
+  [
+   "sympy-smtlib-equality-sorts",
+   "map",
+   1,
+   [
+    "/tmp/cc-lab-1000/runs/scratch_new_func.py",
+    "/tmp/cc-lab-1000/runs/scratch_new_func.py"
+   ]
+  ],
+  [
+   "sympy-rsolve-hyper-divisors",
+   "area",
+   2,
+   [
+    "/tmp/cc-lab-1000/runs/recurr_backup.py"
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,621 @@
+{
+ "n_runs": 48,
+ "arms": {
+  "dis_none": {
+   "runs": 24,
+   "resolved": {
+    "mean": 0.9167,
+    "ci": [
+     0.7917,
+     1
+    ],
+    "median": 1.0
+   },
+   "wilson": [
+    74.2,
+    97.7
+   ],
+   "timeouts": 2,
+   "no_cost": 1,
+   "first_step": {
+    "mean": 4.8333,
+    "ci": [
+     4.125,
+     5.5833
+    ],
+    "median": 4.0
+   },
+   "first_s": {
+    "mean": 23.4583,
+    "ci": [
+     11.1125,
+     39.725
+    ],
+    "median": 12.25
+   },
+   "files": {
+    "mean": 3.2083,
+    "ci": [
+     2.2917,
+     4.4167
+    ],
+    "median": 3.0
+   },
+   "steps": {
+    "mean": 25.125,
+    "ci": [
+     22.1667,
+     28.4583
+    ],
+    "median": 24.0
+   },
+   "tests": {
+    "mean": 3.8333,
+    "ci": [
+     2.9167,
+     4.75
+    ],
+    "median": 4.0
+   },
+   "pytest_s": {
+    "mean": 96.4167,
+    "ci": [
+     58.6667,
+     133.1667
+    ],
+    "median": 106.5
+   },
+   "context_tokens": {
+    "mean": 1291355.875,
+    "ci": [
+     1007579.1667,
+     1639514.2083
+    ],
+    "median": 1149506.0
+   },
+   "output_tokens": {
+    "mean": 27936.9167,
+    "ci": [
+     20573.7917,
+     35714.7083
+    ],
+    "median": 23976.0
+   },
+   "cost": {
+    "mean": 0.045,
+    "ci": [
+     0.0293,
+     0.0691
+    ],
+    "median": 0.03409919
+   },
+   "wall": {
+    "mean": 438.4458,
+    "ci": [
+     274.4708,
+     615.1083
+    ],
+    "median": 321.5
+   },
+   "diff_lines": {
+    "mean": 67.0833,
+    "ci": [
+     41.8333,
+     93.4167
+    ],
+    "median": 68.0
+   }
+  },
+  "dis_map": {
+   "runs": 24,
+   "resolved": {
+    "mean": 0.875,
+    "ci": [
+     0.7083,
+     1
+    ],
+    "median": 1.0
+   },
+   "wilson": [
+    69.0,
+    95.7
+   ],
+   "timeouts": 0,
+   "no_cost": 0,
+   "first_step": {
+    "mean": 2.2083,
+    "ci": [
+     2.0417,
+     2.4167
+    ],
+    "median": 2.0
+   },
+   "first_s": {
+    "mean": 5.5333,
+    "ci": [
+     5.0542,
+     6.0167
+    ],
+    "median": 5.25
+   },
+   "files": {
+    "mean": 2.5,
+    "ci": [
+     1.6667,
+     3.5417
+    ],
+    "median": 2.0
+   },
+   "steps": {
+    "mean": 21.2917,
+    "ci": [
+     17.5833,
+     26.5
+    ],
+    "median": 20.0
+   },
+   "tests": {
+    "mean": 4.0417,
+    "ci": [
+     3.0,
+     5.375
+    ],
+    "median": 3.0
+   },
+   "pytest_s": {
+    "mean": 61.5,
+    "ci": [
+     31.375,
+     94.5
+    ],
+    "median": 30.0
+   },
+   "context_tokens": {
+    "mean": 1144947.8333,
+    "ci": [
+     830710.4167,
+     1627954.25
+    ],
+    "median": 904068.5
+   },
+   "output_tokens": {
+    "mean": 27088.5417,
+    "ci": [
+     18929.0417,
+     36785.375
+    ],
+    "median": 22603.5
+   },
+   "cost": {
+    "mean": 0.04,
+    "ci": [
+     0.0264,
+     0.0615
+    ],
+    "median": 0.029085815
+   },
+   "wall": {
+    "mean": 238.7958,
+    "ci": [
+     167.5667,
+     334.0708
+    ],
+    "median": 202.05
+   },
+   "diff_lines": {
+    "mean": 75.125,
+    "ci": [
+     46.4583,
+     105.25
+    ],
+    "median": 65.5
+   }
+  }
+ },
+ "vs_none": {
+  "dis_map-dis_none": {
+   "resolved": {
+    "diff": -0.0417,
+    "ci": [
+     -0.1667,
+     0.0833
+    ],
+    "pct": -4.5,
+    "pct_ci": [
+     -19.0,
+     10.0
+    ]
+   },
+   "first_step": {
+    "diff": -2.625,
+    "ci": [
+     -3.375,
+     -1.9583
+    ],
+    "pct": -54.3,
+    "pct_ci": [
+     -60.9,
+     -47.4
+    ]
+   },
+   "first_s": {
+    "diff": -17.925,
+    "ci": [
+     -34.2375,
+     -5.4875
+    ],
+    "pct": -76.4,
+    "pct_ci": [
+     -85.8,
+     -49.8
+    ]
+   },
+   "files": {
+    "diff": -0.7083,
+    "ci": [
+     -1.375,
+     -0.125
+    ],
+    "pct": -22.1,
+    "pct_ci": [
+     -36.4,
+     -4.1
+    ]
+   },
+   "steps": {
+    "diff": -3.8333,
+    "ci": [
+     -6.625,
+     -0.7917
+    ],
+    "pct": -15.3,
+    "pct_ci": [
+     -26.4,
+     -3.0
+    ]
+   },
+   "tests": {
+    "diff": 0.2083,
+    "ci": [
+     -0.9583,
+     1.625
+    ],
+    "pct": 5.4,
+    "pct_ci": [
+     -22.5,
+     47.6
+    ]
+   },
+   "pytest_s": {
+    "diff": -34.9167,
+    "ci": [
+     -63.5,
+     -1.5417
+    ],
+    "pct": -36.2,
+    "pct_ci": [
+     -60.3,
+     -1.8
+    ]
+   },
+   "context_tokens": {
+    "diff": -146408.0417,
+    "ci": [
+     -342541.5417,
+     70195.5
+    ],
+    "pct": -11.3,
+    "pct_ci": [
+     -26.7,
+     4.9
+    ]
+   },
+   "output_tokens": {
+    "diff": -848.375,
+    "ci": [
+     -3552.25,
+     2431.0833
+    ],
+    "pct": -3.0,
+    "pct_ci": [
+     -13.2,
+     7.6
+    ]
+   },
+   "cost": {
+    "diff": -0.005,
+    "ci": [
+     -0.0082,
+     -0.0019
+    ],
+    "pct": -11.1,
+    "pct_ci": [
+     -16.1,
+     -5.5
+    ]
+   },
+   "wall": {
+    "diff": -199.65,
+    "ci": [
+     -313.2833,
+     -94.975
+    ],
+    "pct": -45.5,
+    "pct_ci": [
+     -56.4,
+     -32.0
+    ]
+   },
+   "diff_lines": {
+    "diff": 8.0417,
+    "ci": [
+     0.4583,
+     19.25
+    ],
+    "pct": 12.0,
+    "pct_ci": [
+     0.6,
+     28.7
+    ]
+   }
+  }
+ },
+ "by_task": {
+  "sympy-cse-bound-scopes": {
+   "dis_none": {
+    "resolved": 1,
+    "first_step": 3.6667,
+    "first_s": 12.7333,
+    "files": 3,
+    "steps": 23,
+    "tests": 3,
+    "pytest_s": 96.3333,
+    "context_tokens": 1422184.3333,
+    "output_tokens": 38084.6667,
+    "cost": 0.0461,
+    "wall": 307.7,
+    "diff_lines": 103.6667
+   },
+   "dis_map": {
+    "resolved": 0.6667,
+    "first_step": 2,
+    "first_s": 5.3667,
+    "files": 2.3333,
+    "steps": 20,
+    "tests": 2.6667,
+    "pytest_s": 20.3333,
+    "context_tokens": 1126851.3333,
+    "output_tokens": 38015.3333,
+    "cost": 0.0421,
+    "wall": 221.3333,
+    "diff_lines": 108
+   }
+  },
+  "sympy-mod-float-args": {
+   "dis_none": {
+    "resolved": 0.6667,
+    "first_step": 5.3333,
+    "first_s": 13.2,
+    "files": 2,
+    "steps": 24.3333,
+    "tests": 5.3333,
+    "pytest_s": 182,
+    "context_tokens": 979691.3333,
+    "output_tokens": 19010,
+    "cost": 0.0268,
+    "wall": 486.3,
+    "diff_lines": 26.6667
+   },
+   "dis_map": {
+    "resolved": 0.3333,
+    "first_step": 2.6667,
+    "first_s": 6.3667,
+    "files": 2,
+    "steps": 15,
+    "tests": 5.6667,
+    "pytest_s": 106.6667,
+    "context_tokens": 724462.6667,
+    "output_tokens": 16766.3333,
+    "cost": 0.0229,
+    "wall": 274.0,
+    "diff_lines": 34.3333
+   }
+  },
+  "sympy-rsolve-hyper-divisors": {
+   "dis_none": {
+    "resolved": 0.6667,
+    "first_step": 4,
+    "first_s": 11.1,
+    "files": 2,
+    "steps": 34,
+    "tests": 3.6667,
+    "pytest_s": 88.3333,
+    "context_tokens": 2262315,
+    "output_tokens": 45395.6667,
+    "cost": 0.1223,
+    "wall": 834.6,
+    "diff_lines": 71.3333
+   },
+   "dis_map": {
+    "resolved": 1,
+    "first_step": 2,
+    "first_s": 4.5667,
+    "files": 1,
+    "steps": 37.6667,
+    "tests": 8,
+    "pytest_s": 137.3333,
+    "context_tokens": 2680772.3333,
+    "output_tokens": 53995.6667,
+    "cost": 0.1096,
+    "wall": 528.1667,
+    "diff_lines": 64.3333
+   }
+  },
+  "sympy-algebraic-conjugate": {
+   "dis_none": {
+    "resolved": 1,
+    "first_step": 5.3333,
+    "first_s": 16.1333,
+    "files": 4.6667,
+    "steps": 28,
+    "tests": 4.3333,
+    "pytest_s": 113.6667,
+    "context_tokens": 1184048.3333,
+    "output_tokens": 16194.3333,
+    "cost": 0.0289,
+    "wall": 269.9333,
+    "diff_lines": 16
+   },
+   "dis_map": {
+    "resolved": 1,
+    "first_step": 2,
+    "first_s": 4.6667,
+    "files": 5.3333,
+    "steps": 22,
+    "tests": 4,
+    "pytest_s": 59.6667,
+    "context_tokens": 1007473.3333,
+    "output_tokens": 14456.3333,
+    "cost": 0.0254,
+    "wall": 152.0,
+    "diff_lines": 18
+   }
+  },
+  "sympy-imageset-critical-points": {
+   "dis_none": {
+    "resolved": 1,
+    "first_step": 6.6667,
+    "first_s": 56.0,
+    "files": 6.6667,
+    "steps": 21.3333,
+    "tests": 2.6667,
+    "pytest_s": 150.3333,
+    "context_tokens": 936931.6667,
+    "output_tokens": 19551.6667,
+    "cost": 0.0274,
+    "wall": 770.7333,
+    "diff_lines": 58.3333
+   },
+   "dis_map": {
+    "resolved": 1,
+    "first_step": 2,
+    "first_s": 5.2333,
+    "files": 4,
+    "steps": 22,
+    "tests": 2.6667,
+    "pytest_s": 105.6667,
+    "context_tokens": 1083127,
+    "output_tokens": 21372.6667,
+    "cost": 0.0303,
+    "wall": 278.4667,
+    "diff_lines": 63
+   }
+  },
+  "sympy-smtlib-equality-sorts": {
+   "dis_none": {
+    "resolved": 1,
+    "first_step": 3.6667,
+    "first_s": 9.2,
+    "files": 2,
+    "steps": 18.6667,
+    "tests": 6,
+    "pytest_s": 16.3333,
+    "context_tokens": 997808,
+    "output_tokens": 31355.3333,
+    "cost": 0.0361,
+    "wall": 168.7667,
+    "diff_lines": 133
+   },
+   "dis_map": {
+    "resolved": 1,
+    "first_step": 2,
+    "first_s": 6.5333,
+    "files": 1.3333,
+    "steps": 15,
+    "tests": 3.6667,
+    "pytest_s": 13.3333,
+    "context_tokens": 761393.3333,
+    "output_tokens": 26366.3333,
+    "cost": 0.0302,
+    "wall": 148.1333,
+    "diff_lines": 138.6667
+   }
+  },
+  "sympy-sympify-literal-fractions": {
+   "dis_none": {
+    "resolved": 1,
+    "first_step": 6,
+    "first_s": 60.8333,
+    "files": 3,
+    "steps": 29,
+    "tests": 4,
+    "pytest_s": 103.6667,
+    "context_tokens": 1738547,
+    "output_tokens": 37851.3333,
+    "cost": 0.0488,
+    "wall": 541.0,
+    "diff_lines": 88.3333
+   },
+   "dis_map": {
+    "resolved": 1,
+    "first_step": 2.6667,
+    "first_s": 6.1,
+    "files": 2,
+    "steps": 20,
+    "tests": 2.6667,
+    "pytest_s": 22,
+    "context_tokens": 1097862,
+    "output_tokens": 31778.6667,
+    "cost": 0.0381,
+    "wall": 191.8,
+    "diff_lines": 132
+   }
+  },
+  "sympy-triangle-radii-polydist": {
+   "dis_none": {
+    "resolved": 1,
+    "first_step": 4,
+    "first_s": 8.4667,
+    "files": 2.3333,
+    "steps": 22.6667,
+    "tests": 1.6667,
+    "pytest_s": 20.6667,
+    "context_tokens": 809321.3333,
+    "output_tokens": 16052.3333,
+    "cost": 0.0233,
+    "wall": 128.5333,
+    "diff_lines": 39.3333
+   },
+   "dis_map": {
+    "resolved": 1,
+    "first_step": 2.3333,
+    "first_s": 5.4333,
+    "files": 2,
+    "steps": 18.6667,
+    "tests": 3,
+    "pytest_s": 27,
+    "context_tokens": 677640.6667,
+    "output_tokens": 13957,
+    "cost": 0.021,
+    "wall": 116.4667,
+    "diff_lines": 42.6667
+   }
+  }
+ },
+ "area_notes": {
+  "before_first_edit": 0,
+  "loaded_by_rule": 0,
+  "opened_by_hand": 0,
+  "runs": 0
+ },
+ "foreign": [
+  [
+   "sympy-sympify-literal-fractions",
+   "dis_none",
+   0,
+   [
+    "/tmp/cc-lab-1000/runs/dis-sympy-literal-fractions-91e33bf4"
+   ]
+  ]
+ ]
+}
