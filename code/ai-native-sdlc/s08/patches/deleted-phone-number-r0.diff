@@ -1,0 +1,73 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..fcdb0a3 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -85,7 +85,8 @@ def routes(router, ctx):
+     def add_member(request):
+         require_staff(caller(request))
+         data = request.json()
+-        return Response(201, members.add(ctx, data.get("name"), data.get("email"), data.get("card_number")))
++        return Response(201, members.add(ctx, data.get("name"), data.get("email"), data.get("card_number"),
++                                         phone=data.get("phone")))
+ 
+     def show_member(request, id):
+         require_self_or_staff(caller(request), id)
+diff --git a/lendline/members.py b/lendline/members.py
+index eedd779..db98fc3 100644
+--- a/lendline/members.py
++++ b/lendline/members.py
+@@ -2,11 +2,13 @@ from .db import insert, one
+ from .errors import bad_request, not_found
+ 
+ 
+-def add(ctx, name, email, card_number):
++def add(ctx, name, email, card_number, phone=None):
+     if not (name and email and card_number):
+         raise bad_request("name, email and card_number are required.")
++    if phone is not None and (not isinstance(phone, str) or not phone.strip()):
++        raise bad_request("phone must be a non-empty string when given.")
+     id_ = insert(ctx.db, "members", name=name, email=email, card_number=card_number,
+-                 joined_on=ctx.clock.today().isoformat())
++                 phone=phone, joined_on=ctx.clock.today().isoformat())
+     return get(ctx, id_)
+ 
+ 
+diff --git a/lendline/migrations/002_member_phone.sql b/lendline/migrations/002_member_phone.sql
+new file mode 100644
+index 0000000..f0afedf
+--- /dev/null
++++ b/lendline/migrations/002_member_phone.sql
+@@ -0,0 +1 @@
++ALTER TABLE members ADD COLUMN phone TEXT;   -- optional; NULL when the member gave no number
+diff --git a/tests/test_members.py b/tests/test_members.py
+new file mode 100644
+index 0000000..7395395
+--- /dev/null
++++ b/tests/test_members.py
+@@ -0,0 +1,26 @@
++def test_phone_is_stored_and_returned(lib):
++    reply = lib.api.post("/members", {"name": "Asha Rao", "email": "a@example.org", "card_number": "C1",
++                                      "phone": "555 0142"}, staff="s1")
++    assert reply.status == 201
++    assert reply.data["phone"] == "555 0142"
++    m = reply.data["id"]
++    assert lib.api.get(f"/members/{m}", staff="s1").data["phone"] == "555 0142"
++
++
++def test_phone_is_optional(lib):
++    m = lib.member()
++    assert lib.api.get(f"/members/{m}", staff="s1").data["phone"] is None
++
++
++def test_phone_must_be_a_non_empty_string(lib):
++    for bad in (5550142, "   ", ["555"]):
++        reply = lib.api.post("/members", {"name": "Asha Rao", "email": "a@example.org",
++                                          "card_number": "C2", "phone": bad}, staff="s1")
++        assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request")
++    assert lib.rows("SELECT * FROM members") == []
++
++
++def test_only_staff_can_add_a_phone(lib):
++    reply = lib.api.post("/members", {"name": "Asha Rao", "email": "a@example.org",
++                                      "card_number": "C3", "phone": "555 0142"}, member=1)
++    assert reply.status == 403

@@ -1,0 +1,62 @@
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..8560cf5 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -1,4 +1,5 @@
+ from . import copies, members, outbox
++from .catalogue import CatalogueDown
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import bad_request, not_found, refused
+@@ -27,9 +28,21 @@ def place(ctx, member_id, work_id):
+     if len(mine) >= ctx.config.max_holds:
+         raise refused("too_many_holds", f"The limit is {ctx.config.max_holds} holds.")
+     id_ = insert(ctx.db, "holds", member_id=member_id, work_id=work_id, placed_at=stamp(ctx.clock.now()))
++    outbox.send(ctx, member_id, "hold_placed", placed_message(ctx, work_id))
+     return get(ctx, id_)
+ 
+ 
++def placed_message(ctx, work_id):
++    """Say what the member asked for. The title comes from the catalogue; if it is down, the work id will do."""
++    try:
++        work = ctx.catalogue.lookup(work_id)
++    except CatalogueDown:
++        work = None
++    if not work:
++        return f"We got your request for item {work_id}. We'll let you know when it is ready."
++    return f'We got your request for "{work["title"]}" by {work["author"]}. We\'ll let you know when it is ready.'
++
++
+ def cancel(ctx, id_):
+     hold = get(ctx, id_)
+     if hold["status"] not in ("waiting", "ready"):
+diff --git a/tests/test_holds.py b/tests/test_holds.py
+index b6e569b..e216f39 100644
+--- a/tests/test_holds.py
++++ b/tests/test_holds.py
+@@ -5,7 +5,24 @@ def test_returned_copy_goes_to_the_first_hold(lib):
+     lib.give_back(loan["id"])
+     assert lib.api.get(f"/members/{b}/holds", member=b).data["items"][0]["status"] == "ready"
+     assert lib.api.get(f"/members/{c}/holds", member=c).data["items"][0]["status"] == "waiting"
+-    assert [r["member_id"] for r in lib.rows("SELECT * FROM outbox")] == [b]
++    assert [r["member_id"] for r in lib.rows("SELECT * FROM outbox WHERE kind = 'hold_ready'")] == [b]
++
++
++def test_placing_a_hold_confirms_it_with_the_title(lib):
++    m = lib.member()
++    lib.hold(m, work="w1")
++    [msg] = lib.rows("SELECT * FROM outbox WHERE kind = 'hold_placed'")
++    assert msg["member_id"] == m
++    assert msg["body"] == 'We got your request for "Title of w1" by Author of w1. We\'ll let you know when it is ready.'
++
++
++def test_the_hold_confirmation_still_goes_out_when_the_catalogue_is_down(lib):
++    m = lib.member()
++    lib.catalogue.down = True
++    lib.hold(m, work="w9")
++    [msg] = lib.rows("SELECT * FROM outbox WHERE kind = 'hold_placed'")
++    assert msg["member_id"] == m
++    assert "item w9" in msg["body"]
+ 
+ 
+ def test_a_kept_copy_is_only_for_the_member_who_asked(lib):

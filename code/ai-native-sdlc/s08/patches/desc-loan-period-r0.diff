@@ -1,0 +1,66 @@
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..497922e 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
+ 
+ @dataclass
+ class Config:
+-    loan_days: int = 21
++    loan_days: int = 28                 # owner: head of lending
+     max_loans: int = 10
+     max_holds: int = 8
+     fine_per_day_cents: int = 25
+diff --git a/tests/test_fines.py b/tests/test_fines.py
+index b9e2b35..4217409 100644
+--- a/tests/test_fines.py
++++ b/tests/test_fines.py
+@@ -5,7 +5,7 @@ import pytest
+ def fine(lib):
+     m = lib.member()
+     loan = lib.loan(m)
+-    lib.clock.advance(days=25)
++    lib.clock.advance(days=32)   # due 28 days after borrowing, so 4 days late
+     lib.give_back(loan["id"])
+     return lib.api.get(f"/members/{m}/fines", member=m).data["items"][0]
+ 
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+index c39dfdb..66be691 100644
+--- a/tests/test_loans.py
++++ b/tests/test_loans.py
+@@ -4,7 +4,7 @@ from datetime import date
+ def test_borrow_sets_the_due_date(lib):
+     m = lib.member()
+     loan = lib.loan(m)
+-    assert loan["due_on"] == "2026-10-26"
++    assert loan["due_on"] == "2026-11-02"
+     assert lib.api.get(f"/copies/{loan['copy_id']}", member=m).data["status"] == "on_loan"
+ 
+ 
+@@ -25,7 +25,7 @@ def test_loan_limit(lib):
+ def test_late_return_charges_a_fine(lib):
+     m = lib.member()
+     loan = lib.loan(m)
+-    lib.clock.advance(days=24)
++    lib.clock.advance(days=31)   # due 28 days after borrowing, so 3 days late
+     lib.give_back(loan["id"])
+     assert lib.balance(m) == 75
+ 
+@@ -33,7 +33,7 @@ def test_late_return_charges_a_fine(lib):
+ def test_return_on_time_is_free(lib):
+     m = lib.member()
+     loan = lib.loan(m)
+-    lib.clock.advance(days=21)
++    lib.clock.advance(days=28)
+     assert date.fromisoformat(loan["due_on"]) == lib.clock.today()
+     lib.give_back(loan["id"])
+     assert lib.balance(m) == 0
+@@ -42,7 +42,7 @@ def test_return_on_time_is_free(lib):
+ def test_too_much_owed_blocks_borrowing(lib):
+     m = lib.member()
+     loan = lib.loan(m)
+-    lib.clock.advance(days=21 + 60)
++    lib.clock.advance(days=28 + 60)
+     lib.give_back(loan["id"])
+     reply = lib.api.post("/loans", {"member_id": m, "copy_id": lib.copy()}, member=m)
+     assert reply.data["error"]["code"] == "fines_owed"

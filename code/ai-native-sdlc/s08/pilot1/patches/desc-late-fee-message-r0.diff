@@ -1,0 +1,106 @@
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..f0c288c 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -22,9 +22,16 @@ def balance_cents(ctx, member_id):
+                member_id)["owed"]
+ 
+ 
++def late_days(due_on, returned_on):
++    return max((returned_on - date.fromisoformat(due_on)).days, 0)
++
++
+ def late_fee_cents(ctx, due_on, returned_on):
+-    days = (returned_on - date.fromisoformat(due_on)).days
+-    return max(days, 0) * ctx.config.fine_per_day_cents
++    return late_days(due_on, returned_on) * ctx.config.fine_per_day_cents
++
++
++def money(cents):
++    return f"${cents // 100}.{cents % 100:02d}"
+ 
+ 
+ def charge(ctx, member_id, loan_id, amount_cents):
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..281c868 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,6 +1,6 @@
+ from datetime import timedelta
+ 
+-from . import copies, fines, holds, members
++from . import copies, fines, holds, members, outbox
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import not_found, refused
+@@ -47,8 +47,13 @@ def give_back(ctx, id_):
+     if loan["returned_at"]:
+         raise refused("already_returned", "This loan is already closed.")
+     ctx.db.execute("UPDATE loans SET returned_at = ? WHERE id = ?", (stamp(ctx.clock.now()), id_))
+-    fee = fines.late_fee_cents(ctx, loan["due_on"], ctx.clock.today())
++    today = ctx.clock.today()
++    fee = fines.late_fee_cents(ctx, loan["due_on"], today)
+     if fee:
+         fines.charge(ctx, loan["member_id"], id_, fee)
++        days = fines.late_days(loan["due_on"], today)
++        outbox.send(ctx, loan["member_id"], "late_fee",
++                    f"You have a late fee of {fines.money(fee)} for returning 1 item {days} "
++                    f"{'day' if days == 1 else 'days'} after its due date.")
+     holds.shelve(ctx, loan["copy_id"])
+     return get(ctx, id_)
+diff --git a/tests/test_fines.py b/tests/test_fines.py
+index b9e2b35..f3b7edc 100644
+--- a/tests/test_fines.py
++++ b/tests/test_fines.py
+@@ -1,5 +1,12 @@
+ import pytest
+ 
++from lendline.fines import money
++
++
+<email>("cents, text", [(5, "$0.05"), (75, "$0.75"), (1250, "$12.50"), (1000, "$10.00")])
++def test_money_shows_dollars_and_cents(cents, text):
++    assert money(cents) == text
++
+ 
+ @pytest.fixture
+ def fine(lib):
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+index c39dfdb..983c63a 100644
+--- a/tests/test_loans.py
++++ b/tests/test_loans.py
+@@ -30,6 +30,34 @@ def test_late_return_charges_a_fine(lib):
+     assert lib.balance(m) == 75
+ 
+ 
++def test_late_return_tells_the_member_the_fee_and_why(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=24)
++    lib.give_back(loan["id"])
++    messages = lib.rows("SELECT * FROM outbox WHERE member_id = ?", m)
++    assert [(r["kind"], r["body"]) for r in messages] == [
++        ("late_fee", "You have a late fee of $0.75 for returning 1 item 3 days after its due date.")]
++
++
++def test_one_day_late_is_singular_and_names_no_title(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=22)
++    lib.give_back(loan["id"])
++    body = lib.rows("SELECT body FROM outbox WHERE member_id = ?", m)[0]["body"]
++    assert body == "You have a late fee of $0.25 for returning 1 item 1 day after its due date."
++    assert "Title" not in body and "Author" not in body
++
++
++def test_return_on_time_sends_no_message(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=21)
++    lib.give_back(loan["id"])
++    assert lib.rows("SELECT * FROM outbox WHERE member_id = ?", m) == []
++
++
+ def test_return_on_time_is_free(lib):
+     m = lib.member()
+     loan = lib.loan(m)

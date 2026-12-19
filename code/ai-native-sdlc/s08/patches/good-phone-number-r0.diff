@@ -1,0 +1,100 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..6931b39 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -85,7 +85,8 @@ def routes(router, ctx):
+     def add_member(request):
+         require_staff(caller(request))
+         data = request.json()
+-        return Response(201, members.add(ctx, data.get("name"), data.get("email"), data.get("card_number")))
++        return Response(201, members.add(ctx, data.get("name"), data.get("email"), data.get("card_number"),
++                                         data.get("phone")))
+ 
+     def show_member(request, id):
+         require_self_or_staff(caller(request), id)
+diff --git a/lendline/members.py b/lendline/members.py
+index eedd779..aace872 100644
+--- a/lendline/members.py
++++ b/lendline/members.py
+@@ -1,11 +1,27 @@
++import re
++
+ from .db import insert, one
+ from .errors import bad_request, not_found
+ 
++# Digits, spaces, and the punctuation people write phone numbers with, e.g. "+1 (555) 010-0199".
++PHONE_PATTERN = re.compile(r"[0-9+()\- ]+")
++
++
++def clean_phone(phone):
++    """Returns the phone number trimmed, or None when none was given. Raises 400 for a malformed one."""
++    if phone is None:
++        return None
++    if not isinstance(phone, str) or not PHONE_PATTERN.fullmatch(phone.strip()) \
++            or not any(c.isdigit() for c in phone):
++        raise bad_request("phone must be a phone number: digits, spaces, + - ( ) only.")
++    return phone.strip()
++
+ 
+-def add(ctx, name, email, card_number):
++def add(ctx, name, email, card_number, phone=None):
+     if not (name and email and card_number):
+         raise bad_request("name, email and card_number are required.")
+-    id_ = insert(ctx.db, "members", name=name, email=email, card_number=card_number,
++    phone = clean_phone(phone)
++    id_ = insert(ctx.db, "members", name=name, email=email, card_number=card_number, phone=phone,
+                  joined_on=ctx.clock.today().isoformat())
+     return get(ctx, id_)
+ 
+diff --git a/lendline/migrations/002_member_phone.sql b/lendline/migrations/002_member_phone.sql
+new file mode 100644
+index 0000000..f0afedf
+--- /dev/null
++++ b/lendline/migrations/002_member_phone.sql
+@@ -0,0 +1 @@
++ALTER TABLE members ADD COLUMN phone TEXT;   -- optional; NULL when the member gave no number
+diff --git a/tests/test_members.py b/tests/test_members.py
+new file mode 100644
+index 0000000..bae3276
+--- /dev/null
++++ b/tests/test_members.py
+@@ -0,0 +1,39 @@
++def new_member(lib, **extra):
++    body = {"name": "Asha Rao", "email": "asha@example.org", "card_number": "C90001", **extra}
++    return lib.api.post("/members", body, staff="s1")
++
++
++def test_phone_is_stored_and_returned(lib):
++    reply = new_member(lib, phone="+1 (555) 010-0199")
++    assert reply.status == 201
++    assert reply.data["phone"] == "+1 (555) 010-0199"
++    shown = lib.api.get(f"/members/{reply.data['id']}", staff="s1").data
++    assert shown["phone"] == "+1 (555) 010-0199"
++
++
++def test_phone_is_trimmed(lib):
++    assert new_member(lib, phone="  555 0100  ").data["phone"] == "555 0100"
++
++
++def test_phone_is_optional(lib):
++    reply = new_member(lib)
++    assert reply.status == 201
++    assert reply.data["phone"] is None
++
++
++def test_blank_phone_is_not_stored_as_a_number(lib):
++    reply = new_member(lib, phone="   ")
++    assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request")
++
++
++def test_malformed_phone_is_a_400_and_creates_nothing(lib):
++    for bad in ["call me", "555-0100 ext. 4", "+", 5550100, ["555"]]:
++        reply = new_member(lib, phone=bad)
++        assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request"), bad
++    assert lib.rows("SELECT COUNT(*) AS n FROM members")[0]["n"] == 0
++
++
++def test_only_staff_can_add_a_member(lib):
++    reply = lib.api.post("/members", {"name": "A", "email": "a@x", "card_number": "C1", "phone": "555"},
++                         member=1)
++    assert reply.status == 403

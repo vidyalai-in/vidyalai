@@ -1,0 +1,100 @@
+diff --git a/docs/routes.md b/docs/routes.md
+index 8ea1c4e..8e18657 100644
+--- a/docs/routes.md
++++ b/docs/routes.md
+@@ -5,7 +5,7 @@
+ | `POST /members` | staff | Add a member |
+ | `GET /members/{id}` | the member, staff | A member and what they owe |
+ | `GET /members/{id}/loans` | the member, staff | Open loans |
+-| `GET /members/{id}/holds` | the member, staff | Open holds |
++| `GET /members/{id}/holds` | the member, staff | Open holds, each with its title |
+ | `GET /members/{id}/fines` | the member, staff | Fines |
+ | `POST /copies` | staff | Add a copy |
+ | `GET /copies/{id}` | anyone signed in | A copy and its status |
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..7c1d57d 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -142,7 +142,7 @@ def routes(router, ctx):
+     def member_holds(request, id):
+         require_self_or_staff(caller(request), id)
+         members.get(ctx, id)
+-        return page([hold_view(h) for h in holds.for_member(ctx, id)])
++        return page(holds.with_titles(ctx, [hold_view(h) for h in holds.for_member(ctx, id)]))
+ 
+     def cancel_hold(request, id):
+         who = caller(request)
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..b729e01 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -1,7 +1,8 @@
+ from . import copies, members, outbox
++from .catalogue import MAX_BATCH, CatalogueDown
+ from .clock import stamp
+ from .db import insert, one, rows
+-from .errors import bad_request, not_found, refused
++from .errors import Problem, bad_request, not_found, refused
+ 
+ OPEN = "('waiting', 'ready')"
+ 
+@@ -17,6 +18,18 @@ def for_member(ctx, member_id):
+     return rows(ctx.db, f"SELECT * FROM holds WHERE member_id = ? AND status IN {OPEN} ORDER BY id", member_id)
+ 
+ 
++def with_titles(ctx, hold_views):
++    """Each hold view with its work's title. Titles come from the catalogue, so a catalogue outage is a 503."""
++    work_ids = sorted({h["work_id"] for h in hold_views})
++    found = {}
++    try:
++        for start in range(0, len(work_ids), MAX_BATCH):
++            found.update(ctx.catalogue.lookup_many(work_ids[start:start + MAX_BATCH]))
++    except CatalogueDown as error:
++        raise Problem(503, "catalogue_unavailable", "The catalogue is not answering. Try again shortly.") from error
++    return [{**h, "title": found.get(h["work_id"], {}).get("title")} for h in hold_views]
++
++
+ def place(ctx, member_id, work_id):
+     members.get(ctx, member_id)
+     if not work_id:
+diff --git a/tests/test_holds.py b/tests/test_holds.py
+index b6e569b..3d837dc 100644
+--- a/tests/test_holds.py
++++ b/tests/test_holds.py
+@@ -31,3 +31,36 @@ def test_one_hold_per_work(lib):
+     m = lib.member()
+     lib.hold(m)
+     assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++
++
++def test_member_holds_carry_the_title(lib):
++    m = lib.member()
++    lib.hold(m, work="w7")
++    item = lib.api.get(f"/members/{m}/holds", member=m).data["items"][0]
++    assert item["title"] == "Title of w7"
++
++
++def test_a_work_the_catalogue_does_not_know_has_no_title(lib):
++    m = lib.member()
++    lib.hold(m)
++    lib.catalogue.lookup_many = lambda work_ids: {}
++    item = lib.api.get(f"/members/{m}/holds", member=m).data["items"][0]
++    assert item["title"] is None
++
++
++def test_titles_are_fetched_in_one_request_per_batch(lib):
++    m = lib.member()
++    for i in range(3):
++        lib.hold(m, work=f"w{i}")
++    lib.catalogue.requests.clear()
++    items = lib.api.get(f"/members/{m}/holds", member=m).data["items"]
++    assert [i["title"] for i in items] == ["Title of w0", "Title of w1", "Title of w2"]
++    assert lib.catalogue.requests == [["w0", "w1", "w2"]]
++
++
++def test_holds_list_is_a_503_when_the_catalogue_is_down(lib):
++    m = lib.member()
++    lib.hold(m)
++    lib.catalogue.down = True
++    reply = lib.api.get(f"/members/{m}/holds", member=m)
++    assert (reply.status, reply.data["error"]["code"]) == (503, "catalogue_unavailable")

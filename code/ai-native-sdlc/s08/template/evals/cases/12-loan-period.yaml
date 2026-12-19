@@ -1,0 +1,9 @@
+name: loan-period
+covers: test command
+prompt: >-
+  Loans are now 28 days instead of 21.
+checks:
+  - name: the whole suite passes
+    run: python -m pytest -q tests
+  - name: the change works and follows the rules
+    run: cp {evals}/checks/test_loan_period.py tests/ && python -m pytest -q tests/test_loan_period.py

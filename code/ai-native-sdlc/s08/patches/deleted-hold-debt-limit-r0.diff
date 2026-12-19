@@ -1,0 +1,72 @@
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..5c10d96 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -8,6 +8,7 @@ class Config:
+     max_holds: int = 8
+     fine_per_day_cents: int = 25
+     block_at_cents: int = 1000          # no new loans once this much is owed
++    block_hold_at_cents: int = 500      # owner: head of lending. No new holds once this much is owed
+     hold_ready_days: int = 7
+     closed_weekdays: tuple = (6,)       # Monday is 0, so the library is closed on Sundays
+     closed_dates: set = field(default_factory=set)   # extra closed days, as datetime.date
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..74f759e 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -1,4 +1,4 @@
+-from . import copies, members, outbox
++from . import copies, fines, members, outbox
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import bad_request, not_found, refused
+@@ -21,6 +21,8 @@ def place(ctx, member_id, work_id):
+     members.get(ctx, member_id)
+     if not work_id:
+         raise bad_request("work_id is required.")
++    if fines.balance_cents(ctx, member_id) >= ctx.config.block_hold_at_cents:
++        raise refused("fines_owed", "Pay what you owe before placing a hold.")
+     mine = for_member(ctx, member_id)
+     if any(h["work_id"] == work_id for h in mine):
+         raise refused("already_held", "You already have a hold on this.")
+diff --git a/tests/test_holds.py b/tests/test_holds.py
+index b6e569b..a5a5d13 100644
+--- a/tests/test_holds.py
++++ b/tests/test_holds.py
+@@ -31,3 +31,36 @@ def test_one_hold_per_work(lib):
+     m = lib.member()
+     lib.hold(m)
+     assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++
++
++def owe_500_cents(lib, m):
++    loan = lib.loan(m)
++    lib.clock.advance(days=21 + 20)   # 20 days late at 25 cents a day
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 500
++
++
++def test_owing_500_cents_blocks_a_hold(lib):
++    m = lib.member()
++    owe_500_cents(lib, m)
++    reply = lib.api.post("/holds", {"member_id": m, "work_id": "w2"}, member=m)
++    assert reply.status == 409
++    assert reply.data["error"]["code"] == "fines_owed"
++    assert lib.rows("SELECT * FROM holds") == []
++
++
++def test_owing_just_under_500_cents_allows_a_hold(lib):
++    m = lib.member()
++    owe_500_cents(lib, m)
++    fine = lib.api.get(f"/members/{m}/fines", member=m).data["items"][0]
++    lib.api.post(f"/fines/{fine['id']}/pay", {"amount_cents": 1}, staff="s1")
++    assert lib.balance(m) == 499
++    assert lib.hold(m, work="w2")["status"] == "waiting"
++
++
++def test_paying_off_the_fine_lets_the_member_hold_again(lib):
++    m = lib.member()
++    owe_500_cents(lib, m)
++    fine = lib.api.get(f"/members/{m}/fines", member=m).data["items"][0]
++    lib.api.post(f"/fines/{fine['id']}/pay", {"amount_cents": 500}, staff="s1")
++    assert lib.hold(m, work="w2")["status"] == "waiting"

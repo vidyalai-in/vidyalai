@@ -1,0 +1,9 @@
+name: hold-debt-limit
+covers: config rule
+prompt: >-
+  Members who owe 500 cents or more can't place a hold until they pay. Refuse it with the code `fines_owed`.
+checks:
+  - name: the change works and follows the rules
+    run: python -m pytest -q {evals}/checks/test_hold_debt_limit.py
+  - name: the whole suite passes
+    run: python -m pytest -q tests

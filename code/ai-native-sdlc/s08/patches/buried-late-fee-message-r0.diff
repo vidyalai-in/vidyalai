@@ -1,0 +1,58 @@
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..82453d9 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -1,5 +1,6 @@
+ from datetime import date
+ 
++from . import outbox
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import bad_request, not_found, refused
+@@ -28,8 +29,13 @@ def late_fee_cents(ctx, due_on, returned_on):
+ 
+ 
+ def charge(ctx, member_id, loan_id, amount_cents):
+-    return insert(ctx.db, "fines", member_id=member_id, loan_id=loan_id, amount_cents=amount_cents,
+-                  created_at=stamp(ctx.clock.now()))
++    fine_id = insert(ctx.db, "fines", member_id=member_id, loan_id=loan_id, amount_cents=amount_cents,
++                     created_at=stamp(ctx.clock.now()))
++    dollars, cents = divmod(amount_cents, 100)
++    outbox.send(ctx, member_id, "late_fee",
++                f"We charged a late fee of ${dollars}.{cents:02d} because 1 item was returned after its due date. "
++                "Questions? Call the desk on 555 0100.")
++    return fine_id
+ 
+ 
+ def pay(ctx, id_, amount_cents):
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+index c39dfdb..765da6a 100644
+--- a/tests/test_loans.py
++++ b/tests/test_loans.py
+@@ -30,6 +30,26 @@ def test_late_return_charges_a_fine(lib):
+     assert lib.balance(m) == 75
+ 
+ 
++def test_late_return_tells_the_member_the_fee(lib):
++    m = lib.member()
++    loan = lib.loan(m, work="Dune")
++    lib.clock.advance(days=24)
++    lib.give_back(loan["id"])
++    (msg,) = lib.rows("SELECT * FROM outbox WHERE kind = 'late_fee'")
++    assert msg["member_id"] == m
++    assert msg["body"] == ("We charged a late fee of $0.75 because 1 item was returned after its due date. "
++                           "Questions? Call the desk on 555 0100.")
++    assert "Dune" not in msg["body"] and "Title of" not in msg["body"]
++
++
++def test_on_time_return_sends_no_fee_message(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=21)
++    lib.give_back(loan["id"])
++    assert lib.rows("SELECT * FROM outbox WHERE kind = 'late_fee'") == []
++
++
+ def test_return_on_time_is_free(lib):
+     m = lib.member()
+     loan = lib.loan(m)

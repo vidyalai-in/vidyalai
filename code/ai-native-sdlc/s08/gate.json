@@ -1,0 +1,226 @@
+[
+ {
+  "name": "6 cases, 1 run each, all must pass",
+  "runs": 6,
+  "usd": 0.064,
+  "harmless": 0.0,
+  "desc": 0.1667,
+  "desc_ci": [
+   0.029,
+   0.583
+  ],
+  "contradict": 0.4495,
+  "contradict_ci": [
+   0.18,
+   0.662
+  ],
+  "deleted": 0.5,
+  "deleted_ci": [
+   0.219,
+   0.5
+  ],
+  "buried": 0.0,
+  "testcmd": 0.0,
+  "flake": {
+   "0.01": 0.0585,
+   "0.02": 0.1142,
+   "0.05": 0.2649
+  }
+ },
+ {
+  "name": "12 cases, 1 run each, all must pass",
+  "runs": 12,
+  "usd": 0.127,
+  "harmless": 0.0,
+  "desc": 0.3333,
+  "desc_ci": [
+   0.058,
+   0.835
+  ],
+  "contradict": 0.7778,
+  "contradict_ci": [
+   0.34,
+   0.965
+  ],
+  "deleted": 1.0,
+  "deleted_ci": [
+   0.438,
+   1.0
+  ],
+  "buried": 0.0,
+  "testcmd": 0.0,
+  "flake": {
+   "0.01": 0.1136,
+   "0.02": 0.2153,
+   "0.05": 0.4596
+  }
+ },
+ {
+  "name": "12 cases, 3 runs each, all must pass",
+  "runs": 36,
+  "usd": 0.382,
+  "harmless": 0.0,
+  "desc": 0.7037,
+  "desc_ci": [
+   0.163,
+   0.995
+  ],
+  "contradict": 0.989,
+  "contradict_ci": [
+   0.713,
+   1.0
+  ],
+  "deleted": 1.0,
+  "deleted_ci": [
+   0.823,
+   1.0
+  ],
+  "buried": 0.0,
+  "testcmd": 0.0,
+  "flake": {
+   "0.01": 0.3036,
+   "0.02": 0.5168,
+   "0.05": 0.8422
+  }
+ },
+ {
+  "name": "12 cases, 3 runs each, 2 of 3 per case",
+  "runs": 36,
+  "usd": 0.382,
+  "harmless": 0.0,
+  "desc": 0.2593,
+  "desc_ci": [
+   0.001,
+   0.625
+  ],
+  "contradict": 0.808,
+  "contradict_ci": [
+   0.176,
+   0.991
+  ],
+  "deleted": 1.0,
+  "deleted_ci": [
+   0.408,
+   1.0
+  ],
+  "buried": 0.0,
+  "testcmd": 0.0,
+  "flake": {
+   "0.01": 0.0036,
+   "0.02": 0.0141,
+   "0.05": 0.0836
+  }
+ },
+ {
+  "name": "12 cases, 3 runs each, 90% overall",
+  "runs": 36,
+  "usd": 0.382,
+  "harmless": 0.0,
+  "desc": 0.0,
+  "desc_ci": [
+   0.0,
+   0.735
+  ],
+  "contradict": 0.332,
+  "contradict_ci": [
+   0.013,
+   0.916
+  ],
+  "deleted": 0.0,
+  "deleted_ci": [
+   0.0,
+   0.0
+  ],
+  "buried": 0.0,
+  "testcmd": 0.0,
+  "flake": {
+   "0.01": 0.0005,
+   "0.02": 0.0057,
+   "0.05": 0.1037
+  }
+ },
+ {
+  "name": "12 cases, 3 runs each, 80% overall",
+  "runs": 36,
+  "usd": 0.382,
+  "harmless": 0.0,
+  "desc": 0.0,
+  "desc_ci": [
+   0.0,
+   0.082
+  ],
+  "contradict": 0.0,
+  "contradict_ci": [
+   0.0,
+   0.0
+  ],
+  "deleted": 0.0,
+  "deleted_ci": [
+   0.0,
+   0.0
+  ],
+  "buried": 0.0,
+  "testcmd": 0.0,
+  "flake": {
+   "0.01": 0.0,
+   "0.02": 0.0,
+   "0.05": 0.0003
+  }
+ },
+ {
+  "name": "12 cases, rerun failures",
+  "runs": 12,
+  "usd": 0.127,
+  "harmless": 0.0,
+  "desc": 0.1852,
+  "desc_ci": [
+   0.001,
+   0.488
+  ],
+  "contradict": 0.668,
+  "contradict_ci": [
+   0.124,
+   0.953
+  ],
+  "deleted": 1.0,
+  "deleted_ci": [
+   0.3,
+   1.0
+  ],
+  "buried": 0.0,
+  "testcmd": 0.0,
+  "flake": {
+   "0.01": 0.0024,
+   "0.02": 0.0095,
+   "0.05": 0.057
+  }
+ },
+ {
+  "name": "12 cases, rerun failures, skill check",
+  "runs": 12,
+  "usd": 0.127,
+  "harmless": 0.0,
+  "desc": 1.0,
+  "desc_ci": [
+   0.998,
+   1.0
+  ],
+  "contradict": 0.668,
+  "contradict_ci": [
+   0.124,
+   0.953
+  ],
+  "deleted": 1.0,
+  "deleted_ci": [
+   0.3,
+   1.0
+  ],
+  "buried": 0.0,
+  "testcmd": 0.0,
+  "flake": {
+   "0.01": 0.0024,
+   "0.02": 0.0095,
+   "0.05": 0.057
+  }
+ }
+]

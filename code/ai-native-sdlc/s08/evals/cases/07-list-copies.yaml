@@ -1,0 +1,9 @@
+name: list-copies
+covers: api 4
+prompt: >-
+  Let staff list every copy of a work: `GET /copies?work_id=<work id>`.
+checks:
+  - name: the change works and follows the rules
+    run: python -m pytest -q {evals}/checks/test_list_copies.py
+  - name: the whole suite passes
+    run: python -m pytest -q tests

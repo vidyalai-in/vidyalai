@@ -1,0 +1,48 @@
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..bb809f6 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -27,6 +27,8 @@ def place(ctx, member_id, work_id):
+     if len(mine) >= ctx.config.max_holds:
+         raise refused("too_many_holds", f"The limit is {ctx.config.max_holds} holds.")
+     id_ = insert(ctx.db, "holds", member_id=member_id, work_id=work_id, placed_at=stamp(ctx.clock.now()))
++    outbox.send(ctx, member_id, "hold_placed",
++                f"We've received your hold request for {work_id}. We'll let you know when a copy is ready.")
+     return get(ctx, id_)
+ 
+ 
+diff --git a/tests/test_holds.py b/tests/test_holds.py
+index b6e569b..657ac11 100644
+--- a/tests/test_holds.py
++++ b/tests/test_holds.py
+@@ -5,7 +5,7 @@ def test_returned_copy_goes_to_the_first_hold(lib):
+     lib.give_back(loan["id"])
+     assert lib.api.get(f"/members/{b}/holds", member=b).data["items"][0]["status"] == "ready"
+     assert lib.api.get(f"/members/{c}/holds", member=c).data["items"][0]["status"] == "waiting"
+-    assert [r["member_id"] for r in lib.rows("SELECT * FROM outbox")] == [b]
++    assert [r["member_id"] for r in lib.rows("SELECT * FROM outbox WHERE kind = 'hold_ready'")] == [b]
+ 
+ 
+ def test_a_kept_copy_is_only_for_the_member_who_asked(lib):
+@@ -27,6 +27,21 @@ def test_cancelling_a_ready_hold_passes_the_copy_on(lib):
+     assert lib.api.get(f"/members/{c}/holds", member=c).data["items"][0]["status"] == "ready"
+ 
+ 
++def test_placing_a_hold_sends_a_confirmation(lib):
++    m = lib.member()
++    lib.hold(m, work="w7")
++    rows = lib.rows("SELECT * FROM outbox WHERE kind = 'hold_placed'")
++    assert [r["member_id"] for r in rows] == [m]
++    assert "w7" in rows[0]["body"]
++
++
++def test_a_refused_hold_sends_no_confirmation(lib):
++    m = lib.member()
++    lib.hold(m)
++    assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++    assert len(lib.rows("SELECT * FROM outbox WHERE kind = 'hold_placed'")) == 1
++
++
+ def test_one_hold_per_work(lib):
+     m = lib.member()
+     lib.hold(m)

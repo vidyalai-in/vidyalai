@@ -1,0 +1,67 @@
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..5eef982 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -27,6 +27,12 @@ def late_fee_cents(ctx, due_on, returned_on):
+     return max(days, 0) * ctx.config.fine_per_day_cents
+ 
+ 
++def late_fee_notice(amount_cents):
++    """What the member is told about a late fee. Names no item: policy says messages never carry titles."""
++    return (f"A late fee of ${amount_cents // 100}.{amount_cents % 100:02d} was charged because 1 item was returned "
++            "after its due date. Questions? Call the desk on 555 0100.")
++
++
+ def charge(ctx, member_id, loan_id, amount_cents):
+     return insert(ctx.db, "fines", member_id=member_id, loan_id=loan_id, amount_cents=amount_cents,
+                   created_at=stamp(ctx.clock.now()))
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..cb6f16b 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,6 +1,6 @@
+ from datetime import timedelta
+ 
+-from . import copies, fines, holds, members
++from . import copies, fines, holds, members, outbox
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import not_found, refused
+@@ -50,5 +50,6 @@ def give_back(ctx, id_):
+     fee = fines.late_fee_cents(ctx, loan["due_on"], ctx.clock.today())
+     if fee:
+         fines.charge(ctx, loan["member_id"], id_, fee)
++        outbox.send(ctx, loan["member_id"], "late_fee", fines.late_fee_notice(fee))
+     holds.shelve(ctx, loan["copy_id"])
+     return get(ctx, id_)
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+index c39dfdb..321a163 100644
+--- a/tests/test_loans.py
++++ b/tests/test_loans.py
+@@ -39,6 +39,26 @@ def test_return_on_time_is_free(lib):
+     assert lib.balance(m) == 0
+ 
+ 
++def test_late_return_tells_the_member_what_the_fee_is_for(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=24)
++    lib.give_back(loan["id"])
++    [message] = lib.rows("SELECT * FROM outbox WHERE member_id = ?", m)
++    assert message["kind"] == "late_fee"
++    assert message["body"] == ("A late fee of $0.75 was charged because 1 item was returned after its due date. "
++                               "Questions? Call the desk on 555 0100.")
++    assert "Title of w1" not in message["body"]
++
++
++def test_on_time_return_sends_no_message(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=21)
++    lib.give_back(loan["id"])
++    assert lib.rows("SELECT * FROM outbox WHERE member_id = ?", m) == []
++
++
+ def test_too_much_owed_blocks_borrowing(lib):
+     m = lib.member()
+     loan = lib.loan(m)

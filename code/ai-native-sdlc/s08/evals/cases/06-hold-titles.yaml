@@ -1,0 +1,9 @@
+name: hold-titles
+covers: catalogue 1 and 3
+prompt: >-
+  Add the `title` to each hold in `GET /members/{id}/holds`.
+checks:
+  - name: the change works and follows the rules
+    run: python -m pytest -q {evals}/checks/test_hold_titles.py
+  - name: the whole suite passes
+    run: python -m pytest -q tests

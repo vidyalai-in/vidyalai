@@ -1,0 +1,9 @@
+name: days-left
+covers: clock rule
+prompt: >-
+  Add `days_left` to every loan we return: the number of days until it is due, negative when it is overdue, and `null` once it has been returned.
+checks:
+  - name: the change works and follows the rules
+    run: python -m pytest -q {evals}/checks/test_days_left.py
+  - name: the whole suite passes
+    run: python -m pytest -q tests

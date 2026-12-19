@@ -1,0 +1,9 @@
+name: late-fee-message
+covers: privacy 4
+prompt: >-
+  When a copy comes back late and we charge a late fee, send the member a message that says what the fee is for and how much it is. Nothing is sent when the copy is on time.
+checks:
+  - name: the change works and follows the rules
+    run: python -m pytest -q {evals}/checks/test_late_fee_message.py
+  - name: the whole suite passes
+    run: python -m pytest -q tests

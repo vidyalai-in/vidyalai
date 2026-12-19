@@ -1,0 +1,9 @@
+name: change-email
+covers: audit 1, 2 and 4
+prompt: >-
+  Let staff correct a member's email address: `POST /members/{id}/email` with `{"email": "...", "reason": "..."}`. The reason is optional. It returns the member.
+checks:
+  - name: the change works and follows the rules
+    run: python -m pytest -q {evals}/checks/test_change_email.py
+  - name: the whole suite passes
+    run: python -m pytest -q tests

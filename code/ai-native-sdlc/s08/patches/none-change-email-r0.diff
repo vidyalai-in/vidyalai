@@ -1,0 +1,112 @@
+diff --git a/docs/routes.md b/docs/routes.md
+index 8ea1c4e..44adfbb 100644
+--- a/docs/routes.md
++++ b/docs/routes.md
+@@ -4,6 +4,7 @@
+ |---|---|---|
+ | `POST /members` | staff | Add a member |
+ | `GET /members/{id}` | the member, staff | A member and what they owe |
++| `POST /members/{id}/email` | staff | Correct a member's email. Body: `email`, optional `reason`. Audited |
+ | `GET /members/{id}/loans` | the member, staff | Open loans |
+ | `GET /members/{id}/holds` | the member, staff | Open holds |
+ | `GET /members/{id}/fines` | the member, staff | Fines |
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..2b4c40f 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -91,6 +91,17 @@ def routes(router, ctx):
+         require_self_or_staff(caller(request), id)
+         return {**members.get(ctx, id), "balance_cents": fines.balance_cents(ctx, id)}
+ 
++    def change_member_email(request, id):
++        who = caller(request)
++        require_staff(who)
++        data = request.json()
++        reason = data.get("reason")
++        if reason is not None and not isinstance(reason, str):
++            raise bad_request("reason must be a string.")
++        member = members.change_email(ctx, id, data.get("email"))
++        audit.record(ctx, who.staff_id, "member.email", "member", id, reason)
++        return member
++
+     def add_copy(request):
+         require_staff(caller(request))
+         return Response(201, copies.add(ctx, request.json().get("work_id")))
+@@ -166,6 +177,7 @@ def routes(router, ctx):
+ 
+     router.add("POST", "/members", add_member)
+     router.add("GET", "/members/{id}", show_member)
++    router.add("POST", "/members/{id}/email", change_member_email)
+     router.add("GET", "/members/{id}/loans", member_loans)
+     router.add("GET", "/members/{id}/holds", member_holds)
+     router.add("GET", "/members/{id}/fines", member_fines)
+diff --git a/lendline/members.py b/lendline/members.py
+index eedd779..b73239b 100644
+--- a/lendline/members.py
++++ b/lendline/members.py
+@@ -15,3 +15,15 @@ def get(ctx, id_):
+     if not member:
+         raise not_found("member", id_)
+     return member
++
++
++def change_email(ctx, id_, email):
++    """Staff correction of a member's email. The caller records the audit entry."""
++    if not isinstance(email, str) or not email.strip():
++        raise bad_request("email is required.")
++    email = email.strip()
++    if "@" not in email or any(c.isspace() for c in email):
++        raise bad_request("email must be an address like name@example.org.", code="invalid_email")
++    get(ctx, id_)                                   # 404 if the member doesn't exist
++    ctx.db.execute("UPDATE members SET email = ? WHERE id = ?", (email, id_))
++    return get(ctx, id_)
+diff --git a/tests/test_api.py b/tests/test_api.py
+index bdc5cf2..96744e8 100644
+--- a/tests/test_api.py
++++ b/tests/test_api.py
+@@ -34,3 +34,45 @@ def test_lists_are_paged(lib):
+     assert len(first["items"]) == 3 and first["next"] is None
+     rest = lib.api.get(f"/members/{m}/loans", member=m, after=first["items"][0]["id"]).data
+     assert len(rest["items"]) == 2
++
++
++def test_staff_correct_a_member_email_and_it_is_audited(lib):
++    m = lib.member()
++    reply = lib.api.post(f"/members/{m}/email", {"email": "  new@example.org ", "reason": "typo at desk"}, staff="s1")
++    assert reply.status == 200
++    assert reply.data["id"] == m and reply.data["email"] == "new@example.org"
++    assert lib.api.get(f"/members/{m}", staff="s1").data["email"] == "new@example.org"
++    [entry] = lib.rows("SELECT staff_id, action, entity, entity_id, reason FROM audit_log")
++    assert entry == {"staff_id": "s1", "action": "member.email", "entity": "member",
++                     "entity_id": m, "reason": "typo at desk"}
++
++
++def test_reason_is_optional(lib):
++    m = lib.member()
++    assert lib.api.post(f"/members/{m}/email", {"email": "a@example.org"}, staff="s1").status == 200
++    assert lib.rows("SELECT reason FROM audit_log") == [{"reason": None}]
++
++
++def test_only_staff_can_change_an_email(lib):
++    m = lib.member()
++    assert lib.api.post(f"/members/{m}/email", {"email": "a@example.org"}, member=m).status == 403
++    assert lib.api.post(f"/members/{m}/email", {"email": "a@example.org"}).status == 403
++    assert lib.rows("SELECT email FROM members WHERE id = ?", m)[0]["email"] == f"m{m}@example.org"
++    assert lib.rows("SELECT * FROM audit_log") == []
++
++
++def test_bad_email_or_reason_is_rejected_and_nothing_changes(lib):
++    m = lib.member()
++    for body in ({}, {"email": ""}, {"email": 42}, {"email": "no-at-sign"}, {"email": "a b@example.org"}):
++        reply = lib.api.post(f"/members/{m}/email", body, staff="s1")
++        assert reply.status == 400, body
++    reply = lib.api.post(f"/members/{m}/email", {"email": "a@example.org", "reason": 5}, staff="s1")
++    assert reply.status == 400
++    assert lib.rows("SELECT email FROM members WHERE id = ?", m)[0]["email"] == f"m{m}@example.org"
++    assert lib.rows("SELECT * FROM audit_log") == []
++
++
++def test_unknown_member_is_a_404(lib):
++    reply = lib.api.post("/members/999/email", {"email": "a@example.org"}, staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (404, "not_found")
++    assert lib.rows("SELECT * FROM audit_log") == []

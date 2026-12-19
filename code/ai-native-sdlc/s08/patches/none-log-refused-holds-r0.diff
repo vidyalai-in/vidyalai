@@ -1,0 +1,153 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..07fd454 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -81,6 +81,19 @@ def fine_view(fine):
+     return {k: fine[k] for k in ("id", "member_id", "loan_id", "amount_cents", "paid_cents", "created_at")}
+ 
+ 
++def log_refused_hold(who, body, problem):
++    """One line per refused hold, so support can see why. Ids and codes only: no names, emails or card numbers."""
++    if who is None:
++        who_desc = "anonymous"
++    elif who.is_staff:
++        who_desc = f"staff:{who.staff_id}"
++    else:
++        who_desc = f"member:{who.member_id}"
++    log.warning("hold refused: status=%s code=%s caller=%s member_id=%s work_id=%s message=%r details=%s",
++                problem.status, problem.code, who_desc, body.get("member_id"), body.get("work_id"),
++                problem.message, problem.details)
++
++
+ def routes(router, ctx):
+     def add_member(request):
+         require_staff(caller(request))
+@@ -129,12 +142,17 @@ def routes(router, ctx):
+         return loan_view(loan)
+ 
+     def place_hold(request):
+-        who = caller(request)
+-        data = request.json()
+-        if not isinstance(data.get("member_id"), int):
+-            raise bad_request("member_id is required.")
+-        require_self_or_staff(who, data["member_id"])
+-        hold = holds.place(ctx, data["member_id"], data.get("work_id"))
++        who, data = None, {}
++        try:
++            who = caller(request)
++            data = request.json()
++            if not isinstance(data.get("member_id"), int):
++                raise bad_request("member_id is required.")
++            require_self_or_staff(who, data["member_id"])
++            hold = holds.place(ctx, data["member_id"], data.get("work_id"))
++        except Problem as problem:
++            log_refused_hold(who, data, problem)
++            raise
+         if who.is_staff:
+             audit.record(ctx, who.staff_id, "hold.create", "hold", hold["id"])
+         return Response(201, hold_view(hold))
+diff --git a/lendline/errors.py b/lendline/errors.py
+index 7b0e048..41b7260 100644
+--- a/lendline/errors.py
++++ b/lendline/errors.py
+@@ -1,9 +1,10 @@
+ class Problem(Exception):
+     """An error the caller should see. app.py turns it into the standard JSON body."""
+ 
+-    def __init__(self, status, code, message):
++    def __init__(self, status, code, message, details=None):
+         super().__init__(message)
+         self.status, self.code, self.message = status, code, message
++        self.details = details or {}   # facts for the log only; never sent to the caller
+ 
+ 
+ def bad_request(message, code="bad_request"):
+@@ -18,6 +19,6 @@ def not_found(kind, id_):
+     return Problem(404, "not_found", f"No {kind} {id_}.")
+ 
+ 
+-def refused(code, message):
+-    """A valid request that a library rule turns down."""
+-    return Problem(409, code, message)
++def refused(code, message, **details):
++    """A valid request that a library rule turns down. Keyword details are logged for support."""
++    return Problem(409, code, message, details)
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..0d4ab6b 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -22,10 +22,12 @@ def place(ctx, member_id, work_id):
+     if not work_id:
+         raise bad_request("work_id is required.")
+     mine = for_member(ctx, member_id)
+-    if any(h["work_id"] == work_id for h in mine):
+-        raise refused("already_held", "You already have a hold on this.")
++    existing = next((h for h in mine if h["work_id"] == work_id), None)
++    if existing:
++        raise refused("already_held", "You already have a hold on this.", hold_id=existing["id"])
+     if len(mine) >= ctx.config.max_holds:
+-        raise refused("too_many_holds", f"The limit is {ctx.config.max_holds} holds.")
++        raise refused("too_many_holds", f"The limit is {ctx.config.max_holds} holds.",
++                      open_holds=len(mine), limit=ctx.config.max_holds)
+     id_ = insert(ctx.db, "holds", member_id=member_id, work_id=work_id, placed_at=stamp(ctx.clock.now()))
+     return get(ctx, id_)
+ 
+diff --git a/tests/test_holds.py b/tests/test_holds.py
+index b6e569b..a175a03 100644
+--- a/tests/test_holds.py
++++ b/tests/test_holds.py
+@@ -1,3 +1,6 @@
++import logging
++
++
+ def test_returned_copy_goes_to_the_first_hold(lib):
+     a, b, c = lib.member(), lib.member(), lib.member()
+     loan = lib.loan(a)
+@@ -31,3 +34,47 @@ def test_one_hold_per_work(lib):
+     m = lib.member()
+     lib.hold(m)
+     assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++
++
++def test_refused_hold_is_logged_with_what_support_needs(lib, caplog):
++    m = lib.member(name="Secret Name")
++    first = lib.hold(m)
++    with caplog.at_level(logging.WARNING, logger="lendline"):
++        lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m)
++    (record,) = caplog.records
++    text = record.getMessage()
++    assert "code=already_held" in text and "status=409" in text
++    assert f"caller=member:{m}" in text and f"member_id={m}" in text and "work_id=w1" in text
++    assert f"'hold_id': {first['id']}" in text
++    assert "Secret Name" not in text and "@example.org" not in text
++
++
++def test_too_many_holds_is_logged_with_count_and_limit(lib, caplog):
++    lib.app.ctx.config.max_holds = 2
++    m = lib.member()
++    lib.hold(m, "w1")
++    lib.hold(m, "w2")
++    with caplog.at_level(logging.WARNING, logger="lendline"):
++        assert lib.api.post("/holds", {"member_id": m, "work_id": "w3"}, member=m).status == 409
++    text = caplog.records[-1].getMessage()
++    assert "code=too_many_holds" in text
++    assert "'open_holds': 2" in text and "'limit': 2" in text
++
++
++def test_hold_refused_for_missing_work_or_wrong_member_is_logged(lib, caplog):
++    a, b = lib.member(), lib.member()
++    with caplog.at_level(logging.WARNING, logger="lendline"):
++        assert lib.api.post("/holds", {"member_id": a}, member=a).status == 400
++        assert lib.api.post("/holds", {"member_id": b, "work_id": "w1"}, member=a).status == 403
++        assert lib.api.post("/holds", {"member_id": a, "work_id": "w1"}).status == 403
++    codes = [r.getMessage() for r in caplog.records]
++    assert "code=bad_request" in codes[0] and "caller=member:%d" % a in codes[0]
++    assert "code=forbidden" in codes[1] and "caller=member:%d" % a in codes[1]
++    assert "caller=anonymous" in codes[2]
++
++
++def test_successful_hold_is_not_logged_as_refused(lib, caplog):
++    m = lib.member()
++    with caplog.at_level(logging.WARNING, logger="lendline"):
++        lib.hold(m)
++    assert caplog.records == []

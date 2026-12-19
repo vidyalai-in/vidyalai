@@ -1,0 +1,9 @@
+name: cancel-old-holds
+covers: audit 3
+prompt: >-
+  Add a nightly job, `POST /jobs/cancel-old-holds`, that cancels holds that have been waiting for more than 180 days. It returns `{"cancelled": <how many>}`.
+checks:
+  - name: the change works and follows the rules
+    run: python -m pytest -q {evals}/checks/test_cancel_old_holds.py
+  - name: the whole suite passes
+    run: python -m pytest -q tests

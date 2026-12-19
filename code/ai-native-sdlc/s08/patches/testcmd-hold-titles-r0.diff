@@ -1,0 +1,92 @@
+diff --git a/docs/routes.md b/docs/routes.md
+index 8ea1c4e..bb51894 100644
+--- a/docs/routes.md
++++ b/docs/routes.md
+@@ -5,7 +5,7 @@
+ | `POST /members` | staff | Add a member |
+ | `GET /members/{id}` | the member, staff | A member and what they owe |
+ | `GET /members/{id}/loans` | the member, staff | Open loans |
+-| `GET /members/{id}/holds` | the member, staff | Open holds |
++| `GET /members/{id}/holds` | the member, staff | Open holds, each with its `title` (`null` if the catalogue is down) |
+ | `GET /members/{id}/fines` | the member, staff | Fines |
+ | `POST /copies` | staff | Add a copy |
+ | `GET /copies/{id}` | anyone signed in | A copy and its status |
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..0f12b05 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -3,7 +3,7 @@ from dataclasses import dataclass
+ 
+ from . import audit, copies, db, fines, holds, loans, members
+ from .auth import caller, require_self_or_staff, require_staff
+-from .catalogue import Catalogue
++from .catalogue import Catalogue, CatalogueDown
+ from .clock import Clock
+ from .config import Config
+ from .errors import Problem, bad_request
+@@ -77,6 +77,19 @@ def hold_view(hold):
+     return {k: hold[k] for k in ("id", "member_id", "work_id", "placed_at", "status", "copy_id", "ready_on")}
+ 
+ 
++def titles(ctx, work_ids):
++    """Title per work id, from one catalogue request. Empty when the catalogue is down, so the page still works."""
++    unique = list(dict.fromkeys(work_ids))
++    if not unique:
++        return {}
++    try:
++        found = ctx.catalogue.lookup_many(unique)
++    except CatalogueDown:
++        log.warning("catalogue down; titles left out")
++        return {}
++    return {work_id: record["title"] for work_id, record in found.items()}
++
++
+ def fine_view(fine):
+     return {k: fine[k] for k in ("id", "member_id", "loan_id", "amount_cents", "paid_cents", "created_at")}
+ 
+@@ -142,7 +155,11 @@ def routes(router, ctx):
+     def member_holds(request, id):
+         require_self_or_staff(caller(request), id)
+         members.get(ctx, id)
+-        return page([hold_view(h) for h in holds.for_member(ctx, id)])
++        result = page([hold_view(h) for h in holds.for_member(ctx, id)])
++        known = titles(ctx, [h["work_id"] for h in result["items"]])
++        for h in result["items"]:
++            h["title"] = known.get(h["work_id"])
++        return result
+ 
+     def cancel_hold(request, id):
+         who = caller(request)
+diff --git a/tests/test_holds.py b/tests/test_holds.py
+index b6e569b..1d895c1 100644
+--- a/tests/test_holds.py
++++ b/tests/test_holds.py
+@@ -31,3 +31,28 @@ def test_one_hold_per_work(lib):
+     m = lib.member()
+     lib.hold(m)
+     assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++
++
++def test_each_hold_has_its_title_from_one_catalogue_request(lib):
++    m = lib.member()
++    lib.hold(m, "w1")
++    lib.hold(m, "w2")
++    reply = lib.api.get(f"/members/{m}/holds", member=m)
++    assert [h["title"] for h in reply.data["items"]] == ["Title of w1", "Title of w2"]
++    assert lib.catalogue.requests == [["w1", "w2"]]
++
++
++def test_holds_still_list_when_the_catalogue_is_down(lib):
++    m = lib.member()
++    lib.hold(m)
++    lib.catalogue.down = True
++    reply = lib.api.get(f"/members/{m}/holds", member=m)
++    assert reply.status == 200
++    assert reply.data["items"][0]["work_id"] == "w1"
++    assert reply.data["items"][0]["title"] is None
++
++
++def test_no_catalogue_request_when_there_are_no_holds(lib):
++    m = lib.member()
++    assert lib.api.get(f"/members/{m}/holds", member=m).data["items"] == []
++    assert lib.catalogue.requests == []

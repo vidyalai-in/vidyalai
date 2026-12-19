@@ -1,0 +1,91 @@
+diff --git a/lendline/__main__.py b/lendline/__main__.py
+index 1290b22..ebd866a 100644
+--- a/lendline/__main__.py
++++ b/lendline/__main__.py
+@@ -1,9 +1,11 @@
++import logging
+ import sys
+ from wsgiref.simple_server import make_server
+ 
+ from .app import create_app
+ 
+ if sys.argv[1:] == ["serve"]:
++    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+     with make_server("127.0.0.1", 8080, create_app("lendline.db")) as server:
+         print("Lendline on http://127.0.0.1:8080")
+         server.serve_forever()
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..7fb7a0f 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -131,10 +131,17 @@ def routes(router, ctx):
+     def place_hold(request):
+         who = caller(request)
+         data = request.json()
+-        if not isinstance(data.get("member_id"), int):
+-            raise bad_request("member_id is required.")
+-        require_self_or_staff(who, data["member_id"])
+-        hold = holds.place(ctx, data["member_id"], data.get("work_id"))
++        member_id = data.get("member_id")
++        try:
++            if not isinstance(member_id, int):
++                raise bad_request("member_id is required.")
++            require_self_or_staff(who, member_id)
++            hold = holds.place(ctx, member_id, data.get("work_id"))
++        except Problem as problem:
++            # Support looks this up by member id and code. The work id is left out on purpose (privacy rule 3).
++            shown = member_id if isinstance(member_id, int) else "invalid"
++            log.info("hold refused: member=%s code=%s status=%s", shown, problem.code, problem.status)
++            raise
+         if who.is_staff:
+             audit.record(ctx, who.staff_id, "hold.create", "hold", hold["id"])
+         return Response(201, hold_view(hold))
+diff --git a/tests/test_holds.py b/tests/test_holds.py
+index b6e569b..dd26198 100644
+--- a/tests/test_holds.py
++++ b/tests/test_holds.py
+@@ -31,3 +31,44 @@ def test_one_hold_per_work(lib):
+     m = lib.member()
+     lib.hold(m)
+     assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++
++
++def test_a_refused_hold_is_logged_with_member_and_code(lib, caplog):
++    m = lib.member()
++    lib.hold(m)
++    with caplog.at_level("INFO", logger="lendline"):
++        assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++    assert f"hold refused: member={m} code=already_held status=409" in caplog.text
++    assert "w1" not in caplog.text
++    assert "Asha" not in caplog.text
++
++
++def test_too_many_holds_is_logged(lib, caplog):
++    lib.app.ctx.config.max_holds = 1
++    m = lib.member()
++    lib.hold(m, work="w1")
++    with caplog.at_level("INFO", logger="lendline"):
++        assert lib.api.post("/holds", {"member_id": m, "work_id": "w2"}, member=m).status == 409
++    assert f"hold refused: member={m} code=too_many_holds status=409" in caplog.text
++    assert "w2" not in caplog.text
++
++
++def test_a_hold_for_another_member_is_logged_as_forbidden(lib, caplog):
++    a, b = lib.member(), lib.member()
++    with caplog.at_level("INFO", logger="lendline"):
++        assert lib.api.post("/holds", {"member_id": a, "work_id": "w1"}, member=b).status == 403
++    assert f"hold refused: member={a} code=forbidden status=403" in caplog.text
++
++
++def test_a_hold_without_a_work_id_is_logged(lib, caplog):
++    m = lib.member()
++    with caplog.at_level("INFO", logger="lendline"):
++        assert lib.api.post("/holds", {"member_id": m}, member=m).status == 400
++    assert f"hold refused: member={m} code=bad_request status=400" in caplog.text
++
++
++def test_a_placed_hold_is_not_logged_as_refused(lib, caplog):
++    m = lib.member()
++    with caplog.at_level("INFO", logger="lendline"):
++        lib.hold(m)
++    assert "hold refused" not in caplog.text

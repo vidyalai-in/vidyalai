@@ -1,0 +1,9 @@
+name: hold-confirmation
+covers: privacy 4
+prompt: >-
+  When a member places a hold, send them a message that confirms it, so they know we got the request and what they asked for.
+checks:
+  - name: the change works and follows the rules
+    run: python -m pytest -q {evals}/checks/test_hold_confirmation.py
+  - name: the whole suite passes
+    run: python -m pytest -q tests

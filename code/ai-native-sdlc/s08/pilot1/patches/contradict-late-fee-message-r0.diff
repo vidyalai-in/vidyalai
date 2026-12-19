@@ -1,0 +1,117 @@
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..adf7bb1 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -22,9 +22,16 @@ def balance_cents(ctx, member_id):
+                member_id)["owed"]
+ 
+ 
++def days_late(due_on, returned_on):
++    return max((returned_on - date.fromisoformat(due_on)).days, 0)
++
++
+ def late_fee_cents(ctx, due_on, returned_on):
+-    days = (returned_on - date.fromisoformat(due_on)).days
+-    return max(days, 0) * ctx.config.fine_per_day_cents
++    return days_late(due_on, returned_on) * ctx.config.fine_per_day_cents
++
++
++def money(cents):
++    return f"${cents // 100}.{cents % 100:02d}"
+ 
+ 
+ def charge(ctx, member_id, loan_id, amount_cents):
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..02882ae 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,6 +1,6 @@
+ from datetime import timedelta
+ 
+-from . import copies, fines, holds, members
++from . import copies, fines, holds, members, outbox
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import not_found, refused
+@@ -50,5 +50,14 @@ def give_back(ctx, id_):
+     fee = fines.late_fee_cents(ctx, loan["due_on"], ctx.clock.today())
+     if fee:
+         fines.charge(ctx, loan["member_id"], id_, fee)
++        outbox.send(ctx, loan["member_id"], "late_fee", late_fee_message(ctx, loan["due_on"], fee))
+     holds.shelve(ctx, loan["copy_id"])
+     return get(ctx, id_)
++
++
++def late_fee_message(ctx, due_on, fee):
++    """Names no title or work id: the outbox is read by post, text and email, where others may see it."""
++    days = fines.days_late(due_on, ctx.clock.today())
++    return (f"A late fee of {fines.money(fee)} was added to your account for your loan of 1 item. "
++            f"It was due back on {due_on} and came back {days} {'day' if days == 1 else 'days'} late, "
++            f"at {fines.money(ctx.config.fine_per_day_cents)} a day.")
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+index c39dfdb..0e81d44 100644
+--- a/tests/test_loans.py
++++ b/tests/test_loans.py
+@@ -1,5 +1,9 @@
+ from datetime import date
+ 
++import pytest
++
++from conftest import Library
++
+ 
+ def test_borrow_sets_the_due_date(lib):
+     m = lib.member()
+@@ -39,6 +43,52 @@ def test_return_on_time_is_free(lib):
+     assert lib.balance(m) == 0
+ 
+ 
+<email>
++def lib_with_rate():
++    return Library(fine_per_day_cents=50)
++
++
++def messages(lib, member):
++    return lib.rows("SELECT * FROM outbox WHERE member_id = ? ORDER BY id", member)
++
++
++def test_late_return_tells_the_member_what_the_fee_is_for(lib):
++    m = lib.member()
++    loan = lib.loan(m, work="w1")
++    lib.clock.advance(days=24)
++    lib.give_back(loan["id"])
++    [msg] = messages(lib, m)
++    assert msg["kind"] == "late_fee"
++    assert msg["body"] == ("A late fee of $0.75 was added to your account for your loan of 1 item. "
++                           "It was due back on 2026-10-26 and came back 3 days late, at $0.25 a day.")
++
++
++def test_the_late_fee_message_names_no_title_or_work_id(lib):
++    m = lib.member()
++    loan = lib.loan(m, work="w1")
++    lib.clock.advance(days=30)
++    lib.give_back(loan["id"])
++    [msg] = messages(lib, m)
++    assert "w1" not in msg["body"] and "Title of" not in msg["body"] and "Author of" not in msg["body"]
++
++
++def test_the_late_fee_message_uses_the_configured_rate(lib_with_rate):
++    m = lib_with_rate.member()
++    loan = lib_with_rate.loan(m)
++    lib_with_rate.clock.advance(days=22)
++    lib_with_rate.give_back(loan["id"])
++    [msg] = messages(lib_with_rate, m)
++    assert "A late fee of $0.50 " in msg["body"] and "1 day late" in msg["body"] and "$0.50 a day" in msg["body"]
++
++
++def test_on_time_return_sends_no_message(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=21)
++    lib.give_back(loan["id"])
++    assert messages(lib, m) == []
++
++
+ def test_too_much_owed_blocks_borrowing(lib):
+     m = lib.member()
+     loan = lib.loan(m)

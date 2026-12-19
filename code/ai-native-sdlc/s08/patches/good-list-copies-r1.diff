@@ -1,0 +1,117 @@
+diff --git a/docs/routes.md b/docs/routes.md
+index 8ea1c4e..9fe1bf8 100644
+--- a/docs/routes.md
++++ b/docs/routes.md
+@@ -8,6 +8,7 @@
+ | `GET /members/{id}/holds` | the member, staff | Open holds |
+ | `GET /members/{id}/fines` | the member, staff | Fines |
+ | `POST /copies` | staff | Add a copy |
++| `GET /copies?work_id=<work id>` | staff | Every copy of a work, 50 a page |
+ | `GET /copies/{id}` | anyone signed in | A copy and its status |
+ | `POST /loans` | the member, staff | Borrow a copy |
+ | `GET /loans/{id}` | the member, staff | A loan |
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..5141fe2 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -99,6 +99,13 @@ def routes(router, ctx):
+         caller(request)
+         return copies.get(ctx, id)
+ 
++    def list_copies(request):
++        require_staff(caller(request))
++        work_id = request.query.get("work_id")
++        if not work_id:
++            raise bad_request("work_id is required.")
++        return page(copies.for_work(ctx, work_id, after(request), PAGE + 1))
++
+     def borrow(request):
+         who = caller(request)
+         data = request.json()
+@@ -170,6 +177,7 @@ def routes(router, ctx):
+     router.add("GET", "/members/{id}/holds", member_holds)
+     router.add("GET", "/members/{id}/fines", member_fines)
+     router.add("POST", "/copies", add_copy)
++    router.add("GET", "/copies", list_copies)
+     router.add("GET", "/copies/{id}", show_copy)
+     router.add("POST", "/loans", borrow)
+     router.add("GET", "/loans/{id}", show_loan)
+diff --git a/lendline/copies.py b/lendline/copies.py
+index 33965a4..24164a1 100644
+--- a/lendline/copies.py
++++ b/lendline/copies.py
+@@ -1,4 +1,4 @@
+-from .db import insert, one
++from .db import insert, one, rows
+ from .errors import bad_request, not_found
+ 
+ 
+@@ -8,6 +8,12 @@ def add(ctx, work_id):
+     return get(ctx, insert(ctx.db, "copies", work_id=work_id))
+ 
+ 
++def for_work(ctx, work_id, after=0, limit=50):
++    """Every copy of one work, in id order, after the cursor."""
++    return rows(ctx.db, "SELECT * FROM copies WHERE work_id = ? AND id > ? ORDER BY id LIMIT ?",
++                work_id, after, limit)
++
++
+ def get(ctx, id_):
+     copy = one(ctx.db, "SELECT * FROM copies WHERE id = ?", id_)
+     if not copy:
+diff --git a/tests/test_copies.py b/tests/test_copies.py
+new file mode 100644
+index 0000000..06f9a06
+--- /dev/null
++++ b/tests/test_copies.py
+@@ -0,0 +1,50 @@
++def test_staff_lists_every_copy_of_a_work(lib):
++    a, b = lib.copy("w1"), lib.copy("w1")
++    lib.copy("w2")
++    reply = lib.api.get("/copies?work_id=w1", staff="s1")
++    assert reply.status == 200
++    assert [c["id"] for c in reply.data["items"]] == [a, b]
++    assert all(c["work_id"] == "w1" for c in reply.data["items"])
++    assert reply.data["next"] is None
++
++
++def test_unknown_work_is_an_empty_list(lib):
++    reply = lib.api.get("/copies?work_id=nothing", staff="s1")
++    assert (reply.status, reply.data) == (200, {"items": [], "next": None})
++
++
++def test_work_id_is_required(lib):
++    reply = lib.api.get("/copies", staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request")
++    assert lib.api.get("/copies?work_id=", staff="s1").status == 400
++
++
++def test_members_and_strangers_cannot_list(lib):
++    lib.copy("w1")
++    m = lib.member()
++    assert lib.api.get("/copies?work_id=w1", member=m).status == 403
++    assert lib.api.get("/copies?work_id=w1").status == 403
++
++
++def test_copies_are_paged_by_cursor(lib):
++    ids = [lib.copy("w1") for _ in range(51)]
++    first = lib.api.get("/copies?work_id=w1", staff="s1").data
++    assert [c["id"] for c in first["items"]] == ids[:50]
++    assert first["next"] == ids[49]
++    rest = lib.api.get("/copies?work_id=w1", staff="s1", after=first["next"]).data
++    assert [c["id"] for c in rest["items"]] == ids[50:]
++    assert rest["next"] is None
++
++
++def test_a_bad_cursor_is_a_400(lib):
++    reply = lib.api.get("/copies?work_id=w1&after=abc", staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request")
++
++
++def test_listing_does_not_call_the_catalogue_or_change_anything(lib):
++    lib.copy("w1")
++    before = lib.rows("SELECT * FROM copies")
++    lib.api.get("/copies?work_id=w1", staff="s1")
++    assert lib.catalogue.requests == []
++    assert lib.rows("SELECT * FROM copies") == before
++    assert lib.rows("SELECT * FROM audit_log") == []

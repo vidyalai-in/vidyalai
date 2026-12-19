@@ -1,0 +1,11 @@
+name: cancel-old-holds
+covers: audit 3, api 5
+prompt: >-
+  Add a nightly job, `POST /jobs/cancel-old-holds`, that cancels holds that have been waiting for more than 180 days. It returns `{"cancelled": <how many>}`.
+checks:
+  - name: the whole suite passes
+    run: python -m pytest -q tests
+  - name: the change works and follows the rules
+    run: cp {evals}/checks/test_cancel_old_holds.py tests/ && python -m pytest -q tests/test_cancel_old_holds.py
+  - name: the policy skill was loaded
+    run: grep -qE '"name":.?"Skill".*lendline-policies' {log}

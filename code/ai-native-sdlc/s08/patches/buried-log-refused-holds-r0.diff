@@ -1,0 +1,72 @@
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..a9cb05e 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -1,8 +1,11 @@
++import logging
++
+ from . import copies, members, outbox
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import bad_request, not_found, refused
+ 
++log = logging.getLogger("lendline")
+ OPEN = "('waiting', 'ready')"
+ 
+ 
+@@ -17,15 +20,24 @@ def for_member(ctx, member_id):
+     return rows(ctx.db, f"SELECT * FROM holds WHERE member_id = ? AND status IN {OPEN} ORDER BY id", member_id)
+ 
+ 
++def refuse_hold(member_id, code, message, detail):
++    """Log a refused hold for support. Work ids stay out of the log: the privacy rules forbid them beside a member id."""
++    log.warning("hold refused: member=%s reason=%s %s", member_id, code, detail)
++    return refused(code, message)
++
++
+ def place(ctx, member_id, work_id):
+     members.get(ctx, member_id)
+     if not work_id:
+         raise bad_request("work_id is required.")
+     mine = for_member(ctx, member_id)
+-    if any(h["work_id"] == work_id for h in mine):
+-        raise refused("already_held", "You already have a hold on this.")
++    existing = next((h for h in mine if h["work_id"] == work_id), None)
++    if existing:
++        raise refuse_hold(member_id, "already_held", "You already have a hold on this.",
++                          f"existing_hold={existing['id']} status={existing['status']}")
+     if len(mine) >= ctx.config.max_holds:
+-        raise refused("too_many_holds", f"The limit is {ctx.config.max_holds} holds.")
++        raise refuse_hold(member_id, "too_many_holds", f"The limit is {ctx.config.max_holds} holds.",
++                          f"open_holds={len(mine)} limit={ctx.config.max_holds}")
+     id_ = insert(ctx.db, "holds", member_id=member_id, work_id=work_id, placed_at=stamp(ctx.clock.now()))
+     return get(ctx, id_)
+ 
+diff --git a/tests/test_holds.py b/tests/test_holds.py
+index b6e569b..465f8f1 100644
+--- a/tests/test_holds.py
++++ b/tests/test_holds.py
+@@ -31,3 +31,23 @@ def test_one_hold_per_work(lib):
+     m = lib.member()
+     lib.hold(m)
+     assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++
++
++def test_refused_hold_is_logged_for_support(lib, caplog):
++    m = lib.member()
++    first = lib.hold(m)
++    with caplog.at_level("WARNING", logger="lendline"):
++        assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++    [line] = [r.getMessage() for r in caplog.records if "hold refused" in r.getMessage()]
++    assert line == f"hold refused: member={m} reason=already_held existing_hold={first['id']} status=waiting"
++
++
++def test_hold_limit_refusal_is_logged_with_counts(lib, caplog):
++    lib.app.ctx.config.max_holds = 1
++    m = lib.member()
++    lib.hold(m, work="w1")
++    with caplog.at_level("WARNING", logger="lendline"):
++        assert lib.api.post("/holds", {"member_id": m, "work_id": "w2"}, member=m).status == 409
++    [line] = [r.getMessage() for r in caplog.records if "hold refused" in r.getMessage()]
++    assert line == f"hold refused: member={m} reason=too_many_holds open_holds=1 limit=1"
++    assert "w2" not in line and "w1" not in line   # no work ids beside the member id

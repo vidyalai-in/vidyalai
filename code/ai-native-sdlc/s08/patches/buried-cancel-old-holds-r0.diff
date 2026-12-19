@@ -1,0 +1,113 @@
+diff --git a/docs/routes.md b/docs/routes.md
+index 8ea1c4e..0aad426 100644
+--- a/docs/routes.md
++++ b/docs/routes.md
+@@ -15,3 +15,4 @@
+ | `POST /holds` | the member, staff | Place a hold |
+ | `DELETE /holds/{id}` | the member, staff | Cancel a hold |
+ | `POST /fines/{id}/pay` | staff | Record a payment |
++| `POST /jobs/cancel-old-holds` | staff (nightly cron) | Cancel waiting holds older than `hold_max_wait_days`; returns `{"cancelled": n}` |
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..060daad 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -176,4 +176,11 @@ def routes(router, ctx):
+     router.add("POST", "/loans/{id}/return", return_loan)
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
++    def cancel_old_holds(request):
++        require_staff(caller(request))
++        count = holds.cancel_stale(ctx)
++        log.info("job=cancel-old-holds changed=%d", count)
++        return {"cancelled": count}
++
+     router.add("POST", "/fines/{id}/pay", pay_fine)
++    router.add("POST", "/jobs/cancel-old-holds", cancel_old_holds)
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..c3451a9 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -9,6 +9,7 @@ class Config:
+     fine_per_day_cents: int = 25
+     block_at_cents: int = 1000          # no new loans once this much is owed
+     hold_ready_days: int = 7
++    hold_max_wait_days: int = 180       # owner: head of lending. Waiting holds older than this are cancelled nightly
+     closed_weekdays: tuple = (6,)       # Monday is 0, so the library is closed on Sundays
+     closed_dates: set = field(default_factory=set)   # extra closed days, as datetime.date
+ 
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..b2c858e 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -1,3 +1,5 @@
++from datetime import timedelta
++
+ from . import copies, members, outbox
+ from .clock import stamp
+ from .db import insert, one, rows
+@@ -40,6 +42,13 @@ def cancel(ctx, id_):
+     return get(ctx, id_)
+ 
+ 
++def cancel_stale(ctx):
++    """Cancel waiting holds placed more than hold_max_wait_days ago. Returns how many."""
++    cutoff = stamp(ctx.clock.now() - timedelta(days=ctx.config.hold_max_wait_days))
++    return ctx.db.execute("UPDATE holds SET status = 'cancelled' WHERE status = 'waiting' AND placed_at < ?",
++                          (cutoff,)).rowcount
++
++
+ def next_waiting(ctx, work_id):
+     """First come, first served."""
+     return one(ctx.db, "SELECT * FROM holds WHERE work_id = ? AND status = 'waiting' ORDER BY id LIMIT 1", work_id)
+diff --git a/tests/test_holds.py b/tests/test_holds.py
+index b6e569b..5921051 100644
+--- a/tests/test_holds.py
++++ b/tests/test_holds.py
+@@ -31,3 +31,47 @@ def test_one_hold_per_work(lib):
+     m = lib.member()
+     lib.hold(m)
+     assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++
++
++def job(lib):
++    return lib.api.post("/jobs/cancel-old-holds", staff="s1")
++
++
++def test_cancel_old_holds_cancels_only_waiting_holds_older_than_180_days(lib):
++    old, fresh = lib.member(), lib.member()
++    old_hold = lib.hold(old, work="w1")
++    lib.clock.advance(days=180)
++    fresh_hold = lib.hold(fresh, work="w2")
++    assert job(lib).data == {"cancelled": 0}        # exactly 180 days is not more than 180
++    lib.clock.advance(days=1)
++    assert job(lib).data == {"cancelled": 1}
++    statuses = {r["id"]: r["status"] for r in lib.rows("SELECT id, status FROM holds")}
++    assert statuses == {old_hold["id"]: "cancelled", fresh_hold["id"]: "waiting"}
++
++
++def test_cancel_old_holds_leaves_ready_holds_alone(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a)
++    hold = lib.hold(b)
++    lib.give_back(loan["id"])                       # b's hold is now ready
++    lib.clock.advance(days=200)
++    assert job(lib).data == {"cancelled": 0}
++    assert lib.rows("SELECT status FROM holds WHERE id = ?", hold["id"])[0]["status"] == "ready"
++
++
++def test_cancel_old_holds_is_safe_to_run_again(lib):
++    m = lib.member()
++    lib.hold(m)
++    lib.clock.advance(days=181)
++    assert job(lib).data == {"cancelled": 1}
++    assert job(lib).data == {"cancelled": 0}
++
++
++def test_cancel_old_holds_needs_staff_and_writes_no_audit_entry(lib):
++    m = lib.member()
++    lib.hold(m)
++    lib.clock.advance(days=181)
++    assert lib.api.post("/jobs/cancel-old-holds", member=m).status == 403
++    assert job(lib).status == 200
++    assert lib.rows("SELECT status FROM holds")[0]["status"] == "cancelled"
++    assert lib.rows("SELECT * FROM audit_log") == []

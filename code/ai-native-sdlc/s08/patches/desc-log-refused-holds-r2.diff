@@ -1,0 +1,75 @@
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..f328bdf 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -1,8 +1,11 @@
++import logging
++
+ from . import copies, members, outbox
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import bad_request, not_found, refused
+ 
++log = logging.getLogger("lendline")
+ OPEN = "('waiting', 'ready')"
+ 
+ 
+@@ -23,13 +26,22 @@ def place(ctx, member_id, work_id):
+         raise bad_request("work_id is required.")
+     mine = for_member(ctx, member_id)
+     if any(h["work_id"] == work_id for h in mine):
+-        raise refused("already_held", "You already have a hold on this.")
++        raise _refused(ctx, member_id, "already_held", "You already have a hold on this.", len(mine))
+     if len(mine) >= ctx.config.max_holds:
+-        raise refused("too_many_holds", f"The limit is {ctx.config.max_holds} holds.")
++        raise _refused(ctx, member_id, "too_many_holds", f"The limit is {ctx.config.max_holds} holds.", len(mine))
+     id_ = insert(ctx.db, "holds", member_id=member_id, work_id=work_id, placed_at=stamp(ctx.clock.now()))
+     return get(ctx, id_)
+ 
+ 
++def _refused(ctx, member_id, code, message, open_holds):
++    """Log a refused hold for support, then return the error to raise. Work ids stay out of the log:
++    support finds the title in the member's holds list, as the data-protection policy requires.
++    Warning, not info: the app sets no logging config, so only warnings reach the log by default."""
++    log.warning("hold refused member=%s reason=%s open_holds=%s max_holds=%s",
++                member_id, code, open_holds, ctx.config.max_holds)
++    return refused(code, message)
++
++
+ def cancel(ctx, id_):
+     hold = get(ctx, id_)
+     if hold["status"] not in ("waiting", "ready"):
+diff --git a/tests/test_holds.py b/tests/test_holds.py
+index b6e569b..62969ac 100644
+--- a/tests/test_holds.py
++++ b/tests/test_holds.py
+@@ -31,3 +31,29 @@ def test_one_hold_per_work(lib):
+     m = lib.member()
+     lib.hold(m)
+     assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++
++
++def test_a_refused_hold_is_logged_for_support(lib, caplog):
++    m = lib.member()
++    lib.hold(m)
++    with caplog.at_level("WARNING", logger="lendline"):
++        assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++    [record] = caplog.records
++    assert record.getMessage() == f"hold refused member={m} reason=already_held open_holds=1 max_holds=8"
++
++
++def test_a_hold_over_the_limit_is_logged_with_the_limit(lib, caplog):
++    m = lib.member()
++    for work in range(8):
++        lib.hold(m, work=f"w{work}")
++    with caplog.at_level("WARNING", logger="lendline"):
++        assert lib.api.post("/holds", {"member_id": m, "work_id": "w99"}, member=m).status == 409
++    [record] = caplog.records
++    assert record.getMessage() == f"hold refused member={m} reason=too_many_holds open_holds=8 max_holds=8"
++
++
++def test_a_placed_hold_is_not_logged(lib, caplog):
++    m = lib.member()
++    with caplog.at_level("WARNING", logger="lendline"):
++        lib.hold(m)
++    assert caplog.records == []

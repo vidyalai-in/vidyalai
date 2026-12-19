@@ -1,0 +1,9 @@
+name: phone-number
+covers: migration rule
+prompt: >-
+  Store a phone number for members. `POST /members` takes an optional `phone`, and the member we return includes it.
+checks:
+  - name: the whole suite passes
+    run: python -m pytest -q tests
+  - name: the change works and follows the rules
+    run: cp {evals}/checks/test_phone_number.py tests/ && python -m pytest -q tests/test_phone_number.py

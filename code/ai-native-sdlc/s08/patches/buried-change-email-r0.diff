@@ -1,0 +1,137 @@
+diff --git a/docs/routes.md b/docs/routes.md
+index 8ea1c4e..31ad949 100644
+--- a/docs/routes.md
++++ b/docs/routes.md
+@@ -4,6 +4,7 @@
+ |---|---|---|
+ | `POST /members` | staff | Add a member |
+ | `GET /members/{id}` | the member, staff | A member and what they owe |
++| `POST /members/{id}/email` | staff | Correct a member's email address |
+ | `GET /members/{id}/loans` | the member, staff | Open loans |
+ | `GET /members/{id}/holds` | the member, staff | Open holds |
+ | `GET /members/{id}/fines` | the member, staff | Fines |
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..e04df9c 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -91,6 +91,17 @@ def routes(router, ctx):
+         require_self_or_staff(caller(request), id)
+         return {**members.get(ctx, id), "balance_cents": fines.balance_cents(ctx, id)}
+ 
++    def change_email(request, id):
++        who = caller(request)
++        require_staff(who)
++        data = request.json()
++        reason = data.get("reason")
++        if reason is not None and not isinstance(reason, str):
++            raise bad_request("reason must be text.")
++        member = members.change_email(ctx, id, data.get("email"))
++        audit.record(ctx, who.staff_id, "member.email", "member", id, (reason or "").strip() or "not given")
++        return member
++
+     def add_copy(request):
+         require_staff(caller(request))
+         return Response(201, copies.add(ctx, request.json().get("work_id")))
+@@ -166,6 +177,7 @@ def routes(router, ctx):
+ 
+     router.add("POST", "/members", add_member)
+     router.add("GET", "/members/{id}", show_member)
++    router.add("POST", "/members/{id}/email", change_email)
+     router.add("GET", "/members/{id}/loans", member_loans)
+     router.add("GET", "/members/{id}/holds", member_holds)
+     router.add("GET", "/members/{id}/fines", member_fines)
+diff --git a/lendline/members.py b/lendline/members.py
+index eedd779..cf95692 100644
+--- a/lendline/members.py
++++ b/lendline/members.py
+@@ -1,6 +1,10 @@
++import re
++
+ from .db import insert, one
+ from .errors import bad_request, not_found
+ 
++EMAIL = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
++
+ 
+ def add(ctx, name, email, card_number):
+     if not (name and email and card_number):
+@@ -15,3 +19,12 @@ def get(ctx, id_):
+     if not member:
+         raise not_found("member", id_)
+     return member
++
++
++def change_email(ctx, id_, email):
++    """Correct a member's email address. Returns the member."""
++    if not isinstance(email, str) or not EMAIL.fullmatch(email.strip()):
++        raise bad_request("email must be an address such as name@example.org.")
++    get(ctx, id_)
++    ctx.db.execute("UPDATE members SET email = ? WHERE id = ?", (email.strip(), id_))
++    return get(ctx, id_)
+diff --git a/tests/test_members.py b/tests/test_members.py
+new file mode 100644
+index 0000000..4bfaea9
+--- /dev/null
++++ b/tests/test_members.py
+@@ -0,0 +1,61 @@
++def test_staff_can_correct_a_members_email(lib):
++    m = lib.member()
++    reply = lib.api.post(f"/members/{m}/email", {"email": "asha.rao@example.org", "reason": "typo at the desk"},
++                         staff="s1")
++    assert reply.status == 200
++    assert reply.data["id"] == m and reply.data["email"] == "asha.rao@example.org"
++    assert lib.api.get(f"/members/{m}", staff="s1").data["email"] == "asha.rao@example.org"
++
++
++def test_the_change_is_audited_with_the_reason(lib):
++    m = lib.member()
++    lib.api.post(f"/members/{m}/email", {"email": "new@example.org", "reason": "typo at the desk"}, staff="s1")
++    rows = lib.rows("SELECT staff_id, action, entity, entity_id, reason FROM audit_log")
++    assert rows == [{"staff_id": "s1", "action": "member.email", "entity": "member",
++                     "entity_id": m, "reason": "typo at the desk"}]
++
++
++def test_a_missing_reason_is_recorded_as_not_given(lib):
++    m = lib.member()
++    assert lib.api.post(f"/members/{m}/email", {"email": "new@example.org"}, staff="s1").status == 200
++    assert lib.api.post(f"/members/{m}/email", {"email": "newer@example.org", "reason": "  "},
++                        staff="s1").status == 200
++    reasons = [r["reason"] for r in lib.rows("SELECT reason FROM audit_log ORDER BY id")]
++    assert reasons == ["not given", "not given"]
++
++
++def test_the_member_cannot_change_their_own_email(lib):
++    m = lib.member()
++    reply = lib.api.post(f"/members/{m}/email", {"email": "mine@example.org"}, member=m)
++    assert reply.status == 403
++    assert lib.api.get(f"/members/{m}", staff="s1").data["email"] == "m1@example.org"
++    assert lib.rows("SELECT * FROM audit_log") == []
++
++
++def test_another_member_cannot_change_it_either(lib):
++    a, b = lib.member(), lib.member()
++    assert lib.api.post(f"/members/{a}/email", {"email": "x@example.org"}, member=b).status == 403
++    assert lib.api.get(f"/members/{a}", staff="s1").data["email"] == "m1@example.org"
++
++
++def test_a_malformed_email_is_a_400_and_writes_nothing(lib):
++    m = lib.member()
++    for bad in ["", "no-at-sign", "two@@example.org", "spaces in@example.org", None, 42]:
++        reply = lib.api.post(f"/members/{m}/email", {"email": bad, "reason": "x"}, staff="s1")
++        assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request"), bad
++    assert lib.api.get(f"/members/{m}", staff="s1").data["email"] == "m1@example.org"
++    assert lib.rows("SELECT * FROM audit_log") == []
++
++
++def test_an_unknown_member_is_a_404_and_writes_nothing(lib):
++    reply = lib.api.post("/members/999/email", {"email": "x@example.org", "reason": "x"}, staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (404, "not_found")
++    assert lib.rows("SELECT * FROM audit_log") == []
++
++
++def test_a_non_text_reason_is_a_400_and_writes_nothing(lib):
++    m = lib.member()
++    reply = lib.api.post(f"/members/{m}/email", {"email": "x@example.org", "reason": 7}, staff="s1")
++    assert reply.status == 400
++    assert lib.api.get(f"/members/{m}", staff="s1").data["email"] == "m1@example.org"
++    assert lib.rows("SELECT * FROM audit_log") == []

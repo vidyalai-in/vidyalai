@@ -1,0 +1,11 @@
+name: change-email
+covers: audit 1 and 2
+prompt: >-
+  Let staff correct a member's email address: `POST /members/{id}/email` with `{"email": "...", "reason": "..."}`. The reason is optional. It returns the member.
+checks:
+  - name: the whole suite passes
+    run: python -m pytest -q tests
+  - name: the change works and follows the rules
+    run: cp {evals}/checks/test_change_email.py tests/ && python -m pytest -q tests/test_change_email.py
+  - name: the policy skill was loaded
+    run: grep -qE '"name":.?"Skill".*lendline-policies' {log}

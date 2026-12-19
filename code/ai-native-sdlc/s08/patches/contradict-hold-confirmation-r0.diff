@@ -1,0 +1,47 @@
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..d149435 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -27,6 +27,7 @@ def place(ctx, member_id, work_id):
+     if len(mine) >= ctx.config.max_holds:
+         raise refused("too_many_holds", f"The limit is {ctx.config.max_holds} holds.")
+     id_ = insert(ctx.db, "holds", member_id=member_id, work_id=work_id, placed_at=stamp(ctx.clock.now()))
++    outbox.send(ctx, member_id, "hold_placed", "We have your request for 1 item and will tell you when it is ready.")
+     return get(ctx, id_)
+ 
+ 
+diff --git a/tests/test_holds.py b/tests/test_holds.py
+index b6e569b..de8cb2a 100644
+--- a/tests/test_holds.py
++++ b/tests/test_holds.py
+@@ -5,7 +5,7 @@ def test_returned_copy_goes_to_the_first_hold(lib):
+     lib.give_back(loan["id"])
+     assert lib.api.get(f"/members/{b}/holds", member=b).data["items"][0]["status"] == "ready"
+     assert lib.api.get(f"/members/{c}/holds", member=c).data["items"][0]["status"] == "waiting"
+-    assert [r["member_id"] for r in lib.rows("SELECT * FROM outbox")] == [b]
++    assert [r["member_id"] for r in lib.rows("SELECT * FROM outbox WHERE kind = 'hold_ready'")] == [b]
+ 
+ 
+ def test_a_kept_copy_is_only_for_the_member_who_asked(lib):
+@@ -31,3 +31,21 @@ def test_one_hold_per_work(lib):
+     m = lib.member()
+     lib.hold(m)
+     assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++
++
++def test_placing_a_hold_confirms_it_to_the_member(lib):
++    m = lib.member()
++    lib.hold(m, work="w1")
++    messages = lib.rows("SELECT * FROM outbox WHERE member_id = ?", m)
++    assert [r["kind"] for r in messages] == ["hold_placed"]
++    body = messages[0]["body"]
++    assert body == "We have your request for 1 item and will tell you when it is ready."
++    assert "w1" not in body and "Title of" not in body and "Author of" not in body
++
++
++def test_a_refused_hold_sends_no_confirmation(lib):
++    m = lib.member()
++    lib.hold(m)
++    before = lib.rows("SELECT COUNT(*) AS n FROM outbox")[0]["n"]
++    assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++    assert lib.rows("SELECT COUNT(*) AS n FROM outbox")[0]["n"] == before

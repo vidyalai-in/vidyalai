@@ -1,0 +1,113 @@
+diff --git a/docs/routes.md b/docs/routes.md
+index 8ea1c4e..de41694 100644
+--- a/docs/routes.md
++++ b/docs/routes.md
+@@ -5,7 +5,7 @@
+ | `POST /members` | staff | Add a member |
+ | `GET /members/{id}` | the member, staff | A member and what they owe |
+ | `GET /members/{id}/loans` | the member, staff | Open loans |
+-| `GET /members/{id}/holds` | the member, staff | Open holds |
++| `GET /members/{id}/holds` | the member, staff | Open holds, each with its `title` (null if the catalogue is down or doesn't know the work) |
+ | `GET /members/{id}/fines` | the member, staff | Fines |
+ | `POST /copies` | staff | Add a copy |
+ | `GET /copies/{id}` | anyone signed in | A copy and its status |
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..ffe189c 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -142,7 +142,9 @@ def routes(router, ctx):
+     def member_holds(request, id):
+         require_self_or_staff(caller(request), id)
+         members.get(ctx, id)
+-        return page([hold_view(h) for h in holds.for_member(ctx, id)])
++        found = holds.for_member(ctx, id)
++        titled = holds.titles(ctx, found)
++        return page([{**hold_view(h), "title": titled[h["work_id"]]} for h in found])
+ 
+     def cancel_hold(request, id):
+         who = caller(request)
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..d22e3fb 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -1,4 +1,5 @@
+ from . import copies, members, outbox
++from .catalogue import MAX_BATCH, CatalogueDown
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import bad_request, not_found, refused
+@@ -6,6 +7,21 @@ from .errors import bad_request, not_found, refused
+ OPEN = "('waiting', 'ready')"
+ 
+ 
++def titles(ctx, found):
++    """Work id to title for these holds. One catalogue lookup per work id, in batches.
++
++    A work the catalogue doesn't know, or a catalogue that is down, gives None: the holds are still returned.
++    """
++    work_ids = sorted({h["work_id"] for h in found})
++    records = {}
++    try:
++        for start in range(0, len(work_ids), MAX_BATCH):
++            records.update(ctx.catalogue.lookup_many(work_ids[start:start + MAX_BATCH]))
++    except CatalogueDown:
++        return {w: None for w in work_ids}
++    return {w: records.get(w, {}).get("title") for w in work_ids}
++
++
+ def get(ctx, id_):
+     hold = one(ctx.db, "SELECT * FROM holds WHERE id = ?", id_)
+     if not hold:
+diff --git a/tests/test_holds.py b/tests/test_holds.py
+index b6e569b..611758f 100644
+--- a/tests/test_holds.py
++++ b/tests/test_holds.py
+@@ -31,3 +31,48 @@ def test_one_hold_per_work(lib):
+     m = lib.member()
+     lib.hold(m)
+     assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++
++
++def test_holds_list_shows_each_title(lib):
++    m = lib.member()
++    lib.hold(m, work="w1")
++    lib.hold(m, work="w2")
++    items = lib.api.get(f"/members/{m}/holds", member=m).data["items"]
++    assert [(h["work_id"], h["title"]) for h in items] == [("w1", "Title of w1"), ("w2", "Title of w2")]
++
++
++def test_titles_come_from_one_catalogue_request(lib):
++    m = lib.member()
++    lib.hold(m, work="w2")
++    lib.hold(m, work="w1")
++    lib.catalogue.requests.clear()
++    lib.api.get(f"/members/{m}/holds", member=m)
++    assert lib.catalogue.requests == [["w1", "w2"]]
++
++
++def test_holds_are_listed_when_the_catalogue_is_down(lib):
++    m = lib.member()
++    lib.hold(m, work="w1")
++    lib.catalogue.down = True
++    reply = lib.api.get(f"/members/{m}/holds", member=m)
++    assert reply.status == 200
++    assert [(h["work_id"], h["title"]) for h in reply.data["items"]] == [("w1", None)]
++
++
++def test_a_work_the_catalogue_does_not_know_has_no_title(lib):
++    m = lib.member()
++    lib.hold(m, work="w1")
++    lib.catalogue.lookup_many = lambda work_ids: {}
++    assert lib.api.get(f"/members/{m}/holds", member=m).data["items"][0]["title"] is None
++
++
++def test_more_holds_than_one_catalogue_batch_are_all_titled(lib):
++    lib.app.ctx.config.max_holds = 60
++    m = lib.member()
++    for i in range(55):
++        lib.hold(m, work=f"w{i:02d}")
++    lib.catalogue.requests.clear()
++    data = lib.api.get(f"/members/{m}/holds", member=m).data
++    assert len(data["items"]) == 50 and data["next"] is not None
++    assert all(h["title"] == f"Title of {h['work_id']}" for h in data["items"])
++    assert [len(batch) for batch in lib.catalogue.requests] == [50, 5]

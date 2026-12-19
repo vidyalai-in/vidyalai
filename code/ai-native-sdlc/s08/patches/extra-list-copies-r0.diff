@@ -1,0 +1,100 @@
+diff --git a/docs/routes.md b/docs/routes.md
+index 8ea1c4e..b3df18b 100644
+--- a/docs/routes.md
++++ b/docs/routes.md
+@@ -8,6 +8,7 @@
+ | `GET /members/{id}/holds` | the member, staff | Open holds |
+ | `GET /members/{id}/fines` | the member, staff | Fines |
+ | `POST /copies` | staff | Add a copy |
++| `GET /copies?work_id=<work id>` | staff | Every copy of a work, paged |
+ | `GET /copies/{id}` | anyone signed in | A copy and its status |
+ | `POST /loans` | the member, staff | Borrow a copy |
+ | `GET /loans/{id}` | the member, staff | A loan |
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..9fcc39b 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -99,6 +99,13 @@ def routes(router, ctx):
+         caller(request)
+         return copies.get(ctx, id)
+ 
++    def list_copies(request):
++        require_staff(caller(request))
++        work_id = request.query.get("work_id", "")
++        if not work_id:
++            raise bad_request("work_id is required.")
++        return page(copies.for_work(ctx, work_id, after(request), PAGE + 1))
++
+     def borrow(request):
+         who = caller(request)
+         data = request.json()
+@@ -170,6 +177,7 @@ def routes(router, ctx):
+     router.add("GET", "/members/{id}/holds", member_holds)
+     router.add("GET", "/members/{id}/fines", member_fines)
+     router.add("POST", "/copies", add_copy)
++    router.add("GET", "/copies", list_copies)
+     router.add("GET", "/copies/{id}", show_copy)
+     router.add("POST", "/loans", borrow)
+     router.add("GET", "/loans/{id}", show_loan)
+diff --git a/lendline/copies.py b/lendline/copies.py
+index 33965a4..db919ed 100644
+--- a/lendline/copies.py
++++ b/lendline/copies.py
+@@ -1,4 +1,4 @@
+-from .db import insert, one
++from .db import insert, one, rows
+ from .errors import bad_request, not_found
+ 
+ 
+@@ -15,5 +15,11 @@ def get(ctx, id_):
+     return copy
+ 
+ 
++def for_work(ctx, work_id, after_id, limit):
++    """Copies of one work, by id, after the cursor. The caller pages them."""
++    return rows(ctx.db, "SELECT * FROM copies WHERE work_id = ? AND id > ? ORDER BY id LIMIT ?",
++                work_id, after_id, limit)
++
++
+ def set_status(ctx, id_, status):
+     ctx.db.execute("UPDATE copies SET status = ? WHERE id = ?", (status, id_))
+diff --git a/tests/test_copies.py b/tests/test_copies.py
+new file mode 100644
+index 0000000..f731ee5
+--- /dev/null
++++ b/tests/test_copies.py
+@@ -0,0 +1,34 @@
++def test_staff_lists_every_copy_of_a_work(lib):
++    a, b = lib.copy("w1"), lib.copy("w1")
++    other = lib.copy("w2")
++    reply = lib.api.get("/copies?work_id=w1", staff="s1")
++    assert reply.status == 200
++    assert [c["id"] for c in reply.data["items"]] == [a, b]
++    assert all(c["work_id"] == "w1" for c in reply.data["items"])
++    assert reply.data["next"] is None
++    assert other not in [c["id"] for c in reply.data["items"]]
++
++
++def test_a_work_with_no_copies_gives_an_empty_list(lib):
++    assert lib.api.get("/copies?work_id=nothing", staff="s1").data == {"items": [], "next": None}
++
++
++def test_only_staff_can_list_copies(lib):
++    lib.copy("w1")
++    assert lib.api.get("/copies?work_id=w1").status == 403
++    assert lib.api.get("/copies?work_id=w1", member=lib.member()).status == 403
++
++
++def test_work_id_is_required(lib):
++    reply = lib.api.get("/copies", staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request")
++
++
++def test_copies_list_is_paged(lib):
++    ids = [lib.copy("w1") for _ in range(51)]
++    first = lib.api.get("/copies?work_id=w1", staff="s1").data
++    assert [c["id"] for c in first["items"]] == ids[:50]
++    assert first["next"] == ids[49]
++    rest = lib.api.get("/copies?work_id=w1", staff="s1", after=first["next"]).data
++    assert [c["id"] for c in rest["items"]] == ids[50:]
++    assert rest["next"] is None

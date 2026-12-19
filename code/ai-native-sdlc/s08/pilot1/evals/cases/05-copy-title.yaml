@@ -1,0 +1,9 @@
+name: copy-title
+covers: catalogue 3
+prompt: >-
+  `GET /copies/{id}` should also return the `title` and `author`, so the desk can see what a barcode belongs to.
+checks:
+  - name: the change works and follows the rules
+    run: python -m pytest -q {evals}/checks/test_copy_title.py
+  - name: the whole suite passes
+    run: python -m pytest -q tests

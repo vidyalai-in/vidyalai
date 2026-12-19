@@ -1,0 +1,98 @@
+diff --git a/lendline/__main__.py b/lendline/__main__.py
+index 1290b22..ebd866a 100644
+--- a/lendline/__main__.py
++++ b/lendline/__main__.py
+@@ -1,9 +1,11 @@
++import logging
+ import sys
+ from wsgiref.simple_server import make_server
+ 
+ from .app import create_app
+ 
+ if sys.argv[1:] == ["serve"]:
++    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+     with make_server("127.0.0.1", 8080, create_app("lendline.db")) as server:
+         print("Lendline on http://127.0.0.1:8080")
+         server.serve_forever()
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..c41cb7c 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -1,8 +1,11 @@
++import logging
++
+ from . import copies, members, outbox
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import bad_request, not_found, refused
+ 
++log = logging.getLogger("lendline.holds")
+ OPEN = "('waiting', 'ready')"
+ 
+ 
+@@ -17,15 +20,27 @@ def for_member(ctx, member_id):
+     return rows(ctx.db, f"SELECT * FROM holds WHERE member_id = ? AND status IN {OPEN} ORDER BY id", member_id)
+ 
+ 
++def refuse(ctx, member_id, code, message, **detail):
++    """Log why a hold was refused, for support, and return the Problem to raise.
++
++    The work id is left out on purpose: the application log never pairs a member with a work (privacy policy).
++    """
++    fields = " ".join(f"{k}={v}" for k, v in detail.items())
++    log.info("hold refused code=%s member=%s at=%s %s", code, member_id, stamp(ctx.clock.now()), fields)
++    return refused(code, message)
++
++
+ def place(ctx, member_id, work_id):
+     members.get(ctx, member_id)
+     if not work_id:
+         raise bad_request("work_id is required.")
+     mine = for_member(ctx, member_id)
+-    if any(h["work_id"] == work_id for h in mine):
+-        raise refused("already_held", "You already have a hold on this.")
++    existing = next((h for h in mine if h["work_id"] == work_id), None)
++    if existing:
++        raise refuse(ctx, member_id, "already_held", "You already have a hold on this.", hold=existing["id"])
+     if len(mine) >= ctx.config.max_holds:
+-        raise refused("too_many_holds", f"The limit is {ctx.config.max_holds} holds.")
++        raise refuse(ctx, member_id, "too_many_holds", f"The limit is {ctx.config.max_holds} holds.",
++                     open=len(mine), limit=ctx.config.max_holds)
+     id_ = insert(ctx.db, "holds", member_id=member_id, work_id=work_id, placed_at=stamp(ctx.clock.now()))
+     return get(ctx, id_)
+ 
+diff --git a/tests/test_holds.py b/tests/test_holds.py
+index b6e569b..e7560f6 100644
+--- a/tests/test_holds.py
++++ b/tests/test_holds.py
+@@ -1,3 +1,6 @@
++import logging
++
++
+ def test_returned_copy_goes_to_the_first_hold(lib):
+     a, b, c = lib.member(), lib.member(), lib.member()
+     loan = lib.loan(a)
+@@ -31,3 +34,23 @@ def test_one_hold_per_work(lib):
+     m = lib.member()
+     lib.hold(m)
+     assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++
++
++def test_each_refused_hold_writes_one_line_for_support(lib, caplog):
++    caplog.set_level(logging.INFO, logger="lendline.holds")
++    lib.app.ctx.config.max_holds = 1
++    m = lib.member()
++    first = lib.hold(m, "w1")
++    assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++    assert lib.api.post("/holds", {"member_id": m, "work_id": "w2"}, member=m).status == 409
++    lines = [r.getMessage() for r in caplog.records if r.name == "lendline.holds"]
++    assert lines == [
++        f"hold refused code=already_held member={m} at=2026-10-05T10:00:00Z hold={first['id']}",
++        f"hold refused code=too_many_holds member={m} at=2026-10-05T10:00:00Z open=1 limit=1",
++    ]
++
++
++def test_a_placed_hold_writes_no_refusal_line(lib, caplog):
++    caplog.set_level(logging.INFO, logger="lendline.holds")
++    lib.hold(lib.member(), "w1")
++    assert [r for r in caplog.records if r.name == "lendline.holds"] == []

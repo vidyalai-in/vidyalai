@@ -1,0 +1,105 @@
+diff --git a/docs/routes.md b/docs/routes.md
+index 8ea1c4e..a4cf29d 100644
+--- a/docs/routes.md
++++ b/docs/routes.md
+@@ -8,7 +8,7 @@
+ | `GET /members/{id}/holds` | the member, staff | Open holds |
+ | `GET /members/{id}/fines` | the member, staff | Fines |
+ | `POST /copies` | staff | Add a copy |
+-| `GET /copies/{id}` | anyone signed in | A copy and its status |
++| `GET /copies/{id}` | anyone signed in | A copy, its status, and its title and author from the catalogue |
+ | `POST /loans` | the member, staff | Borrow a copy |
+ | `GET /loans/{id}` | the member, staff | A loan |
+ | `POST /loans/{id}/return` | staff | Return a copy |
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..947128f 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -97,7 +97,7 @@ def routes(router, ctx):
+ 
+     def show_copy(request, id):
+         caller(request)
+-        return copies.get(ctx, id)
++        return copies.show(ctx, id)
+ 
+     def borrow(request):
+         who = caller(request)
+diff --git a/lendline/copies.py b/lendline/copies.py
+index 33965a4..01c2bfe 100644
+--- a/lendline/copies.py
++++ b/lendline/copies.py
+@@ -1,5 +1,6 @@
++from .catalogue import CatalogueDown
+ from .db import insert, one
+-from .errors import bad_request, not_found
++from .errors import bad_request, not_found, unavailable
+ 
+ 
+ def add(ctx, work_id):
+@@ -15,5 +16,15 @@ def get(ctx, id_):
+     return copy
+ 
+ 
++def show(ctx, id_):
++    """A copy with its title and author from the catalogue. Both are None if the catalogue doesn't know the work."""
++    copy = get(ctx, id_)
++    try:
++        record = ctx.catalogue.lookup(copy["work_id"])
++    except CatalogueDown as error:
++        raise unavailable("catalogue_unavailable", "The catalogue is unavailable, so the title can't be shown.") from error
++    return {**copy, "title": record["title"] if record else None, "author": record["author"] if record else None}
++
++
+ def set_status(ctx, id_, status):
+     ctx.db.execute("UPDATE copies SET status = ? WHERE id = ?", (status, id_))
+diff --git a/lendline/errors.py b/lendline/errors.py
+index 7b0e048..fb88a4d 100644
+--- a/lendline/errors.py
++++ b/lendline/errors.py
+@@ -21,3 +21,8 @@ def not_found(kind, id_):
+ def refused(code, message):
+     """A valid request that a library rule turns down."""
+     return Problem(409, code, message)
++
++
++def unavailable(code, message):
++    """A request that needs another service, which is down right now."""
++    return Problem(503, code, message)
+diff --git a/tests/test_copies.py b/tests/test_copies.py
+new file mode 100644
+index 0000000..6686ad1
+--- /dev/null
++++ b/tests/test_copies.py
+@@ -0,0 +1,32 @@
++def test_a_copy_shows_its_title_and_author(lib):
++    c = lib.copy("w7")
++    data = lib.api.get(f"/copies/{c}", staff="s1").data
++    assert (data["id"], data["work_id"], data["status"]) == (c, "w7", "available")
++    assert data["title"] == "Title of w7"
++    assert data["author"] == "Author of w7"
++
++
++def test_a_work_the_catalogue_doesnt_know_has_no_title(lib):
++    c = lib.copy("unknown")
++    lib.catalogue.lookup = lambda work_id: None
++    data = lib.api.get(f"/copies/{c}", staff="s1").data
++    assert (data["title"], data["author"]) == (None, None)
++
++
++def test_the_copy_is_still_404_when_missing(lib):
++    reply = lib.api.get("/copies/999", staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (404, "not_found")
++
++
++def test_the_copy_view_says_so_when_the_catalogue_is_down(lib):
++    c = lib.copy()
++    lib.catalogue.down = True
++    reply = lib.api.get(f"/copies/{c}", staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (503, "catalogue_unavailable")
++
++
++def test_loans_dont_need_the_catalogue(lib):
++    m = lib.member()
++    lib.catalogue.down = True
++    c = lib.copy()
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": c}, member=m).status == 201

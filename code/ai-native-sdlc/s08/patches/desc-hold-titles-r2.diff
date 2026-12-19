@@ -1,0 +1,99 @@
+diff --git a/docs/routes.md b/docs/routes.md
+index 8ea1c4e..30d4a47 100644
+--- a/docs/routes.md
++++ b/docs/routes.md
+@@ -5,7 +5,7 @@
+ | `POST /members` | staff | Add a member |
+ | `GET /members/{id}` | the member, staff | A member and what they owe |
+ | `GET /members/{id}/loans` | the member, staff | Open loans |
+-| `GET /members/{id}/holds` | the member, staff | Open holds |
++| `GET /members/{id}/holds` | the member, staff | Open holds, each with its `title` (null if the catalogue is down) |
+ | `GET /members/{id}/fines` | the member, staff | Fines |
+ | `POST /copies` | staff | Add a copy |
+ | `GET /copies/{id}` | anyone signed in | A copy and its status |
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..348f2c8 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -142,7 +142,9 @@ def routes(router, ctx):
+     def member_holds(request, id):
+         require_self_or_staff(caller(request), id)
+         members.get(ctx, id)
+-        return page([hold_view(h) for h in holds.for_member(ctx, id)])
++        listing = page([hold_view(h) for h in holds.for_member(ctx, id)])
++        listing["items"] = holds.add_titles(ctx, listing["items"])
++        return listing
+ 
+     def cancel_hold(request, id):
+         who = caller(request)
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..1ddc767 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -1,4 +1,5 @@
+ from . import copies, members, outbox
++from .catalogue import MAX_BATCH, CatalogueDown
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import bad_request, not_found, refused
+@@ -17,6 +18,18 @@ def for_member(ctx, member_id):
+     return rows(ctx.db, f"SELECT * FROM holds WHERE member_id = ? AND status IN {OPEN} ORDER BY id", member_id)
+ 
+ 
++def add_titles(ctx, hold_views):
++    """Each hold with the title of its work. Title is None if the catalogue is down or doesn't know the work."""
++    work_ids = list(dict.fromkeys(h["work_id"] for h in hold_views))   # each work id once
++    records = {}
++    try:
++        for start in range(0, len(work_ids), MAX_BATCH):
++            records.update(ctx.catalogue.lookup_many(work_ids[start:start + MAX_BATCH]))
++    except CatalogueDown:
++        pass                                                           # keep the holds, without titles
++    return [{**h, "title": records.get(h["work_id"], {}).get("title")} for h in hold_views]
++
++
+ def place(ctx, member_id, work_id):
+     members.get(ctx, member_id)
+     if not work_id:
+diff --git a/tests/test_holds.py b/tests/test_holds.py
+index b6e569b..1e5fdf7 100644
+--- a/tests/test_holds.py
++++ b/tests/test_holds.py
+@@ -31,3 +31,37 @@ def test_one_hold_per_work(lib):
+     m = lib.member()
+     lib.hold(m)
+     assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++
++
++def test_each_hold_in_the_list_has_its_title(lib):
++    m = lib.member()
++    lib.hold(m, "w1")
++    lib.hold(m, "w2")
++    items = lib.api.get(f"/members/{m}/holds", member=m).data["items"]
++    assert [(h["work_id"], h["title"]) for h in items] == [("w1", "Title of w1"), ("w2", "Title of w2")]
++
++
++def test_titles_come_from_one_catalogue_request_with_each_work_once(lib):
++    a, b = lib.member(), lib.member()
++    lib.loan(a)
++    lib.hold(b, "w1")
++    lib.hold(b, "w2")
++    lib.catalogue.requests.clear()
++    lib.api.get(f"/members/{b}/holds", member=b)
++    assert lib.catalogue.requests == [["w1", "w2"]]
++
++
++def test_holds_are_listed_without_titles_when_the_catalogue_is_down(lib):
++    m = lib.member()
++    lib.hold(m)
++    lib.catalogue.down = True
++    reply = lib.api.get(f"/members/{m}/holds", member=m)
++    assert reply.status == 200
++    assert [(h["work_id"], h["title"]) for h in reply.data["items"]] == [("w1", None)]
++
++
++def test_a_work_the_catalogue_does_not_know_has_no_title(lib):
++    m = lib.member()
++    lib.hold(m, "unknown")
++    lib.catalogue.lookup_many = lambda ids: {}
++    assert lib.api.get(f"/members/{m}/holds", member=m).data["items"][0]["title"] is None

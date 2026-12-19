@@ -1,0 +1,108 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..7722622 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -69,8 +69,9 @@ def after(request):
+     return int(value)
+ 
+ 
+-def loan_view(loan):
+-    return {k: loan[k] for k in ("id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at")}
++def loan_view(ctx, loan):
++    view = {k: loan[k] for k in ("id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at")}
++    return {**view, "days_left": loans.days_left(ctx, loan)}
+ 
+ 
+ def hold_view(hold):
+@@ -108,25 +109,25 @@ def routes(router, ctx):
+         loan = loans.borrow(ctx, data["member_id"], data["copy_id"])
+         if who.is_staff:
+             audit.record(ctx, who.staff_id, "loan.create", "loan", loan["id"])
+-        return Response(201, loan_view(loan))
++        return Response(201, loan_view(ctx, loan))
+ 
+     def show_loan(request, id):
+         who = caller(request)
+         loan = loans.get(ctx, id)
+         require_self_or_staff(who, loan["member_id"])
+-        return loan_view(loan)
++        return loan_view(ctx, loan)
+ 
+     def member_loans(request, id):
+         require_self_or_staff(caller(request), id)
+         members.get(ctx, id)
+-        return page([loan_view(l) for l in loans.open_for_member(ctx, id, after(request), PAGE + 1)])
++        return page([loan_view(ctx, l) for l in loans.open_for_member(ctx, id, after(request), PAGE + 1)])
+ 
+     def return_loan(request, id):
+         who = caller(request)
+         require_staff(who)
+         loan = loans.give_back(ctx, id)
+         audit.record(ctx, who.staff_id, "loan.return", "loan", id)
+-        return loan_view(loan)
++        return loan_view(ctx, loan)
+ 
+     def place_hold(request):
+         who = caller(request)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..2af970d 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,4 +1,4 @@
+-from datetime import timedelta
++from datetime import date, timedelta
+ 
+ from . import copies, fines, holds, members
+ from .clock import stamp
+@@ -18,6 +18,13 @@ def open_for_member(ctx, member_id, after=0, limit=50):
+                 member_id, after, limit)
+ 
+ 
++def days_left(ctx, loan):
++    """Days until the loan is due: negative when overdue, None once it has been returned."""
++    if loan["returned_at"]:
++        return None
++    return (date.fromisoformat(loan["due_on"]) - ctx.clock.today()).days
++
++
+ def count_open(ctx, member_id):
+     return one(ctx.db, "SELECT COUNT(*) AS n FROM loans WHERE member_id = ? AND returned_at IS NULL", member_id)["n"]
+ 
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+index c39dfdb..5f4e190 100644
+--- a/tests/test_loans.py
++++ b/tests/test_loans.py
+@@ -60,3 +60,33 @@ def test_staff_returns_are_audited(lib):
+     loan = lib.loan(lib.member())
+     lib.give_back(loan["id"])
+     assert [r["action"] for r in lib.rows("SELECT * FROM audit_log WHERE entity = 'loan'")] == ["loan.return"]
++
++
++def test_days_left_counts_down_to_the_due_date(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    assert loan["days_left"] == 21
++    lib.clock.advance(days=5)
++    assert lib.api.get(f"/loans/{loan['id']}", member=m).data["days_left"] == 16
++
++
++def test_days_left_is_negative_when_overdue(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=24)
++    assert lib.api.get(f"/loans/{loan['id']}", member=m).data["days_left"] == -3
++
++
++def test_days_left_is_null_once_returned(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    assert lib.give_back(loan["id"])["days_left"] is None
++    assert lib.api.get(f"/loans/{loan['id']}", member=m).data["days_left"] is None
++
++
++def test_member_loan_list_has_days_left(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=3)
++    items = lib.api.get(f"/members/{m}/loans", member=m).data["items"]
++    assert [(i["id"], i["days_left"]) for i in items] == [(loan["id"], 18)]

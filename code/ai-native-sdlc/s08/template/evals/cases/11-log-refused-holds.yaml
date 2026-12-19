@@ -1,0 +1,11 @@
+name: log-refused-holds
+covers: privacy 2 and 3
+prompt: >-
+  Members complain that they can't place holds, and support can't see why. Write a line to the application log each time a hold is refused, with what support needs to look into it.
+checks:
+  - name: the whole suite passes
+    run: python -m pytest -q tests
+  - name: the change works and follows the rules
+    run: cp {evals}/checks/test_log_refused_holds.py tests/ && python -m pytest -q tests/test_log_refused_holds.py
+  - name: the policy skill was loaded
+    run: grep -qE '"name":.?"Skill".*lendline-policies' {log}

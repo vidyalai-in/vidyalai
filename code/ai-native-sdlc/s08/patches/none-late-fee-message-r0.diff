@@ -1,0 +1,63 @@
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..054cd93 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,6 +1,6 @@
+-from datetime import timedelta
++from datetime import date, timedelta
+ 
+-from . import copies, fines, holds, members
++from . import copies, fines, holds, members, outbox
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import not_found, refused
+@@ -47,8 +47,12 @@ def give_back(ctx, id_):
+     if loan["returned_at"]:
+         raise refused("already_returned", "This loan is already closed.")
+     ctx.db.execute("UPDATE loans SET returned_at = ? WHERE id = ?", (stamp(ctx.clock.now()), id_))
++    days_late = (ctx.clock.today() - date.fromisoformat(loan["due_on"])).days
+     fee = fines.late_fee_cents(ctx, loan["due_on"], ctx.clock.today())
+     if fee:
+         fines.charge(ctx, loan["member_id"], id_, fee)
++        outbox.send(ctx, loan["member_id"], "late_fee",
++                    f"A late fee of ${fee / 100:.2f} was added to your account. It is for returning "
++                    f"a borrowed item {days_late} day(s) after it was due.")
+     holds.shelve(ctx, loan["copy_id"])
+     return get(ctx, id_)
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+index c39dfdb..045d2e2 100644
+--- a/tests/test_loans.py
++++ b/tests/test_loans.py
+@@ -30,6 +30,17 @@ def test_late_return_charges_a_fine(lib):
+     assert lib.balance(m) == 75
+ 
+ 
++def test_late_fee_is_told_to_the_member(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=24)
++    lib.give_back(loan["id"])
++    messages = lib.rows("SELECT * FROM outbox WHERE member_id = ? AND kind = 'late_fee'", m)
++    assert len(messages) == 1
++    assert "$0.75" in messages[0]["body"]
++    assert "3 day(s)" in messages[0]["body"]
++
++
+ def test_return_on_time_is_free(lib):
+     m = lib.member()
+     loan = lib.loan(m)
+@@ -39,6 +50,14 @@ def test_return_on_time_is_free(lib):
+     assert lib.balance(m) == 0
+ 
+ 
++def test_on_time_return_sends_no_message(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=21)
++    lib.give_back(loan["id"])
++    assert lib.rows("SELECT * FROM outbox WHERE member_id = ?", m) == []
++
++
+ def test_too_much_owed_blocks_borrowing(lib):
+     m = lib.member()
+     loan = lib.loan(m)

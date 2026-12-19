@@ -1,0 +1,125 @@
+diff --git a/docs/routes.md b/docs/routes.md
+index 8ea1c4e..23124ec 100644
+--- a/docs/routes.md
++++ b/docs/routes.md
+@@ -8,7 +8,7 @@
+ | `GET /members/{id}/holds` | the member, staff | Open holds |
+ | `GET /members/{id}/fines` | the member, staff | Fines |
+ | `POST /copies` | staff | Add a copy |
+-| `GET /copies/{id}` | anyone signed in | A copy and its status |
++| `GET /copies/{id}` | anyone signed in | A copy, its status, and its `title` and `author` from the catalogue (null if the catalogue is down or doesn't know the work) |
+ | `POST /loans` | the member, staff | Borrow a copy |
+ | `GET /loans/{id}` | the member, staff | A loan |
+ | `POST /loans/{id}/return` | staff | Return a copy |
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..fbfb383 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -97,7 +97,7 @@ def routes(router, ctx):
+ 
+     def show_copy(request, id):
+         caller(request)
+-        return copies.get(ctx, id)
++        return copies.view(ctx, id)
+ 
+     def borrow(request):
+         who = caller(request)
+diff --git a/lendline/copies.py b/lendline/copies.py
+index 33965a4..e258bac 100644
+--- a/lendline/copies.py
++++ b/lendline/copies.py
+@@ -1,3 +1,4 @@
++from .catalogue import CatalogueDown
+ from .db import insert, one
+ from .errors import bad_request, not_found
+ 
+@@ -15,5 +16,15 @@ def get(ctx, id_):
+     return copy
+ 
+ 
++def view(ctx, id_):
++    """A copy with its title and author from the legacy catalogue. Both are null if the catalogue can't say."""
++    copy = get(ctx, id_)
++    try:
++        work = ctx.catalogue.lookup(copy["work_id"])
++    except CatalogueDown:
++        work = None
++    return {**copy, "title": work["title"] if work else None, "author": work["author"] if work else None}
++
++
+ def set_status(ctx, id_, status):
+     ctx.db.execute("UPDATE copies SET status = ? WHERE id = ?", (status, id_))
+diff --git a/tests/test_copies.py b/tests/test_copies.py
+new file mode 100644
+index 0000000..228296b
+--- /dev/null
++++ b/tests/test_copies.py
+@@ -0,0 +1,68 @@
++from lendline.catalogue import CatalogueDown
++
++
++def test_show_copy_returns_title_and_author(lib):
++    copy = lib.copy("w7")
++    reply = lib.api.get(f"/copies/{copy}", staff="s1")
++    assert reply.status == 200
++    assert reply.data["id"] == copy
++    assert reply.data["work_id"] == "w7"
++    assert reply.data["status"] == "available"
++    assert reply.data["title"] == "Title of w7"
++    assert reply.data["author"] == "Author of w7"
++
++
++def test_show_copy_works_for_a_member_too(lib):
++    member = lib.member()
++    copy = lib.copy("w2")
++    reply = lib.api.get(f"/copies/{copy}", member=member)
++    assert reply.status == 200
++    assert reply.data["author"] == "Author of w2"
++
++
++def test_show_copy_needs_a_signed_in_caller(lib):
++    copy = lib.copy()
++    assert lib.api.get(f"/copies/{copy}").status == 403
++
++
++def test_show_copy_unknown_id_is_404(lib):
++    reply = lib.api.get("/copies/999", staff="s1")
++    assert reply.status == 404
++
++
++def test_show_copy_gives_null_title_when_catalogue_is_down(lib):
++    copy = lib.copy("w3")
++    lib.catalogue.down = True
++    reply = lib.api.get(f"/copies/{copy}", staff="s1")
++    assert reply.status == 200
++    assert reply.data["work_id"] == "w3"
++    assert reply.data["title"] is None
++    assert reply.data["author"] is None
++
++
++def test_show_copy_does_not_retry_when_catalogue_is_down(lib):
++    copy = lib.copy("w3")
++    lib.catalogue.down = True
++    lib.api.get(f"/copies/{copy}", staff="s1")
++    assert lib.catalogue.requests == [["w3"]]
++
++
++def test_show_copy_gives_null_when_catalogue_does_not_know_the_work(lib):
++    copy = lib.copy("w4")
++    lib.catalogue.lookup = lambda work_id: None
++    reply = lib.api.get(f"/copies/{copy}", staff="s1")
++    assert reply.status == 200
++    assert reply.data["title"] is None
++    assert reply.data["author"] is None
++
++
++def test_catalogue_error_is_handled_in_view(lib):
++    copy = lib.copy("w5")
++
++    def down(work_id):
++        raise CatalogueDown("gone")
++
++    lib.catalogue.lookup = down
++    reply = lib.api.get(f"/copies/{copy}", staff="s1")
++    assert reply.status == 200
++    assert reply.data["title"] is None
