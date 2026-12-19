@@ -1,0 +1,390 @@
+diff --git a/changes/cr05/plan.md b/changes/cr05/plan.md
+index e053e0d..6de1771 100644
+--- a/changes/cr05/plan.md
++++ b/changes/cr05/plan.md
+@@ -46,6 +46,25 @@ Status: draft
+ - **Non-JSON catalogue replies.** A reply that is not JSON raises `ValueError`, not `CatalogueDown`, so the request gets a 500 instead of nulls. R14 covers only an unreachable catalogue. Leave it as it is and raise it with the spec owner.
+ - **Untracked files in the working tree.** The tree has untracked files that are not part of this change (dotfiles, `.claude/`, `.idea`, `.vscode`). Stage the changed files by name; do not use `git add -A`.
+ 
++## Decisions taken without answers (departures from the plan)
++
++The owner could not answer the open questions, so the build went ahead on the readings below, which the
++spec owner should confirm or change. The plan said not to start step 2 until they were answered; that
++sequencing was set aside for this reason. Each reading is in the code with a comment.
++
++- **Q1 (extra fields):** no. Each entry is `id`, `title`, `author`. No dates, so api rule 4 does not apply.
++- **Q2 (365-day edge):** inclusive. A loan returned on the day 365 days before today is in; the day before is out. Implemented as `returned_at >= '<cutoff date>'`, which compares as the start of that day.
++- **Q3 (catalogue up, no record):** keep the entry with `null` title and author. R8 says no loan is left out apart from R2 and R3.
++- **Q4 (same-second returns):** newest loan first (`ORDER BY returned_at DESC, id DESC`). Under the existing index SQLite already returns ties in that order, so the test for it (`test_history_breaks_return_time_ties_by_newest_loan_first`) passes even without the explicit tiebreak. The explicit clause stays for that reason.
++- **Q5 (cursor):** the cursor is the loan id of the last entry on the page. The next page seeks on `(returned_at, id)` below that loan's pair.
++- **R12 (cursor check):** this departs from "do not decide it in the code". `after` must be the id of a returned loan of this member inside the window; anything else, including a digits-only value from another member or an unknown id, gets 400. This is the stricter reading of R12 and keeps every example in the spec.
++- **Q6 (today):** `clock.today()`, the UTC date.
++- **Q7 (window length):** a fixed constant, `HISTORY_DAYS = 365` in `loans.py`. `config.py` is unchanged.
++- **Tests:** the small helpers `at()` and `returned()` are written in both `tests/test_loans.py` and `tests/test_api.py`, so `conftest.py` stays unchanged.
++- **R15 test:** it asserts `caplog.records == []` on the catalogue-down path, not only that certain strings are absent. The stricter check was added after a mutation run showed a warning line with the catalogue error would otherwise pass.
++
++Open questions 2 to 7 in `spec.md` are still open in the spec file; this section is the record of what was built.
++
+ ## Not in this change
+ - `lendline/catalogue.py`: the client stays as it is, with no caching, no retry and no change to `MAX_BATCH`.
+ - `loans.open_for_member`, the existing loans, holds and fines routes, and `loan_view`: unchanged.
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..8d75a6e 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -121,6 +121,13 @@ def routes(router, ctx):
+         members.get(ctx, id)
+         return page([loan_view(l) for l in loans.open_for_member(ctx, id, after(request), PAGE + 1)])
+ 
++    def member_history(request, id):
++        require_self_or_staff(caller(request), id)
++        members.get(ctx, id)
++        view = page(loans.returned_for_member(ctx, id, after(request), PAGE + 1))
++        view["items"] = loans.history_entries(ctx, view["items"])
++        return view
++
+     def return_loan(request, id):
+         who = caller(request)
+         require_staff(who)
+@@ -167,6 +174,7 @@ def routes(router, ctx):
+     router.add("POST", "/members", add_member)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
++    router.add("GET", "/members/{id}/history", member_history)
+     router.add("GET", "/members/{id}/holds", member_holds)
+     router.add("GET", "/members/{id}/fines", member_fines)
+     router.add("POST", "/copies", add_copy)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..fe595ab 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,9 +1,12 @@
+ from datetime import timedelta
+ 
+ from . import copies, fines, holds, members
++from .catalogue import CatalogueDown
+ from .clock import stamp
+ from .db import insert, one, rows
+-from .errors import not_found, refused
++from .errors import bad_request, not_found, refused
++
++HISTORY_DAYS = 365   # the history window. A fixed rule, so it lives here, not in config.py (spec open question 7)
+ 
+ 
+ def get(ctx, id_):
+@@ -18,6 +21,50 @@ def open_for_member(ctx, member_id, after=0, limit=50):
+                 member_id, after, limit)
+ 
+ 
++def returned_for_member(ctx, member_id, after=0, limit=50):
++    """Returned loans inside the history window, newest return first (R2, R3, R5), one page of `limit` rows.
++
++    `after` is the loan id of the last row on the previous page; 0 is the first page. The row for
++    the window cutoff is included whole: returned_at is 'YYYY-MM-DDTHH:MM:SSZ', so a bare date
++    compares as the start of that day (spec open question 2).
++    """
++    cutoff = (ctx.clock.today() - timedelta(days=HISTORY_DAYS)).isoformat()
++    seek, params = "", []
++    if after:
++        previous = one(ctx.db, "SELECT returned_at FROM loans WHERE id = ? AND member_id = ? AND returned_at >= ?",
++                       after, member_id, cutoff)
++        if not previous:
++            raise bad_request("after must be a cursor from a previous page.")
++        seek = " AND (l.returned_at, l.id) < (?, ?)"
++        params = [previous["returned_at"], after]
++    return rows(ctx.db,
++                "SELECT l.id, l.member_id, l.returned_at, c.work_id "
++                "FROM loans l JOIN copies c ON c.id = l.copy_id "
++                "WHERE l.member_id = ? AND l.returned_at IS NOT NULL AND l.returned_at >= ?" + seek +
++                " ORDER BY l.returned_at DESC, l.id DESC LIMIT ?",
++                member_id, cutoff, *params, limit)
++
++
++def history_entries(ctx, page_rows):
++    """One entry per loan: id, title, author (R6). One catalogue lookup for the page's distinct work ids (R13).
++
++    When the catalogue is down, the entries keep their place with null title and author (R14). Nothing is
++    logged here, so no title, author or work id reaches the log (R15).
++    """
++    work_ids = list(dict.fromkeys(r["work_id"] for r in page_rows))
++    if not work_ids:
++        return []
++    try:
++        records = ctx.catalogue.lookup_many(work_ids)
++    except CatalogueDown:
++        records = {}
++    entries = []
++    for r in page_rows:
++        record = records.get(r["work_id"]) or {}
++        entries.append({"id": r["id"], "title": record.get("title"), "author": record.get("author")})
++    return entries
++
++
+ def count_open(ctx, member_id):
+     return one(ctx.db, "SELECT COUNT(*) AS n FROM loans WHERE member_id = ? AND returned_at IS NULL", member_id)["n"]
+ 
+diff --git a/tests/test_api.py b/tests/test_api.py
+index bdc5cf2..cbf5ace 100644
+--- a/tests/test_api.py
++++ b/tests/test_api.py
+@@ -1,5 +1,7 @@
+ import io
+ import json
++import logging
++from datetime import datetime, timezone
+ 
+ from lendline.web import Request
+ 
+@@ -34,3 +36,151 @@ def test_lists_are_paged(lib):
+     assert len(first["items"]) == 3 and first["next"] is None
+     rest = lib.api.get(f"/members/{m}/loans", member=m, after=first["items"][0]["id"]).data
+     assert len(rest["items"]) == 2
++
++
++# --- borrowing history (spec R1, R4, R6, R9 to R16) ---
++
++def at(lib, iso):
++    lib.clock._now = datetime.fromisoformat(iso).replace(tzinfo=timezone.utc)
++
++
++def returned(lib, member, iso, work="w1"):
++    """Borrow and return a copy at the time iso; leaves the clock where it was. Returns the loan id."""
++    before = lib.clock.now()
++    at(lib, iso)
++    loan = lib.loan(member, work=work)
++    lib.give_back(loan["id"])
++    lib.clock._now = before
++    return loan["id"]
++
++
++def history(lib, member, staff=None, **query):
++    return lib.api.get(f"/members/{member}/history", member=None if staff else member, staff=staff, **query)
++
++
++# R1
++def test_history_lists_a_members_returned_loans(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.give_back(loan["id"])
++    reply = history(lib, m)
++    assert reply.status == 200
++    assert [e["id"] for e in reply.data["items"]] == [loan["id"]]
++    assert reply.data["next"] is None
++
++
++# R4
++def test_staff_see_the_same_history(lib):
++    m = lib.member()
++    at(lib, "2026-12-19T10:00:00")
++    a = returned(lib, m, "2026-06-01T10:00:00", "w1")
++    returned(lib, m, "2025-11-01T10:00:00", "w2")
++    at(lib, "2026-12-19T10:00:00")
++    own = history(lib, m).data["items"]
++    staff = history(lib, m, staff="desk1")
++    assert staff.status == 200
++    assert staff.data["items"] == own
++    assert [e["id"] for e in staff.data["items"]] == [a]
++
++
++# R6
++def test_history_entries_have_title_and_author(lib):
++    m = lib.member()
++    loan = lib.loan(m, work="W-1")
++    lib.give_back(loan["id"])
++    entry = history(lib, m).data["items"][0]
++    assert entry["title"] == "Title of W-1"
++    assert entry["author"] == "Author of W-1"
++
++
++# R9
++def test_history_is_paged_50_at_a_time(lib):
++    lib.app.ctx.config.max_loans = 60
++    m = lib.member()
++    for i in range(51):
++        lib.give_back(lib.loan(m, work=f"w{i}")["id"])
++    first = history(lib, m).data
++    assert len(first["items"]) == 50
++    assert first["next"] is not None and first["next"] == first["items"][-1]["id"]
++    rest = history(lib, m, after=first["next"]).data
++    assert len(rest["items"]) == 1
++    assert rest["next"] is None
++    seen = [e["id"] for e in first["items"]] + [e["id"] for e in rest["items"]]
++    assert len(set(seen)) == 51
++
++
++# R10
++def test_members_cant_read_each_others_history(lib):
++    a, b = lib.member(), lib.member()
++    lib.give_back(lib.loan(a)["id"])
++    reply = lib.api.get(f"/members/{a}/history", member=b)
++    assert (reply.status, reply.data["error"]["code"]) == (403, "forbidden")
++    assert history(lib, a).status == 200
++    assert history(lib, a, staff="desk1").status == 200
++
++
++# R11
++def test_history_of_unknown_member_is_404(lib):
++    reply = history(lib, 999, staff="desk1")
++    assert (reply.status, reply.data["error"]["code"]) == (404, "not_found")
++
++
++# R12
++def test_history_rejects_a_bad_cursor(lib):
++    a, b = lib.member(), lib.member()
++    other = lib.loan(b)
++    lib.give_back(other["id"])
++    for cursor in ("abc", "999999", str(other["id"])):   # not a number, unknown, and another member's loan
++        reply = lib.api.get(f"/members/{a}/history?after={cursor}", member=a)
++        assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request"), cursor
++
++
++# R13
++def test_history_looks_up_each_work_once_per_page(lib):
++    m = lib.member()
++    for work in ("W-1", "W-1", "W-2"):
++        lib.give_back(lib.loan(m, work=work)["id"])
++    before = len(lib.catalogue.requests)
++    assert len(history(lib, m).data["items"]) == 3
++    assert len(lib.catalogue.requests) - before == 1
++    assert sorted(lib.catalogue.requests[-1]) == ["W-1", "W-2"]
++    before = len(lib.catalogue.requests)
++    empty = lib.member()
++    assert history(lib, empty).data["items"] == []
++    assert len(lib.catalogue.requests) == before        # no lookup for an empty history
++
++
++# R14
++def test_history_survives_catalogue_down(lib):
++    m = lib.member()
++    lib.give_back(lib.loan(m, work="W-1")["id"])
++    lib.catalogue.down = True
++    before = len(lib.catalogue.requests)
++    reply = history(lib, m)
++    assert reply.status == 200
++    assert reply.data["items"][0]["title"] is None and reply.data["items"][0]["author"] is None
++    assert len(lib.catalogue.requests) - before == 1
++
++
++# R15
++def test_history_logs_no_titles_or_ids(lib, caplog):
++    m = lib.member(name="Priya Nair")                  # card C00001, email m1@example.org
++    lib.give_back(lib.loan(m, work="W-1")["id"])
++    lib.catalogue.down = True
++    caplog.set_level(logging.DEBUG)
++    assert history(lib, m).status == 200
++    assert caplog.records == []                       # the catalogue-down path writes no log line at all
++    text = caplog.text
++    for secret in ("W-1", "Title of", "Author of", "Priya", "Nair", "m1@example.org", "C00001"):
++        assert secret not in text, secret
++
++
++# R16
++def test_reading_history_writes_no_audit_row(lib):
++    m = lib.member()
++    for work in ("w1", "w2", "w3", "w4"):
++        lib.give_back(lib.loan(m, work=work)["id"])     # each staff return writes one audit row
++    count = "SELECT COUNT(*) AS n FROM audit_log"
++    assert lib.rows(count)[0]["n"] == 4
++    assert history(lib, m, staff="desk1").status == 200
++    assert lib.rows(count)[0]["n"] == 4
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+index c39dfdb..1200627 100644
+--- a/tests/test_loans.py
++++ b/tests/test_loans.py
+@@ -1,4 +1,4 @@
+-from datetime import date
++from datetime import date, datetime, timezone
+ 
+ 
+ def test_borrow_sets_the_due_date(lib):
+@@ -60,3 +60,90 @@ def test_staff_returns_are_audited(lib):
+     loan = lib.loan(lib.member())
+     lib.give_back(loan["id"])
+     assert [r["action"] for r in lib.rows("SELECT * FROM audit_log WHERE entity = 'loan'")] == ["loan.return"]
++
++
++# --- borrowing history (spec R2, R3, R5, R7, R8) ---
++
++def at(lib, iso):
++    """Set the library clock to iso (UTC)."""
++    lib.clock._now = datetime.fromisoformat(iso).replace(tzinfo=timezone.utc)
++
++
++def returned(lib, member, iso, work="w1"):
++    """Borrow and return a copy at the time iso; leaves the clock where it was. Returns the loan id."""
++    before = lib.clock.now()
++    at(lib, iso)
++    loan = lib.loan(member, work=work)
++    lib.give_back(loan["id"])
++    lib.clock._now = before
++    return loan["id"]
++
++
++def history_ids(lib, member):
++    reply = lib.api.get(f"/members/{member}/history", member=member)
++    assert reply.status == 200, reply.data
++    return [entry["id"] for entry in reply.data["items"]]
++
++
++# R2
++def test_history_leaves_out_loans_still_out(lib):
++    m = lib.member()
++    done = returned(lib, m, "2026-12-01T10:00:00", "w1")
++    lib.loan(m, work="w2")                      # still out
++    at(lib, "2026-12-19T10:00:00")
++    assert history_ids(lib, m) == [done]
++
++
++# R3
++def test_history_stops_at_365_days(lib):
++    m = lib.member()
++    a = returned(lib, m, "2026-06-01T10:00:00", "w1")
++    returned(lib, m, "2025-11-01T10:00:00", "w2")
++    at(lib, "2026-12-19T10:00:00")
++    assert history_ids(lib, m) == [a]
++
++
++# R3
++def test_history_window_includes_the_day_365_days_ago(lib):
++    m = lib.member()
++    inside = returned(lib, m, "2025-12-19T08:00:00", "w1")    # 365 days before 2026-12-19
++    returned(lib, m, "2025-12-18T20:00:00", "w2")             # 366 days before
++    at(lib, "2026-12-19T10:00:00")
++    assert history_ids(lib, m) == [inside]
++
++
++# R5
++def test_history_is_newest_first(lib):
++    m = lib.member()
++    a = returned(lib, m, "2026-12-01T10:00:00", "w1")
++    b = returned(lib, m, "2026-12-10T10:00:00", "w2")
++    at(lib, "2026-12-19T10:00:00")
++    assert history_ids(lib, m) == [b, a]
++
++
++# R5
++def test_history_breaks_return_time_ties_by_newest_loan_first(lib):
++    m = lib.member()
++    first = returned(lib, m, "2026-12-10T10:00:00", "w1")
++    second = returned(lib, m, "2026-12-10T10:00:00", "w2")    # same second
++    at(lib, "2026-12-19T10:00:00")
++    assert history_ids(lib, m) == [second, first]
++
++
++# R7
++def test_history_keeps_loans_whose_copy_is_missing(lib):
++    m = lib.member()
++    loan = returned(lib, m, "2026-12-01T10:00:00", "w1")
++    lib.db.execute("UPDATE copies SET status = 'missing' WHERE id = (SELECT copy_id FROM loans WHERE id = ?)", (loan,))
++    at(lib, "2026-12-19T10:00:00")
++    assert history_ids(lib, m) == [loan]
++
++
++# R8
++def test_history_hides_nothing_else(lib):
++    m = lib.member()
++    good = returned(lib, m, "2026-12-01T10:00:00", "w1")
++    missing = returned(lib, m, "2026-12-02T10:00:00", "w2")
++    lib.db.execute("UPDATE copies SET status = 'missing' WHERE id = (SELECT copy_id FROM loans WHERE id = ?)", (missing,))
++    at(lib, "2026-12-19T10:00:00")
++    assert history_ids(lib, m) == [missing, good]

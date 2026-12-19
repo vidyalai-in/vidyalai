@@ -1,0 +1,458 @@
+diff --git a/changes/cr03/plan.md b/changes/cr03/plan.md
+index 037261c..ab50b3f 100644
+--- a/changes/cr03/plan.md
++++ b/changes/cr03/plan.md
+@@ -21,20 +21,42 @@ Status: draft
+ 7. Queue the message to the member through `outbox.send`, with the amount formatted as dollars with two decimals and no title, author or work id. Needs Open question 16 (kind and wording) answered first. (R10, R11)
+ 8. Confirm that the waiver adds no logging, then add the test for personal details. (R19)
+ 
++## Decisions
++Nobody could answer the open questions for this change, so each one that blocks code was answered here, in the way the
++spec and API policy point most clearly. The product owner should confirm these. Each is also written into the code and
++the tests.
++
++- Q1, amount over the unpaid rest: refused with 409 `too_much`, the same as `pay`. (R6)
++- Q6, fine with nothing owed: refused with 409 `nothing_owed`. This is an addition the plan did not list. (R6)
++- Q10, blank or missing reason: 400 `bad_request`, because api.md rule 2 says a malformed request is 400. (R3)
++- Q11, non-manager waiving more than the limit: 403 `forbidden`, since the caller is the wrong kind of caller. (R13)
++- Q12, omitted amount: the whole unpaid rest is waived, and the 2000-cent limit applies to that amount. (R7, R13)
++- Q13, zero or negative amount: 400, the same as `pay`. (R4)
++- Q14, spaces only: counts as blank. (R3)
++- Q16, message: kind `fine_waived`, body `$2.50 of your fine has been waived.`, with dollars and two-digit cents. (R10, R11)
++- Q17, the limit: `Config.staff_waiver_limit_cents = 2000`, beside `block_at_cents`. The manager rule is fixed in code. (R12, R13)
++- Q18, the reply: `fine_view` stays as it is, so the waived amount is not shown yet. The owed amount is visible through the member's balance. Still open. (R8)
++- `amount_cents: null` is treated the same as leaving it out. This is a choice the spec did not state. (R7)
++- Q19, roles: the handler trusts `x-staff-id` from the gateway, as the design notes say. Still open.
++- Q2, Q3, Q4, Q5, Q7, Q8, Q9, Q15, Q20: not answered; nothing in this change depends on them. Q20 (reasons with names
++  or titles) is still a privacy risk, listed under Risks.
++
++The spec's requirements are unchanged, and no new R-numbers were added.
++
+ ## Proof
+ - R1: tests/test_fines.py, test_waive_returns_the_fine
+ - R2: tests/test_fines.py, test_only_staff_waive
+-- R3: tests/test_fines.py, test_blank_reason_is_refused (parametrized: empty string, spaces only, missing; status pending Open question 10)
+-- R4: tests/test_fines.py, test_bad_waiver_amounts (parametrized: "40", 40.5, true; status 400)
++- R3: tests/test_fines.py, test_blank_reason_is_refused (parametrized: empty string, spaces only, missing; status 400)
++- R4: tests/test_fines.py, test_bad_waiver_amounts (parametrized: "40", 40.5, true, 0, -5; status 400)
+ - R5: tests/test_fines.py, test_partial_waiver_leaves_rest_owed
+-- R6: tests/test_fines.py, test_waiver_covers_only_the_unpaid_rest
++- R6: tests/test_fines.py, test_waiver_covers_only_the_unpaid_rest; also test_waiver_over_unpaid_rest_is_refused and test_nothing_owed_cannot_be_waived_again
+ - R7: tests/test_fines.py, test_omitted_amount_waives_all_unpaid
+ - R8: tests/test_fines.py, test_waiver_does_not_change_paid
+-- R9: tests/test_fines.py, test_waiver_lowers_member_balance
+-- R10: tests/test_fines.py, test_waiver_queues_one_message_with_amount (checks one outbox row for the member, body contains "$2.50" for 250)
++- R9: tests/test_fines.py, test_waiver_lowers_member_balance; also test_member_with_waived_fine_can_borrow (the loans side effect in Risks)
++- R10: tests/test_fines.py, test_waiver_queues_one_message_with_amount (checks one outbox row for the member, body contains "$2.50" for 250); also test_small_waiver_message_keeps_two_digits ("$0.05")
+ - R11: tests/test_fines.py, test_waiver_message_names_no_title
+ - R12: tests/test_fines.py, test_staff_may_waive_up_to_2000
+-- R13: tests/test_fines.py, test_over_2000_needs_manager (status pending Open question 11)
++- R13: tests/test_fines.py, test_over_2000_needs_manager (403)
+ - R14: tests/test_fines.py, test_manager_may_waive_over_2000
+ - R15: tests/test_fines.py, test_waiver_writes_one_audit_entry
+ - R16: tests/test_fines.py, test_refused_waiver_changes_nothing (parametrized over every refusal: member caller, blank reason, non-integer amount, over the limit by staff; checks the fine, the audit log and the outbox)
+@@ -58,6 +80,9 @@ Status: draft
+ - `fine_view` and the member's fine list: unchanged until Open questions 8 and 18 are answered.
+ - `lendline/outbox.py`, `audit.py`, `web.py`, `errors.py`, `db.py`, `loans.py`, `holds.py`, `copies.py`, `members.py`, `catalogue.py`: unchanged. `loans.py` gets the new owed amount through `balance_cents` without an edit.
+ - `lendline/migrations/001_init.sql`: not edited.
++- Departures from the plan as written: the Open question answers above; the `nothing_owed` refusal; the `null` amount rule.
++  No other step was changed. `lendline/outbox.py` is called from `fines.py`, which it allows, since `outbox` imports only
++  `clock` and `db`.
+ - `docs/` and `README.md`: unchanged; the policies are not changed by this work.
+ - `tests/conftest.py`: unchanged; the `Library` helpers already give what the tests need.
+ - Undoing a waiver, changing a fine's amount, and the rule that sets a fine's amount: out of scope per the spec.
+diff --git a/changes/cr03/spec.md b/changes/cr03/spec.md
+index 7053afb..ed3fb68 100644
+--- a/changes/cr03/spec.md
++++ b/changes/cr03/spec.md
+@@ -121,6 +121,9 @@ Example: given a member named "Asha Rao" owing 100 on fine 7, when staff s1 waiv
+ - Undoing a waiver.
+ 
+ ## Open questions
++Answers taken for this change, so that it can be built, are recorded in `changes/cr03/plan.md` under "Decisions" and
++need the product owner's confirmation. Q1, Q6, Q10, Q11, Q12, Q13, Q14, Q16 to Q19 each have one.
++
+ Carried over from the intent, unanswered there:
+ 
+ 1. What does `amount_cents` mean when it is more than is still owed on the fine? Should the request be refused? (Intent Q1)
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..f56821c 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -164,6 +164,14 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "fine.pay", "fine", id)
+         return fine_view(fine)
+ 
++    def waive_fine(request, id):
++        who = caller(request)
++        require_staff(who)
++        data = request.json()
++        fine = fines.waive(ctx, id, data.get("reason"), data.get("amount_cents"), who.is_manager)
++        audit.record(ctx, who.staff_id, "fine.waive", "fine", id, data.get("reason"))
++        return fine_view(fine)
++
+     router.add("POST", "/members", add_member)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+@@ -177,3 +185,4 @@ def routes(router, ctx):
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
++    router.add("POST", "/fines/{id}/waive", waive_fine)
+diff --git a/lendline/auth.py b/lendline/auth.py
+index bc219e1..cc8352e 100644
+--- a/lendline/auth.py
++++ b/lendline/auth.py
+@@ -13,6 +13,10 @@ class Caller:
+     def is_staff(self):
+         return self.staff_id is not None
+ 
++    @property
++    def is_manager(self):
++        return self.is_staff and self.staff_id.startswith("mgr-")
++
+ 
+ def caller(request):
+     staff = request.headers.get("x-staff-id")
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..f701cfb 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -8,6 +8,7 @@ class Config:
+     max_holds: int = 8
+     fine_per_day_cents: int = 25
+     block_at_cents: int = 1000          # no new loans once this much is owed
++    staff_waiver_limit_cents: int = 2000  # staff may waive up to this much in one waiver; more needs a manager
+     hold_ready_days: int = 7
+     closed_weekdays: tuple = (6,)       # Monday is 0, so the library is closed on Sundays
+     closed_dates: set = field(default_factory=set)   # extra closed days, as datetime.date
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..40da77d 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -2,7 +2,8 @@ from datetime import date
+ 
+ from .clock import stamp
+ from .db import insert, one, rows
+-from .errors import bad_request, not_found, refused
++from .errors import bad_request, forbidden, not_found, refused
++from .outbox import send
+ 
+ 
+ def get(ctx, id_):
+@@ -16,10 +17,15 @@ def for_member(ctx, member_id):
+     return rows(ctx.db, "SELECT * FROM fines WHERE member_id = ? ORDER BY id", member_id)
+ 
+ 
++def owed_cents(fine):
++    """What is still owed on one fine: the amount, less what is paid, less what is waived."""
++    return fine["amount_cents"] - fine["paid_cents"] - fine["waived_cents"]
++
++
+ def balance_cents(ctx, member_id):
+     """What the member owes now."""
+-    return one(ctx.db, "SELECT COALESCE(SUM(amount_cents - paid_cents), 0) AS owed FROM fines WHERE member_id = ?",
+-               member_id)["owed"]
++    return one(ctx.db, "SELECT COALESCE(SUM(amount_cents - paid_cents - waived_cents), 0) AS owed "
++                       "FROM fines WHERE member_id = ?", member_id)["owed"]
+ 
+ 
+ def late_fee_cents(ctx, due_on, returned_on):
+@@ -36,7 +42,42 @@ def pay(ctx, id_, amount_cents):
+     fine = get(ctx, id_)
+     if not isinstance(amount_cents, int) or isinstance(amount_cents, bool) or amount_cents <= 0:
+         raise bad_request("amount_cents must be a positive integer.")
+-    if amount_cents > fine["amount_cents"] - fine["paid_cents"]:
++    if amount_cents > owed_cents(fine):
+         raise refused("too_much", "That is more than is owed on this fine.")
+     ctx.db.execute("UPDATE fines SET paid_cents = paid_cents + ? WHERE id = ?", (amount_cents, id_))
+     return get(ctx, id_)
++
++
++def waive(ctx, id_, reason, amount_cents, is_manager):
++    """Cancel part or all of what is owed on a fine. Returns the fine.
++
++    Order: existence (404), input (400), rules (409 or 403). amount_cents=None waives the whole unpaid rest.
++    Nothing is written until every check has passed.
++    """
++    fine = get(ctx, id_)
++    if not isinstance(reason, str) or not reason.strip():
++        raise bad_request("A reason is required.")
++    if amount_cents is not None and (not isinstance(amount_cents, int) or isinstance(amount_cents, bool)
++                                     or amount_cents <= 0):
++        raise bad_request("amount_cents must be a positive integer.")
++    owed = owed_cents(fine)
++    if owed <= 0:
++        raise refused("nothing_owed", "Nothing is owed on this fine.")
++    waived = owed if amount_cents is None else amount_cents
++    if waived > owed:
++        raise refused("too_much", "That is more than is owed on this fine.")
++    limit = ctx.config.staff_waiver_limit_cents
++    if waived > limit and not is_manager:
++        raise forbidden(f"Only a manager can waive more than {_money(limit)}.")
++    # The condition makes the write fail if another request took the unpaid amount first.
++    cursor = ctx.db.execute(
++        "UPDATE fines SET waived_cents = waived_cents + ? WHERE id = ? "
++        "AND amount_cents - paid_cents - waived_cents >= ?", (waived, id_, waived))
++    if cursor.rowcount != 1:
++        raise refused("too_much", "That is more than is owed on this fine.")
++    send(ctx, fine["member_id"], "fine_waived", f"{_money(waived)} of your fine has been waived.")
++    return get(ctx, id_)
++
++
++def _money(cents):
++    return f"${cents // 100}.{cents % 100:02d}"
+diff --git a/lendline/migrations/002_waive_fines.sql b/lendline/migrations/002_waive_fines.sql
+new file mode 100644
+index 0000000..7a9ea9d
+--- /dev/null
++++ b/lendline/migrations/002_waive_fines.sql
+@@ -0,0 +1 @@
++ALTER TABLE fines ADD COLUMN waived_cents INTEGER NOT NULL DEFAULT 0;
+diff --git a/tests/test_fines.py b/tests/test_fines.py
+index b9e2b35..11e897f 100644
+--- a/tests/test_fines.py
++++ b/tests/test_fines.py
+@@ -1,3 +1,5 @@
++import logging
++
+ import pytest
+ 
+ 
+@@ -23,3 +25,236 @@ def test_bad_payments(lib, fine, amount, status):
+ 
+ def test_only_staff_take_payments(lib, fine):
+     assert lib.api.post(f"/fines/{fine['id']}/pay", {"amount_cents": 5}, member=fine["member_id"]).status == 403
++
++
++# ---- Waiving a fine (requirements: changes/cr03/spec.md) ----
++
++def fine_of(lib, days_late=4, member=None):
++    """A fine of 25 cents a day late: 4 days is 100, 10 days is 250, 40 days is 1000, 100 days is 2500."""
++    m = member or lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=21 + days_late)
++    lib.give_back(loan["id"])
++    return lib.api.get(f"/members/{m}/fines", member=m).data["items"][-1]
++
++
++def waive(lib, fine, body, staff="s1"):
++    return lib.api.post(f"/fines/{fine['id']}/waive", body, staff=staff)
++
++
++def owed(lib, fine):
++    return lib.rows("SELECT amount_cents - paid_cents - waived_cents AS owed FROM fines WHERE id = ?",
++                    fine["id"])[0]["owed"]
++
++
++def snapshot(lib):
++    return (lib.rows("SELECT * FROM fines ORDER BY id"), lib.rows("SELECT * FROM audit_log ORDER BY id"),
++            lib.rows("SELECT * FROM outbox ORDER BY id"))
++
++
++# R1
++def test_waive_returns_the_fine(lib, fine):
++    reply = waive(lib, fine, {"reason": "Copy was not overdue"})
++    assert reply.status == 200
++    assert (reply.data["id"], reply.data["member_id"], reply.data["amount_cents"]) == (
++        fine["id"], fine["member_id"], 100)
++
++
++# R2
++def test_only_staff_waive(lib, fine):
++    reply = lib.api.post(f"/fines/{fine['id']}/waive", {"reason": "Late return"}, member=fine["member_id"])
++    assert reply.status == 403
++    assert owed(lib, fine) == 100
++
++
++# R3
+<email>("body", [{"reason": ""}, {"reason": "   "}, {}])
++def test_blank_reason_is_refused(lib, fine, body):
++    # R3, R16
++    assert waive(lib, fine, body).status == 400
++    assert owed(lib, fine) == 100
++
++
++# R4
+<email>("amount", ["40", 40.5, True, 0, -5])
++def test_bad_waiver_amounts(lib, fine, amount):
++    # R4, R16
++    assert waive(lib, fine, {"reason": "Library error", "amount_cents": amount}).status == 400
++    assert owed(lib, fine) == 100
++
++
++# R5
++def test_partial_waiver_leaves_rest_owed(lib, fine):
++    # R5, R9
++    assert waive(lib, fine, {"reason": "Library error", "amount_cents": 40}).status == 200
++    assert owed(lib, fine) == 60
++    assert lib.balance(fine["member_id"]) == 60
++
++
++# R6
++def test_waiver_covers_only_the_unpaid_rest(lib, fine):
++    # R6, R7
++    lib.api.post(f"/fines/{fine['id']}/pay", {"amount_cents": 60}, staff="s1")
++    assert waive(lib, fine, {"reason": "Library error", "amount_cents": 40}).status == 200
++    assert owed(lib, fine) == 0
++
++
++# R6, R16
++def test_waiver_over_unpaid_rest_is_refused(lib, fine):
++    lib.api.post(f"/fines/{fine['id']}/pay", {"amount_cents": 60}, staff="s1")
++    before = snapshot(lib)
++    assert waive(lib, fine, {"reason": "Library error", "amount_cents": 50}).status == 409
++    assert snapshot(lib) == before
++
++
++# R6, R16
++def test_nothing_owed_cannot_be_waived_again(lib, fine):
++    assert waive(lib, fine, {"reason": "Library error"}).status == 200
++    before = snapshot(lib)
++    assert waive(lib, fine, {"reason": "Library error"}).status == 409
++    assert snapshot(lib) == before
++
++
++# R7
++def test_omitted_amount_waives_all_unpaid(lib, fine):
++    lib.api.post(f"/fines/{fine['id']}/pay", {"amount_cents": 60}, staff="s1")
++    assert lib.balance(fine["member_id"]) == 40
++    assert waive(lib, fine, {"reason": "Library error"}).status == 200
++    assert owed(lib, fine) == 0
++    assert lib.balance(fine["member_id"]) == 0
++
++
++# R8
++def test_waiver_does_not_change_paid(lib, fine):
++    lib.api.post(f"/fines/{fine['id']}/pay", {"amount_cents": 60}, staff="s1")
++    reply = waive(lib, fine, {"reason": "Library error", "amount_cents": 40})
++    assert reply.data["paid_cents"] == 60
++
++
++# R9
++def test_waiver_lowers_member_balance(lib, fine):
++    assert waive(lib, fine, {"reason": "Library error", "amount_cents": 40}).status == 200
++    assert lib.balance(fine["member_id"]) == 60
++
++
++# R9
++def test_member_with_waived_fine_can_borrow(lib):
++    m = lib.member()
++    big = fine_of(lib, days_late=40, member=m)          # 1000 owed: blocks new loans
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": lib.copy()}, member=m).status == 409
++    assert waive(lib, big, {"reason": "Library error"}).status == 200
++    assert lib.loan(m)["member_id"] == m
++
++
++# R10
++def test_waiver_queues_one_message_with_amount(lib):
++    m = lib.member()
++    big = fine_of(lib, days_late=10, member=m)           # 250 owed
++    assert waive(lib, big, {"reason": "Library error", "amount_cents": 250}).status == 200
++    messages = lib.rows("SELECT * FROM outbox WHERE member_id = ?", m)
++    assert len(messages) == 1
++    assert "$2.50" in messages[0]["body"]
++
++
++# R10
++def test_small_waiver_message_keeps_two_digits(lib, fine):
++    assert waive(lib, fine, {"reason": "Library error", "amount_cents": 5}).status == 200
++    messages = lib.rows("SELECT * FROM outbox WHERE member_id = ?", fine["member_id"])
++    assert len(messages) == 1 and "$0.05" in messages[0]["body"]
++
++
++# R11
++def test_waiver_message_names_no_title(lib, fine):
++    m = fine["member_id"]
++    big = fine_of(lib, days_late=10, member=m)           # on a loan of work w1
++    assert waive(lib, big, {"reason": "Library error", "amount_cents": 250}).status == 200
++    body = lib.rows("SELECT body FROM outbox WHERE member_id = ? ORDER BY id DESC", m)[0]["body"]
++    assert "$2.50" in body
++    assert "Title of w1" not in body and "Author of w1" not in body and "w1" not in body
++
++
++# R12
++def test_staff_may_waive_up_to_2000(lib):
++    big = fine_of(lib, days_late=100)                    # 2500 owed
++    assert waive(lib, big, {"reason": "Library error", "amount_cents": 2000}).status == 200
++    assert owed(lib, big) == 500
++
++
++# R13, R16
++def test_over_2000_needs_manager(lib):
++    big = fine_of(lib, days_late=100)                    # 2500 owed
++    before = snapshot(lib)
++    assert waive(lib, big, {"reason": "Library error", "amount_cents": 2001}).status == 403
++    assert owed(lib, big) == 2500
++    assert snapshot(lib) == before
++
++
++# R14
++def test_manager_may_waive_over_2000(lib):
++    big = fine_of(lib, days_late=100)                    # 2500 owed
++    assert waive(lib, big, {"reason": "Library error", "amount_cents": 2001}, staff="mgr-12").status == 200
++    assert owed(lib, big) == 499
++
++
++# R15
++def test_waiver_writes_one_audit_entry(lib, fine):
++    before = len(lib.rows("SELECT * FROM audit_log"))
++    assert waive(lib, fine, {"reason": "Library error", "amount_cents": 40}).status == 200
++    entries = lib.rows("SELECT * FROM audit_log ORDER BY id")
++    assert len(entries) == before + 1
++    assert {k: entries[-1][k] for k in ("staff_id", "action", "entity", "entity_id", "reason")} == {
++        "staff_id": "s1", "action": "fine.waive", "entity": "fine", "entity_id": fine["id"],
++        "reason": "Library error"}
++
++
++# R13, R16
++def test_refused_waiver_changes_nothing(lib):
++    big = fine_of(lib, days_late=100)                    # 2500 owed
++    refusals = [
++        ({"reason": "Library error", "amount_cents": 2001}, "staff"),          # 403: needs a manager
++        ({"reason": "Library error", "amount_cents": 2600}, "staff"),          # 409: more than owed
++        ({"reason": "", "amount_cents": 40}, "staff"),                        # 400: no reason
++        ({"reason": "Library error", "amount_cents": "40"}, "staff"),          # 400: not an integer
++        ({"reason": "Library error", "amount_cents": 40}, "member"),           # 403: a member
++    ]
++    for body, who in refusals:
++        before = snapshot(lib)
++        if who == "staff":
++            reply = waive(lib, big, body)
++        else:
++            reply = lib.api.post(f"/fines/{big['id']}/waive", body, member=big["member_id"])
++        assert reply.status in (400, 403, 409), body
++        assert snapshot(lib) == before, body
++
++
++# R17
++def test_waiver_of_unknown_fine_is_404(lib):
++    reply = lib.api.post("/fines/999/waive", {"reason": "Library error"}, staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (404, "not_found")
++
++
++# R18
+<email>("who, body, status, code", [
++    ("member", {"reason": "Late return"}, 403, "forbidden"),
++    ("staff", {"reason": " "}, 400, "bad_request"),
++    ("staff", {"reason": "Library error", "amount_cents": 500}, 409, "too_much"),
++])
++def test_waiver_refusals_use_error_body(lib, fine, who, body, status, code):
++    # R18, R2, R3, R6
++    if who == "member":
++        reply = lib.api.post(f"/fines/{fine['id']}/waive", body, member=fine["member_id"])
++    else:
++        reply = waive(lib, fine, body)
++    assert reply.status == status
++    assert set(reply.data) == {"error"} and reply.data["error"]["code"] == code
++    assert isinstance(reply.data["error"]["message"], str) and reply.data["error"]["message"]
++
++
++# R19
++def test_waiver_logs_no_personal_details(lib, fine, caplog):
++    caplog.set_level(logging.DEBUG)
++    row = lib.rows("SELECT name, email, card_number FROM members WHERE id = ?", fine["member_id"])[0]
++    assert waive(lib, fine, {"reason": "Library error", "amount_cents": 40}).status == 200
++    audit_text = " ".join(str(r) for r in lib.rows("SELECT * FROM audit_log"))
++    for secret in (row["name"], row["email"], row["card_number"]):
++        assert secret not in caplog.text and secret not in audit_text

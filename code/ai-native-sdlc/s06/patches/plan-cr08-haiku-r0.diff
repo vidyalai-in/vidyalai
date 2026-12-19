@@ -1,0 +1,189 @@
+diff --git a/changes/cr08/plan.md b/changes/cr08/plan.md
+index 35b8063..ea54a54 100644
+--- a/changes/cr08/plan.md
++++ b/changes/cr08/plan.md
+@@ -4,7 +4,7 @@ Spec: changes/cr08/spec.md
+ Status: draft
+ 
+ ## Files
+-- `lendline/config.py` (change): add two named settings to `Config`, the cutover date 2026-11-01 and the late fee cap of 800 cents, both with the values the spec gives. `is_open` and the closed-day settings stay as they are (R2 needs no new code).
++- `lendline/config.py` (change): add two named settings to `Config`, `late_rule_cutover` (2026-11-01) and `late_fee_cap_cents` (800), both with the values the spec gives. `is_open` and the closed-day settings stay as they are (R2 needs no new code).
+ - `lendline/fines.py` (change): `late_fee_cents` is the only place the fee is worked out. It picks the rule by the loan's due date: before the cutover it keeps today's formula, with no cap and closed days counted; on or after the cutover it counts only the days the config marks open, after the due date and up to and including the return date, then applies the cap to that total.
+ - `tests/test_fines.py` (change): new tests for R1 to R7, listed under Proof. The existing tests in this file stay as they are.
+ - `tests/test_loans.py` (change): two new tests for R8. The existing tests stay as they are.
+@@ -20,7 +20,7 @@ Status: draft
+ - R2: `tests/test_fines.py::test_sundays_are_not_late_days` (new): the R2 example, due 2026-11-02, returned 2026-11-09 on default settings, fine 150 cents. `tests/test_fines.py::test_closed_dates_are_not_late_days` (new): due 2026-11-02, closed date 2026-11-03, returned 2026-11-04, fine 25 cents.
+ - R3: `tests/test_fines.py::test_loan_due_on_the_cutover_day_uses_the_new_rule` (new): the R3 example, due 2026-11-01, closed date 2026-11-03, returned 2026-11-04, fine 50 cents. The loan is borrowed on 2026-10-11 through the `Library` start argument.
+ - R4: `tests/test_fines.py::test_loan_due_the_day_before_cutover_keeps_the_old_fee` (new): the R4 example, due 2026-10-31, closed dates 2026-11-01 and 2026-11-02, returned 2026-11-03, fine 75 cents.
+-- R5: `tests/test_fines.py::test_new_fee_is_capped_at_800_cents` (new): the R5 example, due 2026-11-02, returned 2026-12-12, fine 800 cents. `tests/test_fines.py::test_cap_applies_after_closed_days_are_removed` (new): the same loan with ten extra closed weekdays added inside the window, which leaves 25 open late days and a fine of 625 cents. This shows the cap is applied after the closed days are removed.
++- R5: `tests/test_fines.py::test_new_fee_is_capped_at_800_cents` (new): the R5 example, due 2026-11-02, returned 2026-12-12, fine 800 cents. `tests/test_fines.py::test_cap_applies_after_closed_days_are_removed` (new): the same loan with ten extra closed dates (not Sundays) added inside the window, which leaves 25 open late days and a fine of 625 cents. Applying the cap before removing closed days would give 425 cents, so the test catches the wrong order. This shows the cap is applied after the closed days are removed.
+ - R6: `tests/test_fines.py::test_return_fine_is_listed_on_the_members_fines` (new): the R6 example, due 2026-11-02, returned 2026-11-09. `GET /members/{id}/fines` lists exactly one fine with `amount_cents` 150. The return response keeps the fields the loan view has today.
+ - R7: `tests/test_fines.py::test_return_fine_is_listed_on_the_members_fines` (new), the same test as R6: it also checks that `amount_cents` is an integer and not a string or decimal.
+ - R8: `tests/test_loans.py::test_return_that_charges_a_fine_is_audited_once` (new): a staff return that charges a fine writes exactly one audit entry, with staff id `s1`, action `loan.return`, entity `loan`, and the loan's id. `tests/test_loans.py::test_refused_return_writes_no_audit_entry` (new): a second return of the same loan is refused with 409 and the audit log still has one entry. The existing `test_staff_returns_are_audited` covers a return with no fine only.
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..f13f8e2 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -1,4 +1,5 @@
+ from dataclasses import dataclass, field
++from datetime import date
+ 
+ 
+ @dataclass
+@@ -11,6 +12,8 @@ class Config:
+     hold_ready_days: int = 7
+     closed_weekdays: tuple = (6,)       # Monday is 0, so the library is closed on Sundays
+     closed_dates: set = field(default_factory=set)   # extra closed days, as datetime.date
++    late_rule_cutover: date = date(2026, 11, 1)     # loans due on or after this date: closed days are not late, and the fee is capped
++    late_fee_cap_cents: int = 800       # the most one loan's late fee can be, for loans due from late_rule_cutover on
+ 
+     def is_open(self, day):
+         return day.weekday() not in self.closed_weekdays and day not in self.closed_dates
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..a704bd8 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -1,4 +1,4 @@
+-from datetime import date
++from datetime import date, timedelta
+ 
+ from .clock import stamp
+ from .db import insert, one, rows
+@@ -23,8 +23,20 @@ def balance_cents(ctx, member_id):
+ 
+ 
+ def late_fee_cents(ctx, due_on, returned_on):
+-    days = (returned_on - date.fromisoformat(due_on)).days
+-    return max(days, 0) * ctx.config.fine_per_day_cents
++    """The late fee for one loan. The rule depends on the loan's due date (spec R3, R4)."""
++    cfg = ctx.config
++    due = date.fromisoformat(due_on)
++    if due < cfg.late_rule_cutover:
++        # Loans due before the cutover: every calendar day late counts, closed or not, no cap.
++        return max((returned_on - due).days, 0) * cfg.fine_per_day_cents
++    # Open late days only: after the due date, up to and including the return date.
++    open_late_days = 0
++    day = due + timedelta(days=1)
++    while day <= returned_on:
++        if cfg.is_open(day):
++            open_late_days += 1
++        day += timedelta(days=1)
++    return min(open_late_days * cfg.fine_per_day_cents, cfg.late_fee_cap_cents)
+ 
+ 
+ def charge(ctx, member_id, loan_id, amount_cents):
+diff --git a/tests/test_fines.py b/tests/test_fines.py
+index b9e2b35..492ab3f 100644
+--- a/tests/test_fines.py
++++ b/tests/test_fines.py
+@@ -1,5 +1,21 @@
++from datetime import date, timedelta
++
+ import pytest
+ 
++from conftest import Library
++
++
++def fines_on_return(due, returned, closed_dates=(), **config):
++    """Borrow a loan that is due on `due`, return it on `returned`, and list the amounts of the fines charged."""
++    lib = Library(start=(due - timedelta(days=21)).isoformat() + "T10:00:00",
++                  closed_dates=set(closed_dates), **config)
++    m = lib.member()
++    loan = lib.loan(m)
++    assert loan["due_on"] == due.isoformat()
++    lib.clock.advance(days=(returned - lib.clock.today()).days)
++    lib.give_back(loan["id"])
++    return [f["amount_cents"] for f in lib.api.get(f"/members/{m}/fines", member=m).data["items"]]
++
+ 
+ @pytest.fixture
+ def fine(lib):
+@@ -23,3 +39,59 @@ def test_bad_payments(lib, fine, amount, status):
+ 
+ def test_only_staff_take_payments(lib, fine):
+     assert lib.api.post(f"/fines/{fine['id']}/pay", {"amount_cents": 5}, member=fine["member_id"]).status == 403
++
++
++# R1
++def test_same_day_return_has_no_fine():
++    assert fines_on_return(date(2026, 11, 2), date(2026, 11, 2)) == []
++
++
++# R1, R2
++def test_return_with_only_closed_late_days_has_no_fine():
++    assert fines_on_return(date(2026, 11, 2), date(2026, 11, 3), closed_dates={date(2026, 11, 3)}) == []
++
++
++# R1, R2
++def test_sundays_are_not_late_days():
++    assert fines_on_return(date(2026, 11, 2), date(2026, 11, 9)) == [150]
++
++
++# R1, R2
++def test_closed_dates_are_not_late_days():
++    assert fines_on_return(date(2026, 11, 2), date(2026, 11, 4), closed_dates={date(2026, 11, 3)}) == [25]
++
++
++# R3
++def test_loan_due_on_the_cutover_day_uses_the_new_rule():
++    assert fines_on_return(date(2026, 11, 1), date(2026, 11, 4), closed_dates={date(2026, 11, 3)}) == [50]
++
++
++# R4
++def test_loan_due_the_day_before_cutover_keeps_the_old_fee():
++    closed = {date(2026, 11, 1), date(2026, 11, 2)}
++    assert fines_on_return(date(2026, 10, 31), date(2026, 11, 3), closed_dates=closed) == [75]
++
++
++# R5
++def test_new_fee_is_capped_at_800_cents():
++    assert fines_on_return(date(2026, 11, 2), date(2026, 12, 12)) == [800]
++
++
++# R5
++def test_cap_applies_after_closed_days_are_removed():
++    # 40 late days, 5 of them Sundays and 10 more closed dates: 25 open days, 625 cents, under the cap.
++    closed = {date(2026, 11, d) for d in (3, 4, 5, 6, 9, 10, 11, 12, 13, 14)}
++    assert fines_on_return(date(2026, 11, 2), date(2026, 12, 12), closed_dates=closed) == [625]
++
++
++# R6, R7
++def test_return_fine_is_listed_on_the_members_fines():
++    lib = Library(start="2026-10-12T10:00:00")
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=(date(2026, 11, 9) - lib.clock.today()).days)
++    returned = lib.give_back(loan["id"])
++    assert set(returned) == {"id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at"}
++    fines = lib.api.get(f"/members/{m}/fines", member=m).data["items"]
++    assert [f["amount_cents"] for f in fines] == [150]
++    assert type(fines[0]["amount_cents"]) is int
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+index c39dfdb..d950ea0 100644
+--- a/tests/test_loans.py
++++ b/tests/test_loans.py
+@@ -60,3 +60,24 @@ def test_staff_returns_are_audited(lib):
+     loan = lib.loan(lib.member())
+     lib.give_back(loan["id"])
+     assert [r["action"] for r in lib.rows("SELECT * FROM audit_log WHERE entity = 'loan'")] == ["loan.return"]
++
++
++# R8
++def test_return_that_charges_a_fine_is_audited_once(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=25)
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 100
++    entries = lib.rows("SELECT staff_id, action, entity, entity_id FROM audit_log WHERE entity = 'loan'")
++    assert entries == [{"staff_id": "s1", "action": "loan.return", "entity": "loan", "entity_id": loan["id"]}]
++
++
++# R8
++def test_refused_return_writes_no_audit_entry(lib):
++    loan = lib.loan(lib.member())
++    lib.clock.advance(days=25)
++    lib.give_back(loan["id"])
++    reply = lib.api.post(f"/loans/{loan['id']}/return", staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (409, "already_returned")
++    assert len(lib.rows("SELECT * FROM audit_log WHERE entity = 'loan'")) == 1

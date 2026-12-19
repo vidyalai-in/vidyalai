@@ -1,0 +1,389 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..e31b32f 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -164,7 +164,19 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "fine.pay", "fine", id)
+         return fine_view(fine)
+ 
++    def extend_member(request, id):
++        who = caller(request)
++        require_staff(who)
++        member = members.extend(ctx, id)
++        audit.record(ctx, who.staff_id, "member.extend", "member", id)
++        return member
++
++    def membership_expiry_job(request):
++        require_staff(caller(request))
++        return {"moved": loans.move_due_dates_after_expiry(ctx)}
++
+     router.add("POST", "/members", add_member)
++    router.add("POST", "/members/{id}/extend", extend_member)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+     router.add("GET", "/members/{id}/holds", member_holds)
+@@ -177,3 +189,4 @@ def routes(router, ctx):
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
++    router.add("POST", "/jobs/membership-expiry", membership_expiry_job)
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..2ac997a 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -18,7 +18,9 @@ def for_member(ctx, member_id):
+ 
+ 
+ def place(ctx, member_id, work_id):
+-    members.get(ctx, member_id)
++    member = members.get(ctx, member_id)
++    if members.ran_out(ctx, member):
++        raise refused("membership_ran_out", "The membership has run out. Extend it before placing a hold.")
+     if not work_id:
+         raise bad_request("work_id is required.")
+     mine = for_member(ctx, member_id)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..1f253e3 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -23,7 +23,9 @@ def count_open(ctx, member_id):
+ 
+ 
+ def borrow(ctx, member_id, copy_id):
+-    members.get(ctx, member_id)
++    member = members.get(ctx, member_id)
++    if members.ran_out(ctx, member):
++        raise refused("membership_ran_out", "The membership has run out. Extend it before borrowing.")
+     copy = copies.get(ctx, copy_id)
+     if fines.balance_cents(ctx, member_id) >= ctx.config.block_at_cents:
+         raise refused("fines_owed", "Pay what you owe before borrowing more.")
+@@ -42,6 +44,19 @@ def borrow(ctx, member_id, copy_id):
+                            borrowed_at=stamp(ctx.clock.now()), due_on=due.isoformat()))
+ 
+ 
++def move_due_dates_after_expiry(ctx):
++    """Scheduled daily. Open loans of members whose membership has run out are due no later than the expiry date.
++    Returns how many loans moved. Running it again changes nothing (R16, R17)."""
++    today = ctx.clock.today().isoformat()
++    late = rows(ctx.db,
++                "SELECT loans.id, members.expires_on FROM loans JOIN members ON members.id = loans.member_id "
++                "WHERE loans.returned_at IS NULL AND members.expires_on < ? AND loans.due_on > members.expires_on",
++                today)
++    for loan in late:
++        ctx.db.execute("UPDATE loans SET due_on = ? WHERE id = ?", (loan["expires_on"], loan["id"]))
++    return len(late)
++
++
+ def give_back(ctx, id_):
+     loan = get(ctx, id_)
+     if loan["returned_at"]:
+diff --git a/lendline/members.py b/lendline/members.py
+index eedd779..428a90a 100644
+--- a/lendline/members.py
++++ b/lendline/members.py
+@@ -1,12 +1,16 @@
++from datetime import date
++
++from . import fines
+ from .db import insert, one
+-from .errors import bad_request, not_found
++from .errors import bad_request, not_found, refused
+ 
+ 
+ def add(ctx, name, email, card_number):
+     if not (name and email and card_number):
+         raise bad_request("name, email and card_number are required.")
++    today = ctx.clock.today()
+     id_ = insert(ctx.db, "members", name=name, email=email, card_number=card_number,
+-                 joined_on=ctx.clock.today().isoformat())
++                 joined_on=today.isoformat(), expires_on=one_year_after(today).isoformat())
+     return get(ctx, id_)
+ 
+ 
+@@ -15,3 +19,27 @@ def get(ctx, id_):
+     if not member:
+         raise not_found("member", id_)
+     return member
++
++
++def one_year_after(day):
++    """The same month and day in the next year. 29 February becomes 28 February."""
++    try:
++        return day.replace(year=day.year + 1)
++    except ValueError:
++        return day.replace(year=day.year + 1, day=28)
++
++
++def ran_out(ctx, member):
++    """True from the day after expires_on. The expiry day itself is still valid."""
++    return ctx.clock.today() > date.fromisoformat(member["expires_on"])
++
++
++def extend(ctx, id_):
++    """Staff extend a membership by one year: from the expiry date if it is still valid, else from today."""
++    member = get(ctx, id_)
++    if fines.balance_cents(ctx, id_) > 0:
++        raise refused("fines_owed", "This member owes money. Pay the fines before extending the membership.")
++    today = ctx.clock.today()
++    base = today if ran_out(ctx, member) else date.fromisoformat(member["expires_on"])
++    ctx.db.execute("UPDATE members SET expires_on = ? WHERE id = ?", (one_year_after(base).isoformat(), id_))
++    return get(ctx, id_)
+diff --git a/lendline/migrations/002_membership_expiry.sql b/lendline/migrations/002_membership_expiry.sql
+new file mode 100644
+index 0000000..792ded9
+--- /dev/null
++++ b/lendline/migrations/002_membership_expiry.sql
+@@ -0,0 +1,4 @@
++-- Memberships run out. Existing members (R3) all get the go-live expiry date.
++-- New members get expires_on from members.add, so the column stays nullable.
++ALTER TABLE members ADD COLUMN expires_on TEXT;
++UPDATE members SET expires_on = '2027-06-30';
+diff --git a/tests/test_membership.py b/tests/test_membership.py
+new file mode 100644
+index 0000000..9859b64
+--- /dev/null
++++ b/tests/test_membership.py
+@@ -0,0 +1,243 @@
++import logging
++import sqlite3
++from datetime import date
++
++from lendline import create_app, db
++from lendline.clock import FixedClock
++from lendline.web import Client
++
++
++def on(lib, day):
++    """Move the library's clock forward to a day."""
++    lib.clock.advance(days=(date.fromisoformat(day) - lib.clock.today()).days)
++
++
++def audit_rows(lib):
++    return lib.rows("SELECT * FROM audit_log ORDER BY id")
++
++
++def member_on(lib, joined, name="Asha Rao"):
++    """A member who joined on a given day. The clock must be on or before that day."""
++    on(lib, joined)
++    return lib.member(name)
++
++
++# R1, R4
++def test_a_new_member_expires_a_year_after_joining(lib):
++    body = lib.api.post("/members", {"name": "A", "email": "a@example.org", "card_number": "C90001"},
++                        staff="s1").data
++    assert body["joined_on"] == "2026-10-05" and body["expires_on"] == "2027-10-05"
++
++
++# R1
++def test_a_member_who_joins_on_29_february_expires_on_28_february(lib):
++    # Leap day is an open question in the spec; this is the chosen answer.
++    on(lib, "2028-02-29")
++    m = lib.member()
++    assert lib.api.get(f"/members/{m}", staff="s1").data["expires_on"] == "2029-02-28"
++
++
++# R4
++def test_the_expiry_date_is_shown_on_lookup(lib):
++    m = lib.member()
++    on(lib, "2026-11-01")
++    assert lib.api.get(f"/members/{m}", staff="s1").data["expires_on"] == "2027-10-05"
++
++
++# R3
++def test_members_that_exist_at_go_live_expire_on_the_go_live_date(tmp_path):
++    path = str(tmp_path / "lendline.db")
++    # The database as it was before go-live: migration 001 only, with one existing member.
++    old = sqlite3.connect(path, isolation_level=None)
++    old.execute("CREATE TABLE schema_version (name TEXT PRIMARY KEY)")
++    old.executescript((db.MIGRATIONS / "001_init.sql").read_text())
++    old.execute("INSERT INTO schema_version VALUES ('001_init.sql')")
++    old.execute("INSERT INTO members (name, email, card_number, joined_on) "
++                "VALUES ('Old Member', 'old@example.org', 'C00009', '2026-03-01')")
++    old.close()
++
++    # Starting the app after go-live applies migration 002.
++    app = create_app(path, clock=FixedClock("2026-10-05T10:00:00"))
++    assert Client(app).get("/members/1", staff="s1").data["expires_on"] == "2027-06-30"
++
++
++# R2, R5, R6
++def test_extending_on_the_expiry_day_adds_a_year_to_the_old_date(lib):
++    m = lib.member()
++    on(lib, "2027-10-05")
++    assert lib.api.post(f"/members/{m}/extend", staff="s1").data["expires_on"] == "2028-10-05"
++
++
++# R5
++def test_extending_a_valid_membership_adds_a_year_to_the_old_date(lib):
++    m = lib.member()
++    on(lib, "2027-09-01")
++    assert lib.api.post(f"/members/{m}/extend", staff="s1").data["expires_on"] == "2028-10-05"
++
++
++# R6
++def test_extending_a_lapsed_membership_counts_a_year_from_today(lib):
++    m = lib.member()
++    on(lib, "2027-11-20")
++    assert lib.api.post(f"/members/{m}/extend", staff="s1").data["expires_on"] == "2028-11-20"
++
++
++# R7
++def test_an_extension_returns_the_member_with_the_new_date(lib):
++    m = lib.member()
++    on(lib, "2027-09-01")
++    reply = lib.api.post(f"/members/{m}/extend", staff="s1")
++    assert reply.status == 200
++    assert (reply.data["id"], reply.data["expires_on"]) == (m, "2028-10-05")
++
++
++# R8
++def test_a_member_cannot_extend_their_own_membership(lib):
++    m = lib.member()
++    reply = lib.api.post(f"/members/{m}/extend", member=m)
++    assert reply.status == 403
++    assert lib.api.get(f"/members/{m}", staff="s1").data["expires_on"] == "2027-10-05"
++
++
++# R9, R22
++def test_extending_an_unknown_member_is_a_404(lib):
++    reply = lib.api.post("/members/999/extend", staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (404, "not_found")
++    assert "message" in reply.data["error"]
++
++
++# R10, R11, R22
++def test_a_member_who_owes_money_cannot_be_extended(lib):
++    m = member_on(lib, "2026-10-05")
++    loan = lib.loan(m)
++    on(lib, "2026-10-27")               # one day late: a 25 cent fine, left unpaid
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 25
++    on(lib, "2027-09-01")
++    before = audit_rows(lib)
++    reply = lib.api.post(f"/members/{m}/extend", staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (409, "fines_owed")
++    assert "message" in reply.data["error"]
++    assert lib.api.get(f"/members/{m}", staff="s1").data["expires_on"] == "2027-10-05"
++    assert audit_rows(lib) == before
++
++
++# R12
++def test_a_lapsed_member_cannot_borrow(lib):
++    m = lib.member()
++    on(lib, "2027-10-06")
++    loans_before = lib.rows("SELECT * FROM loans")
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": lib.copy()}, member=m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "membership_ran_out")
++    assert lib.rows("SELECT * FROM loans") == loans_before
++
++
++# R12, R2
++def test_the_expiry_day_itself_still_allows_borrowing(lib):
++    m = lib.member()
++    on(lib, "2027-10-05")
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": lib.copy()}, member=m).status == 201
++
++
++# R13
++def test_a_lapsed_member_cannot_place_a_hold(lib):
++    m = lib.member()
++    on(lib, "2027-10-06")
++    reply = lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "membership_ran_out")
++    assert lib.rows("SELECT * FROM holds") == []
++
++
++# R14
++def test_a_lapsed_member_can_still_see_open_loans(lib):
++    m = lib.member()
++    loan = lib.loan(m)                  # due 2026-10-26
++    on(lib, "2027-10-06")
++    items = lib.api.get(f"/members/{m}/loans", member=m).data["items"]
++    assert [(i["id"], i["due_on"]) for i in items] == [(loan["id"], "2026-10-26")]
++
++
++# R15
++def test_a_lapsed_members_open_loan_can_still_be_returned(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    on(lib, "2027-10-06")
++    assert lib.give_back(loan["id"])["returned_at"] is not None
++
++
++# R16
++def test_due_dates_move_to_the_expiry_date_when_the_membership_runs_out(lib):
++    m = member_on(lib, "2026-10-05")
++    on(lib, "2027-09-29")
++    loan = lib.loan(m)                  # due 2027-10-20, after expiry
++    on(lib, "2027-10-06")
++    assert lib.api.post("/jobs/membership-expiry", staff="s1").data == {"moved": 1}
++    assert lib.api.get(f"/loans/{loan['id']}", member=m).data["due_on"] == "2027-10-05"
++
++
++# R17
++def test_due_dates_on_or_before_the_expiry_date_stay(lib):
++    m = member_on(lib, "2026-10-05")
++    on(lib, "2027-09-10")
++    loan = lib.loan(m)                  # due 2027-10-01, before expiry
++    on(lib, "2027-10-06")
++    assert lib.api.post("/jobs/membership-expiry", staff="s1").data == {"moved": 0}
++    assert lib.api.get(f"/loans/{loan['id']}", member=m).data["due_on"] == "2027-10-01"
++
++
++# R16, R19
++def test_the_due_date_job_is_not_audited(lib):
++    m = member_on(lib, "2026-10-05")
++    on(lib, "2027-09-29")
++    lib.loan(m)
++    on(lib, "2027-10-06")
++    before = audit_rows(lib)
++    lib.api.post("/jobs/membership-expiry", staff="s1")
++    assert audit_rows(lib) == before
++
++
++# R16
++def test_running_the_due_date_job_twice_changes_nothing_more(lib):
++    m = member_on(lib, "2026-10-05")
++    on(lib, "2027-09-29")
++    lib.loan(m)
++    on(lib, "2027-10-06")
++    lib.api.post("/jobs/membership-expiry", staff="s1")
++    assert lib.api.post("/jobs/membership-expiry", staff="s1").data == {"moved": 0}
++
++
++# R8, R16
++def test_only_staff_can_run_the_due_date_job(lib):
++    m = lib.member()
++    assert lib.api.post("/jobs/membership-expiry", member=m).status == 403
++
++
++# R18
++def test_an_extension_writes_one_audit_entry(lib):
++    m = lib.member()
++    on(lib, "2027-09-01")
++    before = audit_rows(lib)
++    assert lib.api.post(f"/members/{m}/extend", staff="s1").status == 200
++    new = audit_rows(lib)[len(before):]
++    assert [(r["staff_id"], r["action"], r["entity"], r["entity_id"]) for r in new] == \
++        [("s1", "member.extend", "member", m)]
++
++
++# R11, R18
++def test_a_refused_extension_writes_no_audit_entry(lib):
++    m = lib.member()
++    on(lib, "2027-10-06")
++    before = audit_rows(lib)
++    assert lib.api.post(f"/members/{m}/extend", member=m).status == 403
++    assert lib.api.post("/members/999/extend", staff="s1").status == 404
++    assert audit_rows(lib) == before
++
++
++# R20
++def test_no_personal_details_reach_the_log_or_the_audit_log(lib, caplog):
++    caplog.set_level(logging.DEBUG)
++    m = lib.member("Asha Rao")          # card number C00001
++    on(lib, "2027-09-01")
++    assert lib.api.post(f"/members/{m}/extend", staff="s1").status == 200
++    text = caplog.text + repr(audit_rows(lib))
++    assert "Asha Rao" not in text and "C00001" not in text

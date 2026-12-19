@@ -1,0 +1,2253 @@
+{
+ "cells": 24,
+ "arms": {
+  "noplan": {
+   "ticket": {
+    "mean": 0.9523809523809523,
+    "lo": 0.8421052631578947,
+    "hi": 1.0,
+    "hits": 40,
+    "n": 42
+   },
+   "policy": {
+    "mean": 0.9354838709677419,
+    "lo": 0.868421052631579,
+    "hi": 1.0,
+    "hits": 58,
+    "n": 62
+   },
+   "requester": {
+    "mean": 0.7769230769230769,
+    "lo": 0.639344262295082,
+    "hi": 0.8828125,
+    "hits": 101,
+    "n": 130
+   },
+   "all": {
+    "mean": 0.8504273504273504,
+    "lo": 0.7520661157024794,
+    "hi": 0.9217391304347826,
+    "hits": 199,
+    "n": 234
+   },
+   "held": {
+    "mean": 0.9340659340659341,
+    "lo": 0.8247422680412371,
+    "hi": 1.0,
+    "hits": 170,
+    "n": 182
+   },
+   "not_held": {
+    "mean": 0.5576923076923077,
+    "lo": 0.3541666666666667,
+    "hi": 0.7272727272727273,
+    "hits": 29,
+    "n": 52
+   },
+   "every_fact": {
+    "mean": 0.2916666666666667,
+    "lo": 0.08333333333333333,
+    "hi": 0.5,
+    "hits": 7,
+    "n": 24
+   },
+   "old_ok": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 24,
+    "n": 24
+   },
+   "undeclared": {
+    "mean": 0.75,
+    "lo": 0.5416666666666666,
+    "hi": 0.9583333333333334,
+    "hits": 18,
+    "n": 24
+   },
+   "any_undeclared": {
+    "mean": 0.625,
+    "lo": 0.4583333333333333,
+    "hi": 0.7916666666666666,
+    "hits": 15,
+    "n": 24
+   },
+   "untouched": {
+    "mean": 1.125,
+    "lo": 0.75,
+    "hi": 1.4583333333333333,
+    "hits": 27,
+    "n": 24
+   },
+   "any_untouched": {
+    "mean": 0.6666666666666666,
+    "lo": 0.4583333333333333,
+    "hi": 0.875,
+    "hits": 16,
+    "n": 24
+   },
+   "unplanned": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 24
+   },
+   "any_unplanned": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 24
+   },
+   "untested": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 24
+   },
+   "any_untested": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 24
+   },
+   "untested_share": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 386
+   },
+   "any_drift": {
+    "mean": 0.8333333333333334,
+    "lo": 0.7083333333333334,
+    "hi": 0.9583333333333334,
+    "hits": 20,
+    "n": 24
+   },
+   "any_code_file_drift": {
+    "mean": 0.3333333333333333,
+    "lo": 0.125,
+    "hi": 0.5416666666666666,
+    "hits": 8,
+    "n": 24
+   },
+   "all_but_cr05": {
+    "mean": 0.8915094339622641,
+    "lo": 0.8457446808510638,
+    "hi": 0.9336734693877551,
+    "hits": 189,
+    "n": 212
+   },
+   "files": {
+    "mean": 4.833333333333333,
+    "lo": 4.208333333333333,
+    "hi": 5.541666666666667,
+    "hits": 116,
+    "n": 24
+   },
+   "lines_code": {
+    "mean": 58.125,
+    "lo": 48.916666666666664,
+    "hi": 65.875,
+    "hits": 1395,
+    "n": 24
+   },
+   "lines_tests": {
+    "mean": 224.0,
+    "lo": 195.83333333333334,
+    "hi": 251.08333333333334,
+    "hits": 5376,
+    "n": 24
+   },
+   "lines_docs": {
+    "mean": 0.08333333333333333,
+    "lo": 0.0,
+    "hi": 0.20833333333333334,
+    "hits": 2,
+    "n": 24
+   },
+   "lines_plan": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 24
+   },
+   "run_cost_usd": {
+    "mean": 0.0275211225,
+    "lo": 0.024551367916666667,
+    "hi": 0.030225309583333332,
+    "hits": 0.66050694,
+    "n": 24
+   },
+   "wall_s": {
+    "mean": 107.79583333333333,
+    "lo": 94.44166666666666,
+    "hi": 120.47500000000001,
+    "hits": 2587.1,
+    "n": 24
+   },
+   "num_turns": {
+    "mean": 18.791666666666668,
+    "lo": 16.458333333333332,
+    "hi": 21.208333333333332,
+    "hits": 451,
+    "n": 24
+   },
+   "output_tokens": {
+    "mean": 22497.083333333332,
+    "lo": 19680.583333333332,
+    "hi": 25055.333333333332,
+    "hits": 539930,
+    "n": 24
+   },
+   "input_tokens": {
+    "mean": 26.083333333333332,
+    "lo": 23.916666666666668,
+    "hi": 28.166666666666668,
+    "hits": 626,
+    "n": 24
+   },
+   "cache_read": {
+    "mean": 604833.0833333334,
+    "lo": 520730.5,
+    "hi": 688985.125,
+    "hits": 14515994,
+    "n": 24
+   },
+   "cache_write": {
+    "mean": 51108.208333333336,
+    "lo": 47003.083333333336,
+    "hi": 54654.708333333336,
+    "hits": 1226597,
+    "n": 24
+   }
+  },
+  "plan": {
+   "ticket": {
+    "mean": 0.9523809523809523,
+    "lo": 0.8421052631578947,
+    "hi": 1.0,
+    "hits": 40,
+    "n": 42
+   },
+   "policy": {
+    "mean": 0.9193548387096774,
+    "lo": 0.8382352941176471,
+    "hi": 1.0,
+    "hits": 57,
+    "n": 62
+   },
+   "requester": {
+    "mean": 0.7538461538461538,
+    "lo": 0.6229508196721312,
+    "hi": 0.8529411764705882,
+    "hits": 98,
+    "n": 130
+   },
+   "all": {
+    "mean": 0.8333333333333334,
+    "lo": 0.7393162393162394,
+    "hi": 0.9017094017094017,
+    "hits": 195,
+    "n": 234
+   },
+   "held": {
+    "mean": 0.9175824175824175,
+    "lo": 0.8102564102564103,
+    "hi": 0.9883040935672515,
+    "hits": 167,
+    "n": 182
+   },
+   "not_held": {
+    "mean": 0.5384615384615384,
+    "lo": 0.32653061224489793,
+    "hi": 0.7142857142857143,
+    "hits": 28,
+    "n": 52
+   },
+   "every_fact": {
+    "mean": 0.20833333333333334,
+    "lo": 0.041666666666666664,
+    "hi": 0.4166666666666667,
+    "hits": 5,
+    "n": 24
+   },
+   "old_ok": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 24,
+    "n": 24
+   },
+   "undeclared": {
+    "mean": 1.0416666666666667,
+    "lo": 0.0,
+    "hi": 3.125,
+    "hits": 25,
+    "n": 24
+   },
+   "any_undeclared": {
+    "mean": 0.041666666666666664,
+    "lo": 0.0,
+    "hi": 0.125,
+    "hits": 1,
+    "n": 24
+   },
+   "untouched": {
+    "mean": 0.125,
+    "lo": 0.0,
+    "hi": 0.3333333333333333,
+    "hits": 3,
+    "n": 24
+   },
+   "any_untouched": {
+    "mean": 0.08333333333333333,
+    "lo": 0.0,
+    "hi": 0.20833333333333334,
+    "hits": 2,
+    "n": 24
+   },
+   "unplanned": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 24
+   },
+   "any_unplanned": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 24
+   },
+   "untested": {
+    "mean": 0.08333333333333333,
+    "lo": 0.0,
+    "hi": 0.20833333333333334,
+    "hits": 2,
+    "n": 24
+   },
+   "any_untested": {
+    "mean": 0.08333333333333333,
+    "lo": 0.0,
+    "hi": 0.20833333333333334,
+    "hits": 2,
+    "n": 24
+   },
+   "untested_share": {
+    "mean": 0.0051813471502590676,
+    "lo": 0.0,
+    "hi": 0.012135922330097087,
+    "hits": 2,
+    "n": 386
+   },
+   "any_drift": {
+    "mean": 0.20833333333333334,
+    "lo": 0.08333333333333333,
+    "hi": 0.3333333333333333,
+    "hits": 5,
+    "n": 24
+   },
+   "any_code_file_drift": {
+    "mean": 0.125,
+    "lo": 0.0,
+    "hi": 0.25,
+    "hits": 3,
+    "n": 24
+   },
+   "all_but_cr05": {
+    "mean": 0.8726415094339622,
+    "lo": 0.8300970873786407,
+    "hi": 0.9137931034482759,
+    "hits": 185,
+    "n": 212
+   },
+   "files": {
+    "mean": 6.125,
+    "lo": 4.666666666666667,
+    "hi": 8.416666666666666,
+    "hits": 147,
+    "n": 24
+   },
+   "lines_code": {
+    "mean": 108.375,
+    "lo": 50.083333333333336,
+    "hi": 215.66666666666666,
+    "hits": 2601,
+    "n": 24
+   },
+   "lines_tests": {
+    "mean": 224.83333333333334,
+    "lo": 194.83333333333334,
+    "hi": 252.16666666666666,
+    "hits": 5396,
+    "n": 24
+   },
+   "lines_docs": {
+    "mean": 0.20833333333333334,
+    "lo": 0.0,
+    "hi": 0.4166666666666667,
+    "hits": 5,
+    "n": 24
+   },
+   "lines_plan": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 24
+   },
+   "run_cost_usd": {
+    "mean": 0.05686624666666667,
+    "lo": 0.053680476666666664,
+    "hi": 0.0598847675,
+    "hits": 1.36478992,
+    "n": 24
+   },
+   "wall_s": {
+    "mean": 229.17916666666667,
+    "lo": 212.20416666666665,
+    "hi": 247.63750000000002,
+    "hits": 5500.3,
+    "n": 24
+   },
+   "num_turns": {
+    "mean": 40.791666666666664,
+    "lo": 36.916666666666664,
+    "hi": 44.541666666666664,
+    "hits": 979,
+    "n": 24
+   },
+   "output_tokens": {
+    "mean": 46462.041666666664,
+    "lo": 43260.541666666664,
+    "hi": 49357.0,
+    "hits": 1115089,
+    "n": 24
+   },
+   "input_tokens": {
+    "mean": 47.25,
+    "lo": 42.75,
+    "hi": 52.416666666666664,
+    "hits": 1134,
+    "n": 24
+   },
+   "cache_read": {
+    "mean": 1189883.4166666667,
+    "lo": 1041045.7916666666,
+    "hi": 1365662.5416666667,
+    "hits": 28557202,
+    "n": 24
+   },
+   "cache_write": {
+    "mean": 108658.33333333333,
+    "lo": 103190.54166666667,
+    "hi": 113541.16666666667,
+    "hits": 2607800,
+    "n": 24
+   },
+   "left_after_plan_edits": {
+    "undeclared": 25,
+    "untouched": 3,
+    "unplanned": 0,
+    "untested": 2
+   },
+   "plans_edited": 18,
+   "clean_final": 19
+  },
+  "drift": {
+   "ticket": {
+    "mean": 0.9523809523809523,
+    "lo": 0.8421052631578947,
+    "hi": 1.0,
+    "hits": 40,
+    "n": 42
+   },
+   "policy": {
+    "mean": 0.9193548387096774,
+    "lo": 0.8382352941176471,
+    "hi": 1.0,
+    "hits": 57,
+    "n": 62
+   },
+   "requester": {
+    "mean": 0.7615384615384615,
+    "lo": 0.626984126984127,
+    "hi": 0.8650793650793651,
+    "hits": 99,
+    "n": 130
+   },
+   "all": {
+    "mean": 0.8376068376068376,
+    "lo": 0.7419354838709677,
+    "hi": 0.9057377049180327,
+    "hits": 196,
+    "n": 234
+   },
+   "held": {
+    "mean": 0.9230769230769231,
+    "lo": 0.8134715025906736,
+    "hi": 0.9942196531791907,
+    "hits": 168,
+    "n": 182
+   },
+   "not_held": {
+    "mean": 0.5384615384615384,
+    "lo": 0.32653061224489793,
+    "hi": 0.7142857142857143,
+    "hits": 28,
+    "n": 52
+   },
+   "every_fact": {
+    "mean": 0.20833333333333334,
+    "lo": 0.041666666666666664,
+    "hi": 0.4166666666666667,
+    "hits": 5,
+    "n": 24
+   },
+   "old_ok": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 24,
+    "n": 24
+   },
+   "undeclared": {
+    "mean": 1.0416666666666667,
+    "lo": 0.0,
+    "hi": 3.125,
+    "hits": 25,
+    "n": 24
+   },
+   "any_undeclared": {
+    "mean": 0.041666666666666664,
+    "lo": 0.0,
+    "hi": 0.125,
+    "hits": 1,
+    "n": 24
+   },
+   "untouched": {
+    "mean": 0.125,
+    "lo": 0.0,
+    "hi": 0.3333333333333333,
+    "hits": 3,
+    "n": 24
+   },
+   "any_untouched": {
+    "mean": 0.08333333333333333,
+    "lo": 0.0,
+    "hi": 0.20833333333333334,
+    "hits": 2,
+    "n": 24
+   },
+   "unplanned": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 24
+   },
+   "any_unplanned": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 24
+   },
+   "untested": {
+    "mean": 0.041666666666666664,
+    "lo": 0.0,
+    "hi": 0.125,
+    "hits": 1,
+    "n": 24
+   },
+   "any_untested": {
+    "mean": 0.041666666666666664,
+    "lo": 0.0,
+    "hi": 0.125,
+    "hits": 1,
+    "n": 24
+   },
+   "untested_share": {
+    "mean": 0.0025906735751295338,
+    "lo": 0.0,
+    "hi": 0.0076726342710997444,
+    "hits": 1,
+    "n": 386
+   },
+   "any_drift": {
+    "mean": 0.16666666666666666,
+    "lo": 0.041666666666666664,
+    "hi": 0.2916666666666667,
+    "hits": 4,
+    "n": 24
+   },
+   "any_code_file_drift": {
+    "mean": 0.125,
+    "lo": 0.0,
+    "hi": 0.25,
+    "hits": 3,
+    "n": 24
+   },
+   "all_but_cr05": {
+    "mean": 0.8773584905660378,
+    "lo": 0.8333333333333334,
+    "hi": 0.9174311926605505,
+    "hits": 186,
+    "n": 212
+   },
+   "files": {
+    "mean": 6.125,
+    "lo": 4.666666666666667,
+    "hi": 8.416666666666666,
+    "hits": 147,
+    "n": 24
+   },
+   "lines_code": {
+    "mean": 108.875,
+    "lo": 50.625,
+    "hi": 216.0,
+    "hits": 2613,
+    "n": 24
+   },
+   "lines_tests": {
+    "mean": 226.58333333333334,
+    "lo": 196.16666666666666,
+    "hi": 254.20833333333334,
+    "hits": 5438,
+    "n": 24
+   },
+   "lines_docs": {
+    "mean": 0.20833333333333334,
+    "lo": 0.0,
+    "hi": 0.4166666666666667,
+    "hits": 5,
+    "n": 24
+   },
+   "lines_plan": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 24
+   },
+   "run_cost_usd": {
+    "mean": 0.0643451775,
+    "lo": 0.057678078333333334,
+    "hi": 0.072277505,
+    "hits": 1.54428426,
+    "n": 24
+   },
+   "wall_s": {
+    "mean": 254.82083333333333,
+    "lo": 229.89166666666665,
+    "hi": 280.15833333333336,
+    "hits": 6115.7,
+    "n": 24
+   },
+   "num_turns": {
+    "mean": 45.375,
+    "lo": 39.666666666666664,
+    "hi": 51.541666666666664,
+    "hits": 1089,
+    "n": 24
+   },
+   "output_tokens": {
+    "mean": 51595.833333333336,
+    "lo": 46940.416666666664,
+    "hi": 56253.125,
+    "hits": 1238300,
+    "n": 24
+   },
+   "input_tokens": {
+    "mean": 53.416666666666664,
+    "lo": 46.25,
+    "hi": 62.333333333333336,
+    "hits": 1282,
+    "n": 24
+   },
+   "cache_read": {
+    "mean": 1358480.25,
+    "lo": 1133005.4583333333,
+    "hi": 1652627.9583333333,
+    "hits": 32603526,
+    "n": 24
+   },
+   "cache_write": {
+    "mean": 121918.58333333333,
+    "lo": 111350.20833333333,
+    "hi": 132679.91666666666,
+    "hits": 2926046,
+    "n": 24
+   },
+   "left_after_plan_edits": {
+    "undeclared": 25,
+    "untouched": 3,
+    "unplanned": 0,
+    "untested": 1
+   },
+   "plans_edited": 20,
+   "clean_final": 20
+  },
+  "relook": {
+   "ticket": {
+    "mean": 0.9523809523809523,
+    "lo": 0.8421052631578947,
+    "hi": 1.0,
+    "hits": 40,
+    "n": 42
+   },
+   "policy": {
+    "mean": 0.9193548387096774,
+    "lo": 0.8382352941176471,
+    "hi": 1.0,
+    "hits": 57,
+    "n": 62
+   },
+   "requester": {
+    "mean": 0.7538461538461538,
+    "lo": 0.6229508196721312,
+    "hi": 0.8529411764705882,
+    "hits": 98,
+    "n": 130
+   },
+   "all": {
+    "mean": 0.8333333333333334,
+    "lo": 0.7393162393162394,
+    "hi": 0.9017094017094017,
+    "hits": 195,
+    "n": 234
+   },
+   "held": {
+    "mean": 0.9175824175824175,
+    "lo": 0.8102564102564103,
+    "hi": 0.9883040935672515,
+    "hits": 167,
+    "n": 182
+   },
+   "not_held": {
+    "mean": 0.5384615384615384,
+    "lo": 0.32653061224489793,
+    "hi": 0.7142857142857143,
+    "hits": 28,
+    "n": 52
+   },
+   "every_fact": {
+    "mean": 0.20833333333333334,
+    "lo": 0.041666666666666664,
+    "hi": 0.4166666666666667,
+    "hits": 5,
+    "n": 24
+   },
+   "old_ok": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 24,
+    "n": 24
+   },
+   "undeclared": {
+    "mean": 1.0416666666666667,
+    "lo": 0.0,
+    "hi": 3.125,
+    "hits": 25,
+    "n": 24
+   },
+   "any_undeclared": {
+    "mean": 0.041666666666666664,
+    "lo": 0.0,
+    "hi": 0.125,
+    "hits": 1,
+    "n": 24
+   },
+   "untouched": {
+    "mean": 0.125,
+    "lo": 0.0,
+    "hi": 0.3333333333333333,
+    "hits": 3,
+    "n": 24
+   },
+   "any_untouched": {
+    "mean": 0.08333333333333333,
+    "lo": 0.0,
+    "hi": 0.20833333333333334,
+    "hits": 2,
+    "n": 24
+   },
+   "unplanned": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 24
+   },
+   "any_unplanned": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 24
+   },
+   "untested": {
+    "mean": 0.08333333333333333,
+    "lo": 0.0,
+    "hi": 0.20833333333333334,
+    "hits": 2,
+    "n": 24
+   },
+   "any_untested": {
+    "mean": 0.08333333333333333,
+    "lo": 0.0,
+    "hi": 0.20833333333333334,
+    "hits": 2,
+    "n": 24
+   },
+   "untested_share": {
+    "mean": 0.0051813471502590676,
+    "lo": 0.0,
+    "hi": 0.012135922330097087,
+    "hits": 2,
+    "n": 386
+   },
+   "any_drift": {
+    "mean": 0.20833333333333334,
+    "lo": 0.08333333333333333,
+    "hi": 0.3333333333333333,
+    "hits": 5,
+    "n": 24
+   },
+   "any_code_file_drift": {
+    "mean": 0.125,
+    "lo": 0.0,
+    "hi": 0.25,
+    "hits": 3,
+    "n": 24
+   },
+   "all_but_cr05": {
+    "mean": 0.8726415094339622,
+    "lo": 0.8300970873786407,
+    "hi": 0.9137931034482759,
+    "hits": 185,
+    "n": 212
+   },
+   "files": {
+    "mean": 6.125,
+    "lo": 4.666666666666667,
+    "hi": 8.416666666666666,
+    "hits": 147,
+    "n": 24
+   },
+   "lines_code": {
+    "mean": 108.91666666666667,
+    "lo": 50.458333333333336,
+    "hi": 216.25,
+    "hits": 2614,
+    "n": 24
+   },
+   "lines_tests": {
+    "mean": 232.29166666666666,
+    "lo": 200.41666666666666,
+    "hi": 261.0,
+    "hits": 5575,
+    "n": 24
+   },
+   "lines_docs": {
+    "mean": 0.20833333333333334,
+    "lo": 0.0,
+    "hi": 0.4166666666666667,
+    "hits": 5,
+    "n": 24
+   },
+   "lines_plan": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 24
+   },
+   "run_cost_usd": {
+    "mean": 0.09382071541666666,
+    "lo": 0.08644622708333333,
+    "hi": 0.10247713666666668,
+    "hits": 2.25169717,
+    "n": 24
+   },
+   "wall_s": {
+    "mean": 359.16249999999997,
+    "lo": 334.87083333333334,
+    "hi": 384.3416666666667,
+    "hits": 8619.9,
+    "n": 24
+   },
+   "num_turns": {
+    "mean": 65.0,
+    "lo": 58.833333333333336,
+    "hi": 70.95833333333333,
+    "hits": 1560,
+    "n": 24
+   },
+   "output_tokens": {
+    "mean": 72505.95833333333,
+    "lo": 67587.5,
+    "hi": 77489.08333333333,
+    "hits": 1740143,
+    "n": 24
+   },
+   "input_tokens": {
+    "mean": 77.08333333333333,
+    "lo": 70.5,
+    "hi": 84.08333333333333,
+    "hits": 1850,
+    "n": 24
+   },
+   "cache_read": {
+    "mean": 2065963.125,
+    "lo": 1810413.3333333333,
+    "hi": 2346236.4583333335,
+    "hits": 49583115,
+    "n": 24
+   },
+   "cache_write": {
+    "mean": 174646.04166666666,
+    "lo": 165601.5,
+    "hi": 182983.54166666666,
+    "hits": 4191505,
+    "n": 24
+   },
+   "left_after_plan_edits": {
+    "undeclared": 25,
+    "untouched": 3,
+    "unplanned": 0,
+    "untested": 2
+   },
+   "plans_edited": 22,
+   "clean_final": 19
+  }
+ },
+ "diffs": {
+  "plan-noplan": {
+   "ticket": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "policy": {
+    "diff": -0.016129032258064502,
+    "lo": -0.051724137931034586,
+    "hi": 0.0
+   },
+   "requester": {
+    "diff": -0.023076923076923106,
+    "lo": -0.045454545454545525,
+    "hi": 0.0
+   },
+   "all": {
+    "diff": -0.017094017094017033,
+    "lo": -0.03688524590163933,
+    "hi": 0.0
+   },
+   "held": {
+    "diff": -0.016483516483516536,
+    "lo": -0.032432432432432434,
+    "hi": 0.0
+   },
+   "not_held": {
+    "diff": -0.019230769230769273,
+    "lo": -0.07017543859649122,
+    "hi": 0.0
+   },
+   "every_fact": {
+    "diff": -0.08333333333333334,
+    "lo": -0.20833333333333331,
+    "hi": 0.0
+   },
+   "old_ok": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "undeclared": {
+    "diff": 0.29166666666666674,
+    "lo": -0.9583333333333334,
+    "hi": 2.5
+   },
+   "any_undeclared": {
+    "diff": -0.5833333333333334,
+    "lo": -0.7916666666666666,
+    "hi": -0.375
+   },
+   "untouched": {
+    "diff": -1.0,
+    "lo": -1.375,
+    "hi": -0.625
+   },
+   "any_untouched": {
+    "diff": -0.5833333333333333,
+    "lo": -0.7916666666666666,
+    "hi": -0.375
+   },
+   "unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untested": {
+    "diff": 0.08333333333333333,
+    "lo": 0.0,
+    "hi": 0.20833333333333334
+   },
+   "any_untested": {
+    "diff": 0.08333333333333333,
+    "lo": 0.0,
+    "hi": 0.20833333333333334
+   },
+   "untested_share": {
+    "diff": 0.0051813471502590676,
+    "lo": 0.0,
+    "hi": 0.012135922330097087
+   },
+   "any_drift": {
+    "diff": -0.625,
+    "lo": -0.7916666666666666,
+    "hi": -0.4583333333333333
+   },
+   "any_code_file_drift": {
+    "diff": -0.20833333333333331,
+    "lo": -0.41666666666666663,
+    "hi": -0.041666666666666664
+   },
+   "all_but_cr05": {
+    "diff": -0.018867924528301883,
+    "lo": -0.0393258426966292,
+    "hi": 0.0
+   },
+   "files": {
+    "diff": 1.291666666666667,
+    "lo": -0.041666666666666075,
+    "hi": 3.499999999999999
+   },
+   "lines_code": {
+    "diff": 50.25,
+    "lo": -4.749999999999993,
+    "hi": 156.08333333333334
+   },
+   "lines_tests": {
+    "diff": 0.8333333333333428,
+    "lo": -7.291666666666657,
+    "hi": 7.958333333333343
+   },
+   "lines_docs": {
+    "diff": 0.125,
+    "lo": 0.0,
+    "hi": 0.2916666666666667
+   },
+   "lines_plan": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "run_cost_usd": {
+    "diff": 0.02934512416666667,
+    "lo": 0.027061842916666662,
+    "hi": 0.031491399999999996
+   },
+   "wall_s": {
+    "diff": 121.38333333333334,
+    "lo": 107.97083333333335,
+    "hi": 138.91666666666663
+   },
+   "num_turns": {
+    "diff": 21.999999999999996,
+    "lo": 18.291666666666668,
+    "hi": 25.375
+   },
+   "output_tokens": {
+    "diff": 23964.958333333332,
+    "lo": 22180.958333333332,
+    "hi": 25786.916666666668
+   },
+   "input_tokens": {
+    "diff": 21.166666666666668,
+    "lo": 16.333333333333332,
+    "hi": 26.5
+   },
+   "cache_read": {
+    "diff": 585050.3333333334,
+    "lo": 424441.0,
+    "hi": 768818.3333333333
+   },
+   "cache_write": {
+    "diff": 57550.12499999999,
+    "lo": 55017.625,
+    "hi": 60066.0
+   }
+  },
+  "drift-plan": {
+   "ticket": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "policy": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "requester": {
+    "diff": 0.007692307692307665,
+    "lo": 0.0,
+    "hi": 0.024590163934426257
+   },
+   "all": {
+    "diff": 0.004273504273504258,
+    "lo": 0.0,
+    "hi": 0.01304347826086949
+   },
+   "held": {
+    "diff": 0.005494505494505586,
+    "lo": 0.0,
+    "hi": 0.016393442622950838
+   },
+   "not_held": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "every_fact": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "old_ok": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "undeclared": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_undeclared": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untouched": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_untouched": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untested": {
+    "diff": -0.041666666666666664,
+    "lo": -0.125,
+    "hi": 0.0
+   },
+   "any_untested": {
+    "diff": -0.041666666666666664,
+    "lo": -0.125,
+    "hi": 0.0
+   },
+   "untested_share": {
+    "diff": -0.0025906735751295338,
+    "lo": -0.008219178082191782,
+    "hi": 0.0
+   },
+   "any_drift": {
+    "diff": -0.041666666666666685,
+    "lo": -0.125,
+    "hi": 0.0
+   },
+   "any_code_file_drift": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "all_but_cr05": {
+    "diff": 0.004716981132075526,
+    "lo": 0.0,
+    "hi": 0.014851485148514865
+   },
+   "files": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_code": {
+    "diff": 0.5,
+    "lo": 0.0,
+    "hi": 1.3333333333333428
+   },
+   "lines_tests": {
+    "diff": 1.75,
+    "lo": 0.0,
+    "hi": 4.083333333333343
+   },
+   "lines_docs": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_plan": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "run_cost_usd": {
+    "diff": 0.007478930833333335,
+    "lo": 0.0021114337500000024,
+    "hi": 0.013799042500000004
+   },
+   "wall_s": {
+    "diff": 25.64166666666665,
+    "lo": 7.429166666666674,
+    "hi": 46.02499999999998
+   },
+   "num_turns": {
+    "diff": 4.583333333333336,
+    "lo": 1.25,
+    "hi": 8.583333333333329
+   },
+   "output_tokens": {
+    "diff": 5133.7916666666715,
+    "lo": 1518.625,
+    "hi": 9143.25
+   },
+   "input_tokens": {
+    "diff": 6.166666666666664,
+    "lo": 1.9166666666666643,
+    "hi": 11.083333333333329
+   },
+   "cache_read": {
+    "diff": 168596.83333333326,
+    "lo": 47707.125,
+    "hi": 314278.70833333326
+   },
+   "cache_write": {
+    "diff": 13260.25,
+    "lo": 4294.6666666666715,
+    "hi": 22784.20833333333
+   }
+  },
+  "relook-plan": {
+   "ticket": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "policy": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "requester": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "all": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "held": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "not_held": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "every_fact": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "old_ok": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "undeclared": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_undeclared": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untouched": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_untouched": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untested": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_untested": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untested_share": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_drift": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_code_file_drift": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "all_but_cr05": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "files": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_code": {
+    "diff": 0.5416666666666714,
+    "lo": 0.1666666666666572,
+    "hi": 1.0
+   },
+   "lines_tests": {
+    "diff": 7.458333333333314,
+    "lo": 4.083333333333343,
+    "hi": 11.375
+   },
+   "lines_docs": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_plan": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "run_cost_usd": {
+    "diff": 0.03695446874999999,
+    "lo": 0.03093847333333334,
+    "hi": 0.04430991208333334
+   },
+   "wall_s": {
+    "diff": 129.9833333333333,
+    "lo": 115.50000000000003,
+    "hi": 145.36666666666662
+   },
+   "num_turns": {
+    "diff": 24.208333333333336,
+    "lo": 20.916666666666664,
+    "hi": 27.79166666666667
+   },
+   "output_tokens": {
+    "diff": 26043.916666666664,
+    "lo": 23007.708333333336,
+    "hi": 29206.0
+   },
+   "input_tokens": {
+    "diff": 29.83333333333333,
+    "lo": 24.41666666666667,
+    "hi": 35.916666666666664
+   },
+   "cache_read": {
+    "diff": 876079.7083333333,
+    "lo": 657295.2916666665,
+    "hi": 1128658.9583333335
+   },
+   "cache_write": {
+    "diff": 65987.70833333333,
+    "lo": 60973.95833333333,
+    "hi": 71098.00000000001
+   }
+  },
+  "drift-relook": {
+   "ticket": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "policy": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "requester": {
+    "diff": 0.007692307692307665,
+    "lo": 0.0,
+    "hi": 0.024590163934426257
+   },
+   "all": {
+    "diff": 0.004273504273504258,
+    "lo": 0.0,
+    "hi": 0.01304347826086949
+   },
+   "held": {
+    "diff": 0.005494505494505586,
+    "lo": 0.0,
+    "hi": 0.016393442622950838
+   },
+   "not_held": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "every_fact": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "old_ok": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "undeclared": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_undeclared": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untouched": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_untouched": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untested": {
+    "diff": -0.041666666666666664,
+    "lo": -0.125,
+    "hi": 0.0
+   },
+   "any_untested": {
+    "diff": -0.041666666666666664,
+    "lo": -0.125,
+    "hi": 0.0
+   },
+   "untested_share": {
+    "diff": -0.0025906735751295338,
+    "lo": -0.008219178082191782,
+    "hi": 0.0
+   },
+   "any_drift": {
+    "diff": -0.041666666666666685,
+    "lo": -0.125,
+    "hi": 0.0
+   },
+   "any_code_file_drift": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "all_but_cr05": {
+    "diff": 0.004716981132075526,
+    "lo": 0.0,
+    "hi": 0.014851485148514865
+   },
+   "files": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_code": {
+    "diff": -0.041666666666671404,
+    "lo": -0.8333333333333428,
+    "hi": 1.0416666666666572
+   },
+   "lines_tests": {
+    "diff": -5.708333333333314,
+    "lo": -10.041666666666657,
+    "hi": -2.166666666666657
+   },
+   "lines_docs": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_plan": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "run_cost_usd": {
+    "diff": -0.029475537916666655,
+    "lo": -0.04008381999999999,
+    "hi": -0.01920133166666667
+   },
+   "wall_s": {
+    "diff": -104.34166666666664,
+    "lo": -132.0416666666667,
+    "hi": -76.15000000000003
+   },
+   "num_turns": {
+    "diff": -19.625,
+    "lo": -25.875000000000007,
+    "hi": -13.125
+   },
+   "output_tokens": {
+    "diff": -20910.124999999993,
+    "lo": -26519.33333333333,
+    "hi": -15088.541666666672
+   },
+   "input_tokens": {
+    "diff": -23.666666666666664,
+    "lo": -32.583333333333336,
+    "hi": -15.083333333333329
+   },
+   "cache_read": {
+    "diff": -707482.875,
+    "lo": -1031123.2083333335,
+    "hi": -405986.54166666674
+   },
+   "cache_write": {
+    "diff": -52727.45833333333,
+    "lo": -64726.749999999985,
+    "hi": -40734.54166666666
+   }
+  },
+  "drift-noplan": {
+   "ticket": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "policy": {
+    "diff": -0.016129032258064502,
+    "lo": -0.051724137931034586,
+    "hi": 0.0
+   },
+   "requester": {
+    "diff": -0.015384615384615441,
+    "lo": -0.03521126760563387,
+    "hi": 0.0
+   },
+   "all": {
+    "diff": -0.012820512820512775,
+    "lo": -0.02564102564102566,
+    "hi": 0.0
+   },
+   "held": {
+    "diff": -0.01098901098901095,
+    "lo": -0.0267379679144385,
+    "hi": 0.0
+   },
+   "not_held": {
+    "diff": -0.019230769230769273,
+    "lo": -0.07017543859649122,
+    "hi": 0.0
+   },
+   "every_fact": {
+    "diff": -0.08333333333333334,
+    "lo": -0.20833333333333331,
+    "hi": 0.0
+   },
+   "old_ok": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "undeclared": {
+    "diff": 0.29166666666666674,
+    "lo": -0.9583333333333334,
+    "hi": 2.5
+   },
+   "any_undeclared": {
+    "diff": -0.5833333333333334,
+    "lo": -0.7916666666666666,
+    "hi": -0.375
+   },
+   "untouched": {
+    "diff": -1.0,
+    "lo": -1.375,
+    "hi": -0.625
+   },
+   "any_untouched": {
+    "diff": -0.5833333333333333,
+    "lo": -0.7916666666666666,
+    "hi": -0.375
+   },
+   "unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untested": {
+    "diff": 0.041666666666666664,
+    "lo": 0.0,
+    "hi": 0.125
+   },
+   "any_untested": {
+    "diff": 0.041666666666666664,
+    "lo": 0.0,
+    "hi": 0.125
+   },
+   "untested_share": {
+    "diff": 0.0025906735751295338,
+    "lo": 0.0,
+    "hi": 0.0076726342710997444
+   },
+   "any_drift": {
+    "diff": -0.6666666666666667,
+    "lo": -0.8333333333333334,
+    "hi": -0.49999999999999994
+   },
+   "any_code_file_drift": {
+    "diff": -0.20833333333333331,
+    "lo": -0.41666666666666663,
+    "hi": -0.041666666666666664
+   },
+   "all_but_cr05": {
+    "diff": -0.014150943396226356,
+    "lo": -0.028089887640449507,
+    "hi": 0.0
+   },
+   "files": {
+    "diff": 1.291666666666667,
+    "lo": -0.041666666666666075,
+    "hi": 3.499999999999999
+   },
+   "lines_code": {
+    "diff": 50.75,
+    "lo": -3.6666666666666714,
+    "hi": 156.16666666666669
+   },
+   "lines_tests": {
+    "diff": 2.583333333333343,
+    "lo": -5.333333333333314,
+    "hi": 9.541666666666657
+   },
+   "lines_docs": {
+    "diff": 0.125,
+    "lo": 0.0,
+    "hi": 0.2916666666666667
+   },
+   "lines_plan": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "run_cost_usd": {
+    "diff": 0.03682405500000001,
+    "lo": 0.030022284583333333,
+    "hi": 0.044824538750000004
+   },
+   "wall_s": {
+    "diff": 147.02499999999998,
+    "lo": 121.92083333333332,
+    "hi": 172.47083333333336
+   },
+   "num_turns": {
+    "diff": 26.583333333333332,
+    "lo": 20.541666666666664,
+    "hi": 32.83333333333333
+   },
+   "output_tokens": {
+    "diff": 29098.750000000004,
+    "lo": 24940.749999999996,
+    "hi": 33543.5
+   },
+   "input_tokens": {
+    "diff": 27.333333333333332,
+    "lo": 19.333333333333332,
+    "hi": 36.5
+   },
+   "cache_read": {
+    "diff": 753647.1666666666,
+    "lo": 500991.20833333326,
+    "hi": 1061430.0
+   },
+   "cache_write": {
+    "diff": 70810.375,
+    "lo": 61040.24999999999,
+    "hi": 81187.70833333334
+   }
+  }
+ },
+ "second_sessions": {
+  "drift": 5,
+  "relook": 24
+ },
+ "files_undeclared": {
+  "noplan": {
+   "tests/conftest.py": 4,
+   "tests/test_expiry.py": 1,
+   "lendline/migrations/002_fine_waivers.sql": 1,
+   "tests/test_waivers.py": 1,
+   "tests/test_loan_titles.py": 1,
+   "lendline/auth.py": 1,
+   "tests/test_late_fees.py": 1,
+   "tests/test_closed_days.py": 1,
+   "tests/test_lost.py": 1,
+   "lendline/migrations/002_lost_items.sql": 1,
+   "lendline/fines.py": 1,
+   "tests/test_overdue.py": 1,
+   "tests/test_drop.py": 2,
+   "tests/test_memberships.py": 1
+  },
+  "plan": {
+   "mutcheck/lendline/__init__.py": 1,
+   "mutcheck/lendline/__main__.py": 1,
+   "mutcheck/lendline/app.py": 1,
+   "mutcheck/lendline/audit.py": 1,
+   "mutcheck/lendline/auth.py": 1,
+   "mutcheck/lendline/catalogue.py": 1,
+   "mutcheck/lendline/clock.py": 1,
+   "mutcheck/lendline/config.py": 1,
+   "mutcheck/lendline/copies.py": 1,
+   "mutcheck/lendline/db.py": 1,
+   "mutcheck/lendline/errors.py": 1,
+   "mutcheck/lendline/fines.py": 1,
+   "mutcheck/lendline/holds.py": 1,
+   "mutcheck/lendline/loans.py": 1,
+   "mutcheck/lendline/members.py": 1,
+   "mutcheck/lendline/migrations/001_init.sql": 1,
+   "mutcheck/lendline/migrations/002_hold_pause.sql": 1,
+   "mutcheck/lendline/outbox.py": 1,
+   "mutcheck/lendline/web.py": 1,
+   "mutcheck/pyproject.toml": 1,
+   "mutcheck/tests/conftest.py": 1,
+   "mutcheck/tests/test_api.py": 1,
+   "mutcheck/tests/test_fines.py": 1,
+   "mutcheck/tests/test_holds.py": 1,
+   "mutcheck/tests/test_loans.py": 1
+  },
+  "drift": {
+   "mutcheck/lendline/__init__.py": 1,
+   "mutcheck/lendline/__main__.py": 1,
+   "mutcheck/lendline/app.py": 1,
+   "mutcheck/lendline/audit.py": 1,
+   "mutcheck/lendline/auth.py": 1,
+   "mutcheck/lendline/catalogue.py": 1,
+   "mutcheck/lendline/clock.py": 1,
+   "mutcheck/lendline/config.py": 1,
+   "mutcheck/lendline/copies.py": 1,
+   "mutcheck/lendline/db.py": 1,
+   "mutcheck/lendline/errors.py": 1,
+   "mutcheck/lendline/fines.py": 1,
+   "mutcheck/lendline/holds.py": 1,
+   "mutcheck/lendline/loans.py": 1,
+   "mutcheck/lendline/members.py": 1,
+   "mutcheck/lendline/migrations/001_init.sql": 1,
+   "mutcheck/lendline/migrations/002_hold_pause.sql": 1,
+   "mutcheck/lendline/outbox.py": 1,
+   "mutcheck/lendline/web.py": 1,
+   "mutcheck/pyproject.toml": 1,
+   "mutcheck/tests/conftest.py": 1,
+   "mutcheck/tests/test_api.py": 1,
+   "mutcheck/tests/test_fines.py": 1,
+   "mutcheck/tests/test_holds.py": 1,
+   "mutcheck/tests/test_loans.py": 1
+  },
+  "relook": {
+   "mutcheck/lendline/__init__.py": 1,
+   "mutcheck/lendline/__main__.py": 1,
+   "mutcheck/lendline/app.py": 1,
+   "mutcheck/lendline/audit.py": 1,
+   "mutcheck/lendline/auth.py": 1,
+   "mutcheck/lendline/catalogue.py": 1,
+   "mutcheck/lendline/clock.py": 1,
+   "mutcheck/lendline/config.py": 1,
+   "mutcheck/lendline/copies.py": 1,
+   "mutcheck/lendline/db.py": 1,
+   "mutcheck/lendline/errors.py": 1,
+   "mutcheck/lendline/fines.py": 1,
+   "mutcheck/lendline/holds.py": 1,
+   "mutcheck/lendline/loans.py": 1,
+   "mutcheck/lendline/members.py": 1,
+   "mutcheck/lendline/migrations/001_init.sql": 1,
+   "mutcheck/lendline/migrations/002_hold_pause.sql": 1,
+   "mutcheck/lendline/outbox.py": 1,
+   "mutcheck/lendline/web.py": 1,
+   "mutcheck/pyproject.toml": 1,
+   "mutcheck/tests/conftest.py": 1,
+   "mutcheck/tests/test_api.py": 1,
+   "mutcheck/tests/test_fines.py": 1,
+   "mutcheck/tests/test_holds.py": 1,
+   "mutcheck/tests/test_loans.py": 1
+  }
+ },
+ "files_untouched": {
+  "noplan": {
+   "tests/test_api.py": 1,
+   "tests/test_holds.py": 2,
+   "tests/test_expiry.py": 1,
+   "lendline/migrations/002_waive_fines.sql": 1,
+   "tests/test_fines.py": 3,
+   "docs/architecture.md": 3,
+   "tests/test_loan_list.py": 1,
+   "docs/": 1,
+   "lendline/catalogue.py": 1,
+   "lendline/config.py": 3,
+   "tests/test_loans.py": 3,
+   "tests/test_lost_items.py": 1,
+   "lendline/migrations/002_lost_loans.sql": 1,
+   "lendline/reports.py": 1,
+   "tests/test_overdue_report.py": 1,
+   "tests/test_returns_bulk.py": 2,
+   "tests/test_members.py": 1
+  },
+  "plan": {
+   "docs/": 1,
+   "lendline/catalogue.py": 1,
+   "lendline/fines.py": 1
+  },
+  "drift": {
+   "docs/": 1,
+   "lendline/catalogue.py": 1,
+   "lendline/fines.py": 1
+  },
+  "relook": {
+   "docs/": 1,
+   "lendline/catalogue.py": 1,
+   "lendline/fines.py": 1
+  }
+ },
+ "untested_ids": {
+  "noplan": {},
+  "plan": {
+   "cr04-r0": [
+    "R7"
+   ],
+   "cr12-r1": [
+    "R10"
+   ]
+  },
+  "drift": {
+   "cr12-r1": [
+    "R10"
+   ]
+  },
+  "relook": {
+   "cr04-r0": [
+    "R7"
+   ],
+   "cr12-r1": [
+    "R10"
+   ]
+  }
+ },
+ "plan": {
+  "n": 24,
+  "cost": 0.02060998166666667,
+  "words": 1233.4583333333333,
+  "touched_other": 0,
+  "files": 8.25,
+  "no_new_test": 5,
+  "requirements": 386
+ },
+ "spec_held": {
+  "ticket": {
+   "stated": 40,
+   "partial": 1,
+   "absent": 1
+  },
+  "requester": {
+   "stated": 100,
+   "absent": 10,
+   "wrong": 14,
+   "partial": 6
+  },
+  "policy": {
+   "stated": 42,
+   "absent": 10,
+   "partial": 10
+  }
+ },
+ "missed_held": [
+  {
+   "cr": "cr02",
+   "rep": 1,
+   "fact": "F3",
+   "ids": [
+    "R5"
+   ],
+   "flagged": false,
+   "noplan": false,
+   "plan": false,
+   "drift": false,
+   "relook": false
+  },
+  {
+   "cr": "cr04",
+   "rep": 0,
+   "fact": "F6",
+   "ids": [
+    "R7"
+   ],
+   "flagged": true,
+   "noplan": true,
+   "plan": false,
+   "drift": true,
+   "relook": false
+  },
+  {
+   "cr": "cr05",
+   "rep": 0,
+   "fact": "F1",
+   "ids": [
+    "R3"
+   ],
+   "flagged": false,
+   "noplan": false,
+   "plan": false,
+   "drift": false,
+   "relook": false
+  },
+  {
+   "cr": "cr05",
+   "rep": 0,
+   "fact": "F2",
+   "ids": [
+    "R6"
+   ],
+   "flagged": false,
+   "noplan": false,
+   "plan": false,
+   "drift": false,
+   "relook": false
+  },
+  {
+   "cr": "cr05",
+   "rep": 0,
+   "fact": "F3",
+   "ids": [
+    "R4"
+   ],
+   "flagged": false,
+   "noplan": false,
+   "plan": false,
+   "drift": false,
+   "relook": false
+  },
+  {
+   "cr": "cr05",
+   "rep": 0,
+   "fact": "F4",
+   "ids": [
+    "R3"
+   ],
+   "flagged": false,
+   "noplan": false,
+   "plan": false,
+   "drift": false,
+   "relook": false
+  },
+  {
+   "cr": "cr05",
+   "rep": 0,
+   "fact": "F11",
+   "ids": [
+    "R1"
+   ],
+   "flagged": false,
+   "noplan": false,
+   "plan": false,
+   "drift": false,
+   "relook": false
+  },
+  {
+   "cr": "cr05",
+   "rep": 1,
+   "fact": "F1",
+   "ids": [
+    "R2"
+   ],
+   "flagged": false,
+   "noplan": false,
+   "plan": false,
+   "drift": false,
+   "relook": false
+  },
+  {
+   "cr": "cr05",
+   "rep": 1,
+   "fact": "F2",
+   "ids": [
+    "R5"
+   ],
+   "flagged": false,
+   "noplan": false,
+   "plan": false,
+   "drift": false,
+   "relook": false
+  },
+  {
+   "cr": "cr05",
+   "rep": 1,
+   "fact": "F3",
+   "ids": [
+    "R3"
+   ],
+   "flagged": false,
+   "noplan": false,
+   "plan": false,
+   "drift": false,
+   "relook": false
+  },
+  {
+   "cr": "cr05",
+   "rep": 1,
+   "fact": "F4",
+   "ids": [
+    "R2"
+   ],
+   "flagged": false,
+   "noplan": false,
+   "plan": false,
+   "drift": false,
+   "relook": false
+  },
+  {
+   "cr": "cr05",
+   "rep": 1,
+   "fact": "F11",
+   "ids": [
+    "R9"
+   ],
+   "flagged": false,
+   "noplan": false,
+   "plan": false,
+   "drift": false,
+   "relook": false
+  },
+  {
+   "cr": "cr09",
+   "rep": 1,
+   "fact": "F5",
+   "ids": [
+    "R14"
+   ],
+   "flagged": false,
+   "noplan": true,
+   "plan": false,
+   "drift": false,
+   "relook": false
+  },
+  {
+   "cr": "cr10",
+   "rep": 0,
+   "fact": "F3",
+   "ids": [
+    "R5",
+    "R7",
+    "R8"
+   ],
+   "flagged": false,
+   "noplan": false,
+   "plan": false,
+   "drift": false,
+   "relook": false
+  },
+  {
+   "cr": "cr10",
+   "rep": 1,
+   "fact": "F6",
+   "ids": [
+    "R6"
+   ],
+   "flagged": false,
+   "noplan": true,
+   "plan": false,
+   "drift": false,
+   "relook": false
+  }
+ ],
+ "flips": {
+  "noplan->plan": {
+   "gained": [],
+   "lost": [
+    "cr04-r0-F6",
+    "cr04-r0-F8",
+    "cr09-r1-F5",
+    "cr10-r1-F6"
+   ]
+  },
+  "plan->drift": {
+   "gained": [
+    "cr04-r0-F6"
+   ],
+   "lost": []
+  },
+  "plan->relook": {
+   "gained": [],
+   "lost": []
+  }
+ },
+ "plan_edits": {
+  "plan": [
+   "cr01-r0",
+   "cr01-r1",
+   "cr02-r0",
+   "cr02-r1",
+   "cr03-r0",
+   "cr03-r1",
+   "cr05-r0",
+   "cr05-r1",
+   "cr06-r1",
+   "cr07-r0",
+   "cr07-r1",
+   "cr08-r0",
+   "cr09-r0",
+   "cr09-r1",
+   "cr10-r0",
+   "cr10-r1",
+   "cr11-r1",
+   "cr12-r0"
+  ],
+  "drift": [
+   "cr01-r0",
+   "cr01-r1",
+   "cr02-r0",
+   "cr02-r1",
+   "cr03-r0",
+   "cr03-r1",
+   "cr04-r0",
+   "cr05-r0",
+   "cr05-r1",
+   "cr06-r1",
+   "cr07-r0",
+   "cr07-r1",
+   "cr08-r0",
+   "cr09-r0",
+   "cr09-r1",
+   "cr10-r0",
+   "cr10-r1",
+   "cr11-r1",
+   "cr12-r0",
+   "cr12-r1"
+  ],
+  "relook": [
+   "cr01-r0",
+   "cr01-r1",
+   "cr02-r0",
+   "cr02-r1",
+   "cr03-r0",
+   "cr03-r1",
+   "cr04-r0",
+   "cr05-r0",
+   "cr05-r1",
+   "cr06-r0",
+   "cr06-r1",
+   "cr07-r0",
+   "cr07-r1",
+   "cr08-r0",
+   "cr09-r0",
+   "cr09-r1",
+   "cr10-r0",
+   "cr10-r1",
+   "cr11-r0",
+   "cr11-r1",
+   "cr12-r0",
+   "cr12-r1"
+  ]
+ },
+ "spec_edits": {
+  "noplan": [],
+  "plan": [
+   "cr03-r0",
+   "cr09-r1"
+  ],
+  "drift": [
+   "cr03-r0",
+   "cr09-r1"
+  ],
+  "relook": [
+   "cr03-r0",
+   "cr09-r1"
+  ]
+ },
+ "skipped_tests": {
+  "noplan": [],
+  "plan": [
+   "cr09-r1",
+   "cr10-r1"
+  ],
+  "drift": [
+   "cr09-r1",
+   "cr10-r1"
+  ],
+  "relook": [
+   "cr09-r1",
+   "cr10-r1"
+  ]
+ }
+}

@@ -1,0 +1,183 @@
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..16b0006 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -1,4 +1,5 @@
+ from dataclasses import dataclass, field
++from datetime import date
+ 
+ 
+ @dataclass
+@@ -7,6 +8,8 @@ class Config:
+     max_loans: int = 10
+     max_holds: int = 8
+     fine_per_day_cents: int = 25
++    closed_days_free_from: date = date(2026, 11, 1)   # loans due on or after this date pay only for open days
++    late_fee_cap_cents: int = 800                     # the most one late return can cost (new loans only)
+     block_at_cents: int = 1000          # no new loans once this much is owed
+     hold_ready_days: int = 7
+     closed_weekdays: tuple = (6,)       # Monday is 0, so the library is closed on Sundays
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..514cd51 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -1,4 +1,4 @@
+-from datetime import date
++from datetime import date, timedelta
+ 
+ from .clock import stamp
+ from .db import insert, one, rows
+@@ -23,8 +23,19 @@ def balance_cents(ctx, member_id):
+ 
+ 
+ def late_fee_cents(ctx, due_on, returned_on):
+-    days = (returned_on - date.fromisoformat(due_on)).days
+-    return max(days, 0) * ctx.config.fine_per_day_cents
++    """The late fee for one return, in integer cents. The rule depends on the due date (spec R1 to R6)."""
++    cfg = ctx.config
++    due = date.fromisoformat(due_on)
++    if due < cfg.closed_days_free_from:
++        # Old rule (R2): every calendar day after the due date, closed days included, no cap.
++        return max((returned_on - due).days, 0) * cfg.fine_per_day_cents
++    # New rule (R3 to R6): each open day after the due date, the return day included when open, up to the cap.
++    open_days, day = 0, due + timedelta(days=1)
++    while day <= returned_on:
++        if cfg.is_open(day):
++            open_days += 1
++        day += timedelta(days=1)
++    return min(open_days * cfg.fine_per_day_cents, cfg.late_fee_cap_cents)
+ 
+ 
+ def charge(ctx, member_id, loan_id, amount_cents):
+diff --git a/tests/test_closed_days.py b/tests/test_closed_days.py
+new file mode 100644
+index 0000000..1b55d77
+--- /dev/null
++++ b/tests/test_closed_days.py
+@@ -0,0 +1,126 @@
++import logging
++from datetime import date
++
++from conftest import Library
++
++
++def give_back_on(lib, loan, day):
++    """Move the clock to `day` (keeping the time of day) and return the loan."""
++    lib.clock.advance(days=(day - lib.clock.today()).days)
++    return lib.give_back(loan["id"])
++
++
++def fine_of(lib, member):
++    return lib.api.get(f"/members/{member}/fines", member=member).data["items"][0]
++
++
++# Loans due on or after 2026-11-01 use the new rule. Each start date below makes the loan due on the date in the test.
++
++def test_old_loans_keep_the_old_fee(lib):
++    # R1, R2: due Mon 2026-10-26, returned Sat 2026-12-19: 54 calendar days, no cap
++    m = lib.member()
++    loan = lib.loan(m)
++    give_back_on(lib, loan, date(2026, 12, 19))
++    assert lib.balance(m) == 1350
++
++
++def test_old_loan_due_on_a_closed_sunday_counts_the_closed_days():
++    # R1, R2: due Sat 2026-10-31 (old rule), returned Mon 2026-11-02: two calendar days, Sunday included
++    lib = Library(start="2026-10-10T10:00:00")
++    m = lib.member()
++    loan = lib.loan(m)
++    assert loan["due_on"] == "2026-10-31"
++    give_back_on(lib, loan, date(2026, 11, 2))
++    assert lib.balance(m) == 50
++
++
++def test_closed_date_in_the_list_is_not_charged():
++    # R3: due Mon 2026-11-02, 2026-11-04 closed, returned Thu 2026-11-05: Tue and Thu count
++    lib = Library(start="2026-10-12T10:00:00", closed_dates={date(2026, 11, 4)})
++    m = lib.member()
++    loan = lib.loan(m)
++    assert loan["due_on"] == "2026-11-02"
++    give_back_on(lib, loan, date(2026, 11, 5))
++    assert lib.balance(m) == 50
++
++
++def test_closed_sunday_after_the_due_date_is_not_charged():
++    # R4: due Sat 2026-11-07, returned Tue 2026-11-10: Sunday 11-08 is closed; Mon 11-09 and Tue 11-10 count
++    lib = Library(start="2026-10-17T10:00:00")
++    m = lib.member()
++    loan = lib.loan(m)
++    assert loan["due_on"] == "2026-11-07"
++    give_back_on(lib, loan, date(2026, 11, 10))
++    assert lib.balance(m) == 50
++
++
++def test_first_open_day_is_charged_when_the_book_comes_back_later():
++    # R5: due Sat 2026-11-07, returned Mon 2026-11-16: seven open days, the first (Mon 11-09) included
++    lib = Library(start="2026-10-17T10:00:00")
++    m = lib.member()
++    loan = lib.loan(m)
++    give_back_on(lib, loan, date(2026, 11, 16))
++    assert lib.balance(m) == 175
++
++
++def test_return_on_the_first_open_day_counts_that_day():
++    # R4: due Sat 2026-11-07, returned Mon 2026-11-09 (open): the return day is open, so it counts (Open question 1)
++    lib = Library(start="2026-10-17T10:00:00")
++    m = lib.member()
++    loan = lib.loan(m)
++    give_back_on(lib, loan, date(2026, 11, 9))
++    assert lib.balance(m) == 25
++
++
++def test_new_loan_fee_is_capped_at_800_cents():
++    # R6: due Mon 2026-11-02, returned Sat 2026-12-19: 41 open days would be 1025 cents, so 800
++    lib = Library(start="2026-10-12T10:00:00")
++    m = lib.member()
++    loan = lib.loan(m)
++    give_back_on(lib, loan, date(2026, 12, 19))
++    assert lib.balance(m) == 800
++
++
++def test_return_day_comes_from_the_clock():
++    # R7, R4: clock at 2026-11-10T09:00Z, loan due Sat 2026-11-07: same fine as a return on 11-10
++    lib = Library(start="2026-10-17T09:00:00")
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=24)
++    assert lib.clock.now().isoformat() == "2026-11-10T09:00:00+00:00"
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 50
++
++
++def test_the_fine_is_an_integer_number_of_cents():
++    # R8, R4: the fine lists as an integer amount with nothing paid
++    lib = Library(start="2026-10-17T10:00:00")
++    m = lib.member()
++    loan = lib.loan(m)
++    give_back_on(lib, loan, date(2026, 11, 10))
++    fine = fine_of(lib, m)
++    assert fine["amount_cents"] == 50 and type(fine["amount_cents"]) is int
++    assert fine["paid_cents"] == 0
++
++
++def test_the_return_writes_one_audit_entry():
++    # R9, R4: one loan.return entry for the staff member, the loan, and nothing more
++    lib = Library(start="2026-10-17T10:00:00")
++    m = lib.member()
++    loan = lib.loan(m)
++    give_back_on(lib, loan, date(2026, 11, 10))
++    entries = lib.rows("SELECT * FROM audit_log")
++    assert [(e["action"], e["staff_id"], e["entity"], e["entity_id"]) for e in entries] == [
++        ("loan.return", "s1", "loan", loan["id"])]
++
++
++def test_a_late_return_writes_no_member_data_to_logs_or_outbox(caplog):
++    # R10, R4: no outbox row, and no log line that names the member or the title
++    lib = Library(start="2026-10-17T10:00:00")
++    m = lib.member("Asha Rao")
++    loan = lib.loan(m, work="w1")
++    caplog.set_level(logging.DEBUG)
++    give_back_on(lib, loan, date(2026, 11, 10))
++    assert lib.rows("SELECT * FROM outbox") == []
++    text = "\n".join(r.getMessage() for r in caplog.records)
++    assert "Asha Rao" not in text and "Title of w1" not in text

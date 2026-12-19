@@ -1,0 +1,377 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..ae7c106 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -121,6 +121,13 @@ def routes(router, ctx):
+         members.get(ctx, id)
+         return page([loan_view(l) for l in loans.open_for_member(ctx, id, after(request), PAGE + 1)])
+ 
++    def member_history(request, id):
++        require_self_or_staff(caller(request), id)
++        members.get(ctx, id)
++        envelope = page(loans.history(ctx, id, after(request), PAGE + 1))
++        envelope["items"] = loans.history_entries(ctx, envelope["items"])
++        return envelope
++
+     def return_loan(request, id):
+         who = caller(request)
+         require_staff(who)
+@@ -169,6 +176,7 @@ def routes(router, ctx):
+     router.add("GET", "/members/{id}/loans", member_loans)
+     router.add("GET", "/members/{id}/holds", member_holds)
+     router.add("GET", "/members/{id}/fines", member_fines)
++    router.add("GET", "/members/{id}/history", member_history)
+     router.add("POST", "/copies", add_copy)
+     router.add("GET", "/copies/{id}", show_copy)
+     router.add("POST", "/loans", borrow)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..19588a0 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,9 +1,12 @@
+ from datetime import timedelta
+ 
+ from . import copies, fines, holds, members
++from .catalogue import CatalogueDown
+ from .clock import stamp
+ from .db import insert, one, rows
+-from .errors import not_found, refused
++from .errors import bad_request, not_found, refused
++
++HISTORY_DAYS = 365   # a fixed library rule, not in config.py (spec open question 7)
+ 
+ 
+ def get(ctx, id_):
+@@ -18,6 +21,44 @@ def open_for_member(ctx, member_id, after=0, limit=50):
+                 member_id, after, limit)
+ 
+ 
++def history(ctx, member_id, after=0, limit=50):
++    """Returned loans of a member from the last HISTORY_DAYS (the day 365 days back counts), newest return first.
++
++    Each row has the loan id and the copy's work id. `after` is the loan id from the last row of the previous page;
++    ties on return time are broken by loan id, newest first, so the order is total and paging is exact.
++    """
++    cutoff = (ctx.clock.today() - timedelta(days=HISTORY_DAYS)).isoformat()
++    sql = ("SELECT l.id, l.returned_at, c.work_id FROM loans l JOIN copies c ON c.id = l.copy_id "
++           "WHERE l.member_id = ? AND l.returned_at IS NOT NULL AND l.returned_at >= ?")
++    args = [member_id, cutoff]
++    if after:
++        last = one(ctx.db, "SELECT returned_at FROM loans WHERE id = ? AND member_id = ? AND returned_at IS NOT NULL",
++                   after, member_id)
++        if not last:
++            raise bad_request("after must be a cursor from a previous page.")
++        sql += " AND (l.returned_at < ? OR (l.returned_at = ? AND l.id < ?))"
++        args += [last["returned_at"], last["returned_at"], after]
++    return rows(ctx.db, sql + " ORDER BY l.returned_at DESC, l.id DESC LIMIT ?", *args, limit)
++
++
++def history_entries(ctx, loan_rows):
++    """One entry per loan row, with its title and author from the catalogue.
++
++    One catalogue request for the distinct work ids. If the catalogue is down, or does not know a work,
++    the entry keeps its place with null title and author. There is no retry.
++    """
++    work_ids = list(dict.fromkeys(r["work_id"] for r in loan_rows))
++    try:
++        records = ctx.catalogue.lookup_many(work_ids) if work_ids else {}
++    except CatalogueDown:
++        records = {}
++    entries = []
++    for r in loan_rows:
++        record = records.get(r["work_id"]) or {}
++        entries.append({"title": record.get("title"), "author": record.get("author")})
++    return entries
++
++
+ def count_open(ctx, member_id):
+     return one(ctx.db, "SELECT COUNT(*) AS n FROM loans WHERE member_id = ? AND returned_at IS NULL", member_id)["n"]
+ 
+diff --git a/tests/conftest.py b/tests/conftest.py
+index feb8b64..271acb7 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -11,18 +11,20 @@ class FakeCatalogue:
+     """Knows every work id, records each request, and can be switched off."""
+ 
+     def __init__(self):
+-        self.requests, self.down = [], False
++        self.requests, self.down, self.titles = [], False, {}
+ 
+     def lookup(self, work_id):
+         return self.lookup_many([work_id]).get(work_id)
+ 
+     def lookup_many(self, work_ids):
++        """Titles set in `self.titles` win; any other id gets a generated record."""
+         self.requests.append(list(work_ids))
+         if self.down:
+             raise CatalogueDown("switched off")
+         if len(work_ids) > MAX_BATCH:
+             raise ValueError("too many work ids")
+-        return {w: {"work_id": w, "title": f"Title of {w}", "author": f"Author of {w}"} for w in work_ids}
++        return {w: self.titles.get(w, {"work_id": w, "title": f"Title of {w}", "author": f"Author of {w}"})
++                for w in work_ids}
+ 
+ 
+ class Library:
+@@ -61,6 +63,13 @@ class Library:
+     def rows(self, sql, *args):
+         return [dict(r) for r in self.db.execute(sql, args)]
+ 
++    def set_returned(self, loan_id, stamp):
++        """Put a loan's return time where the test needs it, e.g. "2026-06-01T09:00:00Z"."""
++        self.db.execute("UPDATE loans SET returned_at = ? WHERE id = ?", (stamp, loan_id))
++
++    def set_copy_status(self, copy_id, status):
++        self.db.execute("UPDATE copies SET status = ? WHERE id = ?", (status, copy_id))
++
+     def balance(self, member):
+         return self.api.get(f"/members/{member}", staff="s1").data["balance_cents"]
+ 
+@@ -68,3 +77,9 @@ class Library:
+ @pytest.fixture
+ def lib():
+     return Library()
++
++
+<email>
++def dated_lib():
++    """Today is 2026-12-19, the date the history examples in changes/cr05/spec.md use."""
++    return Library(start="2026-12-19T10:00:00", max_loans=60)
+diff --git a/tests/test_api.py b/tests/test_api.py
+index bdc5cf2..bd537f5 100644
+--- a/tests/test_api.py
++++ b/tests/test_api.py
+@@ -1,5 +1,6 @@
+ import io
+ import json
++import logging
+ 
+ from lendline.web import Request
+ 
+@@ -34,3 +35,127 @@ def test_lists_are_paged(lib):
+     assert len(first["items"]) == 3 and first["next"] is None
+     rest = lib.api.get(f"/members/{m}/loans", member=m, after=first["items"][0]["id"]).data
+     assert len(rest["items"]) == 2
++
++
++# R1, R2
++def test_history_returns_returned_loans_in_the_list_shape(dated_lib):
++    lib = dated_lib
++    m = lib.member()
++    loan = lib.loan(m, work="W-1")
++    lib.give_back(loan["id"])
++    lib.set_returned(loan["id"], "2026-12-18T09:00:00Z")
++    reply = lib.api.get(f"/members/{m}/history", member=m)
++    assert reply.status == 200
++    assert len(reply.data["items"]) == 1 and reply.data["next"] is None
++
++
++# R4, R3
++def test_staff_see_the_same_history_as_the_member(dated_lib):
++    lib = dated_lib
++    m = lib.member()
++    a, b = lib.loan(m, work="W-A")["id"], lib.loan(m, work="W-B")["id"]
++    lib.give_back(a)
++    lib.give_back(b)
++    lib.set_returned(a, "2026-06-01T09:00:00Z")
++    lib.set_returned(b, "2025-11-01T09:00:00Z")
++    own = lib.api.get(f"/members/{m}/history", member=m).data
++    staff = lib.api.get(f"/members/{m}/history", staff="desk1").data
++    assert staff == own and len(staff["items"]) == 1
++
++
++# R6
++def test_history_entries_have_the_title_and_author_of_the_work(dated_lib):
++    lib = dated_lib
++    m = lib.member()
++    loan = lib.loan(m, work="W-1")
++    lib.give_back(loan["id"])
++    lib.catalogue.titles["W-1"] = {"work_id": "W-1", "title": "Dune", "author": "Frank Herbert"}
++    items = lib.api.get(f"/members/{m}/history", member=m).data["items"]
++    assert items == [{"title": "Dune", "author": "Frank Herbert"}]
++
++
++# R9
++def test_history_is_paged_50_at_a_time(dated_lib):
++    lib = dated_lib
++    m = lib.member()
++    for i in range(51):
++        lib.give_back(lib.loan(m, work=f"W-{i}")["id"])
++    first = lib.api.get(f"/members/{m}/history", member=m).data
++    assert len(first["items"]) == 50 and first["next"] is not None
++    rest = lib.api.get(f"/members/{m}/history", member=m, after=first["next"]).data
++    assert len(rest["items"]) == 1 and rest["next"] is None
++    titles = [e["title"] for e in first["items"] + rest["items"]]
++    assert len(set(titles)) == 51
++
++
++# R10
++def test_a_member_reads_only_their_own_history(dated_lib):
++    lib = dated_lib
++    seven, eight = lib.member(), lib.member()
++    assert lib.api.get(f"/members/{seven}/history", member=eight).data["error"]["code"] == "forbidden"
++    assert lib.api.get(f"/members/{seven}/history", member=seven).status == 200
++
++
++# R11
++def test_history_of_an_unknown_member_is_404(dated_lib):
++    reply = dated_lib.api.get("/members/999/history", staff="desk1")
++    assert (reply.status, reply.data["error"]["code"]) == (404, "not_found")
++
++
++# R12
++def test_a_malformed_history_cursor_is_400(dated_lib):
++    lib = dated_lib
++    m = lib.member()
++    reply = lib.api.get(f"/members/{m}/history", member=m, after="abc")
++    assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request")
++
++
++# R12
++def test_a_cursor_from_another_members_history_is_400(dated_lib):
++    lib = dated_lib
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a)
++    lib.give_back(loan["id"])
++    reply = lib.api.get(f"/members/{b}/history", member=b, after=loan["id"])
++    assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request")
++
++
++# R14
++def test_history_is_still_returned_when_the_catalogue_is_down(dated_lib):
++    lib = dated_lib
++    m = lib.member()
++    loan = lib.loan(m, work="W-1")
++    lib.give_back(loan["id"])
++    lib.catalogue.down = True
++    lib.catalogue.requests.clear()
++    reply = lib.api.get(f"/members/{m}/history", member=m)
++    assert reply.status == 200
++    assert reply.data["items"] == [{"title": None, "author": None}]
++    assert len(lib.catalogue.requests) == 1
++
++
++# R15
++def test_logs_hold_no_titles_work_ids_or_member_details(dated_lib, caplog):
++    lib = dated_lib
++    m = lib.member(name="Asha Rao")
++    details = lib.api.get(f"/members/{m}", staff="s1").data
++    loan = lib.loan(m, work="W-1")
++    lib.give_back(loan["id"])
++    lib.catalogue.down = True
++    caplog.set_level(logging.DEBUG)
++    assert lib.api.get(f"/members/{m}/history", member=m).status == 200
++    for secret in ("W-1", "Title of W-1", "Asha Rao", details["email"], details["card_number"]):
++        assert secret not in caplog.text
++
++
++# R16
++def test_reading_the_history_writes_no_audit_entry(dated_lib):
++    lib = dated_lib
++    m = lib.member()
++    for i in range(4):
++        loan = lib.loan(m, work=f"W-{i}")
++        lib.give_back(loan["id"])                    # staff returns are audited: 4 rows
++    before = lib.rows("SELECT COUNT(*) AS n FROM audit_log")[0]["n"]
++    assert before == 4
++    assert lib.api.get(f"/members/{m}/history", staff="desk1").status == 200
++    assert lib.rows("SELECT COUNT(*) AS n FROM audit_log")[0]["n"] == before
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+index c39dfdb..e625417 100644
+--- a/tests/test_loans.py
++++ b/tests/test_loans.py
+@@ -60,3 +60,93 @@ def test_staff_returns_are_audited(lib):
+     loan = lib.loan(lib.member())
+     lib.give_back(loan["id"])
+     assert [r["action"] for r in lib.rows("SELECT * FROM audit_log WHERE entity = 'loan'")] == ["loan.return"]
++
++
++# R2
++def test_history_has_only_returned_loans(lib):
++    m = lib.member()
++    done = lib.loan(m, work="W-1")
++    lib.give_back(done["id"])
++    lib.loan(m, work="W-2")                          # still out
++    assert len(lib.api.get(f"/members/{m}/history", member=m).data["items"]) == 1
++
++
++# R3, R4
++def test_history_is_limited_to_365_days_back(dated_lib):
++    lib = dated_lib
++    m = lib.member()
++    a, b = lib.loan(m, work="W-A")["id"], lib.loan(m, work="W-B")["id"]
++    lib.give_back(a)
++    lib.give_back(b)
++    lib.set_returned(a, "2026-06-01T09:00:00Z")      # within 365 days of 2026-12-19
++    lib.set_returned(b, "2025-11-01T09:00:00Z")      # outside
++    items = lib.api.get(f"/members/{m}/history", member=m).data["items"]
++    assert len(items) == 1
++    assert lib.catalogue.requests[-1] == ["W-A"]
++
++
++# R3
++def test_history_keeps_the_day_365_days_back(dated_lib):
++    lib = dated_lib
++    m = lib.member()
++    edge, before = lib.loan(m, work="W-E")["id"], lib.loan(m, work="W-O")["id"]
++    lib.give_back(edge)
++    lib.give_back(before)
++    lib.set_returned(edge, "2025-12-19T23:59:59Z")   # 365 days back: inclusive
++    lib.set_returned(before, "2025-12-18T23:59:59Z")  # 366 days back: out
++    assert len(lib.api.get(f"/members/{m}/history", member=m).data["items"]) == 1
++
++
++# R5
++def test_history_is_newest_first(dated_lib):
++    lib = dated_lib
++    m = lib.member()
++    a, b = lib.loan(m, work="W-A")["id"], lib.loan(m, work="W-B")["id"]
++    lib.give_back(a)
++    lib.give_back(b)
++    lib.set_returned(a, "2026-12-01T09:00:00Z")
++    lib.set_returned(b, "2026-12-10T09:00:00Z")
++    lib.catalogue.titles = {"W-A": {"work_id": "W-A", "title": "A", "author": "x"},
++                            "W-B": {"work_id": "W-B", "title": "B", "author": "x"}}
++    titles = [e["title"] for e in lib.api.get(f"/members/{m}/history", member=m).data["items"]]
++    assert titles == ["B", "A"]
++
++
++# R5
++def test_history_breaks_return_time_ties_newest_loan_first(dated_lib):
++    lib = dated_lib
++    m = lib.member()
++    first, second = lib.loan(m, work="W-1")["id"], lib.loan(m, work="W-2")["id"]
++    lib.give_back(first)
++    lib.give_back(second)                            # both returned in the same second
++    lib.catalogue.titles = {"W-1": {"work_id": "W-1", "title": "first", "author": None},
++                            "W-2": {"work_id": "W-2", "title": "second", "author": None}}
++    titles = [e["title"] for e in lib.api.get(f"/members/{m}/history", member=m).data["items"]]
++    assert titles == ["second", "first"]
++
++
++# R7, R8
++def test_lost_copies_stay_in_the_history(dated_lib):
++    lib = dated_lib
++    m = lib.member()
++    good, lost = lib.loan(m, work="W-G"), lib.loan(m, work="W-L")
++    lib.give_back(good["id"])
++    lib.give_back(lost["id"])
++    lib.set_returned(good["id"], "2026-12-01T09:00:00Z")
++    lib.set_returned(lost["id"], "2026-12-02T09:00:00Z")
++    lib.set_copy_status(lost["copy_id"], "missing")
++    assert len(lib.api.get(f"/members/{m}/history", member=m).data["items"]) == 2
++
++
++# R13
++def test_history_asks_the_catalogue_once_per_work(dated_lib):
++    lib = dated_lib
++    m = lib.member()
++    for work in ("W-1", "W-1", "W-2"):
++        loan = lib.loan(m, work=work)
++        lib.give_back(loan["id"])
++    lib.catalogue.requests.clear()
++    items = lib.api.get(f"/members/{m}/history", member=m).data["items"]
++    assert len(items) == 3
++    assert len(lib.catalogue.requests) == 1
++    assert sorted(lib.catalogue.requests[0]) == ["W-1", "W-2"]

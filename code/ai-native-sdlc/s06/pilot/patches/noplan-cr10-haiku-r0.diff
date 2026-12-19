@@ -1,0 +1,358 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..111ffde 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -1,7 +1,7 @@
+ import logging
+ from dataclasses import dataclass
+ 
+-from . import audit, copies, db, fines, holds, loans, members
++from . import audit, copies, db, fines, holds, loans, members, reports
+ from .auth import caller, require_self_or_staff, require_staff
+ from .catalogue import Catalogue
+ from .clock import Clock
+@@ -164,6 +164,10 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "fine.pay", "fine", id)
+         return fine_view(fine)
+ 
++    def overdue_report(request):
++        require_staff(caller(request))
++        return Response(200, text=reports.overdue_csv(loans.overdue_list(ctx)), content_type="text/csv")
++
+     router.add("POST", "/members", add_member)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+@@ -177,3 +181,4 @@ def routes(router, ctx):
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
++    router.add("GET", "/reports/overdue.csv", overdue_report)
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..c4d01fa 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -22,6 +22,12 @@ def balance_cents(ctx, member_id):
+                member_id)["owed"]
+ 
+ 
++def owed_by_member(ctx):
++    """What each member owes now, for every member who owes anything, in one query."""
++    return {r["member_id"]: r["owed"] for r in rows(
++        ctx.db, "SELECT member_id, SUM(amount_cents - paid_cents) AS owed FROM fines GROUP BY member_id")}
++
++
+ def late_fee_cents(ctx, due_on, returned_on):
+     days = (returned_on - date.fromisoformat(due_on)).days
+     return max(days, 0) * ctx.config.fine_per_day_cents
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..dc75a52 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,4 +1,4 @@
+-from datetime import timedelta
++from datetime import date, timedelta
+ 
+ from . import copies, fines, holds, members
+ from .clock import stamp
+@@ -42,6 +42,37 @@ def borrow(ctx, member_id, copy_id):
+                            borrowed_at=stamp(ctx.clock.now()), due_on=due.isoformat()))
+ 
+ 
++OVERDUE_AFTER_DAYS = 7
++
++
++def overdue_list(ctx):
++    """The desk's list: one row per member with loans 7 or more days late, longest overdue first."""
++    today = ctx.clock.today()
++    cutoff = (today - timedelta(days=OVERDUE_AFTER_DAYS)).isoformat()
++    late = rows(ctx.db, "SELECT l.member_id, m.card_number, l.due_on FROM loans l "
++                        "JOIN members m ON m.id = l.member_id "
++                        "WHERE l.returned_at IS NULL AND l.due_on <= ? ORDER BY l.due_on, l.member_id", cutoff)
++    owed = fines.owed_by_member(ctx)
++    by_member = {}
++    for loan in late:
++        row = by_member.setdefault(loan["member_id"], {
++            "member_id": loan["member_id"], "card_number": loan["card_number"], "overdue_loans": 0,
++            "oldest_due_on": loan["due_on"], "fees": 0})   # rows are ordered by due date, so the first is the oldest
++        row["overdue_loans"] += 1
++        row["fees"] += fines.late_fee_cents(ctx, loan["due_on"], today)
++    result = []
++    for row in sorted(by_member.values(), key=lambda r: (r["oldest_due_on"], r["member_id"])):
++        result.append({
++            "member_id": row["member_id"],
++            "card_number": row["card_number"],
++            "overdue_loans": row["overdue_loans"],
++            "oldest_due_on": row["oldest_due_on"],
++            "days_late": (today - date.fromisoformat(row["oldest_due_on"])).days,
++            "owed_cents": owed.get(row["member_id"], 0) + row["fees"],
++        })
++    return result
++
++
+ def give_back(ctx, id_):
+     loan = get(ctx, id_)
+     if loan["returned_at"]:
+diff --git a/lendline/reports.py b/lendline/reports.py
+new file mode 100644
+index 0000000..9cedfc5
+--- /dev/null
++++ b/lendline/reports.py
+@@ -0,0 +1,15 @@
++"""CSV text for the desk's overdue list. Imports neither app nor web (docs/architecture.md)."""
++import csv
++import io
++
++HEADER = ("member_id", "card_number", "overdue_loans", "oldest_due_on", "days_late", "owed_cents")
++
++
++def overdue_csv(rows):
++    """A header row, then one line per row dict, with the columns in HEADER order."""
++    out = io.StringIO()
++    writer = csv.writer(out, lineterminator="\n")
++    writer.writerow(HEADER)
++    for row in rows:
++        writer.writerow([row[name] for name in HEADER])
++    return out.getvalue()
+diff --git a/tests/test_overdue.py b/tests/test_overdue.py
+new file mode 100644
+index 0000000..8574d9e
+--- /dev/null
++++ b/tests/test_overdue.py
+@@ -0,0 +1,237 @@
++"""GET /reports/overdue.csv, the desk's overdue list. Rules: changes/cr10/spec.md."""
++import csv
++import io
++import logging
++import re
++from datetime import date, timedelta
++
++import pytest
++
++HEADER_LINE = "member_id,card_number,overdue_loans,oldest_due_on,days_late,owed_cents"
++
++
+<email>
++def desk(lib):
++    lib.clock.advance(days=15)          # 2026-10-05 + 15 days = 2026-10-20, the spec's "today"
++    return lib
++
++
++def on(lib, day, action):
++    """Run `action` with the library's clock on `day`, then put the clock back."""
++    shift = (date.fromisoformat(day) - lib.clock.today()).days
++    lib.clock.advance(days=shift)
++    try:
++        return action()
++    finally:
++        lib.clock.advance(days=-shift)
++
++
++def lend(lib, member, due, work="w1"):
++    """A 21-day loan that falls due on `due`, lent on the day that makes it so."""
++    lent_on = (date.fromisoformat(due) - timedelta(days=21)).isoformat()
++    loan = on(lib, lent_on, lambda: lib.loan(member, work=work))
++    assert loan["due_on"] == due
++    return loan
++
++
++def owe(lib, member, cents):
++    """An unpaid fine from an earlier loan."""
++    lib.db.execute("INSERT INTO fines (member_id, amount_cents, created_at) VALUES (?, ?, ?)",
++                   (member, cents, "2026-09-01T10:00:00Z"))
++
++
++def overdue(lib):
++    reply = lib.api.get("/reports/overdue.csv", staff="s1")
++    assert reply.status == 200, reply.data
++    return reply.text
++
++
++def rows(text):
++    return list(csv.reader(io.StringIO(text)))[1:]
++
++
++def snapshot(lib):
++    names = [r["name"] for r in lib.rows("SELECT name FROM sqlite_master WHERE type = 'table'")]
++    return {name: lib.rows(f"SELECT * FROM {name}") for name in names}
++
++
++# R1
++def test_the_list_is_served_as_csv_text(desk):
++    lend(desk, desk.member(), "2026-10-01")
++    reply = desk.api.get("/reports/overdue.csv", staff="s1")
++    assert reply.status == 200
++    assert reply.content_type == "text/csv"
++    assert reply.text.splitlines()[0] == HEADER_LINE
++
++
++# R2, R17
++def test_a_member_is_refused_with_the_json_error(desk):
++    m = desk.member()
++    lend(desk, m, "2026-10-01")
++    reply = desk.api.get("/reports/overdue.csv", member=m)
++    assert reply.status == 403
++    assert reply.data["error"]["code"] == "forbidden"
++
++
++# R2
++def test_an_anonymous_caller_is_refused(desk):
++    lend(desk, desk.member(), "2026-10-01")
++    assert desk.api.get("/reports/overdue.csv").status == 403
++
++
++# R3
++def test_a_loan_five_days_late_is_left_off(desk):
++    lend(desk, desk.member(), "2026-10-15")
++    assert rows(overdue(desk)) == []
++
++
++# R3
++def test_a_loan_seven_days_late_is_listed(desk):
++    m = desk.member()
++    lend(desk, m, "2026-10-13")
++    assert [r[0] for r in rows(overdue(desk))] == [str(m)]
++
++
++# R4
++def test_a_returned_loan_is_never_listed(desk):
++    m = desk.member()
++    loan = lend(desk, m, "2026-10-01")
++    on(desk, "2026-10-12", lambda: desk.give_back(loan["id"]))    # returned 11 days late
++    assert overdue(desk).splitlines() == [HEADER_LINE]
++
++
++# R5
++def test_a_member_has_one_row_however_many_loans(desk):
++    m = desk.member()
++    lend(desk, m, "2026-10-01")
++    lend(desk, m, "2026-10-05")
++    data = rows(overdue(desk))
++    assert len(data) == 1 and data[0][0] == str(m)
++
++
++# R6, R12
++def test_each_row_holds_the_six_fields_with_iso_dates(desk):
++    desk.member()
++    desk.member()
++    m = desk.member()                      # the third member: id 3, card C00003
++    lend(desk, m, "2026-10-01")
++    lend(desk, m, "2026-10-05")
++    text = overdue(desk)
++    assert text.splitlines()[0] == HEADER_LINE
++    assert rows(text) == [["3", "C00003", "2", "2026-10-01", "19", "850"]]
++
++
++# R7
++def test_the_count_is_only_the_loans_on_the_list(desk):
++    m = desk.member()
++    lend(desk, m, "2026-10-01")
++    lend(desk, m, "2026-10-17")            # 3 days late, so not on the list
++    assert rows(overdue(desk))[0][2] == "1"
++
++
++# R8, R12
++def test_the_oldest_loan_sets_the_due_date_and_days_late(desk):
++    m = desk.member()
++    lend(desk, m, "2026-10-01")
++    lend(desk, m, "2026-10-17")
++    row = rows(overdue(desk))[0]
++    assert (row[3], row[4]) == ("2026-10-01", "19")
++
++
++# R9
++def test_owed_is_the_fine_plus_the_fee_on_listed_loans_only(desk):
++    m = desk.member()
++    owe(desk, m, 300)
++    lend(desk, m, "2026-10-01")
++    lend(desk, m, "2026-10-17")
++    assert rows(overdue(desk))[0][5] == "775"
++
++
++# R11
++def test_money_is_whole_cents_with_no_sign_or_point(desk):
++    lend(desk, desk.member(), "2026-10-01")
++    cell = rows(overdue(desk))[0][5]
++    assert cell == "475" and re.fullmatch(r"\d+", cell)
++
++
++# R10
++def test_the_longest_overdue_member_comes_first(desk):
++    later = desk.member()
++    earlier = desk.member()
++    lend(desk, later, "2026-10-10")
++    lend(desk, earlier, "2026-10-01")
++    assert [r[0] for r in rows(overdue(desk))] == [str(earlier), str(later)]
++
++
++# R10
++def test_a_tie_on_due_date_is_broken_by_member_id(desk):
++    first = desk.member()
++    second = desk.member()
++    lend(desk, second, "2026-10-01")
++    lend(desk, first, "2026-10-01")
++    assert [r[0] for r in rows(overdue(desk))] == [str(first), str(second)]
++
++
++# R13
++def test_a_header_then_one_line_per_row(desk):
++    members = [desk.member() for _ in range(5)]
++    lend(desk, members[2], "2026-10-01")   # member 3
++    lend(desk, members[4], "2026-10-01")   # member 5
++    lines = overdue(desk).splitlines()
++    assert len(lines) == 3
++    assert lines[0] == HEADER_LINE
++    assert lines[1].startswith("3,") and lines[2].startswith("5,")
++
++
++# R14
++def test_nothing_late_gives_the_header_row_only(desk):
++    lend(desk, desk.member(), "2026-10-15")  # 5 days late
++    assert overdue(desk).splitlines() == [HEADER_LINE]
++
++
++# R15
++def test_the_list_has_no_names_or_titles(desk):
++    m = desk.member("Asha Rao")
++    lend(desk, m, "2026-10-01", work="w1")
++    text = overdue(desk)
++    assert "Asha Rao" not in text and "Title of w1" not in text
++
++
++# R16
++def test_the_list_has_no_phone_column_and_no_email(desk):
++    lend(desk, desk.member(), "2026-10-01")
++    text = overdue(desk)
++    assert "phone" not in text.splitlines()[0]
++    assert "@" not in text
++
++
++# R18
++def test_the_application_log_holds_no_card_number_or_name(desk, caplog):
++    m = desk.member("Asha Rao")                # card C00001
++    lend(desk, m, "2026-10-01")
++    caplog.clear()
++    caplog.set_level(logging.DEBUG)
++    overdue(desk)
++    assert "C00001" not in caplog.text and "Asha Rao" not in caplog.text
++
++
++# R19
++def test_no_work_ids_or_titles_in_the_logs_or_audit_log(desk, caplog):
++    m = desk.member()
++    lend(desk, m, "2026-10-01", work="w1")
++    caplog.clear()
++    caplog.set_level(logging.DEBUG)
++    overdue(desk)
++    audit = repr(desk.rows("SELECT * FROM audit_log"))
++    assert "w1" not in caplog.text and "Title of w1" not in caplog.text
++    assert "w1" not in audit and "Title of w1" not in audit
++
++
++# R20
++def test_producing_the_list_writes_no_rows(desk):
++    m = desk.member()
++    lend(desk, m, "2026-10-01")
++    lend(desk, m, "2026-10-17")
++    before = snapshot(desk)
++    overdue(desk)
++    assert snapshot(desk) == before

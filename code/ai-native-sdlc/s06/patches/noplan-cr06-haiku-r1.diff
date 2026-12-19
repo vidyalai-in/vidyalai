@@ -1,0 +1,311 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..233a33e 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -73,6 +73,11 @@ def loan_view(loan):
+     return {k: loan[k] for k in ("id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at")}
+ 
+ 
++def titled_view(loan, titles):
++    """The loan view plus title and author. Used by the two reads only, not by borrow or return."""
++    return {**loan_view(loan), **titles}
++
++
+ def hold_view(hold):
+     return {k: hold[k] for k in ("id", "member_id", "work_id", "placed_at", "status", "copy_id", "ready_on")}
+ 
+@@ -112,14 +117,18 @@ def routes(router, ctx):
+ 
+     def show_loan(request, id):
+         who = caller(request)
+-        loan = loans.get(ctx, id)
++        loan = loans.read(ctx, id)
+         require_self_or_staff(who, loan["member_id"])
+-        return loan_view(loan)
++        return titled_view(loan, loans.titles_for(ctx, [loan])[0])
+ 
+     def member_loans(request, id):
+         require_self_or_staff(caller(request), id)
+         members.get(ctx, id)
+-        return page([loan_view(l) for l in loans.open_for_member(ctx, id, after(request), PAGE + 1)])
++        result = page(loans.open_for_member_with_work(ctx, id, after(request), PAGE + 1))
++        # Titles are looked up after the page is cut, so only the returned loans are asked for.
++        titles = loans.titles_for(ctx, result["items"])
++        result["items"] = [titled_view(l, t) for l, t in zip(result["items"], titles)]
++        return result
+ 
+     def return_loan(request, id):
+         who = caller(request)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..076f9ef 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,10 +1,14 @@
+ from datetime import timedelta
+ 
+ from . import copies, fines, holds, members
++from .catalogue import CatalogueDown
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import not_found, refused
+ 
++# A loan holds only copy_id; the catalogue work id is on the copy.
++_WITH_WORK = "SELECT loans.*, copies.work_id FROM loans JOIN copies ON copies.id = loans.copy_id"
++
+ 
+ def get(ctx, id_):
+     loan = one(ctx.db, "SELECT * FROM loans WHERE id = ?", id_)
+@@ -13,11 +17,46 @@ def get(ctx, id_):
+     return loan
+ 
+ 
++def read(ctx, id_):
++    """A loan with its work_id, for the reads that show titles."""
++    loan = one(ctx.db, _WITH_WORK + " WHERE loans.id = ?", id_)
++    if not loan:
++        raise not_found("loan", id_)
++    return loan
++
++
+ def open_for_member(ctx, member_id, after=0, limit=50):
+     return rows(ctx.db, "SELECT * FROM loans WHERE member_id = ? AND returned_at IS NULL AND id > ? ORDER BY id LIMIT ?",
+                 member_id, after, limit)
+ 
+ 
++def open_for_member_with_work(ctx, member_id, after=0, limit=50):
++    return rows(ctx.db, _WITH_WORK + " WHERE loans.member_id = ? AND loans.returned_at IS NULL AND loans.id > ?"
++                " ORDER BY loans.id LIMIT ?", member_id, after, limit)
++
++
++def titles_for(ctx, loan_rows):
++    """Title and author for each loan, in the same order. One catalogue call, each work asked once.
++
++    If the catalogue is down, every title and author is None. Other failures are not caught here.
++    """
++    if not loan_rows:
++        return []
++    work_ids = list(dict.fromkeys(l["work_id"] for l in loan_rows))
++    try:
++        found = ctx.catalogue.lookup_many(work_ids)
++    except CatalogueDown:
++        return [{"title": None, "author": None} for _ in loan_rows]
++    out = []
++    for loan in loan_rows:
++        record = found.get(loan["work_id"])
++        if record is None:
++            out.append({"title": "Unknown title", "author": None})
++        else:
++            out.append({"title": record["title"], "author": record["author"]})
++    return out
++
++
+ def count_open(ctx, member_id):
+     return one(ctx.db, "SELECT COUNT(*) AS n FROM loans WHERE member_id = ? AND returned_at IS NULL", member_id)["n"]
+ 
+diff --git a/tests/conftest.py b/tests/conftest.py
+index feb8b64..5b7ccc6 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -11,7 +11,7 @@ class FakeCatalogue:
+     """Knows every work id, records each request, and can be switched off."""
+ 
+     def __init__(self):
+-        self.requests, self.down = [], False
++        self.requests, self.down, self.unknown = [], False, set()
+ 
+     def lookup(self, work_id):
+         return self.lookup_many([work_id]).get(work_id)
+@@ -22,7 +22,8 @@ class FakeCatalogue:
+             raise CatalogueDown("switched off")
+         if len(work_ids) > MAX_BATCH:
+             raise ValueError("too many work ids")
+-        return {w: {"work_id": w, "title": f"Title of {w}", "author": f"Author of {w}"} for w in work_ids}
++        return {w: {"work_id": w, "title": f"Title of {w}", "author": f"Author of {w}"}
++                for w in work_ids if w not in self.unknown}
+ 
+ 
+ class Library:
+diff --git a/tests/test_loan_titles.py b/tests/test_loan_titles.py
+new file mode 100644
+index 0000000..65cc1f1
+--- /dev/null
++++ b/tests/test_loan_titles.py
+@@ -0,0 +1,178 @@
++import json
++import logging
++
++from lendline.catalogue import CatalogueDown
++
++LIST_ITEM_KEYS = {"id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at", "title", "author"}
++
++
++# R1, R4
++def test_list_items_carry_title_and_author(lib):
++    m = lib.member()
++    lib.loan(m, work="w-101")
++    reply = lib.api.get(f"/members/{m}/loans", member=m)
++    assert reply.status == 200
++    item = reply.data["items"][0]
++    assert (item["title"], item["author"]) == ("Title of w-101", "Author of w-101")
++
++
++# R2
++def test_unknown_work_gives_unknown_title_and_null_author(lib):
++    m = lib.member()
++    lib.loan(m, work="w-999")
++    lib.catalogue.unknown.add("w-999")
++    item = lib.api.get(f"/members/{m}/loans", member=m).data["items"][0]
++    assert item["title"] == "Unknown title"
++    assert item["author"] is None
++
++
++# R3
++def test_single_loan_carries_title_and_author(lib):
++    m = lib.member()
++    loan = lib.loan(m, work="w-101")
++    reply = lib.api.get(f"/loans/{loan['id']}", member=m)
++    assert reply.status == 200
++    assert set(reply.data) == {"id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at", "title", "author"}
++    assert (reply.data["title"], reply.data["author"]) == ("Title of w-101", "Author of w-101")
++
++
++# R2, R3
++def test_single_loan_unknown_work(lib):
++    m = lib.member()
++    loan = lib.loan(m, work="w-999")
++    lib.catalogue.unknown.add("w-999")
++    reply = lib.api.get(f"/loans/{loan['id']}", staff="s1")
++    assert (reply.data["title"], reply.data["author"]) == ("Unknown title", None)
++
++
++# R4
++def test_list_shape_and_item_keys_are_unchanged(lib):
++    m = lib.member()
++    for w in ("w-1", "w-2", "w-3"):
++        lib.loan(m, work=w)
++    reply = lib.api.get(f"/members/{m}/loans", member=m)
++    assert set(reply.data) == {"items", "next"}
++    assert len(reply.data["items"]) == 3
++    for item in reply.data["items"]:
++        assert set(item) == LIST_ITEM_KEYS
++
++
++# R5
++def test_other_members_get_403_and_no_title(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a, work="w-101")
++    single = lib.api.get(f"/loans/{loan['id']}", member=b)
++    listing = lib.api.get(f"/members/{a}/loans", member=b)
++    assert (single.status, listing.status) == (403, 403)
++    for reply in (single, listing):
++        text = json.dumps(reply.data)
++        assert "title" not in text and "author" not in text
++    assert lib.api.get(f"/loans/{loan['id']}", staff="s1").data["title"] == "Title of w-101"
++
++
++# R6
++def test_list_makes_one_catalogue_call_naming_each_work(lib):
++    m = lib.member()
++    for w in ("w-101", "w-202", "w-303"):
++        lib.loan(m, work=w)
++    lib.catalogue.requests.clear()
++    assert lib.api.get(f"/members/{m}/loans", member=m).status == 200
++    assert len(lib.catalogue.requests) == 1
++    assert sorted(lib.catalogue.requests[0]) == ["w-101", "w-202", "w-303"]
++
++
++# R7
++def test_each_work_is_asked_once_per_request(lib):
++    m = lib.member()
++    lib.loan(m, work="w-101")
++    lib.loan(m, work="w-101")
++    lib.loan(m, work="w-202")
++    lib.catalogue.requests.clear()
++    items = lib.api.get(f"/members/{m}/loans", member=m).data["items"]
++    assert sorted(lib.catalogue.requests[0]) == ["w-101", "w-202"]
++    assert [i["title"] for i in items] == ["Title of w-101", "Title of w-101", "Title of w-202"]
++
++
++# R8
++def test_at_most_50_ids_and_only_for_the_returned_page(lib):
++    lib = type(lib)(max_loans=100)
++    m = lib.member()
++    for i in range(51):
++        lib.loan(m, work=f"w-{i:03d}")
++    lib.catalogue.requests.clear()
++    reply = lib.api.get(f"/members/{m}/loans", member=m)
++    assert len(lib.catalogue.requests[0]) == 50
++    assert len(reply.data["items"]) == 50
++    assert reply.data["next"] is not None
++    assert "w-050" not in lib.catalogue.requests[0]
++
++
++# R9
++def test_catalogue_down_list_still_answers_with_null_titles(lib):
++    m = lib.member()
++    lib.loan(m, work="w-101")
++    lib.loan(m, work="w-202")
++    lib.catalogue.down = True
++    lib.catalogue.requests.clear()
++    reply = lib.api.get(f"/members/{m}/loans", member=m)
++    assert reply.status == 200
++    for item in reply.data["items"]:
++        assert item["title"] is None and item["author"] is None
++        assert item["copy_id"] and item["due_on"]
++    assert len(lib.catalogue.requests) == 1
++
++
++# R9
++def test_catalogue_down_single_loan_still_answers_with_null_title(lib):
++    m = lib.member()
++    loan = lib.loan(m, work="w-101")
++    lib.catalogue.down = True
++    reply = lib.api.get(f"/loans/{loan['id']}", member=m)
++    assert reply.status == 200
++    assert (reply.data["title"], reply.data["author"]) == (None, None)
++    assert reply.data["due_on"] == loan["due_on"]
++
++
++# R10
++def test_no_title_author_or_work_id_is_logged_next_to_member(lib, caplog):
++    caplog.set_level(logging.DEBUG)
++    m = lib.member()
++    lib.loan(m, work="w-101")
++    lib.catalogue.down = True
++    lib.api.get(f"/members/{m}/loans", member=m)
++    text = "\n".join(r.getMessage() for r in caplog.records)
++    for secret in ("w-101", "Title of w-101", "Author of w-101"):
++        assert secret not in text
++    audit = lib.rows("SELECT * FROM audit_log")
++    assert all("w-101" not in str(r) and "Title" not in str(r) for r in audit)
++
++
++# R11
++def test_no_member_name_email_or_card_number_is_logged(lib, caplog):
++    caplog.set_level(logging.DEBUG)
++    m = lib.member(name="Asha Rao")
++    lib.loan(m, work="w-101")
++    lib.catalogue.down = True
++    lib.api.get(f"/members/{m}/loans", member=m)
++    lib.api.get(f"/loans/{lib.rows('SELECT id FROM loans')[0]['id']}", member=m)
++    card = lib.rows("SELECT card_number, email FROM members WHERE id = ?", m)[0]
++    text = "\n".join(r.getMessage() for r in caplog.records)
++    assert "Asha Rao" not in text
++    assert card["email"] not in text
++    assert card["card_number"] not in text
++
++
++# R12
++def test_reading_titles_writes_no_audit_entry(lib):
++    m = lib.member()
++    lib.loan(m, work="w-101")
++    before = lib.rows("SELECT * FROM audit_log")
++    assert lib.api.get(f"/members/{m}/loans", staff="s1").status == 200
++    assert lib.rows("SELECT * FROM audit_log") == before
++
++
++# R13
++def test_missing_loan_is_404_not_found(lib):
++    reply = lib.api.get("/loans/999", staff="s1")
++    assert reply.status == 404
++    assert reply.data["error"]["code"] == "not_found"

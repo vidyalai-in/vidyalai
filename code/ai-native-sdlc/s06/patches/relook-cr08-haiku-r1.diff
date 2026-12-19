@@ -1,0 +1,192 @@
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..094b221 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -1,4 +1,5 @@
+ from dataclasses import dataclass, field
++from datetime import date
+ 
+ 
+ @dataclass
+@@ -7,6 +8,8 @@ class Config:
+     max_loans: int = 10
+     max_holds: int = 8
+     fine_per_day_cents: int = 25
++    new_rules_from: date = date(2026, 11, 1)   # loans due on or after this date charge open days only
++    late_fee_cap_cents: int = 800              # the most one late return can cost, for those loans
+     block_at_cents: int = 1000          # no new loans once this much is owed
+     hold_ready_days: int = 7
+     closed_weekdays: tuple = (6,)       # Monday is 0, so the library is closed on Sundays
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..d6fc103 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -1,4 +1,4 @@
+-from datetime import date
++from datetime import date, timedelta
+ 
+ from .clock import stamp
+ from .db import insert, one, rows
+@@ -23,8 +23,21 @@ def balance_cents(ctx, member_id):
+ 
+ 
+ def late_fee_cents(ctx, due_on, returned_on):
+-    days = (returned_on - date.fromisoformat(due_on)).days
+-    return max(days, 0) * ctx.config.fine_per_day_cents
++    """The fine in integer cents for a loan due on `due_on` (YYYY-MM-DD) and returned on `returned_on` (a date)."""
++    config = ctx.config
++    due = date.fromisoformat(due_on)
++    if due < config.new_rules_from:
++        # Old rule: every calendar day late counts, closed days included, with no cap.
++        days = (returned_on - due).days
++        return max(days, 0) * config.fine_per_day_cents
++    # New rule: only open days count, from the day after the due date up to and including the return day.
++    open_days = 0
++    day = due + timedelta(days=1)
++    while day <= returned_on:
++        if config.is_open(day):
++            open_days += 1
++        day += timedelta(days=1)
++    return min(open_days * config.fine_per_day_cents, config.late_fee_cap_cents)
+ 
+ 
+ def charge(ctx, member_id, loan_id, amount_cents):
+diff --git a/tests/test_fines.py b/tests/test_fines.py
+index b9e2b35..6d3b09c 100644
+--- a/tests/test_fines.py
++++ b/tests/test_fines.py
+@@ -1,5 +1,75 @@
++from datetime import date, timedelta
++
+ import pytest
+ 
++from conftest import Library
++
++
++def borrow_and_return(due_on, returned_on, **config):
++    """Lend a book due on `due_on` (a date) and return it on `returned_on` (a date). Returns (lib, member, loan)."""
++    borrowed = due_on - timedelta(days=21)
++    lib = Library(start=f"{borrowed.isoformat()}T10:00:00", **config)
++    m = lib.member()
++    loan = lib.loan(m)
++    assert loan["due_on"] == due_on.isoformat()
++    lib.clock.advance(days=(returned_on - borrowed).days)
++    lib.give_back(loan["id"])
++    return lib, m, loan
++
++
++# R1, R2, R3, R4, R5
++def test_loan_due_before_cutover_keeps_old_fee():
++    # Due Sat 2026-10-31, returned Mon 2026-11-02: two calendar days, the closed Sunday counts.
++    lib, m, _ = borrow_and_return(date(2026, 10, 31), date(2026, 11, 2))
++    assert lib.balance(m) == 50
++    # Due Sun 2026-11-01 is the cut-over: this loan uses the new rule (7 open days, 175 cents, not 200).
++    lib, m, _ = borrow_and_return(date(2026, 11, 1), date(2026, 11, 9))
++    assert lib.balance(m) == 175
++
++
++# R1, R2
++def test_old_rule_counts_closed_days_and_has_no_cap():
++    # Due Mon 2026-10-26, returned Sat 2026-12-19: 54 calendar days, no cap.
++    lib, m, _ = borrow_and_return(date(2026, 10, 26), date(2026, 12, 19))
++    assert lib.balance(m) == 1350
++
++
++# R3, R4
++def test_closed_days_are_not_charged():
++    # Due Mon 2026-11-02, 2026-11-04 is a closed date, returned Thu 2026-11-05: Tue and Thu count.
++    lib, m, _ = borrow_and_return(date(2026, 11, 2), date(2026, 11, 5), closed_dates={date(2026, 11, 4)})
++    assert lib.balance(m) == 50
++
++
++# R3, R4
++def test_every_open_day_after_due_is_charged():
++    # Due Sat 2026-11-07, returned Tue 2026-11-10: Sunday is closed; Monday and Tuesday count.
++    lib, m, _ = borrow_and_return(date(2026, 11, 7), date(2026, 11, 10))
++    assert lib.balance(m) == 50
++
++
++# R3, R4, R5
++def test_first_open_day_is_charged_when_returned_later():
++    # Due Sat 2026-11-07, returned Mon 2026-11-16: seven open days, including Mon 2026-11-09.
++    lib, m, _ = borrow_and_return(date(2026, 11, 7), date(2026, 11, 16))
++    assert lib.balance(m) == 175
++
++
++# R6
++def test_new_fee_is_capped_at_800_cents():
++    # Due Mon 2026-11-02, returned Sat 2026-12-19: 41 open days would be 1025 cents, capped at 800.
++    lib, m, _ = borrow_and_return(date(2026, 11, 2), date(2026, 12, 19))
++    assert lib.balance(m) == 800
++
++
++# R4, R8
++def test_fine_is_an_integer_with_the_same_fields():
++    lib, m, loan = borrow_and_return(date(2026, 11, 7), date(2026, 11, 10))
++    (fine,) = lib.api.get(f"/members/{m}/fines", member=m).data["items"]
++    assert type(fine["amount_cents"]) is int and fine["amount_cents"] == 50
++    assert fine["paid_cents"] == 0
++    assert set(fine) == {"id", "member_id", "loan_id", "amount_cents", "paid_cents", "created_at"}
++
+ 
+ @pytest.fixture
+ def fine(lib):
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+index c39dfdb..1a660d6 100644
+--- a/tests/test_loans.py
++++ b/tests/test_loans.py
+@@ -1,6 +1,15 @@
++import logging
+ from datetime import date
+ 
+ 
++def lend_due_on_nov_7(lib, member):
++    """Borrow on Sat 2026-10-17 at 09:00Z, so the loan is due Sat 2026-11-07 (a new-rule loan)."""
++    lib.clock.advance(days=12, hours=-1)
++    loan = lib.loan(member)
++    assert loan["due_on"] == "2026-11-07"
++    return loan
++
++
+ def test_borrow_sets_the_due_date(lib):
+     m = lib.member()
+     loan = lib.loan(m)
+@@ -60,3 +69,38 @@ def test_staff_returns_are_audited(lib):
+     loan = lib.loan(lib.member())
+     lib.give_back(loan["id"])
+     assert [r["action"] for r in lib.rows("SELECT * FROM audit_log WHERE entity = 'loan'")] == ["loan.return"]
++
++
++# R4, R7
++def test_fee_uses_the_clock_return_day(lib):
++    # Due Sat 2026-11-07, returned Tue 2026-11-10 at 09:00Z: the clock's date is the return day.
++    m = lib.member()
++    loan = lend_due_on_nov_7(lib, m)
++    lib.clock.advance(days=24)
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 50
++
++
++# R4, R9
++def test_new_rule_return_writes_one_audit_entry(lib):
++    m = lib.member()
++    loan = lend_due_on_nov_7(lib, m)
++    lib.clock.advance(days=24)
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 50
++    rows = lib.rows("SELECT * FROM audit_log")
++    assert [(r["staff_id"], r["action"], r["entity"], r["entity_id"]) for r in rows] == [
++        ("s1", "loan.return", "loan", loan["id"])]
++
++
++# R4, R10
++def test_return_adds_no_outbox_row_or_name_in_logs(lib, caplog):
++    caplog.set_level(logging.DEBUG)
++    m = lib.member("Asha Rao")
++    loan = lend_due_on_nov_7(lib, m)
++    lib.clock.advance(days=24)
++    outbox_before = lib.rows("SELECT COUNT(*) AS n FROM outbox")
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 50
++    assert lib.rows("SELECT COUNT(*) AS n FROM outbox") == outbox_before
++    assert "Asha Rao" not in caplog.text and "Title of w1" not in caplog.text

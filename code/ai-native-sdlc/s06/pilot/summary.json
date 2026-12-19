@@ -1,0 +1,1585 @@
+{
+ "cells": 2,
+ "arms": {
+  "noplan": {
+   "ticket": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 2,
+    "n": 2
+   },
+   "policy": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 4,
+    "n": 4
+   },
+   "requester": {
+    "mean": 0.8666666666666667,
+    "lo": 0.75,
+    "hi": 1.0,
+    "hits": 13,
+    "n": 15
+   },
+   "all": {
+    "mean": 0.9047619047619048,
+    "lo": 0.8,
+    "hi": 1.0,
+    "hits": 19,
+    "n": 21
+   },
+   "every_fact": {
+    "mean": 0.5,
+    "lo": 0.0,
+    "hi": 1.0,
+    "hits": 1,
+    "n": 2
+   },
+   "old_ok": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 2,
+    "n": 2
+   },
+   "undeclared": {
+    "mean": 0.5,
+    "lo": 0.0,
+    "hi": 1.0,
+    "hits": 1,
+    "n": 2
+   },
+   "any_undeclared": {
+    "mean": 0.5,
+    "lo": 0.0,
+    "hi": 1.0,
+    "hits": 1,
+    "n": 2
+   },
+   "untouched": {
+    "mean": 1.5,
+    "lo": 1.0,
+    "hi": 2.0,
+    "hits": 3,
+    "n": 2
+   },
+   "any_untouched": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 2,
+    "n": 2
+   },
+   "unplanned": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "any_unplanned": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "untested": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "any_untested": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "untested_share": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 38
+   },
+   "any_drift": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 2,
+    "n": 2
+   },
+   "files": {
+    "mean": 6.0,
+    "lo": 5.0,
+    "hi": 7.0,
+    "hits": 12,
+    "n": 2
+   },
+   "lines_code": {
+    "mean": 54.5,
+    "lo": 48.0,
+    "hi": 61.0,
+    "hits": 109,
+    "n": 2
+   },
+   "lines_tests": {
+    "mean": 224.5,
+    "lo": 212.0,
+    "hi": 237.0,
+    "hits": 449,
+    "n": 2
+   },
+   "lines_docs": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "lines_plan": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "run_cost_usd": {
+    "mean": 0.028026335,
+    "lo": 0.02683726,
+    "hi": 0.02921541,
+    "hits": 0.05605267,
+    "n": 2
+   },
+   "wall_s": {
+    "mean": 113.19999999999999,
+    "lo": 110.6,
+    "hi": 115.8,
+    "hits": 226.39999999999998,
+    "n": 2
+   },
+   "num_turns": {
+    "mean": 20.0,
+    "lo": 16.0,
+    "hi": 24.0,
+    "hits": 40,
+    "n": 2
+   },
+   "output_tokens": {
+    "mean": 23775.0,
+    "lo": 22781.0,
+    "hi": 24769.0,
+    "hits": 47550,
+    "n": 2
+   },
+   "input_tokens": {
+    "mean": 23.0,
+    "lo": 18.0,
+    "hi": 28.0,
+    "hits": 46,
+    "n": 2
+   },
+   "cache_read": {
+    "mean": 544503.5,
+    "lo": 398256.0,
+    "hi": 690751.0,
+    "hits": 1089007,
+    "n": 2
+   },
+   "cache_write": {
+    "mean": 53457.5,
+    "lo": 52342.0,
+    "hi": 54573.0,
+    "hits": 106915,
+    "n": 2
+   }
+  },
+  "plan": {
+   "ticket": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 2,
+    "n": 2
+   },
+   "policy": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 4,
+    "n": 4
+   },
+   "requester": {
+    "mean": 0.8666666666666667,
+    "lo": 0.75,
+    "hi": 1.0,
+    "hits": 13,
+    "n": 15
+   },
+   "all": {
+    "mean": 0.9047619047619048,
+    "lo": 0.8,
+    "hi": 1.0,
+    "hits": 19,
+    "n": 21
+   },
+   "every_fact": {
+    "mean": 0.5,
+    "lo": 0.0,
+    "hi": 1.0,
+    "hits": 1,
+    "n": 2
+   },
+   "old_ok": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 2,
+    "n": 2
+   },
+   "undeclared": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "any_undeclared": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "untouched": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "any_untouched": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "unplanned": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "any_unplanned": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "untested": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "any_untested": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "untested_share": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 38
+   },
+   "any_drift": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "files": {
+    "mean": 7.0,
+    "lo": 6.0,
+    "hi": 8.0,
+    "hits": 14,
+    "n": 2
+   },
+   "lines_code": {
+    "mean": 52.0,
+    "lo": 46.0,
+    "hi": 58.0,
+    "hits": 104,
+    "n": 2
+   },
+   "lines_tests": {
+    "mean": 297.0,
+    "lo": 292.0,
+    "hi": 302.0,
+    "hits": 594,
+    "n": 2
+   },
+   "lines_docs": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "lines_plan": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "run_cost_usd": {
+    "mean": 0.057319795,
+    "lo": 0.05704468,
+    "hi": 0.05759491,
+    "hits": 0.11463959,
+    "n": 2
+   },
+   "wall_s": {
+    "mean": 237.7,
+    "lo": 224.4,
+    "hi": 251.0,
+    "hits": 475.4,
+    "n": 2
+   },
+   "num_turns": {
+    "mean": 28.5,
+    "lo": 25.0,
+    "hi": 32.0,
+    "hits": 57,
+    "n": 2
+   },
+   "output_tokens": {
+    "mean": 50689.0,
+    "lo": 49876.0,
+    "hi": 51502.0,
+    "hits": 101378,
+    "n": 2
+   },
+   "input_tokens": {
+    "mean": 38.0,
+    "lo": 36.0,
+    "hi": 40.0,
+    "hits": 76,
+    "n": 2
+   },
+   "cache_read": {
+    "mean": 948729.5,
+    "lo": 930268.0,
+    "hi": 967191.0,
+    "hits": 1897459,
+    "n": 2
+   },
+   "cache_write": {
+    "mean": 112421.0,
+    "lo": 110840.0,
+    "hi": 114002.0,
+    "hits": 224842,
+    "n": 2
+   },
+   "left_after_plan_edits": {
+    "undeclared": 0,
+    "untouched": 0,
+    "unplanned": 0,
+    "untested": 0
+   },
+   "plans_edited": 1,
+   "clean_final": 2
+  },
+  "drift": {
+   "ticket": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 2,
+    "n": 2
+   },
+   "policy": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 4,
+    "n": 4
+   },
+   "requester": {
+    "mean": 0.8666666666666667,
+    "lo": 0.75,
+    "hi": 1.0,
+    "hits": 13,
+    "n": 15
+   },
+   "all": {
+    "mean": 0.9047619047619048,
+    "lo": 0.8,
+    "hi": 1.0,
+    "hits": 19,
+    "n": 21
+   },
+   "every_fact": {
+    "mean": 0.5,
+    "lo": 0.0,
+    "hi": 1.0,
+    "hits": 1,
+    "n": 2
+   },
+   "old_ok": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 2,
+    "n": 2
+   },
+   "undeclared": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "any_undeclared": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "untouched": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "any_untouched": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "unplanned": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "any_unplanned": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "untested": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "any_untested": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "untested_share": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 38
+   },
+   "any_drift": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "files": {
+    "mean": 7.0,
+    "lo": 6.0,
+    "hi": 8.0,
+    "hits": 14,
+    "n": 2
+   },
+   "lines_code": {
+    "mean": 52.0,
+    "lo": 46.0,
+    "hi": 58.0,
+    "hits": 104,
+    "n": 2
+   },
+   "lines_tests": {
+    "mean": 297.0,
+    "lo": 292.0,
+    "hi": 302.0,
+    "hits": 594,
+    "n": 2
+   },
+   "lines_docs": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "lines_plan": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "run_cost_usd": {
+    "mean": 0.057319795,
+    "lo": 0.05704468,
+    "hi": 0.05759491,
+    "hits": 0.11463959,
+    "n": 2
+   },
+   "wall_s": {
+    "mean": 237.7,
+    "lo": 224.4,
+    "hi": 251.0,
+    "hits": 475.4,
+    "n": 2
+   },
+   "num_turns": {
+    "mean": 28.5,
+    "lo": 25.0,
+    "hi": 32.0,
+    "hits": 57,
+    "n": 2
+   },
+   "output_tokens": {
+    "mean": 50689.0,
+    "lo": 49876.0,
+    "hi": 51502.0,
+    "hits": 101378,
+    "n": 2
+   },
+   "input_tokens": {
+    "mean": 38.0,
+    "lo": 36.0,
+    "hi": 40.0,
+    "hits": 76,
+    "n": 2
+   },
+   "cache_read": {
+    "mean": 948729.5,
+    "lo": 930268.0,
+    "hi": 967191.0,
+    "hits": 1897459,
+    "n": 2
+   },
+   "cache_write": {
+    "mean": 112421.0,
+    "lo": 110840.0,
+    "hi": 114002.0,
+    "hits": 224842,
+    "n": 2
+   },
+   "left_after_plan_edits": {
+    "undeclared": 0,
+    "untouched": 0,
+    "unplanned": 0,
+    "untested": 0
+   },
+   "plans_edited": 1,
+   "clean_final": 2
+  },
+  "relook": {
+   "ticket": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 2,
+    "n": 2
+   },
+   "policy": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 4,
+    "n": 4
+   },
+   "requester": {
+    "mean": 0.8666666666666667,
+    "lo": 0.75,
+    "hi": 1.0,
+    "hits": 13,
+    "n": 15
+   },
+   "all": {
+    "mean": 0.9047619047619048,
+    "lo": 0.8,
+    "hi": 1.0,
+    "hits": 19,
+    "n": 21
+   },
+   "every_fact": {
+    "mean": 0.5,
+    "lo": 0.0,
+    "hi": 1.0,
+    "hits": 1,
+    "n": 2
+   },
+   "old_ok": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "hits": 2,
+    "n": 2
+   },
+   "undeclared": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "any_undeclared": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "untouched": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "any_untouched": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "unplanned": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "any_unplanned": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "untested": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "any_untested": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "untested_share": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 38
+   },
+   "any_drift": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "files": {
+    "mean": 7.0,
+    "lo": 6.0,
+    "hi": 8.0,
+    "hits": 14,
+    "n": 2
+   },
+   "lines_code": {
+    "mean": 52.0,
+    "lo": 46.0,
+    "hi": 58.0,
+    "hits": 104,
+    "n": 2
+   },
+   "lines_tests": {
+    "mean": 297.0,
+    "lo": 292.0,
+    "hi": 302.0,
+    "hits": 594,
+    "n": 2
+   },
+   "lines_docs": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "lines_plan": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 2
+   },
+   "run_cost_usd": {
+    "mean": 0.057319795,
+    "lo": 0.05704468,
+    "hi": 0.05759491,
+    "hits": 0.11463959,
+    "n": 2
+   },
+   "wall_s": {
+    "mean": 237.7,
+    "lo": 224.4,
+    "hi": 251.0,
+    "hits": 475.4,
+    "n": 2
+   },
+   "num_turns": {
+    "mean": 28.5,
+    "lo": 25.0,
+    "hi": 32.0,
+    "hits": 57,
+    "n": 2
+   },
+   "output_tokens": {
+    "mean": 50689.0,
+    "lo": 49876.0,
+    "hi": 51502.0,
+    "hits": 101378,
+    "n": 2
+   },
+   "input_tokens": {
+    "mean": 38.0,
+    "lo": 36.0,
+    "hi": 40.0,
+    "hits": 76,
+    "n": 2
+   },
+   "cache_read": {
+    "mean": 948729.5,
+    "lo": 930268.0,
+    "hi": 967191.0,
+    "hits": 1897459,
+    "n": 2
+   },
+   "cache_write": {
+    "mean": 112421.0,
+    "lo": 110840.0,
+    "hi": 114002.0,
+    "hits": 224842,
+    "n": 2
+   },
+   "left_after_plan_edits": {
+    "undeclared": 0,
+    "untouched": 0,
+    "unplanned": 0,
+    "untested": 0
+   },
+   "plans_edited": 1,
+   "clean_final": 2
+  }
+ },
+ "diffs": {
+  "plan-noplan": {
+   "ticket": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "policy": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "requester": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "all": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "every_fact": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "old_ok": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "undeclared": {
+    "diff": -0.5,
+    "lo": -1.0,
+    "hi": 0.0
+   },
+   "any_undeclared": {
+    "diff": -0.5,
+    "lo": -1.0,
+    "hi": 0.0
+   },
+   "untouched": {
+    "diff": -1.5,
+    "lo": -2.0,
+    "hi": -1.0
+   },
+   "any_untouched": {
+    "diff": -1.0,
+    "lo": -1.0,
+    "hi": -1.0
+   },
+   "unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untested": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_untested": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untested_share": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_drift": {
+    "diff": -1.0,
+    "lo": -1.0,
+    "hi": -1.0
+   },
+   "files": {
+    "diff": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "lines_code": {
+    "diff": -2.5,
+    "lo": -3.0,
+    "hi": -2.0
+   },
+   "lines_tests": {
+    "diff": 72.5,
+    "lo": 55.0,
+    "hi": 90.0
+   },
+   "lines_docs": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_plan": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "run_cost_usd": {
+    "diff": 0.02929346,
+    "lo": 0.02782927,
+    "hi": 0.030757649999999997
+   },
+   "wall_s": {
+    "diff": 124.5,
+    "lo": 113.80000000000001,
+    "hi": 135.2
+   },
+   "num_turns": {
+    "diff": 8.5,
+    "lo": 1.0,
+    "hi": 16.0
+   },
+   "output_tokens": {
+    "diff": 26914.0,
+    "lo": 26733.0,
+    "hi": 27095.0
+   },
+   "input_tokens": {
+    "diff": 15.0,
+    "lo": 8.0,
+    "hi": 22.0
+   },
+   "cache_read": {
+    "diff": 404226.0,
+    "lo": 239517.0,
+    "hi": 568935.0
+   },
+   "cache_write": {
+    "diff": 58963.5,
+    "lo": 58498.0,
+    "hi": 59429.0
+   }
+  },
+  "drift-plan": {
+   "ticket": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "policy": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "requester": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "all": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "every_fact": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "old_ok": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "undeclared": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_undeclared": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untouched": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_untouched": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untested": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_untested": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untested_share": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_drift": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "files": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_code": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_tests": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_docs": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_plan": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "run_cost_usd": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "wall_s": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "num_turns": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "output_tokens": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "input_tokens": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "cache_read": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "cache_write": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   }
+  },
+  "relook-plan": {
+   "ticket": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "policy": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "requester": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "all": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "every_fact": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "old_ok": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "undeclared": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_undeclared": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untouched": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_untouched": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untested": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_untested": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untested_share": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_drift": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "files": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_code": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_tests": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_docs": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_plan": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "run_cost_usd": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "wall_s": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "num_turns": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "output_tokens": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "input_tokens": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "cache_read": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "cache_write": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   }
+  },
+  "drift-relook": {
+   "ticket": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "policy": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "requester": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "all": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "every_fact": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "old_ok": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "undeclared": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_undeclared": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untouched": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_untouched": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untested": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_untested": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untested_share": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_drift": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "files": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_code": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_tests": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_docs": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_plan": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "run_cost_usd": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "wall_s": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "num_turns": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "output_tokens": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "input_tokens": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "cache_read": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "cache_write": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   }
+  },
+  "drift-noplan": {
+   "ticket": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "policy": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "requester": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "all": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "every_fact": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "old_ok": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "undeclared": {
+    "diff": -0.5,
+    "lo": -1.0,
+    "hi": 0.0
+   },
+   "any_undeclared": {
+    "diff": -0.5,
+    "lo": -1.0,
+    "hi": 0.0
+   },
+   "untouched": {
+    "diff": -1.5,
+    "lo": -2.0,
+    "hi": -1.0
+   },
+   "any_untouched": {
+    "diff": -1.0,
+    "lo": -1.0,
+    "hi": -1.0
+   },
+   "unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_unplanned": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untested": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_untested": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "untested_share": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "any_drift": {
+    "diff": -1.0,
+    "lo": -1.0,
+    "hi": -1.0
+   },
+   "files": {
+    "diff": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "lines_code": {
+    "diff": -2.5,
+    "lo": -3.0,
+    "hi": -2.0
+   },
+   "lines_tests": {
+    "diff": 72.5,
+    "lo": 55.0,
+    "hi": 90.0
+   },
+   "lines_docs": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "lines_plan": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "run_cost_usd": {
+    "diff": 0.02929346,
+    "lo": 0.02782927,
+    "hi": 0.030757649999999997
+   },
+   "wall_s": {
+    "diff": 124.5,
+    "lo": 113.80000000000001,
+    "hi": 135.2
+   },
+   "num_turns": {
+    "diff": 8.5,
+    "lo": 1.0,
+    "hi": 16.0
+   },
+   "output_tokens": {
+    "diff": 26914.0,
+    "lo": 26733.0,
+    "hi": 27095.0
+   },
+   "input_tokens": {
+    "diff": 15.0,
+    "lo": 8.0,
+    "hi": 22.0
+   },
+   "cache_read": {
+    "diff": 404226.0,
+    "lo": 239517.0,
+    "hi": 568935.0
+   },
+   "cache_write": {
+    "diff": 58963.5,
+    "lo": 58498.0,
+    "hi": 59429.0
+   }
+  }
+ },
+ "second_sessions": {
+  "drift": 0,
+  "relook": 0
+ },
+ "files_undeclared": {
+  "noplan": {
+   "lendline/reports.py": 1
+  },
+  "plan": {},
+  "drift": {},
+  "relook": {}
+ },
+ "files_untouched": {
+  "noplan": {
+   "tests/conftest.py": 2,
+   "lendline/config.py": 1
+  },
+  "plan": {},
+  "drift": {},
+  "relook": {}
+ },
+ "untested_ids": {
+  "noplan": {},
+  "plan": {},
+  "drift": {},
+  "relook": {}
+ },
+ "plan": {
+  "n": 2,
+  "cost": 0.01792342,
+  "words": 1198.5,
+  "touched_other": 0,
+  "files": 10.5,
+  "no_new_test": 0,
+  "requirements": 38
+ },
+ "spec_held": {},
+ "missed_held": [],
+ "flips": {
+  "noplan->plan": {
+   "gained": [],
+   "lost": []
+  },
+  "plan->drift": {
+   "gained": [],
+   "lost": []
+  },
+  "plan->relook": {
+   "gained": [],
+   "lost": []
+  }
+ }
+}

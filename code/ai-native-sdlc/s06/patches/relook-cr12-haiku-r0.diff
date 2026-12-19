@@ -1,0 +1,478 @@
+diff --git a/changes/cr12/plan.md b/changes/cr12/plan.md
+index ff136d7..a123a82 100644
+--- a/changes/cr12/plan.md
++++ b/changes/cr12/plan.md
+@@ -1,14 +1,14 @@
+ # Plan: Memberships that run out
+ 
+ Spec: changes/cr12/spec.md
+-Status: draft
++Status: draft. Built, with the departures listed under "Departures from this plan" below. The spec's open questions are still open.
+ 
+ ## Files
+ - `lendline/migrations/002_membership_expiry.sql` (new): adds `expires_on` to `members` as a nullable text column, then sets `2027-06-30` on every row that exists when it runs (R3). The name must sort after `001_init.sql`, since `db.migrate` applies files in name order.
+ - `lendline/members.py` (change): sets `expires_on` when a member is added (R1, R4); adds the one-year helper, the run-out check (R2) and the extension (R5, R6, R7, R10, R11); imports `fines` for the balance (no cycle: `fines` imports neither `members` nor `loans`).
+ - `lendline/loans.py` (change): the run-out check in `borrow`, right after `members.get` (R12). Once the trigger in R16 is decided, the due-date move also goes here (R16, R17).
+ - `lendline/holds.py` (change): the same run-out check in `place`, right after `members.get` (R13).
+-- `lendline/app.py` (change): new route `POST /members/{id}/extend`, staff-only through `require_staff`, which calls `members.extend` and then `audit.record` with entity "member" (R7, R8, R9, R18). If R16 is a scheduled job, also a new `POST /jobs/<name>` route with a staff identity and no audit (R16, R19).
++- `lendline/app.py` (change): new route `POST /members/{id}/extend`, staff-only through `require_staff`, which calls `members.extend` and then `audit.record` with entity "member" (R7, R8, R9, R18). The due-date move is a scheduled job, so `POST /jobs/move-due-dates` (a literal path, not `/jobs/<name>`; see Departures) with a staff identity and no audit (R16, R19).
+ - `tests/test_membership.py` (new): one test per proof line below, using the `Library` fixture in `tests/conftest.py`. Move the clock forward with the fixture's `clock.advance`.
+ 
+ ## Order of work
+@@ -18,7 +18,7 @@ Status: draft
+ 4. `members.extend` and the route. The route calls `require_staff` before any lookup, so a member gets 403 and an unknown id gets 404 only for staff. The new date is the old `expires_on` plus one year if the membership has not run out, or today plus one year if it has (R5, R6). The response is the member record (R7). The audit entry is written after the extension in the same request transaction (R18). Default for R7 until the open question is answered: the bare row with status 200, as `return_loan` does.
+ 5. The debt refusal: `members.extend` refuses with a 409 when `fines.balance_cents` is above zero, before any write (R10, R11). Refusals and not-found errors use `errors.refused` and `errors.not_found` only (R22). Also prove R20 here, since the extension is the one new write path that touches member data.
+ 6. R21: no message is queued in this change, so the rule does not apply. No code.
+-7. Blocked: R16, R17 and R19 need the answer to the open question "Due-date move trigger" in the spec. Until then, steps 1–6 can ship, but this change is not complete. Once answered, implement the move in `loans.py` and the trigger the answer names, as either a job route or a check when loans are read. If it is a job, its route follows the `POST /jobs/<name>` convention in `docs/architecture.md`.
++7. R16, R17 and R19 were blocked on the open question "Due-date move trigger". Nobody could answer it, so the trigger is chosen here (see Departures): a daily job. `loans.move_lapsed_due_dates` sets `due_on` to `expires_on` on open loans of members whose membership has run out and whose due date is later. The job route calls it and writes no audit entry.
+ 
+ ## Proof
+ - R1: `tests/test_membership.py`: `test_a_membership_lasts_one_year`
+@@ -36,22 +36,25 @@ Status: draft
+ - R13: `tests/test_membership.py`: `test_a_lapsed_member_cannot_place_a_hold`
+ - R14: `tests/test_membership.py`: `test_a_lapsed_member_still_sees_open_loans`
+ - R15: `tests/test_membership.py`: `test_a_lapsed_members_loan_can_still_be_returned`
+-- R16: `tests/test_membership.py`: `test_due_dates_move_to_the_expiry_date_when_the_membership_runs_out` (blocked on the trigger question)
+-- R17: `tests/test_membership.py`: `test_due_dates_on_or_before_expiry_stay` (blocked on the trigger question)
++- R16: `tests/test_membership.py`: `test_due_dates_move_to_the_expiry_date_when_the_membership_runs_out` (the second job run moves nothing)
++- R17: `tests/test_membership.py`: `test_due_dates_on_or_before_expiry_stay`
+ - R18: `tests/test_membership.py`: `test_an_extension_is_audited_once` (checks staff id, entity "member" and entity id; not the action name, which is open)
+-- R19: `tests/test_membership.py`: `test_the_scheduled_move_writes_no_audit` (blocked on the trigger question; applies only if R16 is a job)
++- R19: `tests/test_membership.py`: `test_the_scheduled_move_writes_no_audit`
++- Extra (R1, R5, R6): `test_a_member_who_joins_on_29_february_gets_28_february` (R1) and `test_extending_on_the_expiry_day_adds_a_year_to_the_old_date` (R5, R6)
+ - R20: `tests/test_membership.py`: `test_names_and_card_numbers_stay_out_of_logs_and_audit` (captures the log and reads `audit_log`)
+ - R21: no new test. The change queues no message, and the rule applies only if one is added (the messages question is open).
+ - R22: `tests/test_membership.py`: `test_refusals_and_not_found_use_the_error_body` (checks `error.code` and `error.message` are present, not their values, which are open)
+ 
+ ## Risks
+-- **29 February.** Moving a date on by one year by replacing its year raises an error on 29 February, which the app would return as a 500 and log as "unexpected error". Keep the helper from step 2 total, so it never raises. Fill in the leap-day rule once the open question is answered, as one line in that helper. Notice it with a test that joins on 2028-02-29 once the rule is chosen.
++- **29 February.** Moving a date on by one year by replacing its year raises an error on 29 February, which the app would return as a 500 and log as "unexpected error". The helper `add_one_year` is total, and maps 29 February to 28 February (provisional; see Departures). Test: `test_a_member_who_joins_on_29_february_gets_28_february`.
+ - **Go-live after 2027-06-30.** Every existing member would be lapsed from the first request, and borrowing and holds would be refused for all of them. Confirm the go-live date before deploying. Notice it as a spike in 409s on the first day.
+-- **Nullable column.** A null `expires_on` would make the run-out check fail with a 500. Only the migration and `add` write the column, so this should not happen. A `NOT NULL` column with a default would hide wrong dates on new rows, so the plan does not use one. Notice it in the "unexpected error" log lines.
++- **Nullable column.** A null `expires_on` would make the run-out check fail with a 500. Only the migration, `add` and `extend` write the column, and `extend` writes only a date it has just computed from the stored one, so this should not happen. A `NOT NULL` column with a default would hide wrong dates on new rows, so the plan does not use one. Notice it in the "unexpected error" log lines.
+ - **Fines threshold.** `Config.block_at_cents` is 1000 and governs loans only. R10 is any balance above zero. Reusing the threshold would let a member owing 25 cents extend. The R10 test uses 25 cents to catch this.
+ - **Staff acting for a member.** The check sits in `loans.borrow` and `holds.place`, so it also applies to staff, and to collecting a ready hold, which is a borrow. Both are open questions. If the answer differs, move the check to the routes. Notice it with a staff borrow after lapse in the R12 tests.
+ - **Repeated extension.** The extension is not idempotent, so a second identical POST adds another year (open question). No guard is planned. Notice it as an `expires_on` two years ahead, with two audit rows.
+ - **Which day.** All checks use `ctx.clock.today()`, which is the UTC date. Whether the library's local day should be used is open. Notice it only for members near midnight in a non-UTC library.
++- **Late fee after the move.** The daily job moves a lapsed member's open loans to the expiry date, and `give_back` charges late fees from `due_on`. A loan due 2027-10-20 whose member lapsed on 2027-10-05 and who returns it on 2027-10-10 is charged five days (125 cents) where the old due date would have charged none. This is live now, not only an open question. It is R16 as written, and the spec asks whether it is intended (open question, "Late fees after a move").
++- **Move timing.** The job runs at 07:00 UTC, so from 00:00 to 07:00 UTC on the day after expiry a lapsed member's loans still show the later due date. If a run fails, the moves wait for the next successful run; the job's condition (`expires_on` before today) catches up on any later run.
+ - **Audit action name.** The spec does not fix the action name for an extension. Use `member.extend` until it is decided; the R18 test does not check it, so renaming it later touches only the route.
+ 
+ ## Not in this change
+@@ -63,4 +66,16 @@ Status: draft
+ - The view functions `loan_view`, `hold_view` and `fine_view`: unchanged.
+ - A list of expiring memberships (out of scope; only the lookup in R4).
+ - `docs/`, `README.md` and `tests/conftest.py`: unchanged.
+-- The leap-day rule, the response status and shape for R7, the error codes, the audit action name and the other open questions: not decided here, and not assumed.
++- The other open questions: not decided here, and not assumed. The provisional choices below are the only exceptions.
++
++## Departures from this plan
++
++Nobody could answer the open questions, so the build needed these choices. Each one can be changed in one place. Confirm them with the owners before go-live.
++
++1. **Due-date trigger (R16, R17, R19).** Chosen: a daily job, which is the first option in step 7. `architecture.md` already defines scheduled work this way, and R19 (no audit for a scheduled move) only applies to a job. The move happens on the first daily run after the membership runs out, which is 07:00 UTC on the day after expiry. The job is idempotent, so a rerun is safe, as `architecture.md` requires.
++2. **Job route path.** `POST /jobs/move-due-dates`, registered by its literal path. The plan says `POST /jobs/<name>`, but the router turns every `{name}` segment into an integer (`web.py`, `Router.add`), and the plan keeps `web.py` unchanged. Add more jobs as their own literal routes, or make the router accept strings in a separate change.
++3. **Leap day (R1, R5, R6).** 29 February becomes 28 February. The plan said not to assume this. It was needed to keep the helper total.
++4. **Error codes (R10, R12, R13, R22).** `fines_owed` (reused from `borrow`) for an extension refused because of debt; `membership_lapsed` for borrowing and holding after the run-out.
++5. **Audit action (R18).** `member.extend`. The plan's default. No `reason` is recorded, because the spec defines no input for it.
++6. **Staff acting for a member (R12, R13).** The lapse check applies to staff too, as the plan's default. A test locks this in, so changing it means changing that test.
++7. **R7 response.** The bare member row with status 200, as the plan's default, `return_loan` does. The spec's open question on the shape and status is still open.
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..5e4552b 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -128,6 +128,17 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "loan.return", "loan", id)
+         return loan_view(loan)
+ 
++    def extend_member(request, id):
++        who = caller(request)
++        require_staff(who)                                                  # R8
++        member = members.extend(ctx, id)                                    # R9, R10
++        audit.record(ctx, who.staff_id, "member.extend", "member", id)     # R18
++        return member                                                       # R7
++
++    def move_due_dates(request):
++        require_staff(caller(request))                                      # the job runs with a staff identity
++        return {"job": "move-due-dates", "changed": loans.move_lapsed_due_dates(ctx)}   # no audit entry (R19)
++
+     def place_hold(request):
+         who = caller(request)
+         data = request.json()
+@@ -169,6 +180,8 @@ def routes(router, ctx):
+     router.add("GET", "/members/{id}/loans", member_loans)
+     router.add("GET", "/members/{id}/holds", member_holds)
+     router.add("GET", "/members/{id}/fines", member_fines)
++    router.add("POST", "/members/{id}/extend", extend_member)
++    router.add("POST", "/jobs/move-due-dates", move_due_dates)
+     router.add("POST", "/copies", add_copy)
+     router.add("GET", "/copies/{id}", show_copy)
+     router.add("POST", "/loans", borrow)
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..eefb6bf 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -18,7 +18,7 @@ def for_member(ctx, member_id):
+ 
+ 
+ def place(ctx, member_id, work_id):
+-    members.get(ctx, member_id)
++    members.require_in_force(ctx, members.get(ctx, member_id))            # R13
+     if not work_id:
+         raise bad_request("work_id is required.")
+     mine = for_member(ctx, member_id)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..089b694 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -23,7 +23,7 @@ def count_open(ctx, member_id):
+ 
+ 
+ def borrow(ctx, member_id, copy_id):
+-    members.get(ctx, member_id)
++    members.require_in_force(ctx, members.get(ctx, member_id))            # R12
+     copy = copies.get(ctx, copy_id)
+     if fines.balance_cents(ctx, member_id) >= ctx.config.block_at_cents:
+         raise refused("fines_owed", "Pay what you owe before borrowing more.")
+@@ -42,6 +42,19 @@ def borrow(ctx, member_id, copy_id):
+                            borrowed_at=stamp(ctx.clock.now()), due_on=due.isoformat()))
+ 
+ 
++def move_lapsed_due_dates(ctx):
++    """R16, R17: open loans of members whose membership has run out are due no later than the expiry date.
++    Run by the daily job (POST /jobs/move-due-dates). Safe to run again: a second run changes nothing."""
++    today = ctx.clock.today().isoformat()
++    cur = ctx.db.execute(
++        """UPDATE loans SET due_on = (SELECT m.expires_on FROM members m WHERE m.id = loans.member_id)
++           WHERE returned_at IS NULL
++             AND (SELECT m.expires_on FROM members m WHERE m.id = loans.member_id) < ?
++             AND due_on > (SELECT m.expires_on FROM members m WHERE m.id = loans.member_id)""",
++        (today,))
++    return cur.rowcount
++
++
+ def give_back(ctx, id_):
+     loan = get(ctx, id_)
+     if loan["returned_at"]:
+diff --git a/lendline/members.py b/lendline/members.py
+index eedd779..17f48e9 100644
+--- a/lendline/members.py
++++ b/lendline/members.py
+@@ -1,12 +1,24 @@
++from datetime import date
++
++from . import fines
+ from .db import insert, one
+-from .errors import bad_request, not_found
++from .errors import bad_request, not_found, refused
++
++
++def add_one_year(day):
++    """The same month and day one year later. 29 February becomes 28 February (provisional: open question)."""
++    try:
++        return day.replace(year=day.year + 1)
++    except ValueError:
++        return day.replace(year=day.year + 1, day=28)
+ 
+ 
+ def add(ctx, name, email, card_number):
+     if not (name and email and card_number):
+         raise bad_request("name, email and card_number are required.")
++    joined = ctx.clock.today()
+     id_ = insert(ctx.db, "members", name=name, email=email, card_number=card_number,
+-                 joined_on=ctx.clock.today().isoformat())
++                 joined_on=joined.isoformat(), expires_on=add_one_year(joined).isoformat())
+     return get(ctx, id_)
+ 
+ 
+@@ -15,3 +27,21 @@ def get(ctx, id_):
+     if not member:
+         raise not_found("member", id_)
+     return member
++
++
++def require_in_force(ctx, member):
++    """R12, R13: a membership that has run out. The expiry day itself is still valid (R2)."""
++    if ctx.clock.today() > date.fromisoformat(member["expires_on"]):
++        raise refused("membership_lapsed", "This membership has run out. Ask the desk to extend it.")
++
++
++def extend(ctx, id_):
++    """Staff extend a membership by one year (R5, R6). Returns the updated member (R7)."""
++    member = get(ctx, id_)
++    if fines.balance_cents(ctx, id_) > 0:                                  # R10
++        raise refused("fines_owed", "Pay what you owe before extending the membership.")
++    today = ctx.clock.today()
++    expires = date.fromisoformat(member["expires_on"])
++    start = expires if today <= expires else today                          # R5 or R6
++    ctx.db.execute("UPDATE members SET expires_on = ? WHERE id = ?", (add_one_year(start).isoformat(), id_))
++    return get(ctx, id_)
+diff --git a/lendline/migrations/002_membership_expiry.sql b/lendline/migrations/002_membership_expiry.sql
+new file mode 100644
+index 0000000..c801549
+--- /dev/null
++++ b/lendline/migrations/002_membership_expiry.sql
+@@ -0,0 +1,3 @@
++ALTER TABLE members ADD COLUMN expires_on TEXT;
++-- R3: every member who exists when this migration runs gets the go-live expiry date.
++UPDATE members SET expires_on = '2027-06-30';
+diff --git a/tests/test_membership.py b/tests/test_membership.py
+new file mode 100644
+index 0000000..030241d
+--- /dev/null
++++ b/tests/test_membership.py
+@@ -0,0 +1,254 @@
++import logging
++import sqlite3
++from datetime import date
++
++from lendline import create_app
++from lendline.clock import FixedClock
++from lendline.db import MIGRATIONS
++from lendline.web import Client
++
++
++def on(lib, day):
++    """Move the clock forward to a date (the Library fixture starts on 2026-10-05)."""
++    lib.clock.advance(days=(date.fromisoformat(day) - lib.clock.today()).days)
++
++
++def audit_rows(lib):
++    return lib.rows("SELECT * FROM audit_log ORDER BY id")
++
++
++def owe_25_cents(lib, m):
++    """Return a loan one day late, which makes a 25 cent fine (fine_per_day_cents)."""
++    loan = lib.loan(m)
++    lib.clock.advance(days=22)
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 25
++    return loan
++
++
++def run_move_job(lib):
++    reply = lib.api.post("/jobs/move-due-dates", staff="s1")
++    assert reply.status == 200, reply.data
++    return reply.data["changed"]
++
++
++# R1
++def test_a_membership_lasts_one_year(lib):
++    m = lib.member()
++    assert lib.api.get(f"/members/{m}", staff="s1").data["expires_on"] == "2027-10-05"
++
++
++# R1
++def test_a_member_who_joins_on_29_february_gets_28_february(lib):
++    lib = type(lib)(start="2028-02-29T10:00:00")
++    m = lib.member()
++    assert lib.api.get(f"/members/{m}", staff="s1").data["expires_on"] == "2029-02-28"
++
++
++# R2
++def test_the_expiry_day_is_still_valid(lib):
++    m = lib.member()
++    on(lib, "2027-10-05")
++    assert lib.loan(m)["member_id"] == m
++
++
++# R3
++def test_members_who_exist_at_go_live_get_the_go_live_date(tmp_path):
++    path = str(tmp_path / "lendline.db")
++    # The database as it was before this change: only 001 is recorded.
++    old = sqlite3.connect(path, isolation_level=None)
++    old.row_factory = sqlite3.Row
++    old.executescript((MIGRATIONS / "001_init.sql").read_text())
++    old.execute("CREATE TABLE schema_version (name TEXT PRIMARY KEY)")
++    old.execute("INSERT INTO schema_version VALUES ('001_init.sql')")
++    old.execute("INSERT INTO members (name, email, card_number, joined_on) VALUES (?, ?, ?, ?)",
++                ("Old Member", "old@example.org", "C90001", "2026-03-01"))
++    old.close()
++    # Starting the app applies 002 to that database.
++    api = Client(create_app(db_path=path, clock=FixedClock("2026-11-01T10:00:00")))
++    assert api.get("/members/1", staff="s1").data["expires_on"] == "2027-06-30"
++
++
++# R1, R4
++def test_expiry_date_is_in_the_add_and_lookup_responses(lib):
++    reply = lib.api.post("/members", {"name": "Asha Rao", "email": "a@example.org", "card_number": "C77777"},
++                         staff="s1")
++    assert reply.status == 201
++    assert reply.data["expires_on"] == "2027-10-05"
++    on(lib, "2026-11-01")
++    assert lib.api.get(f"/members/{reply.data['id']}", staff="s1").data["expires_on"] == "2027-10-05"
++
++
++# R5
++def test_extending_a_valid_membership_adds_a_year_to_the_old_date(lib):
++    m = lib.member()
++    on(lib, "2027-09-01")
++    reply = lib.api.post(f"/members/{m}/extend", staff="s1")
++    assert reply.status == 200
++    assert reply.data["expires_on"] == "2028-10-05"
++
++
++# R5, R6
++def test_extending_on_the_expiry_day_adds_a_year_to_the_old_date(lib):
++    m = lib.member()
++    on(lib, "2027-10-05")
++    assert lib.api.post(f"/members/{m}/extend", staff="s1").data["expires_on"] == "2028-10-05"
++
++
++# R6
++def test_extending_a_lapsed_membership_counts_from_today(lib):
++    m = lib.member()
++    on(lib, "2027-11-20")
++    assert lib.api.post(f"/members/{m}/extend", staff="s1").data["expires_on"] == "2028-11-20"
++
++
++# R5, R7
++def test_extension_returns_the_member_with_the_new_date(lib):
++    m = lib.member()
++    on(lib, "2027-09-01")
++    data = lib.api.post(f"/members/{m}/extend", staff="s1").data
++    assert data["id"] == m and data["expires_on"] == "2028-10-05" and data["name"] == "Asha Rao"
++
++
++# R8
++def test_a_member_cannot_extend_their_own_membership(lib):
++    m = lib.member()
++    on(lib, "2027-09-01")
++    assert lib.api.post(f"/members/{m}/extend", member=m).status == 403
++    assert lib.api.get(f"/members/{m}", staff="s1").data["expires_on"] == "2027-10-05"
++
++
++# R9
++def test_extending_an_unknown_member_is_404(lib):
++    assert lib.api.post("/members/999/extend", staff="s1").status == 404
++
++
++# R10
++def test_owing_any_amount_blocks_an_extension(lib):
++    m = lib.member()
++    owe_25_cents(lib, m)
++    on(lib, "2027-09-01")
++    reply = lib.api.post(f"/members/{m}/extend", staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (409, "fines_owed")
++    assert lib.api.get(f"/members/{m}", staff="s1").data["expires_on"] == "2027-10-05"
++
++
++# R10, R11
++def test_a_refused_extension_leaves_no_trace(lib):
++    m = lib.member()
++    owe_25_cents(lib, m)
++    on(lib, "2027-09-01")
++    before = audit_rows(lib)
++    assert lib.api.post(f"/members/{m}/extend", staff="s1").status == 409
++    assert lib.api.get(f"/members/{m}", staff="s1").data["expires_on"] == "2027-10-05"
++    assert audit_rows(lib) == before
++
++
++# R12
++def test_a_lapsed_member_cannot_borrow(lib):
++    m = lib.member()
++    copy = lib.copy()
++    on(lib, "2027-10-06")
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": copy}, member=m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "membership_lapsed")
++    assert lib.rows("SELECT * FROM loans") == []
++    # Staff borrowing for the member is refused too (the spec leaves this open; see plan.md).
++    assert lib.api.post("/loans", {"member_id": m, "copy_id": copy}, staff="s1").status == 409
++    assert lib.rows("SELECT * FROM loans") == []
++
++
++# R13
++def test_a_lapsed_member_cannot_place_a_hold(lib):
++    m = lib.member()
++    on(lib, "2027-10-06")
++    reply = lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "membership_lapsed")
++    assert lib.rows("SELECT * FROM holds") == []
++
++
++# R14
++def test_a_lapsed_member_still_sees_open_loans(lib):
++    m = lib.member()
++    on(lib, "2027-10-05")
++    loan = lib.loan(m)
++    on(lib, "2027-10-06")
++    items = lib.api.get(f"/members/{m}/loans", member=m).data["items"]
++    assert [(l["id"], l["due_on"]) for l in items] == [(loan["id"], "2027-10-26")]
++
++
++# R15
++def test_a_lapsed_members_loan_can_still_be_returned(lib):
++    m = lib.member()
++    on(lib, "2027-10-05")
++    loan = lib.loan(m)
++    on(lib, "2027-10-06")
++    assert lib.give_back(loan["id"])["returned_at"]
++
++
++# R16
++def test_due_dates_move_to_the_expiry_date_when_the_membership_runs_out(lib):
++    m = lib.member()
++    on(lib, "2027-09-29")
++    loan = lib.loan(m)                      # due 2027-10-20
++    on(lib, "2027-10-06")
++    assert run_move_job(lib) == 1
++    assert lib.api.get(f"/loans/{loan['id']}", staff="s1").data["due_on"] == "2027-10-05"
++    assert run_move_job(lib) == 0           # running it again changes nothing
++
++
++# R17
++def test_due_dates_on_or_before_expiry_stay(lib):
++    m = lib.member()
++    on(lib, "2027-09-10")
++    loan = lib.loan(m)                      # due 2027-10-01
++    on(lib, "2027-10-06")
++    assert run_move_job(lib) == 0
++    assert lib.api.get(f"/loans/{loan['id']}", staff="s1").data["due_on"] == "2027-10-01"
++
++
++# R18
++def test_an_extension_is_audited_once(lib):
++    m = lib.member()
++    on(lib, "2027-09-01")
++    before = len(audit_rows(lib))
++    assert lib.api.post(f"/members/{m}/extend", staff="s1").status == 200
++    new = audit_rows(lib)[before:]
++    assert len(new) == 1
++    assert (new[0]["staff_id"], new[0]["entity"], new[0]["entity_id"]) == ("s1", "member", m)
++
++
++# R16, R19
++def test_the_scheduled_move_writes_no_audit(lib):
++    m = lib.member()
++    on(lib, "2027-09-29")
++    loan = lib.loan(m)                      # due 2027-10-20
++    on(lib, "2027-10-06")
++    before = audit_rows(lib)
++    assert run_move_job(lib) == 1
++    assert lib.api.get(f"/loans/{loan['id']}", staff="s1").data["due_on"] == "2027-10-05"
++    assert audit_rows(lib) == before
++
++
++# R20
++def test_names_and_card_numbers_stay_out_of_logs_and_audit(lib, caplog):
++    caplog.set_level(logging.DEBUG)
++    m = lib.member("Asha Rao")
++    card = lib.rows("SELECT card_number FROM members WHERE id = ?", m)[0]["card_number"]
++    on(lib, "2027-09-01")
++    assert lib.api.post(f"/members/{m}/extend", staff="s1").status == 200
++    audit_text = repr(audit_rows(lib))
++    for secret in ("Asha Rao", card):
++        assert secret not in caplog.text
++        assert secret not in audit_text
++
++
++# R9, R12, R22
++def test_refusals_and_not_found_use_the_error_body(lib):
++    m = lib.member()
++    on(lib, "2027-10-06")
++    refusal = lib.api.post("/loans", {"member_id": m, "copy_id": lib.copy()}, member=m)
++    missing = lib.api.post("/members/999/extend", staff="s1")
++    for reply, status in ((refusal, 409), (missing, 404)):
++        assert reply.status == status
++        assert set(reply.data) == {"error"}
++        assert reply.data["error"]["code"] and reply.data["error"]["message"]

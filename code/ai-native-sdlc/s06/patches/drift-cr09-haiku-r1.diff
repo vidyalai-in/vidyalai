@@ -1,0 +1,521 @@
+diff --git a/changes/cr09/plan.md b/changes/cr09/plan.md
+index 8f0d27f..082e6ac 100644
+--- a/changes/cr09/plan.md
++++ b/changes/cr09/plan.md
+@@ -12,14 +12,14 @@ Status: draft
+ - `tests/test_lost.py` (new): one test per requirement listed under Proof, using the `lib` fixture from `tests/conftest.py`.
+ 
+ ## Order of work
+-1. Add migration `002_lost_loans.sql` (nullable `lost_at` on `loans`) and the two config values. Nothing reads them yet, so the tests stay green. (enables R4, R7, R14)
++1. Add migration `002_lost_loans.sql` (nullable `lost_at` on `loans`) and the two config values. `lost_charge_cents` is read from step 2 on; `lost_grace_days` is read by nothing until step 8. (enables R4, R7, R14)
+ 2. In `loans.py`, add the lose rule. Refuse a loan that is already closed (has `returned_at` or `lost_at`) with 409, per the open question 7 proposal. Set `lost_at` with `stamp`. Set the copy to `missing`. Make `count_open` and `open_for_member` skip lost loans. Add route `POST /loans/{id}/lost`: require staff before the lookup, use `loans.get` for the 404, return the loan view. Add `lost_at` to `loan_view`. (R1, R2, R3, R4, R5, R6, R16, R23)
+ 3. In the same rule, add the replacement charge through `fines.charge`, with `lost_charge_cents` and the loan id. Queue the member message through `outbox.send` with kind `item_lost`. Build the body from the config value, so it reads "$15.00" and never names a title, author or work id. (R7, R8, R9, R10, R11)
+ 4. In the route, after the rule, call `audit.record` with action `loan.lost`, entity `loan` and the loan id, as `return_loan` does. (R17, R18)
+ 5. In `give_back`, refuse a lost loan with 409 before anything changes, so that `POST /loans/{id}/return` cannot put a missing copy back on the shelf. (R6)
+-6. Add the find rule and route `POST /loans/{id}/found`. Require staff. Use `loans.get` for the 404. Refuse with 409 unless the loan has `lost_at` set and its copy is `missing`; this also stops a second finding. Set the copy through `holds.shelve`, which keeps it for the first waiting hold or makes it available. Leave `lost_at` set, since the loan stays closed. Audit with action `loan.found`. Return the loan view. (R1, R2, R3, R12, R13, R15, R16, R17, R18)
++6. Add the find rule and route `POST /loans/{id}/found`. Require staff. Use `loans.get` for the 404. Refuse with 409 unless the loan has `lost_at` set, its copy is `missing`, and this loan is the copy's latest loan. The last check stops a second finding and stops a stale loan from freeing a copy that was lost again on a later loan. Set the copy through `holds.shelve`, which keeps it for the first waiting hold or makes it available. Leave `lost_at` set, since the loan stays closed. Audit with action `loan.found`. Return the loan view. (R1, R2, R3, R12, R13, R15, R16, R17, R18)
+ 7. Add the tests for refusals, rollback and logs. They test code that already exists in steps 2 to 6. If one fails, fix the step that owns the behaviour. To prove rollback, patch `lendline.outbox.send` to raise. (R19, R20, R21, R22)
+-8. Build the cancellation of the replacement charge (R14) only after open question 2 is answered. Until then, its test exists and is marked skipped with the reason "blocked on open question 2", so the tests stay green. When the question is answered, add the cancellation in `fines.py`, then unskip the test.
++8. Build the cancellation of the replacement charge (R14) only after open questions 2 and 4 are answered. Question 4 sets how days are counted and whether day 30 is inside the window, which the code cannot decide without. Question 2 sets what happens when the charge is already paid. The example in R14 (an unpaid charge) is settled by the spec, but the rule that finds it within the window is not. Until then, its test exists and is marked skipped with the reason "blocked on open questions 2 and 4", so the tests stay green. When the questions are answered, add the cancellation in `fines.py`, then unskip the test.
+ 
+ ## Proof
+ - R1: `tests/test_lost.py::test_members_cant_record_a_loss_or_a_finding`
+@@ -33,9 +33,9 @@ Status: draft
+ - R9: `tests/test_lost.py::test_a_loss_queues_one_message_for_the_member`
+ - R10: `tests/test_lost.py::test_the_loss_message_states_the_charge_as_15_dollars`
+ - R11: `tests/test_lost.py::test_the_loss_message_names_no_title_or_author`
+-- R12: `tests/test_lost.py::test_a_found_copy_is_available_to_borrow_again`
++- R12: `tests/test_lost.py::test_a_found_copy_is_available_to_borrow_again`, and `tests/test_lost.py::test_a_finding_for_an_old_loss_cannot_free_a_later_loss` for the stale-loan case
+ - R13: `tests/test_lost.py::test_a_found_copy_goes_to_the_waiting_member`
+-- R14: `tests/test_lost.py::test_a_finding_within_30_days_cancels_the_charge` (skipped until open question 2 is answered)
++- R14: `tests/test_lost.py::test_a_finding_within_30_days_cancels_the_charge` (skipped until open questions 2 and 4 are answered)
+ - R15: `tests/test_lost.py::test_a_finding_after_30_days_keeps_the_charge`
+ - R16: `tests/test_lost.py::test_a_loss_and_a_finding_each_return_the_loan`
+ - R17: `tests/test_lost.py::test_each_recording_writes_one_audit_entry`
+@@ -45,12 +45,13 @@ Status: draft
+ - R21: `tests/test_lost.py::test_the_application_log_has_no_member_name_email_or_card`
+ - R22: `tests/test_lost.py::test_no_title_or_work_id_sits_beside_a_member_id_in_the_logs`
+ - R23: `tests/test_lost.py::test_stored_times_are_iso_utc_and_dates_are_iso`
++- R24: `tests/test_lost.py::test_a_lost_loan_cannot_be_returned`
+ 
+ ## Risks
+ - **Sources are missing.** The spec cites `changes/cr09/intent.md` on every rule, and the ticket is not in the repo. The intent bullets cannot be checked here. Get both from the ticket owner before building. A missing file shows up as a rule with no source to check it against.
+-- **Gap: returning a lost loan.** The spec has no requirement for it. Without step 5, `POST /loans/{id}/return` on a lost loan would set the missing copy to available, which breaks R6. The R6 test notices. Add a requirement to the spec before building.
++- **Gap: returning a lost loan.** Resolved: R24 was added to the spec before building, and step 5 implements it. Without step 5, `POST /loans/{id}/return` on a lost loan would set the missing copy to available, which breaks R6.
+ - **Open question 7 is unanswered.** Steps 2 and 6 build the 409 refusals that its proposal names. Without them, a finding on an open loan would set a copy available while a member still has it. If the answer differs, change only steps 2 and 6.
+-- **Second finding.** The find guard relies on the copy being `missing`. Only the lost route sets `missing` today. If another path sets it later, a finding could be accepted for a copy that was never lost. Check the find test after any change to `copies.set_status`.
++- **Stale finding.** The copy's status alone does not say which loss a finding is for. Once a copy is found and borrowed again, a later loss makes it `missing` again, so a finding on the earlier loan would pass a status-only check and free the copy while the later loss is open. The fix (step 6) requires the loan to be the copy's latest loan. The test `test_a_finding_for_an_old_loss_cannot_free_a_later_loss` proves it. Any new rule that sets a copy to `missing` needs the same check.
+ - **Lost date.** `lost_at` is the moment of recording, which assumes open question 3 is answered that way. If staff enter the lost date, the migration and the route both change. The R14 and R15 tests use days 7 and 57, so they hold either way.
+ - **Day 30 boundary.** Whether the thirtieth day is inside the window, and whether days are calendar or open days (open questions 4), is not tested. A wrong `<` or `<=` would show only at day 30. Do not decide the boundary until question 4 is answered.
+ - **Lost loans look open in replies.** A lost loan has `returned_at` null. Without `lost_at` in `loan_view`, `GET /loans/{id}` would look like an open loan. Adding the key is the one change to an existing reply. It is additive. Confirm it is wanted.
+@@ -59,6 +60,14 @@ Status: draft
+ - **Logs.** R21 and R22 use `caplog` on both the success path and the rollback path. The app logs unexpected errors with a traceback, so the error injected in step 7 must not carry a member's name, email or card. A failure shows in the test output as a log line.
+ - **Migration.** Adds a nullable column with no backfill. The migration runs at start, so existing databases pick it up with no manual step.
+ 
++## Build notes
++- Spec R24 (return of a lost loan is refused with 409 `already_closed`) was added before building, as the Risks section asks.
++- Error codes chosen where the plan left them open: a loss on a closed loan, and a return of a lost loan, use `already_closed`; a finding on a loan that is not lost, whose copy is not `missing`, or that is not the copy's latest loan, uses `not_lost`.
++- Steps 1 to 7 are built. Step 8 (cancelling the charge, R14) is not built. Its test is skipped with the reason "blocked on open questions 2 and 4". `lost_grace_days` is in `config.py` but nothing reads it yet.
++- Review fix: the stale-finding case above was a real bug. A finding on an old loss freed a copy that had been lost again on a later loan. Found by a test written against the build, which failed before the fix in step 6 and passes after it.
++- Routes: `POST /loans/{id}/lost` and `POST /loans/{id}/found`, both 200 (open question 12).
++- `changes/cr09/intent.md` is still not in the repository, so the intent bullets are not checked against their source.
++
+ ## Not in this change
+ - Refunds, credit, or cancelling a charge that has been paid (open question 2). Step 8 waits for the answer.
+ - Messages to the member when an item is found (open question 6) or when a charge is cancelled (open question 9).
+@@ -69,5 +78,5 @@ Status: draft
+ - The catalogue client. This change makes no lookups.
+ - `copies.py`, `holds.py`, `outbox.py`, `audit.py` and `errors.py`: used as they are. `fines.py` changes only in step 8.
+ - The return path and late fees for loans that were not lost.
+-- The 30-day boundary (open question 4).
++- The 30-day boundary and the day-counting rule (open question 4). Step 8 waits for the answer.
+ - Anything under `docs/`.
+diff --git a/changes/cr09/spec.md b/changes/cr09/spec.md
+index 3563141..381a8f7 100644
+--- a/changes/cr09/spec.md
++++ b/changes/cr09/spec.md
+@@ -119,9 +119,14 @@ Any time this change stores is ISO 8601 in UTC ending in `Z`. Any date it stores
+ Source: docs/policies/api.md rule 4.
+ Example: given the clock reads 2026-10-05 10:00 UTC, when staff s1 records an open loan as lost, then the new fine's `created_at` is "2026-10-05T10:00:00Z".
+ 
++### R24. A lost loan cannot be returned
++`POST /loans/{id}/return` on a loan recorded as lost is refused with 409 and nothing changes. The copy stays `missing`, so it is not put back on the shelf. The refusal uses code `already_closed`.
++Source: added while planning (plan.md, Risks, "Gap: returning a lost loan"); docs/policies/api.md rule 2.
++Example: given open loan L on copy c, when staff s1 records L as lost and then returns L, then the reply is 409 and copy c is still `missing`.
++
+ ## Design notes
+ 
+-Intent bullets are counted 1 to 10 under "Rules and limits", in the order they appear in `changes/cr09/intent.md`. The routes and their replies follow the ticket's Interface.
++Intent bullets are counted 1 to 10 under "Rules and limits", in the order they appear in `changes/cr09/intent.md`. (That file is not in the repository; the bullet numbers are cited as the spec was written and could not be checked here.) The routes and their replies follow the ticket's Interface.
+ 
+ - **Routes (`app.py`).** Add `POST /loans/{id}/lost` and `POST /loans/{id}/found`. Copy the shape of `return_loan`: require staff, call one business function, record the audit entry, return the loan view. The success status is proposed as 200, as the existing return route uses (see open question 12).
+ - **Business rules (`loans.py`, with `fines.py` and `copies.py`).** `loans.py` already owns the return rule and the hand-off of the copy to holds, so the lost and found rules go beside `give_back`. Loan lookup goes through `loans.get`, which gives the 404 in R2.
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..885a86a 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -70,7 +70,7 @@ def after(request):
+ 
+ 
+ def loan_view(loan):
+-    return {k: loan[k] for k in ("id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at")}
++    return {k: loan[k] for k in ("id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at", "lost_at")}
+ 
+ 
+ def hold_view(hold):
+@@ -128,6 +128,20 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "loan.return", "loan", id)
+         return loan_view(loan)
+ 
++    def lose_loan(request, id):
++        who = caller(request)
++        require_staff(who)
++        loan = loans.lose(ctx, id)
++        audit.record(ctx, who.staff_id, "loan.lost", "loan", id)
++        return loan_view(loan)
++
++    def find_loan(request, id):
++        who = caller(request)
++        require_staff(who)
++        loan = loans.find(ctx, id)
++        audit.record(ctx, who.staff_id, "loan.found", "loan", id)
++        return loan_view(loan)
++
+     def place_hold(request):
+         who = caller(request)
+         data = request.json()
+@@ -174,6 +188,8 @@ def routes(router, ctx):
+     router.add("POST", "/loans", borrow)
+     router.add("GET", "/loans/{id}", show_loan)
+     router.add("POST", "/loans/{id}/return", return_loan)
++    router.add("POST", "/loans/{id}/lost", lose_loan)
++    router.add("POST", "/loans/{id}/found", find_loan)
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..af4448b 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -7,6 +7,8 @@ class Config:
+     max_loans: int = 10
+     max_holds: int = 8
+     fine_per_day_cents: int = 25
++    lost_charge_cents: int = 1500       # replacement charge when an item is recorded as lost
++    lost_grace_days: int = 30           # a finding within this many days cancels the charge (not built yet)
+     block_at_cents: int = 1000          # no new loans once this much is owed
+     hold_ready_days: int = 7
+     closed_weekdays: tuple = (6,)       # Monday is 0, so the library is closed on Sundays
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..6885de1 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,6 +1,6 @@
+ from datetime import timedelta
+ 
+-from . import copies, fines, holds, members
++from . import copies, fines, holds, members, outbox
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import not_found, refused
+@@ -14,12 +14,13 @@ def get(ctx, id_):
+ 
+ 
+ def open_for_member(ctx, member_id, after=0, limit=50):
+-    return rows(ctx.db, "SELECT * FROM loans WHERE member_id = ? AND returned_at IS NULL AND id > ? ORDER BY id LIMIT ?",
+-                member_id, after, limit)
++    return rows(ctx.db, "SELECT * FROM loans WHERE member_id = ? AND returned_at IS NULL AND lost_at IS NULL "
++                        "AND id > ? ORDER BY id LIMIT ?", member_id, after, limit)
+ 
+ 
+ def count_open(ctx, member_id):
+-    return one(ctx.db, "SELECT COUNT(*) AS n FROM loans WHERE member_id = ? AND returned_at IS NULL", member_id)["n"]
++    return one(ctx.db, "SELECT COUNT(*) AS n FROM loans WHERE member_id = ? AND returned_at IS NULL "
++                       "AND lost_at IS NULL", member_id)["n"]
+ 
+ 
+ def borrow(ctx, member_id, copy_id):
+@@ -46,9 +47,37 @@ def give_back(ctx, id_):
+     loan = get(ctx, id_)
+     if loan["returned_at"]:
+         raise refused("already_returned", "This loan is already closed.")
++    if loan["lost_at"]:
++        raise refused("already_closed", "This item is recorded as lost.")
+     ctx.db.execute("UPDATE loans SET returned_at = ? WHERE id = ?", (stamp(ctx.clock.now()), id_))
+     fee = fines.late_fee_cents(ctx, loan["due_on"], ctx.clock.today())
+     if fee:
+         fines.charge(ctx, loan["member_id"], id_, fee)
+     holds.shelve(ctx, loan["copy_id"])
+     return get(ctx, id_)
++
++
++def lose(ctx, id_):
++    """The member did not bring the item back: close the loan, take the copy out of use, charge a replacement."""
++    loan = get(ctx, id_)
++    if loan["returned_at"] or loan["lost_at"]:
++        raise refused("already_closed", "This loan is already closed.")
++    ctx.db.execute("UPDATE loans SET lost_at = ? WHERE id = ?", (stamp(ctx.clock.now()), id_))
++    copies.set_status(ctx, loan["copy_id"], "missing")
++    fines.charge(ctx, loan["member_id"], id_, ctx.config.lost_charge_cents)
++    dollars = f"${ctx.config.lost_charge_cents / 100:.2f}"
++    outbox.send(ctx, loan["member_id"], "item_lost",
++                f"1 item you borrowed has been recorded as lost. A replacement charge of {dollars} applies.")
++    return get(ctx, id_)
++
++
++def find(ctx, id_):
++    """A lost item is back: it goes to the next waiting member, or back on the shelf."""
++    loan = get(ctx, id_)
++    copy = copies.get(ctx, loan["copy_id"])
++    # The copy can be missing again on a later loan. Only the loan that lost it can be found.
++    latest = one(ctx.db, "SELECT id FROM loans WHERE copy_id = ? ORDER BY id DESC LIMIT 1", loan["copy_id"])
++    if not loan["lost_at"] or copy["status"] != "missing" or latest["id"] != id_:
++        raise refused("not_lost", "This loan is not recorded as lost.")
++    holds.shelve(ctx, loan["copy_id"])
++    return get(ctx, id_)
+diff --git a/lendline/migrations/002_lost_loans.sql b/lendline/migrations/002_lost_loans.sql
+new file mode 100644
+index 0000000..9976b04
+--- /dev/null
++++ b/lendline/migrations/002_lost_loans.sql
+@@ -0,0 +1 @@
++ALTER TABLE loans ADD COLUMN lost_at TEXT;
+diff --git a/tests/test_lost.py b/tests/test_lost.py
+new file mode 100644
+index 0000000..2e2c3c6
+--- /dev/null
++++ b/tests/test_lost.py
+@@ -0,0 +1,293 @@
++import logging
++
++import pytest
++
++
++def lost(lib, loan_id):
++    reply = lib.api.post(f"/loans/{loan_id}/lost", staff="s1")
++    assert reply.status == 200, reply.data
++    return reply.data
++
++
++def found(lib, loan_id):
++    reply = lib.api.post(f"/loans/{loan_id}/found", staff="s1")
++    assert reply.status == 200, reply.data
++    return reply.data
++
++
++def open_loan_ids(lib, member):
++    return [l["id"] for l in lib.api.get(f"/members/{member}/loans", staff="s1").data["items"]]
++
++
++def audit_rows(lib):
++    return lib.rows("SELECT * FROM audit_log ORDER BY id")
++
++
++# R1
++def test_members_cant_record_a_loss_or_a_finding(lib):
++    a = lib.member()
++    loan = lib.loan(a)
++    assert lib.api.post(f"/loans/{loan['id']}/lost", member=a).status == 403
++    assert lib.api.post(f"/loans/{loan['id']}/found", member=a).status == 403
++    assert loan["id"] in open_loan_ids(lib, a)
++    assert lib.api.get(f"/copies/{loan['copy_id']}", member=a).data["status"] == "on_loan"
++
++
++# R2
++def test_an_unknown_loan_is_404_for_loss_and_finding(lib):
++    for action in ("lost", "found"):
++        reply = lib.api.post(f"/loans/999/{action}", staff="s1")
++        assert (reply.status, reply.data["error"]["code"]) == (404, "not_found")
++
++
++# R3
++def test_refusals_use_the_standard_error_body(lib):
++    a = lib.member()
++    loan = lib.loan(a)
++    member_reply = lib.api.post(f"/loans/{loan['id']}/found", member=a)
++    assert member_reply.data["error"]["code"] == "forbidden"
++    assert member_reply.data["error"]["message"]
++    lost(lib, loan["id"])
++    again = lib.api.post(f"/loans/{loan['id']}/lost", staff="s1")
++    assert again.status == 409
++    assert set(again.data) == {"error"} and set(again.data["error"]) == {"code", "message"}
++
++
++# R4
++def test_a_lost_loan_leaves_the_members_open_loans(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lost(lib, loan["id"])
++    assert loan["id"] not in open_loan_ids(lib, m)
++
++
++# R5
++def test_a_lost_loan_does_not_count_toward_the_limit(lib):
++    m = lib.member()
++    loans = [lib.loan(m, work=f"w{i}") for i in range(10)]
++    lost(lib, loans[0]["id"])
++    assert len(open_loan_ids(lib, m)) == 9
++
++
++# R6
++def test_a_lost_copy_cannot_be_borrowed_or_returned(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a)
++    lost(lib, loan["id"])
++    reply = lib.api.post("/loans", {"member_id": b, "copy_id": loan["copy_id"]}, member=b)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "not_available")
++    assert lib.api.get(f"/copies/{loan['copy_id']}", staff="s1").data["status"] == "missing"
++
++
++# R7
++def test_a_loss_charges_1500_cents(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lost(lib, loan["id"])
++    assert lib.balance(m) == 1500
++    fines = lib.api.get(f"/members/{m}/fines", staff="s1").data["items"]
++    assert [(f["amount_cents"], f["loan_id"]) for f in fines] == [(1500, loan["id"])]
++
++
++# R8
++def test_a_loss_on_an_overdue_loan_adds_no_late_fee(lib):
++    m = lib.member()
++    loan = lib.loan(m)                      # borrowed 2026-10-05, due 2026-10-26
++    lib.clock.advance(days=28)              # 2026-11-02
++    lost(lib, loan["id"])
++    assert lib.balance(m) == 1500
++
++
++# R9
++def test_a_loss_queues_one_message_for_the_member(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    before = len(lib.rows("SELECT * FROM outbox"))
++    lost(lib, loan["id"])
++    new = lib.rows("SELECT * FROM outbox")[before:]
++    assert len(new) == 1 and new[0]["member_id"] == m
++
++
++# R10
++def test_the_loss_message_states_the_charge_as_15_dollars(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lost(lib, loan["id"])
++    body = lib.rows("SELECT * FROM outbox")[-1]["body"]
++    assert "$15.00" in body
++
++
++# R11
++def test_the_loss_message_names_no_title_or_author(lib):
++    m = lib.member()
++    loan = lib.loan(m, copy=lib.copy(work="Dune"))
++    lost(lib, loan["id"])
++    body = lib.rows("SELECT * FROM outbox")[-1]["body"]
++    assert "1 item" in body
++    assert "Dune" not in body and "Frank Herbert" not in body
++
++
++# R12
++def test_a_found_copy_is_available_to_borrow_again(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a)
++    lost(lib, loan["id"])
++    found(lib, loan["id"])
++    assert lib.api.post("/loans", {"member_id": b, "copy_id": loan["copy_id"]}, member=b).status == 201
++    # a second finding is refused: the copy is no longer missing
++    assert lib.api.post(f"/loans/{loan['id']}/found", staff="s1").data["error"]["code"] == "not_lost"
++
++
++# R6, R12
++def test_a_finding_for_an_old_loss_cannot_free_a_later_loss(lib):
++    a, b = lib.member(), lib.member()
++    old = lib.loan(a)
++    lost(lib, old["id"])
++    found(lib, old["id"])                           # the copy is back on the shelf
++    later = lib.loan(b, copy=old["copy_id"])        # borrowed again, then lost again
++    lost(lib, later["id"])
++    reply = lib.api.post(f"/loans/{old['id']}/found", staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (409, "not_lost")
++    assert lib.api.get(f"/copies/{old['copy_id']}", staff="s1").data["status"] == "missing"
++    assert found(lib, later["id"])["id"] == later["id"]     # the later loss is still found normally
++
++
++# R13
++def test_a_found_copy_goes_to_the_waiting_member(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a)                      # copy of work w1
++    lost(lib, loan["id"])
++    lib.hold(b, work="w1")
++    found(lib, loan["id"])
++    hold = lib.api.get(f"/members/{b}/holds", member=b).data["items"][0]
++    assert (hold["status"], hold["copy_id"]) == ("ready", loan["copy_id"])
++
++
++# R14
+<email>(reason="blocked on open questions 2 and 4: cancelling a charge is not built yet")
++def test_a_finding_within_30_days_cancels_the_charge(lib):
++    m = lib.member()
++    loan = lib.loan(m)                      # lost 2026-10-05
++    lost(lib, loan["id"])
++    lib.clock.advance(days=7)               # found 2026-10-12
++    found(lib, loan["id"])
++    assert lib.balance(m) == 0
++
++
++# R15
++def test_a_finding_after_30_days_keeps_the_charge(lib):
++    m = lib.member()
++    loan = lib.loan(m)                      # lost 2026-10-05
++    lost(lib, loan["id"])
++    lib.clock.advance(days=57)              # found 2026-12-01
++    found(lib, loan["id"])
++    assert lib.balance(m) == 1500
++
++
++# R16
++def test_a_loss_and_a_finding_each_return_the_loan(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lost_reply = lost(lib, loan["id"])
++    assert lost_reply["id"] == loan["id"]
++    assert lost_reply["lost_at"] == "2026-10-05T10:00:00Z" and lost_reply["returned_at"] is None
++    assert found(lib, loan["id"])["id"] == loan["id"]
++
++
++# R17
++def test_each_recording_writes_one_audit_entry(lib):
++    loan = lib.loan(lib.member())
++    assert audit_rows(lib) == []
++    lost(lib, loan["id"])
++    assert [r["action"] for r in audit_rows(lib)] == ["loan.lost"]
++    found(lib, loan["id"])
++    assert [r["action"] for r in audit_rows(lib)] == ["loan.lost", "loan.found"]
++
++
++# R18
++def test_the_audit_entry_names_staff_action_and_record(lib):
++    loan = lib.loan(lib.member())
++    lost(lib, loan["id"])
++    row = audit_rows(lib)[0]
++    assert (row["staff_id"], row["action"], row["entity"], row["entity_id"]) == \
++        ("s1", "loan.lost", "loan", loan["id"])
++
++
++# R1, R19
++def test_a_refused_request_changes_nothing(lib):
++    a = lib.member()
++    loan = lib.loan(a)
++    before = (audit_rows(lib), lib.balance(a), lib.rows("SELECT * FROM outbox"))
++    assert lib.api.post(f"/loans/{loan['id']}/lost", member=a).status == 403
++    assert lib.api.post(f"/loans/{loan['id']}/found", staff="s1").status == 409    # not lost yet
++    after = (audit_rows(lib), lib.balance(a), lib.rows("SELECT * FROM outbox"))
++    assert before == after
++    assert lib.api.get(f"/loans/{loan['id']}", staff="s1").data["lost_at"] is None
++    assert lib.api.get(f"/copies/{loan['copy_id']}", staff="s1").data["status"] == "on_loan"
++
++
++# R20
++def test_a_loss_that_fails_to_write_its_message_keeps_nothing(lib, monkeypatch):
++    from lendline import outbox
++
++    def broken(ctx, member_id, kind, body):
++        raise RuntimeError("mail store unavailable")
++
++    m = lib.member()
++    loan = lib.loan(m)
++    monkeypatch.setattr(outbox, "send", broken)
++    reply = lib.api.post(f"/loans/{loan['id']}/lost", staff="s1")
++    assert reply.status == 500
++    assert lib.api.get(f"/loans/{loan['id']}", staff="s1").data["lost_at"] is None
++    assert lib.balance(m) == 0
++    assert audit_rows(lib) == []
++    assert lib.api.get(f"/copies/{loan['copy_id']}", staff="s1").data["status"] == "on_loan"
++
++
++# R21
++def test_the_application_log_has_no_member_name_email_or_card(lib, monkeypatch, caplog):
++    from lendline import outbox
++
++    caplog.set_level(logging.DEBUG)
++    m = lib.api.post("/members", {"name": "Asha Rao", "email": "asha@example.org", "card_number": "C00001"},
++                     staff="s1").data["id"]
++    loan, other = lib.loan(m), lib.loan(m, work="w2")
++    lost(lib, loan["id"])                   # success path
++    # failure path: the 500 logs a traceback, which must not carry the member either
++    monkeypatch.setattr(outbox, "send", lambda *a, **k: 1 / 0)
++    assert lib.api.post(f"/loans/{other['id']}/lost", staff="s1").status == 500
++    for secret in ("Asha Rao", "asha@example.org", "C00001"):
++        assert secret not in caplog.text
++
++
++# R18, R22
++def test_no_title_or_work_id_sits_beside_a_member_id_in_the_logs(lib, caplog):
++    caplog.set_level(logging.DEBUG)
++    m = lib.member()
++    loan = lib.loan(m, copy=lib.copy(work="W-1042"))
++    lost(lib, loan["id"])
++    for record in caplog.records:
++        assert not ("W-1042" in record.getMessage() and str(m) in record.getMessage())
++    assert [(r["staff_id"], r["action"], r["entity"], r["entity_id"], r["reason"]) for r in audit_rows(lib)] == \
++        [("s1", "loan.lost", "loan", loan["id"], None)]
++
++
++# R23
++def test_stored_times_are_iso_utc_and_dates_are_iso(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lost(lib, loan["id"])
++    fine = lib.api.get(f"/members/{m}/fines", staff="s1").data["items"][0]
++    assert fine["created_at"] == "2026-10-05T10:00:00Z"
++    assert lib.rows("SELECT lost_at FROM loans")[0]["lost_at"] == "2026-10-05T10:00:00Z"
++    assert lib.rows("SELECT created_at FROM outbox")[-1]["created_at"] == "2026-10-05T10:00:00Z"
++    assert loan["due_on"] == "2026-10-26"
++
++
++# R6, R24
++def test_a_lost_loan_cannot_be_returned(lib):
++    loan = lib.loan(lib.member())
++    lost(lib, loan["id"])
++    reply = lib.api.post(f"/loans/{loan['id']}/return", staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (409, "already_closed")
++    assert lib.api.get(f"/copies/{loan['copy_id']}", staff="s1").data["status"] == "missing"

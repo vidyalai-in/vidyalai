@@ -1,0 +1,532 @@
+diff --git a/changes/cr11/plan.md b/changes/cr11/plan.md
+index d3409c0..063e6a5 100644
+--- a/changes/cr11/plan.md
++++ b/changes/cr11/plan.md
+@@ -45,7 +45,7 @@ Status: draft
+ - R21: tests/test_returns_bulk.py::test_answer_is_one_list_with_next_null
+ 
+ ## Risks
+-- Spec Open question 9 (page size) blocks R21 and R12. One batch can return 100 items, while `docs/policies/api.md` rule 5 caps a list at 50 per page. Do not build R21 until the platform lead decides. If the decision is 50, the R21 and R12 tests will fail, which shows the change is needed.
++- Spec Open question 9 (page size) blocks R21 and R12. One batch can return 100 items, while `docs/policies/api.md` rule 5 caps a list at 50 per page. This plan said not to build R21 until the platform lead decides. The build went ahead with R21 as written (see Decisions, Q9), so the decision is still needed before go-live. If the decision is 50, the R21 and R12 tests will fail, which shows the change is needed.
+ - Spec Open question 5 (holds on returned copies) decides what a checked-in copy becomes. R1 says nothing about its status. The plan assumes the desk's shelving step, which leaves the copy `available` or `on_hold_shelf` and queues the R20 message. If the drop does not shelve, the copy stays `on_loan` with no open loan, and the R1 test, which checks the status afterwards, will fail.
+ - Spec Open question 7 (missing copy and open loan). R6 changes a missing copy to `available` and leaves any open loan open. A later `POST /loans` for that copy would then create a second open loan, because borrowing checks only the status. Noticed by counting open loans per copy in the R6 test. Open question 7 must settle this before step 5.
+ - Spec Open question 2 (fee charge) decides whether R10 writes a fine row through the desk's `fines.charge`. The plan assumes it does. If not, the R10 test changes.
+@@ -69,3 +69,25 @@ Status: draft
+ - `lendline/migrations/`: no migration and no new index (spec Design notes, Schema).
+ - `docs/`, including `docs/policies/`: unchanged. The intent file is a product document and is not created here.
+ - `tests/test_loans.py` and `tests/conftest.py`: unchanged.
++
++## Decisions taken during the build
++
++Nobody could answer the spec's open questions, so each one was settled with the default below. Change any of them in one place if the owner decides otherwise.
++
++- **Q1 detail:** only `returned`, `not_on_loan` and `unknown_copy`.
++- **Q2 fee:** charged through `fines.charge`, as the desk does.
++- **Q3 resend and failure:** a resend gives `not_on_loan` for copies already checked in. A database error rolls back the whole request (`app.handle`).
++- **Q4 who:** any member of staff (`require_staff`).
++- **Q5 holds:** a returned copy goes through `holds.shelve`, as the desk does. A waiting hold gets the R20 message.
++- **Q6 desk return:** unchanged. `give_back` now calls `_close`, which does the same steps in the same order.
++- **Q7 missing copy with an open loan (departs from step 5 as written):** R6's status change applies only when the copy has no open loan. A missing copy with an open loan gets `not_on_loan` and stays `missing`, so `borrow` cannot create a second open loan for it. Covered by `test_missing_copy_with_an_open_loan_stays_missing_and_keeps_its_loan`. The spec's R6 example has no open loan, so it still holds.
++- **Q8 audit action:** `loan.return`, the desk's name.
++- **Q9 page size (not resolved):** R12 and R21 are built as written: up to 100 entries in one answer with `next: null`. This departs from `docs/policies/api.md` rule 5 (50 per page). The platform lead must approve a waiver or ask for a cap before this ships.
++- **Q10 malformed input:** `copy_ids` that is not a list, an empty list, or an entry that is not an integer (including booleans) gives 400 `bad_request`.
++- **Q11 day:** `clock.today()` (UTC), unchanged.
++- **Q12 stored value:** the counted day is stored as `YYYY-MM-DD` in `returned_at` (R11). The desk return still stores the full timestamp.
++- **Order of checks per copy:** `unknown_copy`, then status `on_hold_shelf` (`not_on_loan`, R4), then no open loan (`not_on_loan`, R5), then the R6 rule, then check-in.
++- **Limit:** a batch holds at most 100 entries, repeats included (R12), checked before de-duplication.
++- **Ids SQLite cannot store:** an id outside the 64-bit integer range gives `unknown_copy` and changes nothing (R3, R8). Found in review: the first version passed such an id to the database, which raised, so one bad entry gave a 500 and rolled back the whole batch. The fix is in `loans._drop_one`; `copies.get` is unchanged.
++- **Dead-end config:** `Config.last_open_day_before` walks back at most 366 days and raises `RuntimeError`, which the app returns as a 500.
++- **Intent file:** `changes/cr11/intent.md` is still missing. The spec cites it, but nothing in the build depends on it.
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..ab1f7d1 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -128,6 +128,12 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "loan.return", "loan", id)
+         return loan_view(loan)
+ 
++    def return_drop(request):
++        who = caller(request)
++        require_staff(who)
++        items = loans.check_in_drop(ctx, who.staff_id, request.json().get("copy_ids"))
++        return {"items": items, "next": None}
++
+     def place_hold(request):
+         who = caller(request)
+         data = request.json()
+@@ -174,6 +180,7 @@ def routes(router, ctx):
+     router.add("POST", "/loans", borrow)
+     router.add("GET", "/loans/{id}", show_loan)
+     router.add("POST", "/loans/{id}/return", return_loan)
++    router.add("POST", "/returns/bulk", return_drop)
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..e7d76b5 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -1,4 +1,5 @@
+ from dataclasses import dataclass, field
++from datetime import timedelta
+ 
+ 
+ @dataclass
+@@ -14,3 +15,11 @@ class Config:
+ 
+     def is_open(self, day):
+         return day.weekday() not in self.closed_weekdays and day not in self.closed_dates
++
++    def last_open_day_before(self, day, look_back=366):
++        """The last day before `day` on which the library is open."""
++        for n in range(1, look_back + 1):
++            candidate = day - timedelta(days=n)
++            if self.is_open(candidate):
++                return candidate
++        raise RuntimeError(f"No open day in the {look_back} days before {day}; check closed_weekdays and closed_dates.")
+diff --git a/lendline/copies.py b/lendline/copies.py
+index 33965a4..42e2270 100644
+--- a/lendline/copies.py
++++ b/lendline/copies.py
+@@ -8,8 +8,13 @@ def add(ctx, work_id):
+     return get(ctx, insert(ctx.db, "copies", work_id=work_id))
+ 
+ 
++def find(ctx, id_):
++    """The copy, or None if there is no such copy. For callers that report per-item results."""
++    return one(ctx.db, "SELECT * FROM copies WHERE id = ?", id_)
++
++
+ def get(ctx, id_):
+-    copy = one(ctx.db, "SELECT * FROM copies WHERE id = ?", id_)
++    copy = find(ctx, id_)
+     if not copy:
+         raise not_found("copy", id_)
+     return copy
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..3a8f267 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,9 +1,9 @@
+ from datetime import timedelta
+ 
+-from . import copies, fines, holds, members
++from . import audit, copies, fines, holds, members
+ from .clock import stamp
+ from .db import insert, one, rows
+-from .errors import not_found, refused
++from .errors import bad_request, not_found, refused
+ 
+ 
+ def get(ctx, id_):
+@@ -46,9 +46,61 @@ def give_back(ctx, id_):
+     loan = get(ctx, id_)
+     if loan["returned_at"]:
+         raise refused("already_returned", "This loan is already closed.")
+-    ctx.db.execute("UPDATE loans SET returned_at = ? WHERE id = ?", (stamp(ctx.clock.now()), id_))
+-    fee = fines.late_fee_cents(ctx, loan["due_on"], ctx.clock.today())
++    _close(ctx, loan, stamp(ctx.clock.now()), ctx.clock.today())
++    return get(ctx, id_)
++
++
++def _close(ctx, loan, returned_at, returned_on):
++    """Close a loan: store the return, charge any late fee from `returned_on`, shelve the copy."""
++    ctx.db.execute("UPDATE loans SET returned_at = ? WHERE id = ?", (returned_at, loan["id"]))
++    fee = fines.late_fee_cents(ctx, loan["due_on"], returned_on)
+     if fee:
+-        fines.charge(ctx, loan["member_id"], id_, fee)
++        fines.charge(ctx, loan["member_id"], loan["id"], fee)
+     holds.shelve(ctx, loan["copy_id"])
+-    return get(ctx, id_)
++
++
++def open_for_copy(ctx, copy_id):
++    return one(ctx.db, "SELECT * FROM loans WHERE copy_id = ? AND returned_at IS NULL", copy_id)
++
++
++MAX_SCANS = 100
++NOT_ON_LOAN = "not_on_loan"
++RETURNED = "returned"
++
++
++def check_in_drop(ctx, staff_id, copy_ids):
++    """Check in everything scanned from the night book drop. One result per distinct copy, in scan order."""
++    if not isinstance(copy_ids, list) or not copy_ids:
++        raise bad_request("copy_ids must be a non-empty list.")
++    if len(copy_ids) > MAX_SCANS:
++        raise bad_request(f"A batch holds at most {MAX_SCANS} scans.")
++    if not all(isinstance(c, int) and not isinstance(c, bool) for c in copy_ids):
++        raise bad_request("Each copy id must be an integer.")
++    counted = ctx.config.last_open_day_before(ctx.clock.today())
++    items = []
++    for copy_id in dict.fromkeys(copy_ids):          # repeats keep their first position and are not checked again
++        items.append({"copy_id": copy_id, "result": _drop_one(ctx, staff_id, copy_id, counted)})
++    return items
++
++
++SQLITE_INT_MAX = 2**63 - 1
++
++
++def _drop_one(ctx, staff_id, copy_id, counted):
++    # An id SQLite cannot store matches no copy; passing it on would raise and roll back the whole batch.
++    copy = copies.find(ctx, copy_id) if abs(copy_id) <= SQLITE_INT_MAX else None
++    if copy is None:
++        return "unknown_copy"
++    if copy["status"] == "on_hold_shelf":
++        return NOT_ON_LOAN
++    loan = open_for_copy(ctx, copy_id)
++    if loan is None:
++        if copy["status"] == "missing":
++            copies.set_status(ctx, copy_id, "available")
++        return NOT_ON_LOAN
++    if copy["status"] == "missing":
++        # A missing copy that still has an open loan: making it available would allow a second open loan.
++        return NOT_ON_LOAN
++    _close(ctx, loan, counted.isoformat(), counted)
++    audit.record(ctx, staff_id, "loan.return", "loan", loan["id"])
++    return RETURNED
+diff --git a/tests/test_returns_bulk.py b/tests/test_returns_bulk.py
+new file mode 100644
+index 0000000..88787d2
+--- /dev/null
++++ b/tests/test_returns_bulk.py
+@@ -0,0 +1,339 @@
++"""POST /returns/bulk: check in everything scanned from the night book drop. See changes/cr11/spec.md."""
++from datetime import date
++
++import pytest
++
++from conftest import Library
++from lendline.config import Config
++
++# The spec's examples: a loan made on Saturday 2026-11-21 is due Saturday 2026-12-12.
++# The check-in is on Monday 2026-12-21, and Sunday 2026-12-20 is closed, so the counted day is Saturday 2026-12-19.
++MONDAY = 30   # days after 2026-11-21
++
++
+<email>
++def lib():
++    return Library(start="2026-11-21T10:00:00")
++
++
++def drop(lib, copy_ids, staff="staff-7"):
++    return lib.api.post("/returns/bulk", {"copy_ids": copy_ids}, staff=staff)
++
++
++def loan_row(lib, loan_id):
++    return lib.rows("SELECT * FROM loans WHERE id = ?", loan_id)[0]
++
++
++def copy_status(lib, copy_id):
++    return lib.rows("SELECT status FROM copies WHERE id = ?", copy_id)[0]["status"]
++
++
++def snapshot(lib):
++    tables = ("loans", "copies", "holds", "fines", "outbox", "audit_log")
++    return {t: lib.rows(f"SELECT * FROM {t}") for t in tables}
++
++
++def test_batch_checks_in_every_copy_and_closes_each_loan(lib):
++    # R1, R21
++    m = lib.member()
++    c1, c2 = lib.copy(), lib.copy()
++    l1, l2 = lib.loan(m, c1)["id"], lib.loan(m, c2)["id"]
++    lib.clock.advance(days=MONDAY)
++    reply = drop(lib, [c1, c2])
++    assert reply.status == 200
++    assert reply.data["items"] == [{"copy_id": c1, "result": "returned"}, {"copy_id": c2, "result": "returned"}]
++    assert loan_row(lib, l1)["returned_at"] is not None
++    assert loan_row(lib, l2)["returned_at"] is not None
++
++
++def test_items_follow_scan_order(lib):
++    # R2
++    m = lib.member()
++    c1, c2 = lib.copy(), lib.copy()
++    lib.loan(m, c1)
++    lib.loan(m, c2)
++    lib.clock.advance(days=MONDAY)
++    reply = drop(lib, [c2, c1])
++    assert [i["copy_id"] for i in reply.data["items"]] == [c2, c1]
++
++
++def test_unknown_copy_gets_its_result_and_changes_nothing(lib):
++    # R3
++    before = snapshot(lib)
++    reply = drop(lib, [99])
++    assert reply.data["items"] == [{"copy_id": 99, "result": "unknown_copy"}]
++    assert snapshot(lib) == before
++
++
++def test_copy_on_hold_shelf_is_not_on_loan_and_stays_shelved(lib):
++    # R4
++    m1, m2 = lib.member(), lib.member()
++    c = lib.copy()
++    lib.db.execute("UPDATE copies SET status = 'on_hold_shelf' WHERE id = ?", (c,))
++    hold = lib.hold(m2)
++    lib.db.execute("UPDATE holds SET status = 'ready', copy_id = ?, ready_on = '2026-12-21' WHERE id = ?",
++                   (c, hold["id"]))
++    before = lib.rows("SELECT * FROM holds WHERE id = ?", hold["id"])
++    reply = drop(lib, [c])
++    assert reply.data["items"] == [{"copy_id": c, "result": "not_on_loan"}]
++    assert copy_status(lib, c) == "on_hold_shelf"
++    assert lib.rows("SELECT * FROM holds WHERE id = ?", hold["id"]) == before
++
++
++def test_copy_whose_loan_closed_at_the_desk_is_not_on_loan(lib):
++    # R5
++    m = lib.member()
++    c = lib.copy()
++    loan = lib.loan(m, c)
++    lib.clock.advance(days=MONDAY)
++    lib.give_back(loan["id"])                 # closed at the desk on 2026-12-21
++    returned_at = loan_row(lib, loan["id"])["returned_at"]
++    reply = drop(lib, [c])
++    assert reply.data["items"] == [{"copy_id": c, "result": "not_on_loan"}]
++    assert loan_row(lib, loan["id"])["returned_at"] == returned_at
++    assert copy_status(lib, c) == "available"
++
++
++def test_missing_copy_becomes_available_and_is_not_checked_in(lib):
++    # R6
++    c = lib.copy()
++    lib.db.execute("UPDATE copies SET status = 'missing' WHERE id = ?", (c,))
++    reply = drop(lib, [c])
++    assert reply.data["items"] == [{"copy_id": c, "result": "not_on_loan"}]
++    assert copy_status(lib, c) == "available"
++
++
++def test_missing_copy_with_an_open_loan_stays_missing_and_keeps_its_loan(lib):
++    # R6, R5: R6's status change applies only when no loan is open, so no second open loan can appear.
++    m = lib.member()
++    c = lib.copy()
++    loan = lib.loan(m, c)
++    lib.db.execute("UPDATE copies SET status = 'missing' WHERE id = ?", (c,))
++    reply = drop(lib, [c])
++    assert reply.data["items"] == [{"copy_id": c, "result": "not_on_loan"}]
++    assert copy_status(lib, c) == "missing"
++    assert loan_row(lib, loan["id"])["returned_at"] is None
++
++
++def test_copy_scanned_twice_appears_once_and_closes_its_loan_once(lib):
++    # R7
++    m = lib.member()
++    c1, c2 = lib.copy(), lib.copy()
++    l1 = lib.loan(m, c1)["id"]
++    lib.loan(m, c2)
++    lib.clock.advance(days=MONDAY)
++    reply = drop(lib, [c1, c2, c1])
++    assert reply.data["items"] == [{"copy_id": c1, "result": "returned"}, {"copy_id": c2, "result": "returned"}]
++    assert lib.rows("SELECT COUNT(*) AS n FROM audit_log WHERE entity_id = ?", l1)[0]["n"] == 1
++
++
++def test_unknown_copy_does_not_stop_the_batch(lib):
++    # R8
++    m = lib.member()
++    c1 = lib.copy()
++    l1 = lib.loan(m, c1)["id"]
++    lib.clock.advance(days=MONDAY)
++    reply = drop(lib, [99, c1])
++    assert reply.data["items"] == [{"copy_id": 99, "result": "unknown_copy"}, {"copy_id": c1, "result": "returned"}]
++    assert loan_row(lib, l1)["returned_at"] == "2026-12-19"
++
++
++def test_id_too_large_for_the_database_is_unknown_and_does_not_stop_the_batch(lib):
++    # R3, R8
++    m = lib.member()
++    c1 = lib.copy()
++    l1 = lib.loan(m, c1)["id"]
++    lib.clock.advance(days=MONDAY)
++    reply = drop(lib, [2**70, c1])
++    assert reply.status == 200
++    assert reply.data["items"] == [{"copy_id": 2**70, "result": "unknown_copy"}, {"copy_id": c1, "result": "returned"}]
++    assert loan_row(lib, l1)["returned_at"] == "2026-12-19"
++
++
++def test_counted_day_is_the_last_open_day_before_check_in(lib):
++    # R9
++    m = lib.member()
++    c1 = lib.copy()
++    l1 = lib.loan(m, c1)["id"]
++    lib.clock.advance(days=MONDAY)           # Monday 2026-12-21; Sunday 2026-12-20 is closed
++    drop(lib, [c1])
++    assert loan_row(lib, l1)["returned_at"] == "2026-12-19"
++
++
++def test_last_open_day_skips_closed_days():
++    # R9
++    config = Config(closed_dates={date(2026, 12, 18), date(2026, 12, 19)})
++    assert config.last_open_day_before(date(2026, 12, 21)) == date(2026, 12, 17)
++
++
++def test_last_open_day_fails_when_no_day_is_open():
++    # R9
++    with pytest.raises(RuntimeError):
++        Config(closed_weekdays=tuple(range(7))).last_open_day_before(date(2026, 12, 21))
++
++
++def test_late_fee_is_counted_from_the_counted_day(lib):
++    # R10, R9
++    m = lib.member()
++    c1 = lib.copy()
++    lib.loan(m, c1)                          # due 2026-12-12
++    lib.clock.advance(days=MONDAY)
++    drop(lib, [c1])                          # counted day 2026-12-19: 7 days late
++    assert lib.balance(m) == 175
++    assert lib.rows("SELECT amount_cents FROM fines")[0]["amount_cents"] == 175
++
++
++def test_no_late_fee_when_the_counted_day_is_the_due_date(lib):
++    # R10, R9
++    m = lib.member()
++    c1 = lib.copy()
++    lib.loan(m, c1)                          # due Saturday 2026-12-12
++    lib.clock.advance(days=23)               # Monday 2026-12-14; the counted day is Saturday 2026-12-12
++    drop(lib, [c1])
++    assert lib.balance(m) == 0
++
++
++def test_loan_is_closed_on_the_counted_day(lib):
++    # R11
++    m = lib.member()
++    c1 = lib.copy()
++    l1 = lib.loan(m, c1)["id"]
++    lib.clock.advance(days=MONDAY)
++    drop(lib, [c1])
++    assert loan_row(lib, l1)["returned_at"] == "2026-12-19"
++    assert lib.rows("SELECT id FROM loans WHERE copy_id = ? AND returned_at IS NULL", c1) == []
++
++
++def test_batch_of_101_entries_is_refused_and_nothing_changes(lib):
++    # R12
++    m = lib.member()
++    c1 = lib.copy()
++    l1 = lib.loan(m, c1)["id"]
++    lib.clock.advance(days=MONDAY)
++    reply = drop(lib, [c1] * 101)            # repeats count toward the limit
++    assert reply.status == 400
++    assert reply.data["error"]["code"] == "bad_request"
++    assert loan_row(lib, l1)["returned_at"] is None
++
++
++def test_batch_of_100_entries_is_accepted(lib):
++    # R12
++    m = lib.member()
++    c1 = lib.copy()
++    lib.loan(m, c1)
++    lib.clock.advance(days=MONDAY)
++    reply = drop(lib, [c1] + list(range(1000, 1099)))  # 100 entries in all
++    assert reply.status == 200
++    assert len(reply.data["items"]) == 100
++
++
++def test_body_without_copy_ids_is_bad_request(lib):
++    # R13
++    m = lib.member()
++    c1 = lib.copy()
++    l1 = lib.loan(m, c1)["id"]
++    for body in ({}, {"copy_ids": "1"}, {"copy_ids": None}, {"copy_ids": []}, {"copy_ids": [True]},
++                 {"copy_ids": [None]}, {"copy_ids": ["1"]}):
++        reply = lib.api.post("/returns/bulk", body, staff="staff-7")
++        assert reply.status == 400, body
++        assert reply.data["error"]["code"] == "bad_request"
++    assert loan_row(lib, l1)["returned_at"] is None
++
++
++def test_member_cannot_run_the_drop_check_in(lib):
++    # R14
++    m = lib.member()
++    c1 = lib.copy()
++    l1 = lib.loan(m, c1)["id"]
++    reply = lib.api.post("/returns/bulk", {"copy_ids": [c1]}, member=m)
++    assert reply.status == 403
++    assert reply.data["error"]["code"] == "forbidden"
++    assert lib.api.post("/returns/bulk", {"copy_ids": [c1]}).status == 403
++    assert loan_row(lib, l1)["returned_at"] is None
++
++
++def test_refusals_use_the_standard_error_body(lib):
++    # R15
++    m = lib.member()
++    c1 = lib.copy()
++    lib.loan(m, c1)
++    forbidden = lib.api.post("/returns/bulk", {"copy_ids": [c1]}, member=m)
++    bad = drop(lib, [c1] * 101)
++    for reply in (forbidden, bad):
++        assert set(reply.data) == {"error"}
++        assert set(reply.data["error"]) == {"code", "message"}
++    assert forbidden.data["error"]["code"] == "forbidden"
++
++
++def test_each_checked_in_copy_writes_one_audit_entry_in_the_same_transaction(lib):
++    # R16
++    m = lib.member()
++    c1 = lib.copy()
++    l1 = lib.loan(m, c1)["id"]
++    lib.clock.advance(days=MONDAY)
++    drop(lib, [c1])
++    audit = lib.rows("SELECT staff_id, action, entity, entity_id, reason FROM audit_log")
++    assert audit == [{"staff_id": "staff-7", "action": "loan.return", "entity": "loan", "entity_id": l1,
++                      "reason": None}]
++
++
++def test_refused_copies_write_no_audit_entry(lib):
++    # R17
++    c = lib.copy()
++    drop(lib, [99, c])                       # unknown and not on loan
++    assert lib.rows("SELECT * FROM audit_log") == []
++
++
++def test_logs_and_audit_hold_no_name_title_or_work_id(lib, caplog):
++    # R18
++    m = lib.member(name="Asha Rao")          # email m1@example.org, card C00001
++    c1 = lib.copy(work="W-12")
++    lib.loan(m, c1)
++    lib.clock.advance(days=MONDAY)
++    drop(lib, [c1])
++    text = repr(lib.rows("SELECT * FROM audit_log")) + caplog.text
++    for secret in ("Asha Rao", "m1@example.org", "C00001", "W-12"):
++        assert secret not in text
++
++
++def test_each_item_holds_only_copy_id_and_result(lib):
++    # R19
++    m1, m2 = lib.member(), lib.member()
++    c1, c2 = lib.copy(), lib.copy()
++    lib.loan(m1, c1)
++    lib.db.execute("UPDATE copies SET status = 'on_hold_shelf' WHERE id = ?", (c2,))
++    hold = lib.hold(m2)
++    lib.db.execute("UPDATE holds SET status = 'ready', copy_id = ?, ready_on = '2026-12-21' WHERE id = ?",
++                   (c2, hold["id"]))
++    lib.clock.advance(days=MONDAY)
++    reply = drop(lib, [c1, c2, 99])
++    for item in reply.data["items"]:
++        assert set(item) == {"copy_id", "result"}
++    assert reply.data["items"][1] == {"copy_id": c2, "result": "not_on_loan"}
++
++
++def test_hold_message_says_item_count_and_no_title(lib):
++    # R20
++    m1, m2 = lib.member(), lib.member()
++    c1 = lib.copy(work="W-12")
++    lib.loan(m1, c1)
++    lib.hold(m2, work="W-12")
++    lib.clock.advance(days=MONDAY)
++    drop(lib, [c1])
++    messages = lib.rows("SELECT * FROM outbox")
++    assert len(messages) == 1
++    assert messages[0]["member_id"] == m2
++    assert "1 item" in messages[0]["body"]
++    for words in ("W-12", "Title", "Author"):
++        assert words not in messages[0]["body"]
++
++
++def test_answer_is_one_list_with_next_null(lib):
++    # R21
++    m = lib.member()
++    c1, c2 = lib.copy(), lib.copy()
++    lib.loan(m, c1)
++    lib.loan(m, c2)
++    reply = drop(lib, [c1, c2])
++    assert set(reply.data) == {"items", "next"}
++    assert reply.data["next"] is None

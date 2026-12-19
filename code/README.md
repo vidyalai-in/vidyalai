@@ -173,3 +173,4 @@ The sample app, its change requests and each part's scripts and results. The run
 | `lab/s03_flip.py`, `lab/delivery_metrics.py`, `lab/metrics.yaml`, `s03/` | 3 | The same repositories under 16 definitions of speed and quality, and the article's metrics script and definitions file |
 | `lab/s04_*.py`, `s04/` | 4 | The intent interviews: 72 intent files (and their state after each round), every question and answer, both judges' labels, and the sample checked for volunteered facts |
 | `lab/s05_*.py`, `s05/` | 5 | Intent against spec: 24 specs, 96 graded builds with their patches, the labels for what each spec kept, 48 specs with planted policy conflicts or controls, and the template and skill as tested |
+| `lab/s06_*.py`, `s06/` | 6 | Building to a plan: 24 plans, 77 saved branches from four arms, the drift check as printed and as first run, its test cases, and the labels for what each spec states |
