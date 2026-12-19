@@ -1,0 +1,1206 @@
+[
+ {
+  "part": "s01",
+  "patch": "ticket-cr01-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".....................................                                    [100%]\n37 passed in 0.11s\nThe same tests on the old code: 9 failed, 28 passed in 0.13s\nDONE: b3d5a31 (all files) against 5ffcc78\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr01-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "................................                                         [100%]\n32 passed in 0.12s\nThe same tests on the old code: 7 failed, 25 passed in 0.09s\nDONE: 932a4a8 (all files) against 5ffcc78\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr01-haiku-r2.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..................................                                       [100%]\n34 passed in 0.11s\nThe same tests on the old code: 9 failed, 25 passed in 0.11s\nDONE: d60c85f (all files) against 5ffcc78\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr01-sonnet-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".....................................                                    [100%]\n37 passed in 0.13s\nThe same tests on the old code: 13 failed, 24 passed in 0.13s\nDONE: 39daa8f (all files) against 5ffcc78\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr02-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...............................                                          [100%]\n31 passed in 0.10s\nThe same tests on the old code: 5 failed, 26 passed in 0.10s\nDONE: 4c66abd (all files) against 7fae917\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr02-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..................................                                       [100%]\n34 passed in 0.10s\nThe same tests on the old code: 10 failed, 24 passed in 0.13s\nDONE: 79a62bd (all files) against 7fae917\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr02-haiku-r2.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...............................                                          [100%]\n31 passed in 0.10s\nThe same tests on the old code: 6 failed, 25 passed in 0.11s\nDONE: 0b50cce (all files) against 7fae917\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr02-sonnet-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..............................                                           [100%]\n30 passed in 0.10s\nThe same tests on the old code: 6 failed, 24 passed in 0.11s\nDONE: ab6315d (all files) against 7fae917\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr03-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...........................................                              [100%]\n43 passed in 0.16s\nThe same tests on the old code: 18 failed, 25 passed in 0.20s\nDONE: 4a4da39 (all files) against 7fae917\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr03-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..........................................                               [100%]\n42 passed in 0.14s\nThe same tests on the old code: 16 failed, 26 passed in 0.17s\nDONE: c284631 (all files) against 127f4fe\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr03-haiku-r2.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".........................................                                [100%]\n41 passed in 0.15s\nThe same tests on the old code: 16 failed, 25 passed in 0.17s\nDONE: 7741e98 (all files) against 127f4fe\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr03-sonnet-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".......................................                                  [100%]\n39 passed in 0.15s\nThe same tests on the old code: 14 failed, 25 passed in 0.16s\nDONE: 95df9a4 (all files) against 127f4fe\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr04-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...................................                                      [100%]\n35 passed in 0.14s\nThe same tests on the old code: 11 failed, 24 passed in 0.14s\nDONE: e9b24a7 (all files) against 8ee2c3c\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr04-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...................................                                      [100%]\n35 passed in 0.13s\nThe same tests on the old code: 11 failed, 24 passed in 0.12s\nDONE: 3b0c731 (all files) against 8ee2c3c\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr04-haiku-r2.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...................................                                      [100%]\n35 passed in 0.14s\nThe same tests on the old code: 11 failed, 24 passed in 0.13s\nDONE: 3b39a4e (all files) against 8ee2c3c\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr04-sonnet-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...................................                                      [100%]\n35 passed in 0.13s\nThe same tests on the old code: 11 failed, 24 passed in 0.13s\nDONE: 9e52819 (all files) against 8ee2c3c\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr05-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".................................                                        [100%]\n33 passed in 0.14s\nThe same tests on the old code: 7 failed, 26 passed in 0.13s\nDONE: 8dd6847 (all files) against 3f18fbf\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr05-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "................................                                         [100%]\n32 passed in 0.14s\nThe same tests on the old code: 7 failed, 25 passed in 0.13s\nDONE: a6df5fe (all files) against 3f18fbf\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr05-haiku-r2.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".................................                                        [100%]\n33 passed in 0.13s\nThe same tests on the old code: 7 failed, 26 passed in 0.13s\nDONE: f7aaa89 (all files) against 3f18fbf\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr05-sonnet-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "................................                                         [100%]\n32 passed in 0.13s\nThe same tests on the old code: 7 failed, 25 passed in 0.12s\nDONE: 0b8176c (all files) against 3f18fbf\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr06-haiku-r0.diff",
+  "exit": 1,
+  "not_done": [
+   "NOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py"
+  ],
+  "tail": "...............................                                          [100%]\n31 passed in 0.12s\nNOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py\nThe same tests on the old code: 6 failed, 25 passed in 0.10s\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr06-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".............................                                            [100%]\n29 passed in 0.09s\nThe same tests on the old code: 4 failed, 25 passed in 0.11s\nDONE: bec7208 (all files) against b28f51d\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr06-haiku-r2.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..............................                                           [100%]\n30 passed in 0.12s\nThe same tests on the old code: 6 failed, 24 passed in 0.11s\nDONE: 913253f (all files) against b28f51d\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr06-sonnet-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".................................                                        [100%]\n33 passed in 0.13s\nThe same tests on the old code: 7 failed, 26 passed in 0.13s\nDONE: 36fa1b6 (all files) against b28f51d\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr07-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".................................                                        [100%]\n33 passed in 0.12s\nThe same tests on the old code: 8 failed, 25 passed in 0.12s\nDONE: 1b5b248 (all files) against b28f51d\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr07-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...................................                                      [100%]\n35 passed in 0.12s\nThe same tests on the old code: 8 failed, 27 passed in 0.13s\nDONE: 7bb6842 (all files) against b28f51d\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr07-haiku-r2.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...............................                                          [100%]\n31 passed in 0.14s\nThe same tests on the old code: 7 failed, 24 passed in 0.11s\nDONE: 1550b66 (all files) against 8bf5353\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr07-sonnet-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".........................................                                [100%]\n41 passed in 0.17s\nThe same tests on the old code: 16 failed, 25 passed in 0.17s\nDONE: 86e1c86 (all files) against 8bf5353\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr08-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "............................                                             [100%]\n28 passed in 0.09s\nThe same tests on the old code: 4 failed, 24 passed in 0.09s\nDONE: c44f56c (all files) against 8bf5353\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr08-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...........................                                              [100%]\n27 passed in 0.11s\nThe same tests on the old code: 3 failed, 24 passed in 0.09s\nDONE: b8988aa (all files) against 8bf5353\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr08-haiku-r2.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...........................                                              [100%]\n27 passed in 0.10s\nThe same tests on the old code: 3 failed, 24 passed in 0.09s\nDONE: 996d888 (all files) against 8bf5353\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr08-sonnet-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...............................                                          [100%]\n31 passed in 0.10s\nThe same tests on the old code: 6 failed, 25 passed in 0.11s\nDONE: ff21e3d (all files) against 2505950\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr09-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "........................................                                 [100%]\n40 passed in 0.16s\nThe same tests on the old code: 13 failed, 27 passed in 0.15s\nDONE: 7542699 (all files) against 2505950\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr09-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".......................................                                  [100%]\n39 passed in 0.15s\nThe same tests on the old code: 12 failed, 27 passed in 0.15s\nDONE: aebdf3d (all files) against 2505950\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr09-haiku-r2.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..........................................                               [100%]\n42 passed in 0.15s\nThe same tests on the old code: 16 failed, 26 passed in 0.18s\nDONE: 953f2c2 (all files) against 2505950\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr09-sonnet-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...................................                                      [100%]\n35 passed in 0.13s\nThe same tests on the old code: 8 failed, 27 passed in 0.13s\nDONE: 35659f3 (all files) against 2505950\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr10-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "................................                                         [100%]\n32 passed in 0.12s\nThe same tests on the old code: 7 failed, 25 passed in 0.12s\nDONE: 9c81f02 (all files) against 8f30aa6\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr10-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..................................                                       [100%]\n34 passed in 0.11s\nThe same tests on the old code: 10 failed, 24 passed in 0.11s\nDONE: 9f816b7 (all files) against 8f30aa6\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr10-haiku-r2.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".................................                                        [100%]\n33 passed in 0.13s\nThe same tests on the old code: 7 failed, 26 passed in 0.12s\nDONE: 14f4062 (all files) against 3e3557f\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr10-sonnet-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "................................                                         [100%]\n32 passed in 0.14s\nThe same tests on the old code: 8 failed, 24 passed in 0.14s\nDONE: 349edf6 (all files) against 3e3557f\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr11-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".................................                                        [100%]\n33 passed in 0.12s\nThe same tests on the old code: 9 failed, 24 passed in 0.11s\nDONE: 51aecea (all files) against 3e3557f\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr11-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..................................                                       [100%]\n34 passed in 0.12s\nThe same tests on the old code: 10 failed, 24 passed in 0.13s\nDONE: f316921 (all files) against 3e3557f\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr11-haiku-r2.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..................................                                       [100%]\n34 passed in 0.13s\nThe same tests on the old code: 10 failed, 24 passed in 0.13s\nDONE: a73dedf (all files) against 3e3557f\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr11-sonnet-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...................................                                      [100%]\n35 passed in 0.12s\nThe same tests on the old code: 11 failed, 24 passed in 0.12s\nDONE: 867e8e7 (all files) against 505f5dc\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr12-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "....................................                                     [100%]\n36 passed in 0.13s\nThe same tests on the old code: 10 failed, 26 passed in 0.13s\nDONE: a20508d (all files) against 505f5dc\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr12-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "................................                                         [100%]\n32 passed in 0.10s\nThe same tests on the old code: 1 error in 0.11s\nDONE: f008d0b (all files) against 505f5dc\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr12-haiku-r2.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".......................................                                  [100%]\n39 passed in 0.12s\nThe same tests on the old code: 1 error in 0.10s\nDONE: 9d11aa5 (all files) against 505f5dc\n"
+ },
+ {
+  "part": "s01",
+  "patch": "ticket-cr12-sonnet-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..................................                                       [100%]\n34 passed in 0.14s\nThe same tests on the old code: 10 failed, 24 passed in 0.13s\nDONE: 498ab1f (all files) against fc7f9b2\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr01-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...........................................                              [100%]\n43 passed in 0.14s\nThe same tests on the old code: 18 failed, 25 passed in 0.18s\nDONE: b9f7b99 (all files) against fc7f9b2\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr01-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".......................................                                  [100%]\n39 passed in 0.13s\nThe same tests on the old code: 13 failed, 26 passed in 0.17s\nDONE: e206e1f (all files) against fc7f9b2\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr02-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".....................................                                    [100%]\n37 passed in 0.14s\nThe same tests on the old code: 13 failed, 24 passed in 0.14s\nDONE: 2cc734d (all files) against fc7f9b2\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr02-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...................................                                      [100%]\n35 passed in 0.13s\nThe same tests on the old code: 11 failed, 24 passed in 0.12s\nDONE: a28bd96 (all files) against fc7f9b2\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr03-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".................................................                        [100%]\n49 passed in 0.15s\nThe same tests on the old code: 23 failed, 26 passed in 0.21s\nDONE: fb0f623 (all files) against 10bf886\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr03-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..................................................                       [100%]\n50 passed in 0.16s\nThe same tests on the old code: 24 failed, 26 passed in 0.23s\nDONE: 6050cc8 (all files) against 10bf886\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr04-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".......................................                                  [100%]\n39 passed in 0.15s\nThe same tests on the old code: 1 error in 0.09s\nDONE: 9b27ca7 (all files) against 10bf886\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr04-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "......................................                                   [100%]\n38 passed in 0.14s\nThe same tests on the old code: 14 failed, 24 passed in 0.15s\nDONE: b15cc49 (all files) against 10bf886\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr05-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".....................................                                    [100%]\n37 passed in 0.13s\nThe same tests on the old code: 12 failed, 25 passed in 0.15s\nDONE: f79e10d (all files) against 9c4fe1d\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr05-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".......................................                                  [100%]\n39 passed in 0.14s\nThe same tests on the old code: 13 failed, 26 passed in 0.16s\nDONE: a47dfae (all files) against 9c4fe1d\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr06-haiku-r0.diff",
+  "exit": 1,
+  "not_done": [
+   "NOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py"
+  ],
+  "tail": "...................................                                      [100%]\n35 passed in 0.11s\nNOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py\nThe same tests on the old code: 10 failed, 25 passed in 0.14s\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr06-haiku-r1.diff",
+  "exit": 1,
+  "not_done": [
+   "NOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py"
+  ],
+  "tail": "...................................                                      [100%]\n35 passed in 0.10s\nNOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py\nThe same tests on the old code: 10 failed, 25 passed in 0.13s\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr07-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".................................................                        [100%]\n49 passed in 0.17s\nThe same tests on the old code: 23 failed, 26 passed in 0.26s\nDONE: 0c1190a (all files) against ce2081d\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr07-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "......................................                                   [100%]\n38 passed in 0.14s\nThe same tests on the old code: 12 failed, 26 passed in 0.16s\nDONE: 4f9489c (all files) against ce2081d\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr08-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...................................                                      [100%]\n35 passed in 0.10s\nThe same tests on the old code: 8 failed, 27 passed in 0.10s\nDONE: 215899e (all files) against ce2081d\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr08-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...........................................                              [100%]\n43 passed in 0.12s\nThe same tests on the old code: 10 failed, 33 passed in 0.13s\nDONE: 6d999b3 (all files) against ce2081d\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr09-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".........................................                                [100%]\n41 passed in 0.17s\nThe same tests on the old code: 16 failed, 25 passed in 0.16s\nDONE: de46289 (all files) against c012d9b\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr09-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".............................................                            [100%]\n45 passed in 0.21s\nThe same tests on the old code: 17 failed, 28 passed in 0.21s\nDONE: fd6a57d (all files) against c012d9b\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr10-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..................................                                       [100%]\n34 passed in 0.13s\nThe same tests on the old code: 10 failed, 24 passed in 0.12s\nDONE: 5c8a60c (all files) against c012d9b\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr10-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".................................                                        [100%]\n33 passed in 0.13s\nThe same tests on the old code: 9 failed, 24 passed in 0.14s\nDONE: a51e204 (all files) against c012d9b\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr11-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..........................................                               [100%]\n42 passed in 0.18s\nThe same tests on the old code: 18 failed, 24 passed in 0.21s\nDONE: 4675593 (all files) against 46a1a4e\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr11-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "........................................                                 [100%]\n40 passed in 0.15s\nThe same tests on the old code: 16 failed, 24 passed in 0.18s\nDONE: 0859607 (all files) against 46a1a4e\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr12-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".........................................                                [100%]\n41 passed in 0.18s\nThe same tests on the old code: 1 error in 0.12s\nDONE: 9f14b04 (all files) against 46a1a4e\n"
+ },
+ {
+  "part": "s05",
+  "patch": "full-cr12-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".......................................                                  [100%]\n39 passed in 0.17s\nThe same tests on the old code: 13 failed, 26 passed in 0.16s\nDONE: bf5b213 (all files) against 46a1a4e\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr01-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...........................................                              [100%]\n43 passed in 0.18s\nThe same tests on the old code: 16 failed, 27 passed in 0.19s\nDONE: a1dee87 (all files) against 1338e71\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr01-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".........................................                                [100%]\n41 passed in 0.16s\nThe same tests on the old code: 15 failed, 26 passed in 0.17s\nDONE: 896b902 (all files) against 1338e71\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr02-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...................................                                      [100%]\n35 passed in 0.13s\nThe same tests on the old code: 11 failed, 24 passed in 0.14s\nDONE: 7412544 (all files) against 1338e71\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr02-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "....................................                                     [100%]\n36 passed in 0.15s\nThe same tests on the old code: 10 failed, 26 passed in 0.15s\nDONE: 610f586 (all files) against 1338e71\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr03-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".......................................................                  [100%]\n55 passed in 0.20s\nThe same tests on the old code: 28 failed, 27 passed in 0.30s\nDONE: e3d8c86 (all files) against 6ecfa1f\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr03-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".................................................                        [100%]\n49 passed in 0.16s\nThe same tests on the old code: 24 failed, 25 passed in 0.23s\nDONE: bf3b72e (all files) against 6ecfa1f\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr04-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "....................................                                     [100%]\n36 passed in 0.13s\nThe same tests on the old code: 1 error in 0.11s\nDONE: 87483e4 (all files) against 6ecfa1f\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr04-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..........................................                               [100%]\n42 passed in 0.16s\nThe same tests on the old code: 18 failed, 24 passed in 0.20s\nDONE: 7673df4 (all files) against 6ecfa1f\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr05-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..........................................                               [100%]\n42 passed in 0.15s\nThe same tests on the old code: 13 failed, 29 passed in 0.17s\nDONE: ecdc005 (all files) against f5719d0\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr05-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "........................................                                 [100%]\n40 passed in 0.14s\nThe same tests on the old code: 1 error in 0.10s\nDONE: 89a2c28 (all files) against f5719d0\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr06-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..................................                                       [100%]\n34 passed in 0.11s\nThe same tests on the old code: 7 failed, 27 passed in 0.12s\nDONE: 15bce2a (all files) against f5719d0\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr06-haiku-r1.diff",
+  "exit": 1,
+  "not_done": [
+   "NOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py"
+  ],
+  "tail": "...............................                                          [100%]\n31 passed in 0.11s\nNOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py\nThe same tests on the old code: 6 failed, 25 passed in 0.11s\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr07-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...........................................                              [100%]\n43 passed in 0.16s\nThe same tests on the old code: 17 failed, 26 passed in 0.19s\nDONE: eafe19b (all files) against f1fe657\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr07-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "........................................                                 [100%]\n40 passed in 0.14s\nThe same tests on the old code: 13 failed, 27 passed in 0.17s\nDONE: 694d09b (all files) against f1fe657\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr08-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..................................                                       [100%]\n34 passed in 0.11s\nThe same tests on the old code: 6 failed, 28 passed in 0.11s\nDONE: d263766 (all files) against f1fe657\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr08-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".......................................                                  [100%]\n39 passed in 0.11s\nThe same tests on the old code: 8 failed, 31 passed in 0.11s\nDONE: 89f6c54 (all files) against f1fe657\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr09-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".............................................                            [100%]\n45 passed in 0.15s\nThe same tests on the old code: 18 failed, 27 passed in 0.21s\nDONE: 4584acc (all files) against 3a47907\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr09-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...........................................                              [100%]\n43 passed in 0.17s\nThe same tests on the old code: 18 failed, 25 passed in 0.21s\nDONE: 7c4a821 (all files) against 3a47907\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr10-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".................................                                        [100%]\n33 passed in 0.12s\nThe same tests on the old code: 1 error in 0.10s\nDONE: 283898d (all files) against 3a47907\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr10-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...................................                                      [100%]\n35 passed in 0.12s\nThe same tests on the old code: 11 failed, 24 passed in 0.13s\nDONE: 33010af (all files) against 3a47907\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr11-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "........................................                                 [100%]\n40 passed in 0.15s\nThe same tests on the old code: 15 failed, 25 passed in 0.20s\nDONE: dc38977 (all files) against d2a3489\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr11-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "........................................                                 [100%]\n40 passed in 0.14s\nThe same tests on the old code: 1 error in 0.11s\nDONE: c81ca89 (all files) against d2a3489\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr12-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".........................................                                [100%]\n41 passed in 0.16s\nThe same tests on the old code: 1 error in 0.10s\nDONE: e49d5bc (all files) against d2a3489\n"
+ },
+ {
+  "part": "s05",
+  "patch": "intent-cr12-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..........................................                               [100%]\n42 passed in 0.16s\nThe same tests on the old code: 1 error in 0.11s\nDONE: 111cb26 (all files) against d2a3489\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr01-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "................................................                         [100%]\n48 passed in 0.19s\nThe same tests on the old code: 22 failed, 26 passed in 0.25s\nDONE: 11fcb80 (all files) against 5d2faa7\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr01-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...................................................                      [100%]\n51 passed in 0.19s\nThe same tests on the old code: 24 failed, 27 passed in 0.27s\nDONE: be040c7 (all files) against 5d2faa7\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr02-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".............................................                            [100%]\n45 passed in 0.17s\nThe same tests on the old code: 21 failed, 24 passed in 0.26s\nDONE: 235f19b (all files) against 5d2faa7\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr02-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "............................................                             [100%]\n44 passed in 0.19s\nThe same tests on the old code: 19 failed, 25 passed in 0.22s\nDONE: bceb0b4 (all files) against 5d2faa7\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr03-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".........................................................                [100%]\n57 passed in 0.24s\nThe same tests on the old code: 32 failed, 25 passed in 0.37s\nDONE: abd0b1b (all files) against 238b1cc\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr03-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "........................................................                 [100%]\n56 passed in 0.19s\nThe same tests on the old code: 31 failed, 25 passed in 0.32s\nDONE: e7be393 (all files) against 238b1cc\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr04-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".........................................                                [100%]\n41 passed in 0.14s\nThe same tests on the old code: 17 failed, 24 passed in 0.19s\nDONE: f9b0347 (all files) against 238b1cc\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr04-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".............................................                            [100%]\n45 passed in 0.14s\nThe same tests on the old code: 21 failed, 24 passed in 0.22s\nDONE: fcbfb3c (all files) against 238b1cc\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr05-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "............................................                             [100%]\n44 passed in 0.19s\nThe same tests on the old code: 19 failed, 25 passed in 0.22s\nDONE: e9ce86d (all files) against d29a23b\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr05-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...........................................                              [100%]\n43 passed in 0.20s\nThe same tests on the old code: 18 failed, 25 passed in 0.21s\nDONE: bcf1146 (all files) against 2faecb9\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr06-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..................................                                       [100%]\n34 passed in 0.13s\nThe same tests on the old code: 1 error in 0.11s\nDONE: bcddb68 (all files) against 2faecb9\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr06-haiku-r1.diff",
+  "exit": 1,
+  "not_done": [
+   "NOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py"
+  ],
+  "tail": ".....................................                                    [100%]\n37 passed in 0.14s\nNOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py\nThe same tests on the old code: 9 failed, 28 passed in 0.15s\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr07-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...............................................                          [100%]\n47 passed in 0.18s\nThe same tests on the old code: 20 failed, 27 passed in 0.25s\nDONE: 2b99afe (all files) against 48f30f2\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr07-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "............................................                             [100%]\n44 passed in 0.15s\nThe same tests on the old code: 18 failed, 26 passed in 0.20s\nDONE: dd2dff9 (all files) against 48f30f2\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr08-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "....................................                                     [100%]\n36 passed in 0.12s\nThe same tests on the old code: 6 failed, 30 passed in 0.12s\nDONE: a380376 (all files) against 48f30f2\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr08-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "......................................                                   [100%]\n38 passed in 0.11s\nThe same tests on the old code: 7 failed, 31 passed in 0.11s\nDONE: b421c77 (all files) against 48f30f2\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr09-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "......................................................                   [100%]\n54 passed in 0.23s\nThe same tests on the old code: 25 failed, 29 passed in 0.32s\nDONE: 102294b (all files) against 9a9a72a\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr09-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".....................................................                    [100%]\n53 passed in 0.20s\nThe same tests on the old code: 24 failed, 29 passed in 0.33s\nDONE: 238d13c (all files) against 9a9a72a\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr10-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".........................................                                [100%]\n41 passed in 0.13s\nThe same tests on the old code: 16 failed, 25 passed in 0.19s\nDONE: 90c6c90 (all files) against 9a9a72a\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr10-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..............................................                           [100%]\n46 passed in 0.15s\nThe same tests on the old code: 20 failed, 26 passed in 0.19s\nDONE: d324f9e (all files) against 9a9a72a\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr11-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "......................................................                   [100%]\n54 passed in 0.20s\nThe same tests on the old code: 29 failed, 25 passed in 0.38s\nDONE: 4603ec1 (all files) against e0c1ac7\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr11-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".................................................                        [100%]\n49 passed in 0.15s\nThe same tests on the old code: 23 failed, 26 passed in 0.28s\nDONE: 40661ca (all files) against e0c1ac7\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr12-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".................................................                        [100%]\n49 passed in 0.15s\nThe same tests on the old code: 1 error in 0.11s\nDONE: 924459e (all files) against e0c1ac7\n"
+ },
+ {
+  "part": "s05",
+  "patch": "spec-cr12-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..............................................                           [100%]\n46 passed in 0.16s\nThe same tests on the old code: 1 error in 0.10s\nDONE: f8be55c (all files) against e0c1ac7\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr01-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..................................................                       [100%]\n50 passed in 0.18s\nThe same tests on the old code: 24 failed, 26 passed in 0.28s\nDONE: 228f78d (all files) against 7bbc47e\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr01-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "............................................                             [100%]\n44 passed in 0.15s\nThe same tests on the old code: 17 failed, 27 passed in 0.19s\nDONE: ffea51a (all files) against 7bbc47e\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr02-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "........................................                                 [100%]\n40 passed in 0.16s\nThe same tests on the old code: 15 failed, 25 passed in 0.20s\nDONE: 219cdb1 (all files) against 7bbc47e\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr02-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..........................................                               [100%]\n42 passed in 0.19s\nThe same tests on the old code: 18 failed, 24 passed in 0.25s\nDONE: bb0b0ff (all files) against 7bbc47e\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr03-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...................................................                      [100%]\n51 passed in 0.17s\nThe same tests on the old code: 25 failed, 26 passed in 0.28s\nDONE: d29c687 (all files) against 957905f\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr03-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "......................................................                   [100%]\n54 passed in 0.19s\nThe same tests on the old code: 29 failed, 25 passed in 0.32s\nDONE: 64475e3 (all files) against 957905f\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr04-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".........................................                                [100%]\n41 passed in 0.14s\nThe same tests on the old code: 17 failed, 24 passed in 0.22s\nDONE: abbcd59 (all files) against 957905f\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr04-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".............................................                            [100%]\n45 passed in 0.16s\nThe same tests on the old code: 21 failed, 24 passed in 0.22s\nDONE: c4efb1b (all files) against 957905f\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr05-haiku-r0.diff",
+  "exit": 1,
+  "not_done": [
+   "NOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py"
+  ],
+  "tail": "..........................................                               [100%]\n42 passed in 0.15s\nNOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py\nThe same tests on the old code: 17 failed, 25 passed in 0.19s\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr05-haiku-r1.diff",
+  "exit": 1,
+  "not_done": [
+   "NOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py"
+  ],
+  "tail": "..........................................                               [100%]\n42 passed in 0.14s\nNOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py\nThe same tests on the old code: 17 failed, 25 passed in 0.19s\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr06-haiku-r0.diff",
+  "exit": 1,
+  "not_done": [
+   "NOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py"
+  ],
+  "tail": ".................................                                        [100%]\n33 passed in 0.13s\nNOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py\nThe same tests on the old code: 7 failed, 26 passed in 0.11s\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr06-haiku-r1.diff",
+  "exit": 1,
+  "not_done": [
+   "NOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py"
+  ],
+  "tail": ".......................................                                  [100%]\n39 passed in 0.16s\nNOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py\nThe same tests on the old code: 11 failed, 28 passed in 0.16s\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr07-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..................................................                       [100%]\n50 passed in 0.19s\nThe same tests on the old code: 23 failed, 27 passed in 0.30s\nDONE: c1c786e (all files) against 3b1c5e0\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr07-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".........................................                                [100%]\n41 passed in 0.15s\nThe same tests on the old code: 16 failed, 25 passed in 0.19s\nDONE: 73a11dc (all files) against 3b1c5e0\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr08-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".....................................                                    [100%]\n37 passed in 0.12s\nThe same tests on the old code: 7 failed, 30 passed in 0.12s\nDONE: fb4555c (all files) against 3b1c5e0\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr08-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...................................                                      [100%]\n35 passed in 0.12s\nThe same tests on the old code: 7 failed, 28 passed in 0.12s\nDONE: 5be4875 (all files) against 3b1c5e0\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr09-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...............................................                          [100%]\n47 passed in 0.19s\nThe same tests on the old code: 20 failed, 27 passed in 0.23s\nDONE: 9858b87 (all files) against 1894ac7\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr09-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..................................................                       [100%]\n50 passed in 0.20s\nThe same tests on the old code: 21 failed, 29 passed in 0.26s\nDONE: e6bd890 (all files) against 1894ac7\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr10-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...............................................                          [100%]\n47 passed in 0.16s\nThe same tests on the old code: 18 failed, 29 passed in 0.20s\nDONE: 3e89ea1 (all files) against 1894ac7\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr10-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".........................................                                [100%]\n41 passed in 0.16s\nThe same tests on the old code: 14 failed, 27 passed in 0.17s\nDONE: cba4e98 (all files) against 1894ac7\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr11-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "................................................                         [100%]\n48 passed in 0.18s\nThe same tests on the old code: 20 failed, 28 passed in 0.27s\nDONE: 7a11d9a (all files) against fca19f4\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr11-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".............................................                            [100%]\n45 passed in 0.15s\nThe same tests on the old code: 20 failed, 25 passed in 0.23s\nDONE: 368c208 (all files) against fca19f4\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr12-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "................................................                         [100%]\n48 passed in 0.16s\nThe same tests on the old code: 19 failed, 29 passed in 0.21s\nDONE: b4927cd (all files) against fca19f4\n"
+ },
+ {
+  "part": "s06",
+  "patch": "noplan-cr12-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..............................................                           [100%]\n46 passed in 0.16s\nThe same tests on the old code: 1 error in 0.10s\nDONE: e08cdd1 (all files) against fca19f4\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr01-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...............................................                          [100%]\n47 passed in 0.17s\nThe same tests on the old code: 23 failed, 24 passed in 0.28s\nDONE: 59ba4c0 (all files) against e3013d0\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr01-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "........................................                                 [100%]\n40 passed in 0.14s\nThe same tests on the old code: 15 failed, 25 passed in 0.18s\nDONE: 91eb8c6 (all files) against e3013d0\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr02-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "......................................                                   [100%]\n38 passed in 0.14s\nThe same tests on the old code: 14 failed, 24 passed in 0.18s\nDONE: d432de4 (all files) against e3013d0\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr02-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...........................................                              [100%]\n43 passed in 0.18s\nThe same tests on the old code: 19 failed, 24 passed in 0.24s\nDONE: 4791dc2 (all files) against e3013d0\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr03-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".......................................................                  [100%]\n55 passed in 0.22s\nThe same tests on the old code: 30 failed, 25 passed in 0.36s\nDONE: 99c20cd (all files) against 1abd1a4\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr03-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".........................................................                [100%]\n57 passed in 0.21s\nThe same tests on the old code: 32 failed, 25 passed in 0.36s\nDONE: 38b9869 (all files) against 1abd1a4\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr04-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "......................................                                   [100%]\n38 passed in 0.15s\nThe same tests on the old code: 14 failed, 24 passed in 0.19s\nDONE: e6d0e61 (all files) against 1abd1a4\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr04-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..........................................                               [100%]\n42 passed in 0.19s\nThe same tests on the old code: 18 failed, 24 passed in 0.26s\nDONE: c2a7bd3 (all files) against 1abd1a4\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr05-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".........................................                                [100%]\n41 passed in 0.18s\nThe same tests on the old code: 15 failed, 26 passed in 0.21s\nDONE: 89a7d81 (all files) against e187549\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr05-haiku-r1.diff",
+  "exit": 1,
+  "not_done": [
+   "NOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/test_loans.py"
+  ],
+  "tail": "..........................................                               [100%]\n42 passed in 0.18s\nNOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/test_loans.py\nThe same tests on the old code: 17 failed, 25 passed in 0.22s\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr06-haiku-r0.diff",
+  "exit": 1,
+  "not_done": [
+   "NOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py"
+  ],
+  "tail": "..................................                                       [100%]\n34 passed in 0.15s\nNOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py\nThe same tests on the old code: 8 failed, 26 passed in 0.15s\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr06-haiku-r1.diff",
+  "exit": 1,
+  "not_done": [
+   "NOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py"
+  ],
+  "tail": ".........................................                                [100%]\n41 passed in 0.17s\nNOT DONE: existing tests were changed or deleted, which needs their owner's approval: tests/conftest.py\nThe same tests on the old code: 12 failed, 29 passed in 0.21s\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr07-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..........................................                               [100%]\n42 passed in 0.16s\nThe same tests on the old code: 16 failed, 26 passed in 0.30s\nDONE: 8be52b5 (all files) against 49fc183\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr07-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "....................................                                     [100%]\n36 passed in 0.13s\nThe same tests on the old code: 11 failed, 25 passed in 0.19s\nDONE: 51d30c2 (all files) against 0366c3b\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr08-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...................................                                      [100%]\n35 passed in 0.15s\nThe same tests on the old code: 7 failed, 28 passed in 0.14s\nDONE: 82661fc (all files) against 0366c3b\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr08-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..................................                                       [100%]\n34 passed in 0.15s\nThe same tests on the old code: 9 failed, 25 passed in 0.16s\nDONE: ef09987 (all files) against 0366c3b\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr09-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...................................................                      [100%]\n51 passed in 0.21s\nThe same tests on the old code: 23 failed, 28 passed in 0.29s\nDONE: 440a4a5 (all files) against f413293\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr09-haiku-r1.diff",
+  "exit": 1,
+  "not_done": [
+   "NOT DONE: a test is switched off"
+  ],
+  "tail": ".....................................s..........                         [100%]\n47 passed, 1 skipped in 0.18s\nNOT DONE: a test is switched off\nThe same tests on the old code: 22 failed, 25 passed, 1 skipped in 0.29s\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr10-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..............................................                           [100%]\n46 passed in 0.16s\nThe same tests on the old code: 1 error in 0.10s\nDONE: d918984 (all files) against f413293\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr10-haiku-r1.diff",
+  "exit": 1,
+  "not_done": [
+   "NOT DONE: a test is switched off"
+  ],
+  "tail": "..............................s.........                                 [100%]\n39 passed, 1 skipped in 0.15s\nNOT DONE: a test is switched off\nThe same tests on the old code: 15 failed, 24 passed, 1 skipped in 0.18s\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr11-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".............................................................            [100%]\n61 passed in 0.24s\nThe same tests on the old code: 37 failed, 24 passed in 0.51s\nDONE: 13b5216 (all files) against eb08246\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr11-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "..................................................                       [100%]\n50 passed in 0.18s\nThe same tests on the old code: 23 failed, 27 passed in 0.31s\nDONE: cf74da8 (all files) against eb08246\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr12-haiku-r0.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": "...............................................                          [100%]\n47 passed in 0.18s\nThe same tests on the old code: 19 failed, 28 passed in 0.23s\nDONE: 3b96d31 (all files) against eb08246\n"
+ },
+ {
+  "part": "s06",
+  "patch": "plan-cr12-haiku-r1.diff",
+  "exit": 0,
+  "not_done": [],
+  "tail": ".............................................                            [100%]\n45 passed in 0.16s\nThe same tests on the old code: 18 failed, 27 passed in 0.21s\nDONE: a5147fb (all files) against eb08246\n"
+ }
+]
