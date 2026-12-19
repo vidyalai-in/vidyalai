@@ -316,7 +316,7 @@ python3 tools/plan_check.py changes/cr01 main
 
 It exits with 0 when the branch matches and 1 when it doesn't. The listing was tested exactly as printed on 35 small repositories, with renamed, deleted and nested files, names with spaces, an empty diff, and this template filled in and left blank.
 
-This GitHub Actions job runs it on each pull request, as part of CI (continuous integration, the automated checks before a merge). It assumes that the branch is named after the change folder (`cr01`), and it passes with a notice when there is no plan, so treat it as a reminder. Part 10 covers gates that hold. Its shell step was tested in a local clone; the workflow itself wasn't run on GitHub.
+This GitHub Actions job runs it on each pull request, as part of CI (continuous integration, the automated checks before a merge). It assumes that the branch is named after the change folder (`cr01`), and it passes with a notice when there is no plan, so treat it as a reminder. [Part 10](/blog/approval-gates-agents/) covers gates that hold. Its shell step was tested in a local clone; the workflow itself wasn't run on GitHub.
 
 ```yaml
 name: plan check

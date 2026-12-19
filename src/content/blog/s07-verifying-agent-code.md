@@ -174,7 +174,7 @@ For screens, a test rarely says whether the page looks right. Give the agent a b
 1. Save the script below as `verify.sh` in the top folder, set its one line of settings, and run `chmod +x verify.sh`.
 2. Put the definition of done in `CLAUDE.md`, or in the file your agent reads.
 3. Run the script in CI, the automatic checks on each pull request, from the main branch's copy, so that a change can't edit its own judge: `git show origin/main:verify.sh > /tmp/verify.sh && bash /tmp/verify.sh`. Fetch the full history first.
-4. Require approval from the owner of `tests/` on the pull request. Part 10 covers how to make that hold.
+4. Require approval from the owner of `tests/` on the pull request. [Part 10](/blog/approval-gates-agents/) covers how to make that hold.
 5. For code where mistakes are expensive, run a mutation tool on the changed files. For Python there is [mutmut](https://mutmut.readthedocs.io/en/latest/) (not run for this article).
 
 ```bash

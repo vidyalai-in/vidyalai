@@ -1,0 +1,5 @@
+flowchart TD
+    A["Agent session<br/>instruction, hook"] -- "session without the hook" --> B["git push<br/>pre-push hook"]
+    B -- "--no-verify" --> C["Pull request<br/>check, review"]
+    C -- "admin switches it off" --> E["Release job<br/>approval"]
+    E -- "job skips the environment" --> F["Production<br/>signed identity"]

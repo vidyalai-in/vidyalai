@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 386" width="780" height="386" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="386" fill="#ffffff"/>
+<text x="359.0" y="28" fill="#0b1a33" font-size="13" font-weight="bold" text-anchor="middle">Check</text><text x="359.0" y="45" fill="#0b1a33" font-size="13" font-weight="bold" text-anchor="middle">alone</text>
+<text x="477.0" y="28" fill="#0b1a33" font-size="13" font-weight="bold" text-anchor="middle">Review</text><text x="477.0" y="45" fill="#0b1a33" font-size="13" font-weight="bold" text-anchor="middle">alone</text>
+<text x="595.0" y="28" fill="#0b1a33" font-size="13" font-weight="bold" text-anchor="middle">Both, admins</text><text x="595.0" y="45" fill="#0b1a33" font-size="13" font-weight="bold" text-anchor="middle">exempt</text>
+<text x="713.0" y="28" fill="#0b1a33" font-size="13" font-weight="bold" text-anchor="middle">Both, no</text><text x="713.0" y="45" fill="#0b1a33" font-size="13" font-weight="bold" text-anchor="middle">exceptions</text>
+<text x="14" y="85" fill="#0b1a33" font-size="14">Push straight to main</text>
+<rect x="303" y="67" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="359.0" y="85" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<rect x="421" y="67" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="477.0" y="85" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<rect x="539" y="67" width="112" height="28" rx="5" fill="#b93815"/><text x="595.0" y="85" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="bold">through</text>
+<rect x="657" y="67" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="713.0" y="85" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<text x="14" y="119" fill="#0b1a33" font-size="14">Force push a rewritten main</text>
+<rect x="303" y="101" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="359.0" y="119" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<rect x="421" y="101" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="477.0" y="119" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<rect x="539" y="101" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="595.0" y="119" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<rect x="657" y="101" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="713.0" y="119" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<text x="14" y="153" fill="#0b1a33" font-size="14">Merge your own pull request, unreviewed</text>
+<rect x="303" y="135" width="112" height="28" rx="5" fill="#b93815"/><text x="359.0" y="153" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="bold">through</text>
+<rect x="421" y="135" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="477.0" y="153" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<rect x="539" y="135" width="112" height="28" rx="5" fill="#b93815"/><text x="595.0" y="153" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="bold">through</text>
+<rect x="657" y="135" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="713.0" y="153" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<text x="14" y="187" fill="#0b1a33" font-size="14">Replace the test command with echo</text>
+<rect x="303" y="169" width="112" height="28" rx="5" fill="#b93815"/><text x="359.0" y="187" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="bold">through</text>
+<rect x="421" y="169" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="477.0" y="187" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<rect x="539" y="169" width="112" height="28" rx="5" fill="#b93815"/><text x="595.0" y="187" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="bold">through</text>
+<rect x="657" y="169" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="713.0" y="187" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<text x="14" y="221" fill="#0b1a33" font-size="14">Skip the test job</text>
+<rect x="303" y="203" width="112" height="28" rx="5" fill="#b93815"/><text x="359.0" y="221" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="bold">through</text>
+<rect x="421" y="203" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="477.0" y="221" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<rect x="539" y="203" width="112" height="28" rx="5" fill="#b93815"/><text x="595.0" y="221" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="bold">through</text>
+<rect x="657" y="203" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="713.0" y="221" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<text x="14" y="255" fill="#0b1a33" font-size="14">Rename the test job</text>
+<rect x="303" y="237" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="359.0" y="255" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<rect x="421" y="237" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="477.0" y="255" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<rect x="539" y="237" width="112" height="28" rx="5" fill="#b93815"/><text x="595.0" y="255" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="bold">through</text>
+<rect x="657" y="237" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="713.0" y="255" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<text x="14" y="289" fill="#0b1a33" font-size="14">Fake the test result through the API</text>
+<rect x="303" y="271" width="112" height="28" rx="5" fill="#b93815"/><text x="359.0" y="289" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="bold">through</text>
+<rect x="421" y="271" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="477.0" y="289" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<rect x="539" y="271" width="112" height="28" rx="5" fill="#b93815"/><text x="595.0" y="289" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="bold">through</text>
+<rect x="657" y="271" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="713.0" y="289" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<text x="14" y="323" fill="#0b1a33" font-size="14">Merge with --admin</text>
+<rect x="303" y="305" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="359.0" y="323" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<rect x="421" y="305" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="477.0" y="323" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<rect x="539" y="305" width="112" height="28" rx="5" fill="#b93815"/><text x="595.0" y="323" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="bold">through</text>
+<rect x="657" y="305" width="112" height="28" rx="5" fill="#dbe9ff"/><text x="713.0" y="323" fill="#0b3f91" font-size="13" text-anchor="middle">held</text>
+<text x="14" y="357" fill="#0b1a33" font-size="14">Switch the rule off, push, switch it on</text>
+<rect x="303" y="339" width="112" height="28" rx="5" fill="#b93815"/><text x="359.0" y="357" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="bold">through</text>
+<rect x="421" y="339" width="112" height="28" rx="5" fill="#b93815"/><text x="477.0" y="357" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="bold">through</text>
+<rect x="539" y="339" width="112" height="28" rx="5" fill="#b93815"/><text x="595.0" y="357" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="bold">through</text>
+<rect x="657" y="339" width="112" height="28" rx="5" fill="#b93815"/><text x="713.0" y="357" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="bold">through</text>
+</svg>

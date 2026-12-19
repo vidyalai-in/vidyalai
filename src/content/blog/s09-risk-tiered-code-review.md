@@ -70,7 +70,7 @@ A persuasive description then can't talk a change to the sign-in code down to th
 
 An approval is worth something only if it comes from someone independent of the author. Agents make that easy to get wrong.
 
-- An agent's approval doesn't count as a person's. On the Claude Code team, Anthropic's October post says, automated review can clear a low-risk change, "but it can't fill a slot that calls for a human". GitHub won't enforce this for you. The course lesson on [AI in the PR review loop](https://academy.claude.com/courses/ai-native-sdlc-playbook/ai-in-the-pr-review-loop) points out that GitHub can count a bot's approving review toward a required number, so it recommends requiring approval from code owners who are people. Check that on your own repository: in Part 10's test, a bot's approval was enough even with code owner review required, because the author was a code owner.
+- An agent's approval doesn't count as a person's. On the Claude Code team, Anthropic's October post says, automated review can clear a low-risk change, "but it can't fill a slot that calls for a human". GitHub won't enforce this for you. The course lesson on [AI in the PR review loop](https://academy.claude.com/courses/ai-native-sdlc-playbook/ai-in-the-pr-review-loop) points out that GitHub can count a bot's approving review toward a required number, so it recommends requiring approval from code owners who are people. Check that on your own repository: in [Part 10](/blog/approval-gates-agents/)'s test, a bot's approval was enough even with code owner review required, because the author was a code owner.
 - Whoever directs the agent is the author. GitHub [doesn't let authors approve their own pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews). But if the agent opens the request under its own account, the person who prompted it may be able to approve it, and then one person has done both jobs. Anthropic's team counts that person as one of the required reviewers, so a change that needs two people needs one more.
 - An approval covers one version. GitHub's [branch protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) has a setting that dismisses approvals when new commits arrive.
 - The rules come from the main branch. If the script trusted the copy inside the pull request, a change could lower its own tier.
@@ -328,7 +328,7 @@ The first two items are companies describing themselves, with figures that weren
 
 ## What's next
 
-A tier is a label until something enforces it. Part 10 puts these rules behind real gates on GitHub, then works through a list of ways to get around them, from pushing straight to the main branch to editing the workflow inside the pull request, to see which gates hold.
+A tier is a label until something enforces it. [Part 10](/blog/approval-gates-agents/) puts these rules behind real gates on GitHub, then works through a list of ways to get around them, from pushing straight to the main branch to editing the workflow inside the pull request, to see which gates hold.
 
 ## Further reading
 

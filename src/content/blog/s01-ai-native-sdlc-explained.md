@@ -263,7 +263,7 @@ Keep the policies and the "Rules I chose" report. Skip `spec.md` and `plan.md` u
 | 7 | [Tests as proof](/blog/verifying-agent-code/) | Test |
 | 8 | [Evals for your agent setup](/blog/agent-config-evals/) | Test |
 | 9 | [Code review at agent speed](/blog/risk-tiered-code-review/) | Deploy |
-| 10 | Approval gates that hold | Deploy |
+| 10 | [Approval gates that hold](/blog/approval-gates-agents/) | Deploy |
 | 11 | CI/CD when changes multiply | Deploy |
 | 12 | From incident back to intent | Maintain |
 | 13 | Securing the agent pipeline | All |

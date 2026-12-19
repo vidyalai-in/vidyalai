@@ -69,7 +69,7 @@ Anthropic's [course lesson on intent files](https://academy.claude.com/courses/a
 
 This series keeps the file next to the code it leads to: `changes/<id>/intent.md`, later joined by `spec.md` and `plan.md`. The course suggests an `intent/` folder in the product repo, and a separate repository only when one intent spans many. Either works if the next step can find the file. If your organization's record lives in Jira or a requirements tool, keep it there and let the Markdown file be the working copy, with the ticket number in it.
 
-To make the acceptance stick on GitHub, list the product owner as the code owner of those files and require a code owner's review on the main branch ([GitHub docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)). Code owners need write access to the repository, and the rule only blocks a merge once an admin turns the requirement on. Part 10 tests how well such gates hold.
+To make the acceptance stick on GitHub, list the product owner as the code owner of those files and require a code owner's review on the main branch ([GitHub docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)). Code owners need write access to the repository, and the rule only blocks a merge once an admin turns the requirement on. [Part 10](/blog/approval-gates-agents/) tests how well such gates hold.
 
 ## Try it
 
