@@ -1,0 +1,17 @@
+[size]
+low_max_lines = 50
+low_max_files = 4
+high_over_lines = 500
+
+[paths]   # "*" also matches "/"
+high = [
+  ".github/*", "*CODEOWNERS", "*AGENTS.md", "*CLAUDE.md",
+  "crates/uv-auth/*", "crates/uv-keyring/*", "crates/uv-netrc/*", "crates/uv-publish*", "crates/uv-sigstore/*",
+  "crates/uv-extract/*", "crates/uv-install-wheel/*", "crates/uv-installer/*", "crates/uv-resolver/*", "crates/uv-lock*",
+  "crates/uv-cache/*", "crates/uv-trampoline*", "crates/uv-cli/*", "crates/uv-settings/*", "dist-workspace.toml", "Dockerfile",
+]
+medium = [
+  "*Cargo.toml", "Cargo.lock", "*pyproject.toml", "*uv.lock", "uv.schema.json", "crates/uv-python*", "crates/uv-client/*",
+  "crates/uv-workspace*", "rust-toolchain.toml",
+]
+low = ["*.md", "*.rst", "docs/*", "doc/*", "tests/*", "*/tests/*", "crates/uv-test/*", "changelogs/*", "crates/uv-bench/*", "test/*"]

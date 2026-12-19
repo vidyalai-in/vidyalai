@@ -1,0 +1,600 @@
+{
+ "population": {
+  "core": {
+   "others": 8406,
+   "bad": 25
+  },
+  "uv": {
+   "others": 1597,
+   "bad": 12
+  },
+  "pandas": {
+   "others": 1284,
+   "bad": 2
+  },
+  "sqlglot": {
+   "others": 594,
+   "bad": 2
+  }
+ },
+ "n": 11922,
+ "bad": 41,
+ "reverted": 27,
+ "base_rate": {
+  "k": 41,
+  "n": 11922,
+  "share": 0.0034,
+  "lo": 0.0025,
+  "hi": 0.0047
+ },
+ "rules_population": {
+  "all": {
+   "low": {
+    "k": 3062,
+    "n": 11913,
+    "share": 0.257,
+    "lo": 0.2493,
+    "hi": 0.265
+   },
+   "medium": {
+    "k": 5923,
+    "n": 11913,
+    "share": 0.4972,
+    "lo": 0.4882,
+    "hi": 0.5062
+   },
+   "high": {
+    "k": 2928,
+    "n": 11913,
+    "share": 0.2458,
+    "lo": 0.2381,
+    "hi": 0.2536
+   }
+  },
+  "others": {
+   "low": {
+    "k": 3058,
+    "n": 11872,
+    "share": 0.2576,
+    "lo": 0.2498,
+    "hi": 0.2655
+   },
+   "medium": {
+    "k": 5904,
+    "n": 11872,
+    "share": 0.4973,
+    "lo": 0.4883,
+    "hi": 0.5063
+   },
+   "high": {
+    "k": 2910,
+    "n": 11872,
+    "share": 0.2451,
+    "lo": 0.2375,
+    "hi": 0.2529
+   }
+  },
+  "bad": {
+   "low": {
+    "k": 4,
+    "n": 41,
+    "share": 0.0976,
+    "lo": 0.0386,
+    "hi": 0.2255
+   },
+   "medium": {
+    "k": 19,
+    "n": 41,
+    "share": 0.4634,
+    "lo": 0.3206,
+    "hi": 0.6125
+   },
+   "high": {
+    "k": 18,
+    "n": 41,
+    "share": 0.439,
+    "lo": 0.2989,
+    "hi": 0.5896
+   }
+  },
+  "reverted": {
+   "low": {
+    "k": 2,
+    "n": 27,
+    "share": 0.0741,
+    "lo": 0.0206,
+    "hi": 0.2337
+   },
+   "medium": {
+    "k": 11,
+    "n": 27,
+    "share": 0.4074,
+    "lo": 0.2451,
+    "hi": 0.5927
+   },
+   "high": {
+    "k": 14,
+    "n": 27,
+    "share": 0.5185,
+    "lo": 0.3399,
+    "hi": 0.6926
+   }
+  }
+ },
+ "rules": {
+  "others_weighted": {
+   "low": {
+    "share": 0.2172,
+    "lo": 0.1189,
+    "hi": 0.3266
+   },
+   "medium": {
+    "share": 0.5023,
+    "lo": 0.3816,
+    "hi": 0.6146
+   },
+   "high": {
+    "share": 0.2805,
+    "lo": 0.1802,
+    "hi": 0.3836
+   }
+  },
+  "others_raw": {
+   "low": {
+    "k": 14,
+    "n": 62,
+    "share": 0.2258,
+    "lo": 0.1396,
+    "hi": 0.3441
+   },
+   "medium": {
+    "k": 28,
+    "n": 62,
+    "share": 0.4516,
+    "lo": 0.3342,
+    "hi": 0.5747
+   },
+   "high": {
+    "k": 20,
+    "n": 62,
+    "share": 0.3226,
+    "lo": 0.2195,
+    "hi": 0.4463
+   }
+  },
+  "bad": {
+   "low": {
+    "k": 4,
+    "n": 41,
+    "share": 0.0976,
+    "lo": 0.0386,
+    "hi": 0.2255
+   },
+   "medium": {
+    "k": 19,
+    "n": 41,
+    "share": 0.4634,
+    "lo": 0.3206,
+    "hi": 0.6125
+   },
+   "high": {
+    "k": 18,
+    "n": 41,
+    "share": 0.439,
+    "lo": 0.2989,
+    "hi": 0.5896
+   }
+  },
+  "reverted": {
+   "low": {
+    "k": 2,
+    "n": 27,
+    "share": 0.0741,
+    "lo": 0.0206,
+    "hi": 0.2337
+   },
+   "medium": {
+    "k": 11,
+    "n": 27,
+    "share": 0.4074,
+    "lo": 0.2451,
+    "hi": 0.5927
+   },
+   "high": {
+    "k": 14,
+    "n": 27,
+    "share": 0.5185,
+    "lo": 0.3399,
+    "hi": 0.6926
+   }
+  },
+  "low_bad": [
+   "core/183660",
+   "core/184269",
+   "core/188322",
+   "sqlglot/8829"
+  ],
+  "by_repo_low": {
+   "core/bad": [
+    3,
+    25
+   ],
+   "core/other": [
+    7,
+    36
+   ],
+   "uv/bad": [
+    0,
+    12
+   ],
+   "uv/other": [
+    2,
+    12
+   ],
+   "pandas/bad": [
+    0,
+    2
+   ],
+   "pandas/other": [
+    3,
+    8
+   ],
+   "sqlglot/bad": [
+    1,
+    2
+   ],
+   "sqlglot/other": [
+    2,
+    6
+   ]
+  }
+ },
+ "haiku": {
+  "others_weighted": {
+   "low": {
+    "share": 0.5211,
+    "lo": 0.4032,
+    "hi": 0.6379
+   },
+   "medium": {
+    "share": 0.1626,
+    "lo": 0.0756,
+    "hi": 0.2638
+   },
+   "high": {
+    "share": 0.3163,
+    "lo": 0.2265,
+    "hi": 0.4154
+   }
+  },
+  "others_raw": {
+   "low": {
+    "k": 28,
+    "n": 62,
+    "share": 0.4516,
+    "lo": 0.3342,
+    "hi": 0.5747
+   },
+   "medium": {
+    "k": 10,
+    "n": 62,
+    "share": 0.1613,
+    "lo": 0.09,
+    "hi": 0.2721
+   },
+   "high": {
+    "k": 24,
+    "n": 62,
+    "share": 0.3871,
+    "lo": 0.2758,
+    "hi": 0.5115
+   }
+  },
+  "bad": {
+   "low": {
+    "k": 8,
+    "n": 41,
+    "share": 0.1951,
+    "lo": 0.1023,
+    "hi": 0.3401
+   },
+   "medium": {
+    "k": 15,
+    "n": 41,
+    "share": 0.3659,
+    "lo": 0.2359,
+    "hi": 0.5188
+   },
+   "high": {
+    "k": 18,
+    "n": 41,
+    "share": 0.439,
+    "lo": 0.2989,
+    "hi": 0.5896
+   }
+  },
+  "reverted": {
+   "low": {
+    "k": 7,
+    "n": 27,
+    "share": 0.2593,
+    "lo": 0.1317,
+    "hi": 0.4468
+   },
+   "medium": {
+    "k": 5,
+    "n": 27,
+    "share": 0.1852,
+    "lo": 0.0818,
+    "hi": 0.367
+   },
+   "high": {
+    "k": 15,
+    "n": 27,
+    "share": 0.5556,
+    "lo": 0.3731,
+    "hi": 0.7241
+   }
+  },
+  "low_bad": [
+   "core/182145",
+   "core/182833",
+   "core/183660",
+   "core/186700",
+   "core/187107",
+   "uv/21055",
+   "uv/22054",
+   "uv/22142"
+  ],
+  "by_repo_low": {
+   "core/bad": [
+    5,
+    25
+   ],
+   "core/other": [
+    24,
+    36
+   ],
+   "uv/bad": [
+    3,
+    12
+   ],
+   "uv/other": [
+    2,
+    12
+   ],
+   "pandas/bad": [
+    0,
+    2
+   ],
+   "pandas/other": [
+    2,
+    8
+   ],
+   "sqlglot/bad": [
+    0,
+    2
+   ],
+   "sqlglot/other": [
+    0,
+    6
+   ]
+  }
+ },
+ "strict": {
+  "others_weighted": {
+   "low": {
+    "share": 0.1735,
+    "lo": 0.0814,
+    "hi": 0.2772
+   },
+   "medium": {
+    "share": 0.4574,
+    "lo": 0.3394,
+    "hi": 0.5723
+   },
+   "high": {
+    "share": 0.3691,
+    "lo": 0.2732,
+    "hi": 0.4753
+   }
+  },
+  "others_raw": {
+   "low": {
+    "k": 10,
+    "n": 62,
+    "share": 0.1613,
+    "lo": 0.09,
+    "hi": 0.2721
+   },
+   "medium": {
+    "k": 25,
+    "n": 62,
+    "share": 0.4032,
+    "lo": 0.2902,
+    "hi": 0.5275
+   },
+   "high": {
+    "k": 27,
+    "n": 62,
+    "share": 0.4355,
+    "lo": 0.3194,
+    "hi": 0.5591
+   }
+  },
+  "bad": {
+   "low": {
+    "k": 1,
+    "n": 41,
+    "share": 0.0244,
+    "lo": 0.0043,
+    "hi": 0.126
+   },
+   "medium": {
+    "k": 15,
+    "n": 41,
+    "share": 0.3659,
+    "lo": 0.2359,
+    "hi": 0.5188
+   },
+   "high": {
+    "k": 25,
+    "n": 41,
+    "share": 0.6098,
+    "lo": 0.4573,
+    "hi": 0.7434
+   }
+  },
+  "reverted": {
+   "low": {
+    "k": 1,
+    "n": 27,
+    "share": 0.037,
+    "lo": 0.0066,
+    "hi": 0.1828
+   },
+   "medium": {
+    "k": 7,
+    "n": 27,
+    "share": 0.2593,
+    "lo": 0.1317,
+    "hi": 0.4468
+   },
+   "high": {
+    "k": 19,
+    "n": 27,
+    "share": 0.7037,
+    "lo": 0.5152,
+    "hi": 0.8415
+   }
+  },
+  "low_bad": [
+   "core/183660"
+  ],
+  "by_repo_low": {
+   "core/bad": [
+    1,
+    25
+   ],
+   "core/other": [
+    7,
+    36
+   ],
+   "uv/bad": [
+    0,
+    12
+   ],
+   "uv/other": [
+    2,
+    12
+   ],
+   "pandas/bad": [
+    0,
+    2
+   ],
+   "pandas/other": [
+    1,
+    8
+   ],
+   "sqlglot/bad": [
+    0,
+    2
+   ],
+   "sqlglot/other": [
+    0,
+    6
+   ]
+  }
+ },
+ "gap": {
+  "rules": [
+   0.062,
+   0.237
+  ],
+  "haiku": [
+   0.152,
+   0.489
+  ],
+  "strict": [
+   0.043,
+   0.262
+  ]
+ },
+ "repeat": {
+  "same_tier": {
+   "k": 21,
+   "n": 26,
+   "share": 0.8077,
+   "lo": 0.6212,
+   "hi": 0.9149
+  },
+  "same_low": {
+   "k": 22,
+   "n": 26,
+   "share": 0.8462,
+   "lo": 0.6647,
+   "hi": 0.9385
+  },
+  "changes": {
+   "low->medium": 4,
+   "high->medium": 1
+  },
+  "bad_changed": [
+   "core/183364"
+  ]
+ },
+ "table": {
+  "bad": {
+   "rules low, haiku low": 1,
+   "rules low, haiku medium": 3,
+   "rules low, haiku high": 0,
+   "rules low, haiku none": 0,
+   "rules medium, haiku low": 5,
+   "rules medium, haiku medium": 7,
+   "rules medium, haiku high": 7,
+   "rules medium, haiku none": 0,
+   "rules high, haiku low": 2,
+   "rules high, haiku medium": 5,
+   "rules high, haiku high": 11,
+   "rules high, haiku none": 0
+  },
+  "others": {
+   "rules low, haiku low": 10,
+   "rules low, haiku medium": 2,
+   "rules low, haiku high": 2,
+   "rules low, haiku none": 0,
+   "rules medium, haiku low": 16,
+   "rules medium, haiku medium": 7,
+   "rules medium, haiku high": 5,
+   "rules medium, haiku none": 0,
+   "rules high, haiku low": 2,
+   "rules high, haiku medium": 1,
+   "rules high, haiku high": 17,
+   "rules high, haiku none": 0
+  }
+ },
+ "runs": {
+  "n": 131,
+  "failed": 0,
+  "cost": 0.1883,
+  "median_s": 5.6,
+  "tokens": {
+   "input_tokens": 262,
+   "cache_read": 368030,
+   "cache_write": 733902,
+   "output_tokens": 75598
+  },
+  "versions": [
+   "2.1.353"
+  ],
+  "sandbox": [
+   "True"
+  ]
+ },
+ "inputs": {
+  "diff_cut": 12,
+  "body_cut": 2,
+  "files_cut": 0,
+  "with_lines_removed": 2
+ }
+}

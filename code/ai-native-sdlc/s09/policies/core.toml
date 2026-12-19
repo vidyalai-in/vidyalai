@@ -1,0 +1,21 @@
+[size]
+low_max_lines = 50
+low_max_files = 4
+high_over_lines = 500
+
+[paths]   # "*" also matches "/"
+high = [
+  ".github/*", "*CODEOWNERS", "*AGENTS.md", "*CLAUDE.md",
+  "homeassistant/auth/*", "homeassistant/helpers/*", "homeassistant/util/*", "homeassistant/*migration*",
+  "homeassistant/bootstrap.py", "homeassistant/config.py", "homeassistant/config_entries.py", "homeassistant/core.py",
+  "homeassistant/core_config.py", "homeassistant/data_entry_flow.py", "homeassistant/loader.py", "homeassistant/setup.py",
+  "homeassistant/components/auth/*", "homeassistant/components/recorder/*", "homeassistant/components/http/*",
+  "homeassistant/components/websocket_api/*", "homeassistant/components/api/*", "homeassistant/components/backup/*",
+  "homeassistant/components/cloud/*", "homeassistant/components/onboarding/*", "homeassistant/components/lock/*",
+  "homeassistant/components/alarm_control_panel/*", "Dockerfile*", "rootfs/*",
+]
+medium = [
+  "*/manifest.json", "requirements*.txt", "pyproject.toml", "homeassistant/package_constraints.txt",
+  "*/config_flow.py", "*/__init__.py",
+]
+low = ["*.md", "*.rst", "docs/*", "doc/*", "tests/*", "*/tests/*", "*/strings.json"]

@@ -1,0 +1,4 @@
+{"rule": "kept only if the later pull request's text says the earlier one caused a problem; labeled by the AI writing agent before any tier was computed",
+ "caused_problem": ["core/176444","core/178430","core/178682","core/179224","core/181133","core/182833","core/183364","core/184269","core/184916","core/187072","pandas/66956","sqlglot/8677","sqlglot/8829","uv/22234","uv/22541"],
+ "not_kept": ["core/177584","core/177723","core/178793","core/179403","core/180132","core/184456","core/184934","core/186576","core/186763","core/187423","sqlglot/8044","sqlglot/8121","sqlglot/8529","uv/21204","uv/21373","uv/21731"],
+ "not_kept_release_notes_only": "every other candidate: matched only inside a release changelog"}

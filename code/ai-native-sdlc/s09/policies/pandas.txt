@@ -1,0 +1,3 @@
+pandas is a data analysis library used by very many other packages. The costly failures are silent wrong results, crashes in compiled code, and public
+behavior that changes without a deprecation, because users find them months later in their own data. Shared internals, dtypes, indexing, and the
+DataFrame and Series classes reach everything. Documentation, tests and benchmarks reach no user's program. Releases are months apart.

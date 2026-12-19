@@ -1,0 +1,4 @@
+Home Assistant is a home automation server that runs unattended in people's homes. It has a small core and more than a thousand integrations, each
+in its own folder under homeassistant/components. A fault in one integration affects only the people who own that device. A fault in the core, the
+helpers, authentication, the recorder database, backups or config entry migration can stop the whole home or lose its history. Releases are monthly,
+with weekly patches. Config entries and database migrations can't be rolled back by users.

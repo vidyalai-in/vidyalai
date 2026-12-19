@@ -1,0 +1,16 @@
+[size]
+low_max_lines = 50
+low_max_files = 4
+high_over_lines = 500
+
+[paths]   # "*" also matches "/"
+high = [
+  ".github/*", "*CODEOWNERS", "*AGENTS.md", "*CLAUDE.md",
+  "pandas/_libs/*", "pandas/api/*", "pandas/__init__.py", "pandas/errors/*", "pandas/core/internals/*", "pandas/core/dtypes/*",
+  "pandas/core/generic.py", "pandas/core/frame.py", "pandas/core/series.py", "pandas/core/indexing.py", "pandas/core/config_init.py",
+  "pandas/io/pickle.py", "pandas/io/sql.py",
+]
+medium = [
+  "pyproject.toml", "pixi.*", "meson*", "environment.yml", "requirements*.txt", "*.pyx", "*.pxd", "*.c", "pandas/compat/*",
+]
+low = ["*.md", "*.rst", "docs/*", "doc/*", "tests/*", "*/tests/*", "asv_bench/*"]

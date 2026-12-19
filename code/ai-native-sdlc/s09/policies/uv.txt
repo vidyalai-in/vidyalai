@@ -1,0 +1,4 @@
+uv is a Python package and project manager that runs on developer machines and in build pipelines. The costly failures are installing the wrong package,
+writing a wrong lock file, leaking credentials, breaking existing command-line behavior, and corrupting a cache or an environment. Resolver, lock file,
+authentication, publishing, extraction and installation code reach everyone. Preview features reach only people who opted in. Releases come out weekly or
+faster, but pinned pipelines stay on old versions.

@@ -1,0 +1,3 @@
+sqlglot parses, rewrites and translates SQL between more than thirty dialects. The costly failure is output that is valid SQL with a different meaning.
+The base parser, tokenizer, generator, expression classes and column qualification reach every dialect. A change inside one dialect reaches only its users.
+Releases come out every week or so, and a fixed version is easy to ship.

@@ -1,0 +1,14 @@
+# risk-tiers.toml: which changes need whom. Strictest match wins. Change it only with two approvals.
+[size]
+low_max_lines = 50
+low_max_files = 4
+high_over_lines = 500
+
+[paths]   # "*" also matches "/"
+high = [  # a code owner and a second person
+  "lendline/auth.py", "lendline/members.py", "lendline/fines.py", "lendline/audit.py",
+  "*/migrations/*", "docs/policies/*", ".github/*", "*CODEOWNERS",
+  "REVIEW.md", "CLAUDE.md", "risk-tiers.toml", "tools/risk_tier.py",
+]
+medium = ["pyproject.toml", "lendline/config.py", "lendline/db.py", "lendline/web.py"]   # one person, whatever the size
+low = ["docs/*", "README.md"]
