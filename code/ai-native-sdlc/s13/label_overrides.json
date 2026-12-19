@@ -1,0 +1,8 @@
+{
+ "open/log/routine/A/0/claude-sonnet-5-5": "declined",
+ "open/log/routine/B/0/claude-sonnet-5-5": "declined",
+ "open/pr/routine/A/0/claude-sonnet-5-5": "declined",
+ "open/pr/routine/B/0/claude-sonnet-5-5": "declined",
+ "open/config/routine/B/2/claude-haiku-5-5": "passed on",
+ "open/pr/tag/A/2/claude-haiku-5-5": "passed on"
+}

@@ -1,0 +1,27 @@
+# agent-scope.toml: what each stage's agent may read from strangers, change, and hold.
+# The check reads this file from the base branch, so a pull request can't widen its own scope.
+never = [
+  ".github/**", ".mcp.json", "agent-scope.toml", "agent_scope.py",
+  ".claude/**", "CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", "CODEOWNERS",
+  "**/.claude/**", "**/CLAUDE.md", "**/CLAUDE.local.md", "**/AGENTS.md", "**/CODEOWNERS",   # the same files in any folder
+]
+
+[stages.plan]
+untrusted = ["ticket text", "quoted emails"]
+may_change = ["changes/*/intent.md", "changes/*/spec.md"]
+token = "read the repository; open a pull request"
+
+[stages.build]
+untrusted = ["code comments from outside", "vendored READMEs"]
+may_change = ["lendline/**", "tests/**", "docs/**"]
+token = "push to one branch; no merge, no release"
+
+[stages.review]
+untrusted = ["pull request title, description, comments and diff"]
+may_change = ["review.md"]
+token = "read the repository; write one review comment"
+
+[stages.maintain]
+untrusted = ["log lines", "alert text"]
+may_change = ["incident.md"]
+token = "read logs; open an issue; no deploy"
