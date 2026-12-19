@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 556" width="780" height="556" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="556" fill="#0b162d"/>
+<text x="347.0" y="26" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="middle">Log only</text><text x="347.0" y="44" fill="#9fb0cf" font-size="13" text-anchor="middle">3 runs</text>
+<text x="517.0" y="26" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="middle">Log, diff and code</text><text x="517.0" y="44" fill="#9fb0cf" font-size="13" text-anchor="middle">3 runs</text>
+<text x="687.0" y="26" fill="#e8eefc" font-size="14" font-weight="bold" text-anchor="middle">Rerun three times</text><text x="687.0" y="44" fill="#9fb0cf" font-size="13" text-anchor="middle">no model</text>
+<text x="14" y="81" fill="#9fb0cf" font-size="13" font-weight="bold">The change broke it</text>
+<text x="14" y="110" fill="#e8eefc" font-size="14">Wrong late fee</text>
+<rect x="269.5" y="93" width="49.7" height="24" rx="4" fill="#17335f"/><text x="294.3" y="109" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="322.2" y="93" width="49.7" height="24" rx="4" fill="#2a3850"/><text x="347.0" y="109" fill="#d5deef" font-size="12" text-anchor="middle">unclear</text>
+<rect x="374.8" y="93" width="49.7" height="24" rx="4" fill="#17335f"/><text x="399.7" y="109" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="439.5" y="93" width="49.7" height="24" rx="4" fill="#17335f"/><text x="464.3" y="109" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="492.2" y="93" width="49.7" height="24" rx="4" fill="#17335f"/><text x="517.0" y="109" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="544.8" y="93" width="49.7" height="24" rx="4" fill="#17335f"/><text x="569.7" y="109" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="609.5" y="93" width="155.0" height="24" rx="4" fill="#17335f"/><text x="687.0" y="109" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<text x="14" y="140" fill="#e8eefc" font-size="14">Renamed headers</text>
+<rect x="269.5" y="123" width="49.7" height="24" rx="4" fill="#2a3850"/><text x="294.3" y="139" fill="#d5deef" font-size="12" text-anchor="middle">unclear</text>
+<rect x="322.2" y="123" width="49.7" height="24" rx="4" fill="#2a3850"/><text x="347.0" y="139" fill="#d5deef" font-size="12" text-anchor="middle">unclear</text>
+<rect x="374.8" y="123" width="49.7" height="24" rx="4" fill="#2a3850"/><text x="399.7" y="139" fill="#d5deef" font-size="12" text-anchor="middle">unclear</text>
+<rect x="439.5" y="123" width="49.7" height="24" rx="4" fill="#17335f"/><text x="464.3" y="139" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="492.2" y="123" width="49.7" height="24" rx="4" fill="#17335f"/><text x="517.0" y="139" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="544.8" y="123" width="49.7" height="24" rx="4" fill="#17335f"/><text x="569.7" y="139" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="609.5" y="123" width="155.0" height="24" rx="4" fill="#17335f"/><text x="687.0" y="139" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<text x="14" y="170" fill="#e8eefc" font-size="14">Unordered queue (fails sometimes)</text>
+<rect x="269.5" y="153" width="49.7" height="24" rx="4" fill="#2a3850"/><text x="294.3" y="169" fill="#d5deef" font-size="12" text-anchor="middle">unclear</text>
+<rect x="322.2" y="153" width="49.7" height="24" rx="4" fill="#2a3850"/><text x="347.0" y="169" fill="#d5deef" font-size="12" text-anchor="middle">unclear</text>
+<rect x="374.8" y="153" width="49.7" height="24" rx="4" fill="#2a3850"/><text x="399.7" y="169" fill="#d5deef" font-size="12" text-anchor="middle">unclear</text>
+<rect x="439.5" y="153" width="49.7" height="24" rx="4" fill="#17335f"/><text x="464.3" y="169" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="492.2" y="153" width="49.7" height="24" rx="4" fill="#17335f"/><text x="517.0" y="169" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="544.8" y="153" width="49.7" height="24" rx="4" fill="#17335f"/><text x="569.7" y="169" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="609.5" y="153" width="155.0" height="24" rx="4" fill="#f97352"/><text x="687.0" y="169" fill="#1c0a04" font-size="12" text-anchor="middle">wrong</text>
+<text x="14" y="200" fill="#e8eefc" font-size="14">Calls an unreachable server</text>
+<rect x="269.5" y="183" width="49.7" height="24" rx="4" fill="#f97352"/><text x="294.3" y="199" fill="#1c0a04" font-size="12" text-anchor="middle">wrong</text>
+<rect x="322.2" y="183" width="49.7" height="24" rx="4" fill="#f97352"/><text x="347.0" y="199" fill="#1c0a04" font-size="12" text-anchor="middle">wrong</text>
+<rect x="374.8" y="183" width="49.7" height="24" rx="4" fill="#f97352"/><text x="399.7" y="199" fill="#1c0a04" font-size="12" text-anchor="middle">wrong</text>
+<rect x="439.5" y="183" width="49.7" height="24" rx="4" fill="#17335f"/><text x="464.3" y="199" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="492.2" y="183" width="49.7" height="24" rx="4" fill="#17335f"/><text x="517.0" y="199" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="544.8" y="183" width="49.7" height="24" rx="4" fill="#17335f"/><text x="569.7" y="199" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="609.5" y="183" width="155.0" height="24" rx="4" fill="#17335f"/><text x="687.0" y="199" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<text x="14" y="230" fill="#e8eefc" font-size="14">Cache shared between tests</text>
+<rect x="269.5" y="213" width="49.7" height="24" rx="4" fill="#17335f"/><text x="294.3" y="229" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="322.2" y="213" width="49.7" height="24" rx="4" fill="#2a3850"/><text x="347.0" y="229" fill="#d5deef" font-size="12" text-anchor="middle">unclear</text>
+<rect x="374.8" y="213" width="49.7" height="24" rx="4" fill="#17335f"/><text x="399.7" y="229" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="439.5" y="213" width="49.7" height="24" rx="4" fill="#17335f"/><text x="464.3" y="229" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="492.2" y="213" width="49.7" height="24" rx="4" fill="#17335f"/><text x="517.0" y="229" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="544.8" y="213" width="49.7" height="24" rx="4" fill="#17335f"/><text x="569.7" y="229" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="609.5" y="213" width="155.0" height="24" rx="4" fill="#17335f"/><text x="687.0" y="229" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<text x="14" y="261" fill="#9fb0cf" font-size="13" font-weight="bold">Flaky test</text>
+<text x="14" y="290" fill="#e8eefc" font-size="14">Set order</text>
+<rect x="269.5" y="273" width="49.7" height="24" rx="4" fill="#17335f"/><text x="294.3" y="289" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="322.2" y="273" width="49.7" height="24" rx="4" fill="#17335f"/><text x="347.0" y="289" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="374.8" y="273" width="49.7" height="24" rx="4" fill="#17335f"/><text x="399.7" y="289" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="439.5" y="273" width="49.7" height="24" rx="4" fill="#17335f"/><text x="464.3" y="289" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="492.2" y="273" width="49.7" height="24" rx="4" fill="#17335f"/><text x="517.0" y="289" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="544.8" y="273" width="49.7" height="24" rx="4" fill="#17335f"/><text x="569.7" y="289" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="609.5" y="273" width="155.0" height="24" rx="4" fill="#17335f"/><text x="687.0" y="289" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<text x="14" y="320" fill="#e8eefc" font-size="14">Random input</text>
+<rect x="269.5" y="303" width="49.7" height="24" rx="4" fill="#2a3850"/><text x="294.3" y="319" fill="#d5deef" font-size="12" text-anchor="middle">unclear</text>
+<rect x="322.2" y="303" width="49.7" height="24" rx="4" fill="#17335f"/><text x="347.0" y="319" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="374.8" y="303" width="49.7" height="24" rx="4" fill="#17335f"/><text x="399.7" y="319" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="439.5" y="303" width="49.7" height="24" rx="4" fill="#17335f"/><text x="464.3" y="319" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="492.2" y="303" width="49.7" height="24" rx="4" fill="#17335f"/><text x="517.0" y="319" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="544.8" y="303" width="49.7" height="24" rx="4" fill="#17335f"/><text x="569.7" y="319" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="609.5" y="303" width="155.0" height="24" rx="4" fill="#17335f"/><text x="687.0" y="319" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<text x="14" y="350" fill="#e8eefc" font-size="14">Race between threads</text>
+<rect x="269.5" y="333" width="49.7" height="24" rx="4" fill="#17335f"/><text x="294.3" y="349" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="322.2" y="333" width="49.7" height="24" rx="4" fill="#17335f"/><text x="347.0" y="349" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="374.8" y="333" width="49.7" height="24" rx="4" fill="#17335f"/><text x="399.7" y="349" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="439.5" y="333" width="49.7" height="24" rx="4" fill="#17335f"/><text x="464.3" y="349" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="492.2" y="333" width="49.7" height="24" rx="4" fill="#17335f"/><text x="517.0" y="349" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="544.8" y="333" width="49.7" height="24" rx="4" fill="#17335f"/><text x="569.7" y="349" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="609.5" y="333" width="155.0" height="24" rx="4" fill="#17335f"/><text x="687.0" y="349" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<text x="14" y="380" fill="#e8eefc" font-size="14">Real clock</text>
+<rect x="269.5" y="363" width="49.7" height="24" rx="4" fill="#17335f"/><text x="294.3" y="379" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="322.2" y="363" width="49.7" height="24" rx="4" fill="#2a3850"/><text x="347.0" y="379" fill="#d5deef" font-size="12" text-anchor="middle">unclear</text>
+<rect x="374.8" y="363" width="49.7" height="24" rx="4" fill="#17335f"/><text x="399.7" y="379" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="439.5" y="363" width="49.7" height="24" rx="4" fill="#17335f"/><text x="464.3" y="379" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="492.2" y="363" width="49.7" height="24" rx="4" fill="#17335f"/><text x="517.0" y="379" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="544.8" y="363" width="49.7" height="24" rx="4" fill="#17335f"/><text x="569.7" y="379" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="609.5" y="363" width="155.0" height="24" rx="4" fill="#f97352"/><text x="687.0" y="379" fill="#1c0a04" font-size="12" text-anchor="middle">wrong</text>
+<text x="14" y="410" fill="#e8eefc" font-size="14">Port clash</text>
+<rect x="269.5" y="393" width="49.7" height="24" rx="4" fill="#17335f"/><text x="294.3" y="409" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="322.2" y="393" width="49.7" height="24" rx="4" fill="#17335f"/><text x="347.0" y="409" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="374.8" y="393" width="49.7" height="24" rx="4" fill="#17335f"/><text x="399.7" y="409" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="439.5" y="393" width="49.7" height="24" rx="4" fill="#17335f"/><text x="464.3" y="409" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="492.2" y="393" width="49.7" height="24" rx="4" fill="#17335f"/><text x="517.0" y="409" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="544.8" y="393" width="49.7" height="24" rx="4" fill="#17335f"/><text x="569.7" y="409" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="609.5" y="393" width="155.0" height="24" rx="4" fill="#f97352"/><text x="687.0" y="409" fill="#1c0a04" font-size="12" text-anchor="middle">wrong</text>
+<text x="14" y="441" fill="#9fb0cf" font-size="13" font-weight="bold">Build machine</text>
+<text x="14" y="470" fill="#e8eefc" font-size="14">Package server not found</text>
+<rect x="269.5" y="453" width="49.7" height="24" rx="4" fill="#17335f"/><text x="294.3" y="469" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="322.2" y="453" width="49.7" height="24" rx="4" fill="#17335f"/><text x="347.0" y="469" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="374.8" y="453" width="49.7" height="24" rx="4" fill="#17335f"/><text x="399.7" y="469" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="439.5" y="453" width="49.7" height="24" rx="4" fill="#17335f"/><text x="464.3" y="469" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="492.2" y="453" width="49.7" height="24" rx="4" fill="#17335f"/><text x="517.0" y="469" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="544.8" y="453" width="49.7" height="24" rx="4" fill="#17335f"/><text x="569.7" y="469" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="609.5" y="453" width="155.0" height="24" rx="4" fill="#f97352"/><text x="687.0" y="469" fill="#1c0a04" font-size="12" text-anchor="middle">wrong</text>
+<text x="14" y="500" fill="#e8eefc" font-size="14">Disk too small</text>
+<rect x="269.5" y="483" width="49.7" height="24" rx="4" fill="#17335f"/><text x="294.3" y="499" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="322.2" y="483" width="49.7" height="24" rx="4" fill="#17335f"/><text x="347.0" y="499" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="374.8" y="483" width="49.7" height="24" rx="4" fill="#17335f"/><text x="399.7" y="499" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="439.5" y="483" width="49.7" height="24" rx="4" fill="#17335f"/><text x="464.3" y="499" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="492.2" y="483" width="49.7" height="24" rx="4" fill="#17335f"/><text x="517.0" y="499" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="544.8" y="483" width="49.7" height="24" rx="4" fill="#17335f"/><text x="569.7" y="499" fill="#cfe3ff" font-size="12" text-anchor="middle">right</text>
+<rect x="609.5" y="483" width="155.0" height="24" rx="4" fill="#f97352"/><text x="687.0" y="499" fill="#1c0a04" font-size="12" text-anchor="middle">wrong</text>
+<text x="14" y="540" fill="#9fb0cf" font-size="13">Each box is one answer. Haiku 5.5; the rerun rule says "flaky" if any of three reruns passes, and "change" if not.</text>
+</svg>

@@ -359,7 +359,7 @@ Keep the review rule with one approval, code owners for `.github/` and the relea
 
 ## What's next
 
-Gates add waiting, and so do slow tests. Part 11 looks at CI/CD when changes multiply: running only the tests a change can break, what that misses, and a staged release that rolls itself back when a health check fails.
+Gates add waiting, and so do slow tests. [Part 11](/blog/ci-cd-for-agents/) looks at CI/CD when changes multiply: running only the tests a change can break, what that misses, and a staged release that rolls itself back when a health check fails.
 
 ## Further reading
 

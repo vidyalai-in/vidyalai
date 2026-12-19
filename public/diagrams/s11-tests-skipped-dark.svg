@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 432" width="780" height="432" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="432" fill="#0b162d"/>
+<line x1="232.0" x2="232.0" y1="34" y2="382" stroke="#22355a" stroke-width="1"/><text x="232.0" y="400" fill="#9fb0cf" font-size="13" text-anchor="middle">0%</text>
+<line x1="336.5" x2="336.5" y1="34" y2="382" stroke="#22355a" stroke-width="1"/><text x="336.5" y="400" fill="#9fb0cf" font-size="13" text-anchor="middle">25%</text>
+<line x1="441.0" x2="441.0" y1="34" y2="382" stroke="#22355a" stroke-width="1"/><text x="441.0" y="400" fill="#9fb0cf" font-size="13" text-anchor="middle">50%</text>
+<line x1="545.5" x2="545.5" y1="34" y2="382" stroke="#22355a" stroke-width="1"/><text x="545.5" y="400" fill="#9fb0cf" font-size="13" text-anchor="middle">75%</text>
+<line x1="650.0" x2="650.0" y1="34" y2="382" stroke="#22355a" stroke-width="1"/><text x="650.0" y="400" fill="#9fb0cf" font-size="13" text-anchor="middle">100%</text>
+<text x="768" y="22" fill="#e8eefc" font-size="13" font-weight="bold" text-anchor="end">Faults missed</text>
+<text x="441.0" y="422" fill="#e8eefc" font-size="14" text-anchor="middle">Tests skipped over 150 commits</text>
+<text x="14" y="57" fill="#e8eefc" font-size="14" font-weight="bold">Click: one shared core</text>
+<text x="14" y="90.0" fill="#e8eefc" font-size="14">Function and full (the script)</text>
+<rect x="232.0" y="75" width="158.0" height="20" rx="3" fill="#38bdf8"/>
+<path d="M359.1 85.0H420.9M359.1 80.0v10M420.9 80.0v10" stroke="#e8eefc" stroke-width="1.6" fill="none"/>
+<text x="768" y="90.0" fill="#e8eefc" font-size="14" text-anchor="end">0 of 129</text>
+<text x="14" y="124.0" fill="#e8eefc" font-size="14">File</text>
+<rect x="232.0" y="109" width="199.4" height="20" rx="3" fill="#38bdf8"/>
+<path d="M404.2 119.0H459.0M404.2 114.0v10M459.0 114.0v10" stroke="#e8eefc" stroke-width="1.6" fill="none"/>
+<text x="768" y="124.0" fill="#e8eefc" font-size="14" text-anchor="end">0 of 129</text>
+<text x="14" y="158.0" fill="#e8eefc" font-size="14">Function</text>
+<rect x="232.0" y="143" width="239.1" height="20" rx="3" fill="#38bdf8"/>
+<path d="M443.1 153.0H498.7M443.1 148.0v10M498.7 148.0v10" stroke="#e8eefc" stroke-width="1.6" fill="none"/>
+<text x="768" y="158.0" fill="#e8eefc" font-size="14" text-anchor="end">0 of 129</text>
+<text x="14" y="192.0" fill="#e8eefc" font-size="14">Edited test files only</text>
+<rect x="232.0" y="177" width="373.7" height="20" rx="3" fill="#f97352"/>
+<path d="M591.9 187.0H617.8M591.9 182.0v10M617.8 182.0v10" stroke="#e8eefc" stroke-width="1.6" fill="none"/>
+<text x="768" y="192.0" fill="#f97352" font-size="14" text-anchor="end" font-weight="bold">27 of 129</text>
+<text x="14" y="227" fill="#e8eefc" font-size="14" font-weight="bold">boltons: independent modules</text>
+<text x="14" y="260.0" fill="#e8eefc" font-size="14">Function and full (the script)</text>
+<rect x="232.0" y="245" width="210.7" height="20" rx="3" fill="#38bdf8"/>
+<path d="M409.6 255.0H475.7M409.6 250.0v10M475.7 250.0v10" stroke="#e8eefc" stroke-width="1.6" fill="none"/>
+<text x="768" y="260.0" fill="#e8eefc" font-size="14" text-anchor="end">0 of 111</text>
+<text x="14" y="294.0" fill="#e8eefc" font-size="14">File</text>
+<rect x="232.0" y="279" width="316.8" height="20" rx="3" fill="#38bdf8"/>
+<path d="M522.1 289.0H574.3M522.1 284.0v10M574.3 284.0v10" stroke="#e8eefc" stroke-width="1.6" fill="none"/>
+<text x="768" y="294.0" fill="#e8eefc" font-size="14" text-anchor="end">0 of 111</text>
+<text x="14" y="328.0" fill="#e8eefc" font-size="14">Function</text>
+<rect x="232.0" y="313" width="323.1" height="20" rx="3" fill="#38bdf8"/>
+<path d="M527.9 323.0H580.2M527.9 318.0v10M580.2 318.0v10" stroke="#e8eefc" stroke-width="1.6" fill="none"/>
+<text x="768" y="328.0" fill="#e8eefc" font-size="14" text-anchor="end">0 of 111</text>
+<text x="14" y="362.0" fill="#e8eefc" font-size="14">Edited test files only</text>
+<rect x="232.0" y="347" width="398.8" height="20" rx="3" fill="#f97352"/>
+<path d="M620.3 357.0H639.5M620.3 352.0v10M639.5 352.0v10" stroke="#e8eefc" stroke-width="1.6" fill="none"/>
+<text x="768" y="362.0" fill="#f97352" font-size="14" text-anchor="end" font-weight="bold">20 of 111</text>
+</svg>

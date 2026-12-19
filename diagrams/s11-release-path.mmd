@@ -1,0 +1,7 @@
+flowchart TD
+    A["Pull request:<br/>tests it can break"] -- "pass, merge" --> B["Main:<br/>all tests, new map"]
+    B -- "pass" --> C["Dev and staging:<br/>health check"]
+    C -- "healthy, approved" --> D["Production<br/>10%, 50%, 100%"]
+    D -- "healthy" --> E["Live"]
+    D -- "errors" --> F["Traffic back to<br/>the old version"]
+    F -- "undo or fix" --> A

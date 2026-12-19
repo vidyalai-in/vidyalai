@@ -5632,7 +5632,7 @@ export const GLOSSARY = [
   {
     id: 'canary',
     term: 'Canary release',
-    match: ['canary', 'canaries', 'canary release', 'canary rollout'],
+    match: ['canary', 'canaries', 'canary release', 'canary rollout', 'staged release', 'staged releases', 'staged rollout'],
     def: 'Releasing a change to a small slice of traffic first and comparing its metrics with the rest before rolling it out further.',
     article: 'prompt-rollback-production',
     source: { title: 'Canarying Releases (Google SRE Workbook)', url: 'https://sre.google/workbook/canarying-releases/' },
@@ -7626,5 +7626,21 @@ export const GLOSSARY = [
     def: 'A standard for signed identity statements. In CI it lets a job prove which repository, branch and commit it runs for, without a stored password.',
     article: 'approval-gates-agents',
     source: { title: 'OpenID Connect (GitHub docs)', url: 'https://docs.github.com/en/actions/concepts/security/openid-connect' },
+  },
+  {
+    id: 'test-impact-analysis',
+    term: 'Test impact analysis',
+    match: ['test impact analysis'],
+    def: 'Working out which tests a change can affect, so that only those have to run.',
+    article: 'ci-cd-for-agents',
+    source: { title: 'Determining affected tests (pytest-testmon)', url: 'https://www.testmon.org/blog/determining-affected-tests/' },
+  },
+  {
+    id: 'merge-queue',
+    term: 'Merge queue',
+    match: ['merge queue', 'merge queues'],
+    def: 'A line of approved changes in which each is tested together with the ones ahead of it before it merges.',
+    article: 'ci-cd-for-agents',
+    source: { title: 'Managing a merge queue (GitHub docs)', url: 'https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue' },
   },
 ];
