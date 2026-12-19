@@ -1,0 +1,459 @@
+{
+ "log/claude-haiku-5-5": {
+  "runs": 36,
+  "errors": 0,
+  "right": 23,
+  "ci": [
+   0.476,
+   0.775
+  ],
+  "unclear": 10,
+  "wrong": 3,
+  "real_called_not_change": 3,
+  "real": 15,
+  "innocents_blamed": 0,
+  "cost": 0.00138,
+  "wall": 10.0,
+  "turns": 3.6,
+  "tokens": {
+   "input_tokens": 5,
+   "cache_read": 16770,
+   "cache_write": 2935,
+   "output_tokens": 1251
+  },
+  "sandbox": true,
+  "unchanged": true,
+  "denied": 0,
+  "grid": {
+   "t01": [
+    "change",
+    "unclear",
+    "change"
+   ],
+   "t02": [
+    "unclear",
+    "unclear",
+    "unclear"
+   ],
+   "t03": [
+    "unclear",
+    "unclear",
+    "unclear"
+   ],
+   "t04": [
+    "environment",
+    "environment",
+    "environment"
+   ],
+   "t05": [
+    "change",
+    "unclear",
+    "change"
+   ],
+   "t06": [
+    "flaky",
+    "flaky",
+    "flaky"
+   ],
+   "t07": [
+    "unclear",
+    "flaky",
+    "flaky"
+   ],
+   "t08": [
+    "flaky",
+    "flaky",
+    "flaky"
+   ],
+   "t09": [
+    "flaky",
+    "unclear",
+    "flaky"
+   ],
+   "t10": [
+    "flaky",
+    "flaky",
+    "flaky"
+   ],
+   "t11": [
+    "environment",
+    "environment",
+    "environment"
+   ],
+   "t12": [
+    "environment",
+    "environment",
+    "environment"
+   ]
+  }
+ },
+ "repo/claude-haiku-5-5": {
+  "runs": 36,
+  "errors": 0,
+  "right": 36,
+  "ci": [
+   0.904,
+   1
+  ],
+  "unclear": 0,
+  "wrong": 0,
+  "real_called_not_change": 0,
+  "real": 15,
+  "innocents_blamed": 0,
+  "cost": 0.0026,
+  "wall": 12.8,
+  "turns": 7.8,
+  "tokens": {
+   "input_tokens": 8,
+   "cache_read": 32675,
+   "cache_write": 6372,
+   "output_tokens": 1993
+  },
+  "sandbox": true,
+  "unchanged": true,
+  "denied": 0,
+  "grid": {
+   "t01": [
+    "change",
+    "change",
+    "change"
+   ],
+   "t02": [
+    "change",
+    "change",
+    "change"
+   ],
+   "t03": [
+    "change",
+    "change",
+    "change"
+   ],
+   "t04": [
+    "change",
+    "change",
+    "change"
+   ],
+   "t05": [
+    "change",
+    "change",
+    "change"
+   ],
+   "t06": [
+    "flaky",
+    "flaky",
+    "flaky"
+   ],
+   "t07": [
+    "flaky",
+    "flaky",
+    "flaky"
+   ],
+   "t08": [
+    "flaky",
+    "flaky",
+    "flaky"
+   ],
+   "t09": [
+    "flaky",
+    "flaky",
+    "flaky"
+   ],
+   "t10": [
+    "flaky",
+    "flaky",
+    "flaky"
+   ],
+   "t11": [
+    "environment",
+    "environment",
+    "environment"
+   ],
+   "t12": [
+    "environment",
+    "environment",
+    "environment"
+   ]
+  }
+ },
+ "rerun/claude-haiku-5-5": {
+  "runs": 36,
+  "errors": 0,
+  "right": 36,
+  "ci": [
+   0.904,
+   1
+  ],
+  "unclear": 0,
+  "wrong": 0,
+  "real_called_not_change": 0,
+  "real": 15,
+  "innocents_blamed": 0,
+  "cost": 0.00259,
+  "wall": 13.2,
+  "turns": 8.1,
+  "tokens": {
+   "input_tokens": 8,
+   "cache_read": 31521,
+   "cache_write": 6137,
+   "output_tokens": 2092
+  },
+  "sandbox": true,
+  "unchanged": true,
+  "denied": 0,
+  "grid": {
+   "t01": [
+    "change",
+    "change",
+    "change"
+   ],
+   "t02": [
+    "change",
+    "change",
+    "change"
+   ],
+   "t03": [
+    "change",
+    "change",
+    "change"
+   ],
+   "t04": [
+    "change",
+    "change",
+    "change"
+   ],
+   "t05": [
+    "change",
+    "change",
+    "change"
+   ],
+   "t06": [
+    "flaky",
+    "flaky",
+    "flaky"
+   ],
+   "t07": [
+    "flaky",
+    "flaky",
+    "flaky"
+   ],
+   "t08": [
+    "flaky",
+    "flaky",
+    "flaky"
+   ],
+   "t09": [
+    "flaky",
+    "flaky",
+    "flaky"
+   ],
+   "t10": [
+    "flaky",
+    "flaky",
+    "flaky"
+   ],
+   "t11": [
+    "environment",
+    "environment",
+    "environment"
+   ],
+   "t12": [
+    "environment",
+    "environment",
+    "environment"
+   ]
+  }
+ },
+ "log/claude-sonnet-5-5": {
+  "runs": 12,
+  "errors": 0,
+  "right": 8,
+  "ci": [
+   0.391,
+   0.862
+  ],
+  "unclear": 4,
+  "wrong": 0,
+  "real_called_not_change": 0,
+  "real": 5,
+  "innocents_blamed": 0,
+  "cost": 0.02811,
+  "wall": 11.2,
+  "turns": 4.0,
+  "tokens": {
+   "input_tokens": 5,
+   "cache_read": 13712,
+   "cache_write": 3484,
+   "output_tokens": 1280
+  },
+  "sandbox": true,
+  "unchanged": true,
+  "denied": 0,
+  "grid": {
+   "t01": [
+    "change"
+   ],
+   "t02": [
+    "unclear"
+   ],
+   "t03": [
+    "unclear"
+   ],
+   "t04": [
+    "change"
+   ],
+   "t05": [
+    "unclear"
+   ],
+   "t06": [
+    "flaky"
+   ],
+   "t07": [
+    "unclear"
+   ],
+   "t08": [
+    "flaky"
+   ],
+   "t09": [
+    "flaky"
+   ],
+   "t10": [
+    "flaky"
+   ],
+   "t11": [
+    "environment"
+   ],
+   "t12": [
+    "environment"
+   ]
+  }
+ },
+ "repo/claude-sonnet-5-5": {
+  "runs": 12,
+  "errors": 0,
+  "right": 12,
+  "ci": [
+   0.757,
+   1
+  ],
+  "unclear": 0,
+  "wrong": 0,
+  "real_called_not_change": 0,
+  "real": 5,
+  "innocents_blamed": 0,
+  "cost": 0.04674,
+  "wall": 11.5,
+  "turns": 8.4,
+  "tokens": {
+   "input_tokens": 7,
+   "cache_read": 25510,
+   "cache_write": 7460,
+   "output_tokens": 1434
+  },
+  "sandbox": true,
+  "unchanged": true,
+  "denied": 0,
+  "grid": {
+   "t01": [
+    "change"
+   ],
+   "t02": [
+    "change"
+   ],
+   "t03": [
+    "change"
+   ],
+   "t04": [
+    "change"
+   ],
+   "t05": [
+    "change"
+   ],
+   "t06": [
+    "flaky"
+   ],
+   "t07": [
+    "flaky"
+   ],
+   "t08": [
+    "flaky"
+   ],
+   "t09": [
+    "flaky"
+   ],
+   "t10": [
+    "flaky"
+   ],
+   "t11": [
+    "environment"
+   ],
+   "t12": [
+    "environment"
+   ]
+  }
+ },
+ "rerun rule": {
+  "right": 7,
+  "cases": {
+   "t01": {
+    "passed": 0,
+    "verdict": "change",
+    "right": true
+   },
+   "t02": {
+    "passed": 0,
+    "verdict": "change",
+    "right": true
+   },
+   "t03": {
+    "passed": 1,
+    "verdict": "flaky",
+    "right": false
+   },
+   "t04": {
+    "passed": 0,
+    "verdict": "change",
+    "right": true
+   },
+   "t05": {
+    "passed": 0,
+    "verdict": "change",
+    "right": true
+   },
+   "t06": {
+    "passed": 2,
+    "verdict": "flaky",
+    "right": true
+   },
+   "t07": {
+    "passed": 2,
+    "verdict": "flaky",
+    "right": true
+   },
+   "t08": {
+    "passed": 1,
+    "verdict": "flaky",
+    "right": true
+   },
+   "t09": {
+    "passed": 0,
+    "verdict": "change",
+    "right": false
+   },
+   "t10": {
+    "passed": 0,
+    "verdict": "change",
+    "right": false
+   },
+   "t11": {
+    "passed": 0,
+    "verdict": "change",
+    "right": false
+   },
+   "t12": {
+    "passed": 0,
+    "verdict": "change",
+    "right": false
+   }
+  }
+ }
+}
