@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="400" fill="#0b162d"/>
+<rect x="190" y="18" width="14" height="14" rx="2" fill="#1f6fb5"/><text x="211" y="30" fill="#e8eefc" font-size="14">Haiku 5.5 (36 runs)</text>
+<rect x="390" y="18" width="14" height="14" rx="2" fill="#b3621f"/><text x="411" y="30" fill="#e8eefc" font-size="14">Sonnet 5.5 (12 runs)</text>
+<line x1="190.0" x2="190.0" y1="52" y2="342" stroke="#22355a" stroke-width="1"/>
+<text x="190.0" y="362" fill="#9fb0cf" font-size="13" text-anchor="middle">0%</text>
+<line x1="321.5" x2="321.5" y1="52" y2="342" stroke="#22355a" stroke-width="1"/>
+<text x="321.5" y="362" fill="#9fb0cf" font-size="13" text-anchor="middle">25%</text>
+<line x1="453.0" x2="453.0" y1="52" y2="342" stroke="#22355a" stroke-width="1"/>
+<text x="453.0" y="362" fill="#9fb0cf" font-size="13" text-anchor="middle">50%</text>
+<line x1="584.5" x2="584.5" y1="52" y2="342" stroke="#22355a" stroke-width="1"/>
+<text x="584.5" y="362" fill="#9fb0cf" font-size="13" text-anchor="middle">75%</text>
+<line x1="716.0" x2="716.0" y1="52" y2="342" stroke="#22355a" stroke-width="1"/>
+<text x="716.0" y="362" fill="#9fb0cf" font-size="13" text-anchor="middle">100%</text>
+<text x="453.0" y="386" fill="#e8eefc" font-size="14" text-anchor="middle">Facts whose hidden test passed (95% interval)</text>
+<text x="178" y="105.0" fill="#e8eefc" font-size="14" text-anchor="end">In the ticket</text>
+<rect x="190" y="64.0" width="501.0" height="30" rx="2" fill="#1f6fb5"/>
+<line x1="654.5" x2="716.0" y1="79.0" y2="79.0" stroke="#e8eefc" stroke-width="2"/>
+<line x1="654.5" x2="654.5" y1="73.0" y2="85.0" stroke="#e8eefc" stroke-width="2"/>
+<line x1="716.0" x2="716.0" y1="73.0" y2="85.0" stroke="#e8eefc" stroke-width="2"/>
+<text x="724.0" y="84.0" fill="#e8eefc" font-size="14" font-weight="bold">95%</text>
+<rect x="190" y="101.0" width="526.0" height="30" rx="2" fill="#b3621f"/>
+<text x="724.0" y="121.0" fill="#e8eefc" font-size="14" font-weight="bold">100%</text>
+<text x="178" y="201.66666666666669" fill="#e8eefc" font-size="14" text-anchor="end">In the repo's policies</text>
+<rect x="190" y="160.66666666666669" width="509.0" height="30" rx="2" fill="#1f6fb5"/>
+<line x1="673.4" x2="716.0" y1="175.66666666666669" y2="175.66666666666669" stroke="#e8eefc" stroke-width="2"/>
+<line x1="673.4" x2="673.4" y1="169.66666666666669" y2="181.66666666666669" stroke="#e8eefc" stroke-width="2"/>
+<line x1="716.0" x2="716.0" y1="169.66666666666669" y2="181.66666666666669" stroke="#e8eefc" stroke-width="2"/>
+<text x="724.0" y="180.66666666666669" fill="#e8eefc" font-size="14" font-weight="bold">97%</text>
+<rect x="190" y="197.66666666666669" width="509.0" height="30" rx="2" fill="#b3621f"/>
+<line x1="661.8" x2="716.0" y1="212.66666666666669" y2="212.66666666666669" stroke="#e8eefc" stroke-width="2"/>
+<line x1="661.8" x2="661.8" y1="206.66666666666669" y2="218.66666666666669" stroke="#e8eefc" stroke-width="2"/>
+<line x1="716.0" x2="716.0" y1="206.66666666666669" y2="218.66666666666669" stroke="#e8eefc" stroke-width="2"/>
+<text x="724.0" y="217.66666666666669" fill="#e8eefc" font-size="14" font-weight="bold">97%</text>
+<text x="178" y="298.33333333333337" fill="#e8eefc" font-size="14" text-anchor="end">Only the requester knew</text>
+<rect x="190" y="257.33333333333337" width="126.8" height="30" rx="2" fill="#1f6fb5"/>
+<line x1="258.9" x2="384.6" y1="272.33333333333337" y2="272.33333333333337" stroke="#e8eefc" stroke-width="2"/>
+<line x1="258.9" x2="258.9" y1="266.33333333333337" y2="278.33333333333337" stroke="#e8eefc" stroke-width="2"/>
+<line x1="384.6" x2="384.6" y1="266.33333333333337" y2="278.33333333333337" stroke="#e8eefc" stroke-width="2"/>
+<text x="392.6" y="277.33333333333337" fill="#e8eefc" font-size="14" font-weight="bold">24%</text>
+<rect x="190" y="294.33333333333337" width="153.8" height="30" rx="2" fill="#b3621f"/>
+<line x1="275.2" x2="410.4" y1="309.33333333333337" y2="309.33333333333337" stroke="#e8eefc" stroke-width="2"/>
+<line x1="275.2" x2="275.2" y1="303.33333333333337" y2="315.33333333333337" stroke="#e8eefc" stroke-width="2"/>
+<line x1="410.4" x2="410.4" y1="303.33333333333337" y2="315.33333333333337" stroke="#e8eefc" stroke-width="2"/>
+<text x="418.4" y="314.33333333333337" fill="#e8eefc" font-size="14" font-weight="bold">29%</text>
+</svg>

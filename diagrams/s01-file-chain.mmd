@@ -1,0 +1,7 @@
+flowchart TD
+    P["Plan<br/>intent.md"] -- "right problem?" --> D["Design<br/>spec.md"]
+    D -- "right rules?" --> B["Build<br/>plan.md, code, tests"]
+    B --> T["Test<br/>results, evals"]
+    T -- "enough proof?" --> R["Deploy<br/>pull request, release"]
+    R -- "safe to ship?" --> M["Maintain<br/>alert, incident record"]
+    M -- "fix it, and when?" --> P

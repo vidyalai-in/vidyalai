@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 1048" width="780" height="1048" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="1048" fill="#ffffff"/>
+<circle cx="24" cy="20" r="5.5" fill="#7a8aa6"/>
+<text x="36" y="24.5" fill="#0b1a33" font-size="13">CI run on the last commit</text>
+<circle cx="354" cy="20" r="5.5" fill="#0b5fd6"/>
+<text x="366" y="24.5" fill="#0b1a33" font-size="13">Ready to first human review</text>
+<circle cx="24" cy="41" r="5.5" fill="#c2570c"/>
+<text x="36" y="45.5" fill="#0b1a33" font-size="13">First review to last approval</text>
+<circle cx="354" cy="41" r="5.5" fill="#0f8a5f"/>
+<text x="366" y="45.5" fill="#0b1a33" font-size="13">Last approval to merge</text>
+<circle cx="24" cy="62" r="5.5" fill="#7c3aed"/>
+<text x="36" y="66.5" fill="#0b1a33" font-size="13">Merge to stable release</text>
+<text x="750" y="24" fill="#4a5b78" font-size="12" text-anchor="end">dot: median, line: to p90</text>
+<line x1="204.5" x2="204.5" y1="86" y2="1004" stroke="#dde5f2"/>
+<text x="204.5" y="1021" fill="#4a5b78" font-size="12" text-anchor="middle">1 min</text>
+<line x1="305.9" x2="305.9" y1="86" y2="1004" stroke="#dde5f2"/>
+<text x="305.9" y="1021" fill="#4a5b78" font-size="12" text-anchor="middle">10 min</text>
+<line x1="384.8" x2="384.8" y1="86" y2="1004" stroke="#dde5f2"/>
+<text x="384.8" y="1021" fill="#4a5b78" font-size="12" text-anchor="middle">1 h</text>
+<line x1="486.2" x2="486.2" y1="86" y2="1004" stroke="#dde5f2"/>
+<text x="486.2" y="1021" fill="#4a5b78" font-size="12" text-anchor="middle">10 h</text>
+<line x1="524.7" x2="524.7" y1="86" y2="1004" stroke="#dde5f2"/>
+<text x="524.7" y="1021" fill="#4a5b78" font-size="12" text-anchor="middle">1 day</text>
+<line x1="610.4" x2="610.4" y1="86" y2="1004" stroke="#dde5f2"/>
+<text x="610.4" y="1021" fill="#4a5b78" font-size="12" text-anchor="middle">1 week</text>
+<line x1="705.0" x2="705.0" y1="86" y2="1004" stroke="#dde5f2"/>
+<text x="705.0" y="1021" fill="#4a5b78" font-size="12" text-anchor="middle">60 days</text>
+<text x="20" y="124" fill="#0b1a33" font-size="13" font-weight="bold">vscode</text>
+<text x="20" y="141" fill="#4a5b78" font-size="11.5">microsoft, n=394</text>
+<line x1="383.0" x2="473.4" y1="102" y2="102" stroke="#7a8aa6" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="383.0" cy="102" r="5.5" fill="#7a8aa6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="481.4" y="106" fill="#4a5b78" font-size="11.5" text-anchor="start">7.5 h</text>
+<line x1="350.4" x2="466.9" y1="123" y2="123" stroke="#0b5fd6" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="350.4" cy="123" r="5.5" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="474.9" y="127" fill="#4a5b78" font-size="11.5" text-anchor="start">6.5 h</text>
+<line x1="182.0" x2="445.4" y1="144" y2="144" stroke="#c2570c" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="182.0" cy="144" r="5.5" fill="#c2570c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="453.4" y="148" fill="#4a5b78" font-size="11.5" text-anchor="start">4.0 h</text>
+<line x1="267.1" x2="441.3" y1="165" y2="165" stroke="#0f8a5f" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="267.1" cy="165" r="5.5" fill="#0f8a5f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="449.3" y="169" fill="#4a5b78" font-size="11.5" text-anchor="start">3.6 h</text>
+<line x1="601.4" x2="616.6" y1="186" y2="186" stroke="#7c3aed" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="601.4" cy="186" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+<text x="624.6" y="190" fill="#4a5b78" font-size="11.5" text-anchor="start">8.1 d</text>
+<line x1="16" x2="750" y1="199" y2="199" stroke="#dde5f2"/>
+<text x="20" y="237" fill="#0b1a33" font-size="13" font-weight="bold">uv</text>
+<text x="20" y="254" fill="#4a5b78" font-size="11.5">astral-sh, n=252</text>
+<line x1="320.4" x2="354.6" y1="215" y2="215" stroke="#7a8aa6" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="320.4" cy="215" r="5.5" fill="#7a8aa6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="362.6" y="219" fill="#4a5b78" font-size="11.5" text-anchor="start">30 min</text>
+<line x1="369.7" x2="550.0" y1="236" y2="236" stroke="#0b5fd6" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="369.7" cy="236" r="5.5" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="558.0" y="240" fill="#4a5b78" font-size="11.5" text-anchor="start">42.6 h</text>
+<line x1="182.0" x2="422.9" y1="257" y2="257" stroke="#c2570c" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="182.0" cy="257" r="5.5" fill="#c2570c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="430.9" y="261" fill="#4a5b78" font-size="11.5" text-anchor="start">2.4 h</text>
+<line x1="356.2" x2="503.4" y1="278" y2="278" stroke="#0f8a5f" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="356.2" cy="278" r="5.5" fill="#0f8a5f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="511.4" y="282" fill="#4a5b78" font-size="11.5" text-anchor="start">14.8 h</text>
+<line x1="528.8" x2="596.8" y1="299" y2="299" stroke="#7c3aed" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="528.8" cy="299" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+<text x="604.8" y="303" fill="#4a5b78" font-size="11.5" text-anchor="start">5.1 d</text>
+<line x1="16" x2="750" y1="312" y2="312" stroke="#dde5f2"/>
+<text x="20" y="350" fill="#0b1a33" font-size="13" font-weight="bold">codex</text>
+<text x="20" y="367" fill="#4a5b78" font-size="11.5">openai, n=136</text>
+<line x1="318.9" x2="361.6" y1="328" y2="328" stroke="#7a8aa6" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="318.9" cy="328" r="5.5" fill="#7a8aa6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="369.6" y="332" fill="#4a5b78" font-size="11.5" text-anchor="start">35 min</text>
+<line x1="414.8" x2="517.0" y1="349" y2="349" stroke="#0b5fd6" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="414.8" cy="349" r="5.5" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="525.0" y="353" fill="#4a5b78" font-size="11.5" text-anchor="start">20.2 h</text>
+<line x1="182.0" x2="416.3" y1="370" y2="370" stroke="#c2570c" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="182.0" cy="370" r="5.5" fill="#c2570c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="424.3" y="374" fill="#4a5b78" font-size="11.5" text-anchor="start">2.0 h</text>
+<line x1="348.2" x2="472.5" y1="391" y2="391" stroke="#0f8a5f" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="348.2" cy="391" r="5.5" fill="#0f8a5f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="480.5" y="395" fill="#4a5b78" font-size="11.5" text-anchor="start">7.3 h</text>
+<line x1="546.7" x2="634.3" y1="412" y2="412" stroke="#7c3aed" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="546.7" cy="412" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+<text x="642.3" y="416" fill="#4a5b78" font-size="11.5" text-anchor="start">12.0 d</text>
+<line x1="16" x2="750" y1="425" y2="425" stroke="#dde5f2"/>
+<text x="20" y="463" fill="#0b1a33" font-size="13" font-weight="bold">core</text>
+<text x="20" y="480" fill="#4a5b78" font-size="11.5">home-assistant, n=489</text>
+<line x1="322.3" x2="512.2" y1="441" y2="441" stroke="#7a8aa6" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="322.3" cy="441" r="5.5" fill="#7a8aa6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="520.2" y="445" fill="#4a5b78" font-size="11.5" text-anchor="start">18.1 h</text>
+<line x1="419.2" x2="586.6" y1="462" y2="462" stroke="#0b5fd6" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="419.2" cy="462" r="5.5" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="594.6" y="466" fill="#4a5b78" font-size="11.5" text-anchor="start">4.1 d</text>
+<line x1="182.0" x2="549.0" y1="483" y2="483" stroke="#c2570c" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="182.0" cy="483" r="5.5" fill="#c2570c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="557.0" y="487" fill="#4a5b78" font-size="11.5" text-anchor="start">41.7 h</text>
+<line x1="182.0" x2="364.6" y1="504" y2="504" stroke="#0f8a5f" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="182.0" cy="504" r="5.5" fill="#0f8a5f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="372.6" y="508" fill="#4a5b78" font-size="11.5" text-anchor="start">38 min</text>
+<line x1="660.2" x2="679.1" y1="525" y2="525" stroke="#7c3aed" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="660.2" cy="525" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+<text x="687.1" y="529" fill="#4a5b78" font-size="11.5" text-anchor="start">33.3 d</text>
+<line x1="16" x2="750" y1="538" y2="538" stroke="#dde5f2"/>
+<text x="20" y="576" fill="#0b1a33" font-size="13" font-weight="bold">sqlglot</text>
+<text x="20" y="593" fill="#4a5b78" font-size="11.5">tobymao, n=455</text>
+<line x1="285.1" x2="355.5" y1="554" y2="554" stroke="#7a8aa6" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="285.1" cy="554" r="5.5" fill="#7a8aa6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="363.5" y="558" fill="#4a5b78" font-size="11.5" text-anchor="start">31 min</text>
+<line x1="428.8" x2="538.9" y1="575" y2="575" stroke="#0b5fd6" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="428.8" cy="575" r="5.5" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="546.9" y="579" fill="#4a5b78" font-size="11.5" text-anchor="start">33.1 h</text>
+<line x1="182.0" x2="517.2" y1="596" y2="596" stroke="#c2570c" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="182.0" cy="596" r="5.5" fill="#c2570c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="525.2" y="600" fill="#4a5b78" font-size="11.5" text-anchor="start">20.2 h</text>
+<line x1="182.0" x2="432.0" y1="617" y2="617" stroke="#0f8a5f" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="182.0" cy="617" r="5.5" fill="#0f8a5f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="440.0" y="621" fill="#4a5b78" font-size="11.5" text-anchor="start">2.9 h</text>
+<line x1="584.6" x2="648.8" y1="638" y2="638" stroke="#7c3aed" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="584.6" cy="638" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+<text x="656.8" y="642" fill="#4a5b78" font-size="11.5" text-anchor="start">16.8 d</text>
+<line x1="16" x2="750" y1="651" y2="651" stroke="#dde5f2"/>
+<text x="20" y="689" fill="#0b1a33" font-size="13" font-weight="bold">runtime</text>
+<text x="20" y="706" fill="#4a5b78" font-size="11.5">dotnet, n=317</text>
+<line x1="445.1" x2="553.4" y1="667" y2="667" stroke="#7a8aa6" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="445.1" cy="667" r="5.5" fill="#7a8aa6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="561.4" y="671" fill="#4a5b78" font-size="11.5" text-anchor="start">46.1 h</text>
+<line x1="459.2" x2="588.8" y1="688" y2="688" stroke="#0b5fd6" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="459.2" cy="688" r="5.5" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="596.8" y="692" fill="#4a5b78" font-size="11.5" text-anchor="start">4.3 d</text>
+<line x1="182.0" x2="602.7" y1="709" y2="709" stroke="#c2570c" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="182.0" cy="709" r="5.5" fill="#c2570c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="610.7" y="713" fill="#4a5b78" font-size="11.5" text-anchor="start">5.9 d</text>
+<line x1="428.4" x2="524.7" y1="730" y2="730" stroke="#0f8a5f" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="428.4" cy="730" r="5.5" fill="#0f8a5f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="532.7" y="734" fill="#4a5b78" font-size="11.5" text-anchor="start">24.0 h</text>
+<text x="750" y="755" fill="#7c3aed" font-size="12" text-anchor="end">over half not yet in a stable release</text>
+<line x1="16" x2="750" y1="764" y2="764" stroke="#dde5f2"/>
+<text x="20" y="802" fill="#0b1a33" font-size="13" font-weight="bold">prometheus</text>
+<text x="20" y="819" fill="#4a5b78" font-size="11.5">prometheus, n=222</text>
+<line x1="350.5" x2="509.1" y1="780" y2="780" stroke="#7a8aa6" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="350.5" cy="780" r="5.5" fill="#7a8aa6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="517.1" y="784" fill="#4a5b78" font-size="11.5" text-anchor="start">16.9 h</text>
+<line x1="518.9" x2="623.0" y1="801" y2="801" stroke="#0b5fd6" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="518.9" cy="801" r="5.5" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="631.0" y="805" fill="#4a5b78" font-size="11.5" text-anchor="start">9.3 d</text>
+<line x1="182.0" x2="637.8" y1="822" y2="822" stroke="#c2570c" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="182.0" cy="822" r="5.5" fill="#c2570c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="645.8" y="826" fill="#4a5b78" font-size="11.5" text-anchor="start">13.1 d</text>
+<line x1="275.2" x2="535.8" y1="843" y2="843" stroke="#0f8a5f" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="275.2" cy="843" r="5.5" fill="#0f8a5f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="543.8" y="847" fill="#4a5b78" font-size="11.5" text-anchor="start">30.9 h</text>
+<line x1="689.3" x2="750.0" y1="864" y2="864" stroke="#7c3aed" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="689.3" cy="864" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+<text x="748.0" y="855" fill="#4a5b78" font-size="11.5" text-anchor="end">p90 not reached</text>
+<line x1="16" x2="750" y1="877" y2="877" stroke="#dde5f2"/>
+<text x="20" y="915" fill="#0b1a33" font-size="13" font-weight="bold">pandas</text>
+<text x="20" y="932" fill="#4a5b78" font-size="11.5">pandas-dev, n=363</text>
+<line x1="385.4" x2="437.5" y1="893" y2="893" stroke="#7a8aa6" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="385.4" cy="893" r="5.5" fill="#7a8aa6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="445.5" y="897" fill="#4a5b78" font-size="11.5" text-anchor="start">3.3 h</text>
+<line x1="523.0" x2="617.8" y1="914" y2="914" stroke="#0b5fd6" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="523.0" cy="914" r="5.5" fill="#0b5fd6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="625.8" y="918" fill="#4a5b78" font-size="11.5" text-anchor="start">8.3 d</text>
+<line x1="182.0" x2="629.6" y1="935" y2="935" stroke="#c2570c" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="182.0" cy="935" r="5.5" fill="#c2570c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="637.6" y="939" fill="#4a5b78" font-size="11.5" text-anchor="start">10.8 d</text>
+<line x1="182.0" x2="523.2" y1="956" y2="956" stroke="#0f8a5f" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="182.0" cy="956" r="5.5" fill="#0f8a5f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="531.2" y="960" fill="#4a5b78" font-size="11.5" text-anchor="start">23.2 h</text>
+<line x1="723.2" x2="750.0" y1="977" y2="977" stroke="#7c3aed" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+<circle cx="723.2" cy="977" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+<text x="748.0" y="968" fill="#4a5b78" font-size="11.5" text-anchor="end">p90 not reached</text>
+<text x="466.0" y="1040" fill="#0b1a33" font-size="13.5" text-anchor="middle">Calendar time (log scale; under 36 seconds drawn at the left edge)</text></svg>

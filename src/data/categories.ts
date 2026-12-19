@@ -48,6 +48,12 @@ export const CATEGORIES = [
     icon: 'terminal',
   },
   {
+    slug: 'software-delivery',
+    name: 'Software Delivery',
+    blurb: 'Shipping software when agents write most of the code: bottlenecks, intent and specs, plans, tests, review, approval gates, CI/CD, incidents and rollout, measured on one sample app.',
+    icon: 'loop',
+  },
+  {
     slug: 'ai-frontiers',
     name: 'AI Frontiers',
     blurb: 'New papers and model releases, explained from the primary sources: what was done, what the evidence shows, and what is still unproven.',

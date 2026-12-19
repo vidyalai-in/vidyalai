@@ -271,3 +271,55 @@ plugins, hooks or MCP servers.
 Sources: code.claude.com/docs (index at `llms.txt`), the Anthropic Academy courses (Claude Code 101, Claude
 Code in Action, Introduction to subagents, Introduction to agent skills), Anthropic engineering posts, the
 METR study and its 2026 update, official leaderboards only, opencode.ai/docs, and the Java SDK's own docs.
+
+## The AI-Native SDLC: From Intent to Production (16 parts)
+
+Series slug `ai-native-sdlc`, short name "AI SDLC", file prefix `s`, category `software-delivery` (new). The 13th
+series, planned 2026-12-19. It covers how software delivery changes when agents write most of the code: the
+process, with Claude Code as the worked example. Tool features stay in Coding Agents in Practice: link, do not
+repeat (overlap table below). pubDates run on odd days from 2027-01-01 to 2027-01-31; each part is pushed, in
+order, as it finishes, even when its pubDate is still ahead.
+
+Demos share one sample app, a library-loans service, with a frozen set of change requests, each with a hidden
+fact sheet and hidden acceptance tests (`code/ai-native-sdlc/`). Claude runs use the claude-code lab runner on a
+subscription login; no API spend is planned. Parts 9-11 and 16 use a throwaway GitHub repo.
+
+| # | pubDate | Title (working) | Slug | Covers | Measured demo | Status |
+|---|---|---|---|---|---|---|
+| 1 | Jan 1 | What Is an AI-Native SDLC? | `ai-native-sdlc-explained` | Six stages; the file chain intent → spec → plan → PR → release → alert; what the evidence says; other frameworks | Sample app baseline: each change request given as one line, scored on hidden acceptance tests | Published 2026-12-19 |
+| 2 | Jan 3 | Find Your Bottleneck | `sdlc-bottleneck` | Mapping wait vs work time per stage; crawl/walk/run; choosing the first fix | PR history of 6-8 open-source repos, stage by stage, plus a queue simulation: code 5x faster, review unchanged | Published 2026-12-19 |
+| 3 | Jan 5 | Measuring Delivery | `ai-delivery-metrics` | One speed and one quality number; DORA metrics; why PR counts mislead; revert-rate definitions | The same repos ranked under different metric definitions: how often the answer flips | Published 2026-12-19 |
+| 4 | Jan 7 | Capturing Intent | `intent-md` | `intent.md`, interviewing the requester, open questions, the product owner's role | One-shot vs interview against a simulated requester with a hidden fact sheet: constraints captured | Planned |
+| 5 | Jan 9 | From Intent to Spec | `spec-driven-development` | Numbered requirements, acceptance criteria, policies as skills, conflicting policies; the ESEM 2026 null result | One-liner vs intent vs spec: acceptance tests passed, cost; planted policy conflicts spotted | Planned |
+| 6 | Jan 11 | Building to a Plan | `plan-as-contract` | `plan.md` as contract, small batches, drift, one source of truth | Diff vs plan across runs: undeclared files, missed requirements, with and without a drift check | Planned |
+| 7 | Jan 13 | Tests as Proof | `verifying-agent-code` | Definition of done, failing test first, protected tests, what green means | Mutation score of agent-written tests; how often a fix edits the test instead | Planned |
+| 8 | Jan 15 | Evals for Your Agent Setup | `agent-config-evals` | Evals in CI when CLAUDE.md, skills, hooks or model change; incident to permanent case; `/eval-builder` | Seeded bad config changes: share caught by task count and repeats, cost per gate run | Planned |
+| 9 | Jan 17 | Code Review at Agent Speed | `risk-tiered-code-review` | Risk tiers, `REVIEW.md`, shadow mode, when fewer approvals are safe | Risk classifier in shadow mode on real merged PRs, including later-reverted ones: share fast-tracked, bad PRs let through | Planned |
+| 10 | Jan 19 | Approval Gates That Hold | `approval-gates-agents` | Branch protection, code owners, environments, release hooks, separation of duties | GitHub repo: a list of bypass attempts against each layer, and which ones hold | Planned |
+| 11 | Jan 21 | CI/CD When Changes Multiply | `ci-cd-for-agents` | Test impact analysis, flaky tests, agent CI triage, per-environment deploy tools, rollback | Test selection replayed on real commit history: tests skipped vs failures missed; one staged release and rollback | Planned |
+| 12 | Jan 23 | From Incident Back to Intent | `incident-to-intent` | Control bands, drift rules, read-only diagnosis, runbooks, on-call agents | Simulated service with seeded faults: false alarms, detection delay, correct diagnoses | Planned |
+| 13 | Jan 25 | Securing the Agent Pipeline | `securing-ai-sdlc` | Threat model by stage, untrusted tickets and PR text, agent identity, scoped tokens, audit trail | Harmless planted instructions in tickets, PRs and logs: what each stage's controls stop | Planned |
+| 14 | Jan 27 | Legacy Code and Monorepos | `ai-sdlc-legacy-code` | Repo maps, per-area commands, characterization tests first, choosing a safe start | Change tasks on a large open-source repo with and without a repo map: success, tokens | Planned |
+| 15 | Jan 29 | Roles and a 30-Day Rollout | `ai-sdlc-rollout` | Who owns what, pilot team, expand/hold/stop, sharing standards | How many PRs a pilot needs before a change in revert rate is visible (simulation) | Planned |
+| 16 | Jan 31 | The Whole Loop, Measured | `ai-native-sdlc-playbook` | One change from intent to incident and back; templates; series review | Full loop vs one-shot on held-back change requests: quality, cost, time, human decisions | Planned |
+
+### Overlap with earlier series
+
+| Topic in the course/article | Already covered in | What the new series does |
+|---|---|---|
+| Plan mode | Claude Code 2 | Links to it. Adds `plan.md` as a committed contract, and checks the diff against it |
+| CLAUDE.md, skills, hooks | Claude Code 3, 6, 8 | Links. Adds policies with owners, and where each rule must be enforced |
+| Parallel sessions, subagents | Claude Code 7, 12 | Links only; no new part |
+| Feedback loop, "give it a check" | Claude Code 2, 8 | Links. Adds whether the agent's own tests prove anything |
+| Evals, error bars, repeat runs | Agentic AI 11, Evals 3 and 11, System Design 15 | Links. Adds evals as a gate on agent config changes |
+| AI review finding bugs | Claude Code 11 (20 PRs, planted bugs) | Doesn't re-measure detection. Adds who must approve what, and shadow mode |
+| Permissions, sandbox, injection | Claude Code 5, Agentic AI 13, System Design 17 | Links. Adds release gates, identity and audit trail |
+| Rollback, incidents | System Design 24 (prompt rollback) | Links. Adds agent-run code deploys and incident to `intent.md` |
+| Managed settings, telemetry, cost | Claude Code 16 | Links. Adds delivery metrics and team rollout |
+| Does AI speed developers up (METR) | Claude Code 1 | One-line recap and link |
+
+**Highest overlap risk:** Parts 6, 8 and 13. Their briefs must list the older article's headings and say what is new.
+
+Sources: the Claude Academy course "The AI-native SDLC playbook", the claude.com playbook (2026-08-21) and "path to an
+AI-native SDLC" (2026-12-17) articles, code.claude.com/docs, company practice reports (labeled as
+company-reported), DORA, the Harvard 655-firm working paper, the ESEM 2026 spec study and recent arXiv work.

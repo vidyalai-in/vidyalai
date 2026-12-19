@@ -16,6 +16,7 @@ Every post belongs to one series (`src/data/series.mjs`):
 | Agentic AI: How AI Agents Work | `agentic-ai` | `a` | 16 | [Explainer](#explainer-template-fundamentals-and-inference), plus [API experiments](#api-experiments-agentic-ai-and-evals-series) |
 | AI Frontiers: What's New in AI, Explained | `ai-frontiers` | `n` | 16 | [Explainer](#explainer-template-fundamentals-and-inference), plus [AI Frontiers rules](#research-news-ai-frontiers-series) |
 | Coding Agents in Practice: Mastering Claude Code | `claude-code` | `c` | 16 | [Explainer](#explainer-template-fundamentals-and-inference), plus [coding-agent experiments](#coding-agent-experiments-claude-code-series) |
+| The AI-Native SDLC: From Intent to Production | `ai-native-sdlc` | `s` | 16 | [Explainer](#explainer-template-fundamentals-and-inference), plus [delivery experiments](#delivery-experiments-ai-native-sdlc-series) |
 
 LLM System Design posts are standalone engineering articles, each built from one answer in the
 "LLM System Design Answers" Google Docs. Repo Markdown is the source of truth: the website builds
@@ -69,6 +70,7 @@ Category slugs:
 | `cost-latency-serving` | Cost, Latency & Serving | 6, 7, 8, 9, 21 |
 | `agents-tool-use` | Agents & Tool Use | 10, 11, 12, 13; Agentic AI series |
 | `coding-agents` | Coding Agents | Coding Agents in Practice series |
+| `software-delivery` | Software Delivery | The AI-Native SDLC series |
 | `evaluation-reliability` | Evaluation & Reliability | 14, 15, 16 |
 | `security-privacy` | Security & Privacy | 17, 18 |
 | `fine-tuning` | Fine-tuning & Adaptation | 19, 20 |
@@ -266,6 +268,23 @@ what it changes.
 - Effectiveness claims (productivity studies, leaderboards) come from the primary source, with its
   date and setup; aggregator numbers are not used.
 - Each part ends `## Further reading` with the matching Anthropic Academy lesson where one exists.
+
+### Delivery experiments (AI-Native SDLC series)
+
+Each part covers one stage or concern of software delivery with coding agents, and measures one claim about it.
+The [coding-agent experiments](#coding-agent-experiments-claude-code-series) rules apply, plus:
+
+- Same three extra H2s: `## Try it`, `## When to use it and when not`, `## Setup checklist`. The checklist
+  includes one copy-pasteable template file (an `intent.md`, a `REVIEW.md`, a policy script...) written for
+  this series, never copied from a vendor's course, and a short "For a team of three to five" note saying what to skip.
+- The process comes first and the tool second: say what applies to any coding agent, then show it in Claude Code.
+- Tool features already covered in Coding Agents in Practice are linked, not re-explained. Check the overlap
+  table in `SERIES-PLAN.md`.
+- Numbers from a company about itself are introduced as such in the same sentence ("Intercom reports...").
+  Observational studies are described as associations, not effects.
+- Products that were not run (managed Code Review, PR Steward, Claude Approvals, managed Claude Security, Claude
+  Tag) are described from their docs and marked "not run for this article".
+- Hidden fact sheets and acceptance tests never enter a work dir before grading.
 
 ## Voice and tone
 

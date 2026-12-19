@@ -111,6 +111,15 @@ export const SERIES = [
     filePrefix: 'c',
   },
   {
+    slug: 'ai-native-sdlc',
+    name: 'The AI-Native SDLC: From Intent to Production',
+    short: 'AI SDLC',
+    blurb:
+      'How software delivery changes when agents write most of the code, measured on one sample app: finding the bottleneck, intent and spec files, plans, tests as proof, evals, risk-tiered review, approval gates, CI/CD, incidents, security, legacy code and rollout.',
+    total: 16,
+    filePrefix: 's',
+  },
+  {
     slug: 'ai-frontiers',
     name: "AI Frontiers: What's New in AI, Explained",
     short: 'Frontiers',

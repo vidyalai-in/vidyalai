@@ -358,7 +358,7 @@ To rerun this part's demo with your own `claude` login (or your own API key, whi
 
 This is the last part of Coding Agents in Practice. The series' lab logged more than 2,300 headless Claude Code sessions, calibration runs included, and most of its resolved-rate comparisons ended in "no clear difference" while cost and time moved a lot. The test that counts is your own backlog: pick three tasks, run them with your current setup and with one change from the table above, and compare the resolved count, the turns and the cost.
 
-The docs at code.claude.com change every few days: check a feature's page before you rely on it, and note your `claude --version`. If you want the mechanics underneath, the [Agentic AI](/blog/what-is-an-ai-agent/) series builds agents from the raw API, and [Measuring LLMs](/blog/why-llm-evals-are-hard/) covers how to run evaluations that keep you honest.
+The docs at code.claude.com change every few days: check a feature's page before you rely on it, and note your `claude --version`. If you want the mechanics underneath, the [Agentic AI](/blog/what-is-an-ai-agent/) series builds agents from the raw API, and [Measuring LLMs](/blog/why-llm-evals-are-hard/) covers how to run evaluations that keep you honest. For the process around the agent, from the request to the release, the next series is [The AI-Native SDLC](/blog/ai-native-sdlc-explained/).
 
 ## Further reading
 
