@@ -1,0 +1,7 @@
+flowchart TD
+  A["Before day 1: owners, baseline,<br/>target and stop line in rollout.md"] --> B["Days 1 to 30: one team,<br/>stop line checked weekly"]
+  B --> D{"Day 30<br/>review"}
+  D -->|"stop line crossed"| S["Stop: find the<br/>cause and fix it"]
+  D -->|"under half the gain"| H["Hold: same team,<br/>30 more days"]
+  D -->|"half the gain or more"| E["Expand: three<br/>more teams join"]
+  E --> F["Day 60: apply the<br/>same rules again"]

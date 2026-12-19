@@ -331,7 +331,7 @@ Independent evidence on maps is weaker than the advice suggests. [A 2026 study](
 
 ## What's next
 
-The practices in this series now need people to own them. Part 15 covers who does what, how to run a 30-day pilot with one team, and how many pull requests it takes before a change in your numbers means anything.
+The practices in this series now need people to own them. [Part 15](/blog/ai-sdlc-rollout/) covers who does what, how to run a 30-day pilot with one team, and how many pull requests it takes before a change in your numbers means anything.
 
 ## Further reading
 

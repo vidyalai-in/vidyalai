@@ -7715,4 +7715,12 @@ export const GLOSSARY = [
     article: 'ai-sdlc-legacy-code',
     source: { title: 'Parallel Change (martinfowler.com)', url: 'https://martinfowler.com/bliki/ParallelChange.html' },
   },
+  {
+    id: 'sequential-test',
+    term: 'Sequential test',
+    match: ['sequential test', 'sequential tests'],
+    def: 'A statistical test built to be checked again and again as results arrive, without the extra false alarms that repeating an ordinary test causes.',
+    article: 'ai-sdlc-rollout',
+    source: { title: 'Sequential Tests of Statistical Hypotheses (Wald, 1945)', url: 'https://doi.org/10.1214/aoms/1177731118' },
+  },
 ];

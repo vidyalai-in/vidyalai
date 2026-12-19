@@ -150,7 +150,7 @@ Comparing different projects is something DORA's guide warns against. The compar
 
 Only home-assistant/core gave the same answer under all eight speed definitions: faster. In the other six, at least one definition said better and another said worse. In vscode, merged PRs per author clearly rose while the mean time to merge clearly got longer, so "we sped up" and "we slowed down" are both defensible there.
 
-Of 56 quality comparisons, 5 were clear. Four months of history from these projects couldn't tell, under most definitions, whether changes had become safer. Part 15 works out how many PRs a team needs before a change in revert rate becomes visible.
+Of 56 quality comparisons, 5 were clear. Four months of history from these projects couldn't tell, under most definitions, whether changes had become safer. [Part 15](/blog/ai-sdlc-rollout/) works out how many PRs a team needs before a change in revert rate becomes visible.
 
 home-assistant/core also shows why volume belongs next to quality. Its reverts per week clearly rose, from 0.3 to 1.4. Its reverts per 1,000 changes went from 1.0 to 2.2, which wasn't clear, partly because it merged nearly twice as many changes per week.
 

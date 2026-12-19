@@ -268,7 +268,7 @@ Keep the policies and the "Rules I chose" report. Skip `spec.md` and `plan.md` u
 | 12 | [From incident back to intent](/blog/incident-to-intent/) | Maintain |
 | 13 | [Securing the agent pipeline](/blog/securing-ai-sdlc/) | All |
 | 14 | [Legacy code and monorepos](/blog/ai-sdlc-legacy-code/) | Build |
-| 15 | Roles and a 30-day rollout | All |
+| 15 | [Roles and a 30-day rollout](/blog/ai-sdlc-rollout/) | All |
 | 16 | The whole loop, measured | All |
 
 ## Common misconceptions

@@ -190,7 +190,7 @@ Keep one person on every change when:
 
 ### Noticing that fewer approvals aren't safe
 
-Tag every merged change with its tier, and count reverts and repairs per tier. One bad change in the low tier is a reason to read that change and ask which rule would have caught it. Several in a short time are a reason to send the tier back to shadow mode. Part 15 gives a stop line, a number of reverts for each number of merged changes that a healthy team is unlikely to reach.
+Tag every merged change with its tier, and count reverts and repairs per tier. One bad change in the low tier is a reason to read that change and ask which rule would have caught it. Several in a short time are a reason to send the tier back to shadow mode. [Part 15](/blog/ai-sdlc-rollout/) gives a stop line, a number of reverts for each number of merged changes that a healthy team is unlikely to reach.
 
 Keep a random sample too. If a person still reviews one low-tier change in twenty, chosen by lot, you'll find mistakes that never became a revert.
 
