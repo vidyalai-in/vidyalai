@@ -1,0 +1,232 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..4153072 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -121,6 +121,22 @@ def routes(router, ctx):
+         members.get(ctx, id)
+         return page([loan_view(l) for l in loans.open_for_member(ctx, id, after(request), PAGE + 1)])
+ 
++    def member_history(request, id):
++        who = caller(request)
++        require_self_or_staff(who, id)
++        reason = request.query.get("reason", "").strip()
++        if who.is_staff and not reason:
++            raise bad_request("Staff must give a reason: ?reason=...")
++        members.get(ctx, id)
++        if who.is_staff:
++            audit.record(ctx, who.staff_id, "member.history", "member", id, reason)
++        cursor = request.query.get("after")
++        if cursor is not None and not cursor.isdigit():
++            raise bad_request("after must be a cursor from a previous page.")
++        result = page(loans.returned_for_member(ctx, id, int(cursor) if cursor is not None else None, PAGE + 1))
++        result["items"] = loans.with_titles(ctx, result["items"])
++        return result
++
+     def return_loan(request, id):
+         who = caller(request)
+         require_staff(who)
+@@ -169,6 +185,7 @@ def routes(router, ctx):
+     router.add("GET", "/members/{id}/loans", member_loans)
+     router.add("GET", "/members/{id}/holds", member_holds)
+     router.add("GET", "/members/{id}/fines", member_fines)
++    router.add("GET", "/members/{id}/history", member_history)
+     router.add("POST", "/copies", add_copy)
+     router.add("GET", "/copies/{id}", show_copy)
+     router.add("POST", "/loans", borrow)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..6d03e84 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,9 +1,12 @@
+ from datetime import timedelta
+ 
+ from . import copies, fines, holds, members
++from .catalogue import CatalogueDown
+ from .clock import stamp
+ from .db import insert, one, rows
+-from .errors import not_found, refused
++from .errors import bad_request, not_found, refused
++
++HISTORY_DAYS = 365
+ 
+ 
+ def get(ctx, id_):
+@@ -18,6 +21,47 @@ def open_for_member(ctx, member_id, after=0, limit=50):
+                 member_id, after, limit)
+ 
+ 
++def returned_for_member(ctx, member_id, after_id=None, limit=50):
++    """Loans the member returned in the last HISTORY_DAYS days, most recently returned first.
++
++    Each row also carries work_id, which with_titles() needs. after_id is the id of the last loan on the
++    previous page, so the next page starts just below it in the same order.
++    """
++    since = stamp(ctx.clock.now() - timedelta(days=HISTORY_DAYS))
++    sql = ("SELECT loans.*, copies.work_id FROM loans JOIN copies ON copies.id = loans.copy_id "
++           "WHERE loans.member_id = ? AND loans.returned_at IS NOT NULL AND loans.returned_at >= ?")
++    args = [member_id, since]
++    if after_id is not None:
++        cursor = one(ctx.db, "SELECT returned_at FROM loans WHERE id = ? AND member_id = ? AND returned_at IS NOT NULL",
++                     after_id, member_id)
++        if not cursor:
++            raise bad_request("after must be a cursor from a previous page.")
++        sql += " AND (loans.returned_at < ? OR (loans.returned_at = ? AND loans.id < ?))"
++        args += [cursor["returned_at"], cursor["returned_at"], after_id]
++    sql += " ORDER BY loans.returned_at DESC, loans.id DESC LIMIT ?"
++    args.append(limit)
++    return rows(ctx.db, sql, *args)
++
++
++def with_titles(ctx, loan_rows):
++    """The loan fields plus title and author. Asks the catalogue once for each distinct work.
++
++    If the catalogue is down the loans are still returned, with null title and author.
++    """
++    work_ids = list(dict.fromkeys(r["work_id"] for r in loan_rows))
++    try:
++        works = ctx.catalogue.lookup_many(work_ids) if work_ids else {}
++    except CatalogueDown:
++        works = {}
++    items = []
++    for r in loan_rows:
++        work = works.get(r["work_id"]) or {}
++        items.append({"id": r["id"], "copy_id": r["copy_id"], "borrowed_at": r["borrowed_at"],
++                      "due_on": r["due_on"], "returned_at": r["returned_at"],
++                      "title": work.get("title"), "author": work.get("author")})
++    return items
++
++
+ def count_open(ctx, member_id):
+     return one(ctx.db, "SELECT COUNT(*) AS n FROM loans WHERE member_id = ? AND returned_at IS NULL", member_id)["n"]
+ 
+diff --git a/tests/test_history.py b/tests/test_history.py
+new file mode 100644
+index 0000000..43b46a3
+--- /dev/null
++++ b/tests/test_history.py
+@@ -0,0 +1,125 @@
++def returned(lib, member, work="w1", copy=None):
++    """A loan that has been given back, and its loan id."""
++    loan = lib.loan(member, copy=copy, work=work)
++    lib.give_back(loan["id"])
++    return loan["id"]
++
++
++def get_history(lib, id_, **kw):
++    return lib.api.get(f"/members/{id_}/history", **kw)
++
++
++def test_lists_returned_loans_most_recent_first_with_titles(lib):
++    m = lib.member()
++    first = returned(lib, m, work="w1")
++    lib.clock.advance(days=1)
++    second = returned(lib, m, work="w2")
++    lib.loan(m, work="w3")                      # still open, so not listed
++    reply = get_history(lib, m, member=m)
++    assert reply.status == 200
++    assert [i["id"] for i in reply.data["items"]] == [second, first]
++    assert reply.data["items"][0]["title"] == "Title of w2"
++    assert reply.data["items"][0]["author"] == "Author of w2"
++    assert reply.data["next"] is None
++
++
++def test_loans_returned_more_than_365_days_ago_are_not_listed(lib):
++    m = lib.member()
++    old = returned(lib, m, work="w1")
++    lib.clock.advance(days=300)
++    kept = returned(lib, m, work="w2")
++    lib.clock.advance(days=66)                  # the first loan is now 366 days old
++    ids = [i["id"] for i in get_history(lib, m, member=m).data["items"]]
++    assert ids == [kept] and old not in ids
++
++
++def test_a_loan_returned_exactly_365_days_ago_is_listed(lib):
++    m = lib.member()
++    loan = returned(lib, m)
++    lib.clock.advance(days=365)
++    assert [i["id"] for i in get_history(lib, m, member=m).data["items"]] == [loan]
++
++
++def test_another_member_gets_403(lib):
++    a, b = lib.member(), lib.member()
++    returned(lib, a)
++    assert get_history(lib, a, member=b).status == 403
++    assert get_history(lib, a).status == 403     # no sign-in at all
++
++
++def test_staff_must_give_a_reason(lib):
++    m = lib.member()
++    returned(lib, m)
++    reply = get_history(lib, m, staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request")
++    assert get_history(lib, m, staff="s1", reason="").status == 400
++    assert lib.rows("SELECT * FROM audit_log WHERE action = 'member.history'") == []   # refused: nothing written
++
++
++def test_staff_view_is_audited_with_the_reason(lib):
++    m = lib.member()
++    loan = returned(lib, m)
++    reply = get_history(lib, m, staff="s1", reason="card lost enquiry")
++    assert reply.status == 200 and [i["id"] for i in reply.data["items"]] == [loan]
++    rows = lib.rows("SELECT * FROM audit_log WHERE action = 'member.history'")
++    assert len(rows) == 1
++    assert (rows[0]["staff_id"], rows[0]["entity"], rows[0]["entity_id"], rows[0]["reason"]) == \
++        ("s1", "member", m, "card lost enquiry")
++
++
++def test_member_view_writes_no_audit_entry(lib):
++    m = lib.member()
++    returned(lib, m)
++    assert get_history(lib, m, member=m, reason="just looking").status == 200
++    assert lib.rows("SELECT * FROM audit_log WHERE action = 'member.history'") == []
++
++
++def test_unknown_member_is_a_404_for_staff(lib):
++    assert get_history(lib, 999, staff="s1", reason="x").status == 404
++
++
++def test_each_work_is_looked_up_once_in_one_request(lib):
++    m = lib.member()
++    for work in ["w1", "w2", "w1", "w1", "w2"]:
++        returned(lib, m, work=work)
++    lib.catalogue.requests.clear()
++    reply = get_history(lib, m, member=m)
++    assert reply.status == 200 and len(reply.data["items"]) == 5
++    assert lib.catalogue.requests == [["w2", "w1"]]         # one call, each work id once
++
++
++def test_no_catalogue_call_when_there_is_nothing_to_show(lib):
++    m = lib.member()
++    lib.catalogue.requests.clear()
++    assert get_history(lib, m, member=m).data["items"] == []
++    assert lib.catalogue.requests == []
++
++
++def test_history_still_works_when_the_catalogue_is_down(lib):
++    m = lib.member()
++    loan = returned(lib, m)
++    lib.catalogue.down = True
++    reply = get_history(lib, m, member=m)
++    assert reply.status == 200
++    item = reply.data["items"][0]
++    assert item["id"] == loan
++    assert item["title"] is None and item["author"] is None
++
++
++def test_long_lists_are_paged_fifty_at_a_time(lib):
++    lib = type(lib)(max_loans=100)               # the default loan limit would stop 51 loans
++    m = lib.member()
++    ids = [returned(lib, m, work=f"w{i}") for i in range(51)]
++    first = get_history(lib, m, member=m).data
++    assert len(first["items"]) == 50 and first["next"] == first["items"][-1]["id"]
++    assert [i["id"] for i in first["items"]] == list(reversed(ids))[:50]
++    second = get_history(lib, m, member=m, after=first["next"]).data
++    assert [i["id"] for i in second["items"]] == list(reversed(ids))[50:]
++    assert second["next"] is None
++
++
++def test_a_bad_cursor_is_a_400(lib):
++    m = lib.member()
++    returned(lib, m)
++    assert get_history(lib, m, member=m, after="abc").status == 400
++    assert get_history(lib, m, member=m, after="999").status == 400

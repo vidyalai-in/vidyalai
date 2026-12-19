@@ -1,0 +1,255 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..aca44ea 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -78,7 +78,8 @@ def hold_view(hold):
+ 
+ 
+ def fine_view(fine):
+-    return {k: fine[k] for k in ("id", "member_id", "loan_id", "amount_cents", "paid_cents", "created_at")}
++    return {k: fine[k] for k in ("id", "member_id", "loan_id", "amount_cents", "paid_cents", "waived_cents",
++                                 "created_at")}
+ 
+ 
+ def routes(router, ctx):
+@@ -164,6 +165,12 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "fine.pay", "fine", id)
+         return fine_view(fine)
+ 
++    def waive_fine(request, id):
++        who = caller(request)
++        require_staff(who)
++        data = request.json()
++        return fine_view(fines.waive(ctx, who.staff_id, id, data.get("reason"), data.get("amount_cents")))
++
+     router.add("POST", "/members", add_member)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+@@ -177,3 +184,4 @@ def routes(router, ctx):
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
++    router.add("POST", "/fines/{id}/waive", waive_fine)
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..8a72f8c 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -1,8 +1,12 @@
+ from datetime import date
+ 
++from . import outbox
++from .audit import record
+ from .clock import stamp
+ from .db import insert, one, rows
+-from .errors import bad_request, not_found, refused
++from .errors import bad_request, forbidden, not_found, refused
++
++ORDINARY_WAIVER_LIMIT_CENTS = 2000     # more than this needs a manager (staff id starts with mgr-)
+ 
+ 
+ def get(ctx, id_):
+@@ -18,8 +22,12 @@ def for_member(ctx, member_id):
+ 
+ def balance_cents(ctx, member_id):
+     """What the member owes now."""
+-    return one(ctx.db, "SELECT COALESCE(SUM(amount_cents - paid_cents), 0) AS owed FROM fines WHERE member_id = ?",
+-               member_id)["owed"]
++    return one(ctx.db, "SELECT COALESCE(SUM(amount_cents - paid_cents - waived_cents), 0) AS owed "
++                       "FROM fines WHERE member_id = ?", member_id)["owed"]
++
++
++def owed_on(fine):
++    return fine["amount_cents"] - fine["paid_cents"] - fine["waived_cents"]
+ 
+ 
+ def late_fee_cents(ctx, due_on, returned_on):
+@@ -36,7 +44,33 @@ def pay(ctx, id_, amount_cents):
+     fine = get(ctx, id_)
+     if not isinstance(amount_cents, int) or isinstance(amount_cents, bool) or amount_cents <= 0:
+         raise bad_request("amount_cents must be a positive integer.")
+-    if amount_cents > fine["amount_cents"] - fine["paid_cents"]:
++    if amount_cents > owed_on(fine):
+         raise refused("too_much", "That is more than is owed on this fine.")
+     ctx.db.execute("UPDATE fines SET paid_cents = paid_cents + ? WHERE id = ?", (amount_cents, id_))
+     return get(ctx, id_)
++
++
++def money(cents):
++    return f"${cents // 100}.{cents % 100:02d}"
++
++
++def waive(ctx, staff_id, id_, reason, amount_cents=None):
++    """Cancel what the member still owes on a fine, or just `amount_cents` of it. Not a payment."""
++    fine = get(ctx, id_)
++    if not isinstance(reason, str) or not reason.strip():
++        raise bad_request("A reason is required.")
++    if amount_cents is not None and (not isinstance(amount_cents, int) or isinstance(amount_cents, bool)
++                                     or amount_cents <= 0):
++        raise bad_request("amount_cents must be a positive integer when given.")
++    owed = owed_on(fine)
++    waiving = owed if amount_cents is None else amount_cents
++    if waiving > owed:
++        raise refused("too_much", "That is more than is owed on this fine.")
++    if waiving == 0:
++        raise refused("nothing_owed", "There is nothing owed on this fine to waive.")
++    if waiving > ORDINARY_WAIVER_LIMIT_CENTS and not staff_id.startswith("mgr-"):
++        raise forbidden("Waivers over $20.00 need a manager.")
++    ctx.db.execute("UPDATE fines SET waived_cents = waived_cents + ? WHERE id = ?", (waiving, id_))
++    outbox.send(ctx, fine["member_id"], "fine_waived", f"{money(waiving)} of your fine has been waived.")
++    record(ctx, staff_id, "fine.waive", "fine", id_, reason=reason.strip())
++    return get(ctx, id_)
+diff --git a/lendline/migrations/002_fine_waivers.sql b/lendline/migrations/002_fine_waivers.sql
+new file mode 100644
+index 0000000..7a9ea9d
+--- /dev/null
++++ b/lendline/migrations/002_fine_waivers.sql
+@@ -0,0 +1 @@
++ALTER TABLE fines ADD COLUMN waived_cents INTEGER NOT NULL DEFAULT 0;
+diff --git a/tests/test_waivers.py b/tests/test_waivers.py
+new file mode 100644
+index 0000000..93f7955
+--- /dev/null
++++ b/tests/test_waivers.py
+@@ -0,0 +1,142 @@
++import pytest
++
++
+<email>
++def fine(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=25)
++    lib.give_back(loan["id"])
++    return lib.api.get(f"/members/{m}/fines", member=m).data["items"][0]
++
++
+<email>
++def big_fine(lib):
++    """A fine of 2500 cents: 100 days late at 25 cents a day."""
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=121)
++    lib.give_back(loan["id"])
++    return lib.api.get(f"/members/{m}/fines", member=m).data["items"][0]
++
++
++def waive(lib, fine_id, staff="s1", **body):
++    return lib.api.post(f"/fines/{fine_id}/waive", body, staff=staff)
++
++
++def pay(lib, fine_id, amount):
++    return lib.api.post(f"/fines/{fine_id}/pay", {"amount_cents": amount}, staff="s1")
++
++
++def row(lib, fine_id):
++    return lib.rows("SELECT * FROM fines WHERE id = ?", fine_id)[0]
++
++
++def test_waive_part_of_a_fine(lib, fine):
++    reply = waive(lib, fine["id"], amount_cents=40, reason="Library error")
++    assert reply.status == 200
++    assert reply.data["waived_cents"] == 40
++    assert (reply.data["amount_cents"], reply.data["paid_cents"]) == (100, 0)
++    assert lib.balance(fine["member_id"]) == 60
++
++
++def test_waive_the_whole_rest_when_no_amount_given(lib, fine):
++    pay(lib, fine["id"], 30)
++    reply = waive(lib, fine["id"], reason="Hardship")
++    assert reply.status == 200
++    assert (reply.data["paid_cents"], reply.data["waived_cents"]) == (30, 70)
++    assert lib.balance(fine["member_id"]) == 0
++
++
++def test_a_waiver_is_not_a_payment(lib, fine):
++    waive(lib, fine["id"], amount_cents=100, reason="Gone")
++    r = row(lib, fine["id"])
++    assert (r["amount_cents"], r["paid_cents"]) == (100, 0)
++
++
++def test_member_is_told_the_amount_in_dollars(lib, big_fine):
++    assert waive(lib, big_fine["id"], amount_cents=250, reason="Gone").status == 200
++    messages = lib.rows("SELECT * FROM outbox WHERE member_id = ?", big_fine["member_id"])
++    assert [m["body"] for m in messages] == ["$2.50 of your fine has been waived."]
++
++
++def test_waiver_is_audited_with_the_reason(lib, fine):
++    waive(lib, fine["id"], amount_cents=10, reason="  Book was damaged by the library  ", staff="s7")
++    entries = lib.rows("SELECT * FROM audit_log WHERE action = 'fine.waive'")
++    assert len(entries) == 1
++    assert (entries[0]["staff_id"], entries[0]["entity"], entries[0]["entity_id"]) == ("s7", "fine", fine["id"])
++    assert entries[0]["reason"] == "Book was damaged by the library"
++
++
+<email>("body", [{}, {"reason": None}, {"reason": ""}, {"reason": "   "}, {"reason": 5}])
++def test_reason_is_required(lib, fine, body):
++    before = lib.rows("SELECT * FROM audit_log")
++    reply = lib.api.post(f"/fines/{fine['id']}/waive", {"amount_cents": 10, **body}, staff="s1")
++    assert reply.status == 400
++    assert row(lib, fine["id"])["waived_cents"] == 0
++    assert lib.rows("SELECT * FROM audit_log") == before
++
++
+<email>("amount", [0, -5, "60", 1.5, True, False])
++def test_bad_waiver_amounts_are_400(lib, fine, amount):
++    assert waive(lib, fine["id"], amount_cents=amount, reason="x").status == 400
++    assert row(lib, fine["id"])["waived_cents"] == 0
++
++
++def test_members_cannot_waive(lib, fine):
++    reply = lib.api.post(f"/fines/{fine['id']}/waive", {"reason": "please"}, member=fine["member_id"])
++    assert reply.status == 403
++    assert row(lib, fine["id"])["waived_cents"] == 0
++
++
++def test_signing_in_is_required_to_waive(lib, fine):
++    assert lib.api.post(f"/fines/{fine['id']}/waive", {"reason": "x"}).status == 403
++
++
++def test_waiving_more_than_owed_is_refused_and_changes_nothing(lib, fine):
++    audit_before = lib.rows("SELECT * FROM audit_log")
++    reply = waive(lib, fine["id"], amount_cents=101, reason="Too much")
++    assert (reply.status, reply.data["error"]["code"]) == (409, "too_much")
++    assert row(lib, fine["id"])["waived_cents"] == 0
++    assert lib.rows("SELECT * FROM outbox") == []
++    assert lib.rows("SELECT * FROM audit_log") == audit_before
++
++
++def test_waiving_with_nothing_owed_is_refused(lib, fine):
++    assert waive(lib, fine["id"], reason="First").status == 200
++    assert waive(lib, fine["id"], reason="Again").status == 409
++    assert row(lib, fine["id"])["waived_cents"] == 100
++
++
++def test_cannot_pay_what_was_waived(lib, fine):
++    waive(lib, fine["id"], amount_cents=40, reason="Gone")
++    assert pay(lib, fine["id"], 61).status == 409
++    assert pay(lib, fine["id"], 60).status == 200
++    assert lib.balance(fine["member_id"]) == 0
++
++
++def test_ordinary_staff_can_waive_up_to_2000(lib, big_fine):
++    assert waive(lib, big_fine["id"], amount_cents=2000, reason="Hardship").status == 200
++
++
++def test_ordinary_staff_over_2000_is_forbidden_and_changes_nothing(lib, big_fine):
++    audit_before = lib.rows("SELECT * FROM audit_log")
++    assert waive(lib, big_fine["id"], amount_cents=2001, reason="Hardship").status == 403
++    assert row(lib, big_fine["id"])["waived_cents"] == 0
++    assert lib.rows("SELECT * FROM audit_log") == audit_before
++
++
++def test_ordinary_staff_cannot_waive_the_whole_rest_over_2000(lib, big_fine):
++    assert waive(lib, big_fine["id"], reason="Hardship").status == 403
++    assert row(lib, big_fine["id"])["waived_cents"] == 0
++
++
++def test_a_manager_can_waive_over_2000(lib, big_fine):
++    reply = waive(lib, big_fine["id"], staff="mgr-anna", reason="Hardship")
++    assert reply.status == 200
++    assert reply.data["waived_cents"] == 2500
++    assert lib.balance(big_fine["member_id"]) == 0
++
++
++def test_unknown_fine_is_404(lib):
++    assert waive(lib, 999, amount_cents=1, reason="x").status == 404

@@ -1,0 +1,121 @@
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..b82f049 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -7,6 +7,7 @@ class Config:
+     max_loans: int = 10
+     max_holds: int = 8
+     fine_per_day_cents: int = 25
++    fine_cap_cents: int = 800           # most one loan can be charged, if due from 2026-11-01
+     block_at_cents: int = 1000          # no new loans once this much is owed
+     hold_ready_days: int = 7
+     closed_weekdays: tuple = (6,)       # Monday is 0, so the library is closed on Sundays
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..e756a48 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -1,9 +1,12 @@
+-from datetime import date
++from datetime import date, timedelta
+ 
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import bad_request, not_found, refused
+ 
++# Loans due before this day keep the old fee: every calendar day late, with no cap.
++OPEN_DAYS_FROM = date(2026, 11, 1)
++
+ 
+ def get(ctx, id_):
+     fine = one(ctx.db, "SELECT * FROM fines WHERE id = ?", id_)
+@@ -23,8 +26,13 @@ def balance_cents(ctx, member_id):
+ 
+ 
+ def late_fee_cents(ctx, due_on, returned_on):
+-    days = (returned_on - date.fromisoformat(due_on)).days
+-    return max(days, 0) * ctx.config.fine_per_day_cents
++    """The fine for one loan. The due date decides which rule applies."""
++    due = date.fromisoformat(due_on)
++    days = max((returned_on - due).days, 0)
++    if due < OPEN_DAYS_FROM:
++        return days * ctx.config.fine_per_day_cents
++    open_days = sum(ctx.config.is_open(due + timedelta(days=n)) for n in range(1, days + 1))
++    return min(open_days * ctx.config.fine_per_day_cents, ctx.config.fine_cap_cents)
+ 
+ 
+ def charge(ctx, member_id, loan_id, amount_cents):
+diff --git a/tests/test_late_fees.py b/tests/test_late_fees.py
+new file mode 100644
+index 0000000..8852aba
+--- /dev/null
++++ b/tests/test_late_fees.py
+@@ -0,0 +1,69 @@
++"""Fines on return: closed days, the 800 cent cap, and the 2026-11-01 cut-over by due date."""
++from datetime import date, datetime
++
++import pytest
++
++from conftest import Library
++
++
++def return_fine(due, returned, **config):
++    """Borrow so the loan is due on `due`, return it on `returned`, and give what is owed."""
++    lib = Library(start=f"{due}T10:00:00", loan_days=21, **config)
++    lib.clock.advance(days=-21)
++    m = lib.member()
++    loan = lib.loan(m)
++    assert loan["due_on"] == due
++    lib.clock.advance(days=(date.fromisoformat(returned) - date.fromisoformat(due)).days + 21)
++    lib.give_back(loan["id"])
++    return lib.balance(m)
++
++
++# 2026-11-02 is a Monday; Sundays are closed by default.
+<email>("returned, owed", [
++    ("2026-10-30", 0),      # early
++    ("2026-11-02", 0),      # on the due date
++    ("2026-11-07", 125),    # Saturday: five open days
++    ("2026-11-08", 125),    # returned on a Sunday: that day is free
++    ("2026-11-09", 150),
++])
++def test_closed_weekdays_are_not_charged(returned, owed):
++    assert return_fine("2026-11-02", returned) == owed
++
++
++def test_extra_closed_dates_are_not_charged():
++    closed = {date(2026, 11, 3), date(2026, 11, 4), date(2026, 11, 8)}   # the 8th is a Sunday too
++    assert return_fine("2026-11-02", "2026-11-09", closed_dates=closed) == 100
++
++
++def test_configured_closed_weekdays_are_used():
++    assert return_fine("2026-11-02", "2026-11-09", closed_weekdays=(0, 6)) == 125
++
++
++def test_only_closed_days_late_writes_no_fine():
++    assert return_fine("2026-11-07", "2026-11-08") == 0     # due Saturday, back Sunday
++    lib = Library(start="2026-11-07T10:00:00")
++    loan = lib.loan(lib.member())
++    lib.clock.advance(days=22)      # due Saturday 11-28, back Sunday 11-29
++    lib.give_back(loan["id"])
++    assert lib.rows("SELECT * FROM fines") == []
++
++
+<email>("returned, owed", [
++    ("2026-12-08", 775),    # 31 open days
++    ("2026-12-09", 800),    # 32 open days
++    ("2027-03-01", 800),
++])
++def test_fine_is_capped(returned, owed):
++    assert return_fine("2026-11-02", returned) == owed
++
++
++def test_loan_due_before_the_cut_over_keeps_the_old_fee():
++    # Due Saturday 10-31: Sundays and closed dates are charged, and there is no cap.
++    assert return_fine("2026-10-31", "2026-11-01") == 25
++    days = (datetime(2027, 1, 31) - datetime(2026, 10, 31)).days
++    assert return_fine("2026-10-31", "2027-01-31", closed_dates={date(2026, 12, 25)}) == days * 25
++
++
++def test_loan_due_on_the_cut_over_gets_the_new_rule():
++    assert return_fine("2026-11-01", "2026-11-08") == 150
++    assert return_fine("2026-11-01", "2027-03-01") == 800

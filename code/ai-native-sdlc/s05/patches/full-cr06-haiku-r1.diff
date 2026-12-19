@@ -1,0 +1,241 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..7314323 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -73,6 +73,11 @@ def loan_view(loan):
+     return {k: loan[k] for k in ("id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at")}
+ 
+ 
++def loan_with_work_view(loan):
++    """What the list and the single-loan page show: the loan, its title and author, and days_left."""
++    return {**loan_view(loan), "title": loan["title"], "author": loan["author"], "days_left": loan["days_left"]}
++
++
+ def hold_view(hold):
+     return {k: hold[k] for k in ("id", "member_id", "work_id", "placed_at", "status", "copy_id", "ready_on")}
+ 
+@@ -114,12 +119,16 @@ def routes(router, ctx):
+         who = caller(request)
+         loan = loans.get(ctx, id)
+         require_self_or_staff(who, loan["member_id"])
+-        return loan_view(loan)
++        return loan_with_work_view(loans.describe(ctx, [loan])[0])
+ 
+     def member_loans(request, id):
+         require_self_or_staff(caller(request), id)
+         members.get(ctx, id)
+-        return page([loan_view(l) for l in loans.open_for_member(ctx, id, after(request), PAGE + 1)])
++        found = loans.open_for_member(ctx, id, after(request), PAGE + 1)
++        more = len(found) > PAGE
++        found = found[:PAGE]     # trim before the catalogue call: one request must stay within its batch limit
++        items = [loan_with_work_view(l) for l in loans.describe(ctx, found)]
++        return {"items": items, "next": found[-1]["id"] if more else None}
+ 
+     def return_loan(request, id):
+         who = caller(request)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..a834eea 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,21 +1,58 @@
+-from datetime import timedelta
++from datetime import date, timedelta
+ 
+ from . import copies, fines, holds, members
++from .catalogue import CatalogueDown
+ from .clock import stamp
+ from .db import insert, one, rows
+-from .errors import not_found, refused
++from .errors import bad_request, not_found, refused
++
++UNKNOWN_TITLE = "Unknown title"
+ 
+ 
+ def get(ctx, id_):
+-    loan = one(ctx.db, "SELECT * FROM loans WHERE id = ?", id_)
++    loan = one(ctx.db, "SELECT loans.*, copies.work_id FROM loans JOIN copies ON copies.id = loans.copy_id "
++                       "WHERE loans.id = ?", id_)
+     if not loan:
+         raise not_found("loan", id_)
+     return loan
+ 
+ 
+ def open_for_member(ctx, member_id, after=0, limit=50):
+-    return rows(ctx.db, "SELECT * FROM loans WHERE member_id = ? AND returned_at IS NULL AND id > ? ORDER BY id LIMIT ?",
+-                member_id, after, limit)
++    """Open loans, soonest due first (then by id). `after` is the id of the last loan on the previous page."""
++    key = ("", 0)
++    if after:
++        prior = one(ctx.db, "SELECT due_on FROM loans WHERE id = ? AND member_id = ?", after, member_id)
++        if not prior:
++            raise bad_request("after must be a cursor from a previous page.")
++        key = (prior["due_on"], after)
++    return rows(ctx.db,
++                "SELECT loans.*, copies.work_id FROM loans JOIN copies ON copies.id = loans.copy_id "
++                "WHERE loans.member_id = ? AND loans.returned_at IS NULL "
++                "AND (loans.due_on, loans.id) > (?, ?) ORDER BY loans.due_on, loans.id LIMIT ?",
++                member_id, *key, limit)
++
++
++def describe(ctx, items):
++    """Adds title, author and days_left to loan rows. One catalogue request for the distinct works.
++
++    If the catalogue is down, title and author are None. If it doesn't know a work, the title is
++    UNKNOWN_TITLE and the author is None.
++    """
++    works = list(dict.fromkeys(item["work_id"] for item in items))
++    try:
++        found = ctx.catalogue.lookup_many(works) if works else {}
++    except CatalogueDown:
++        found = None
++    today = ctx.clock.today()
++    for item in items:
++        if found is None:
++            item["title"], item["author"] = None, None
++        elif item["work_id"] in found:
++            item["title"], item["author"] = found[item["work_id"]]["title"], found[item["work_id"]]["author"]
++        else:
++            item["title"], item["author"] = UNKNOWN_TITLE, None
++        item["days_left"] = (date.fromisoformat(item["due_on"]) - today).days
++    return items
+ 
+ 
+ def count_open(ctx, member_id):
+diff --git a/tests/conftest.py b/tests/conftest.py
+index feb8b64..5b7ccc6 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -11,7 +11,7 @@ class FakeCatalogue:
+     """Knows every work id, records each request, and can be switched off."""
+ 
+     def __init__(self):
+-        self.requests, self.down = [], False
++        self.requests, self.down, self.unknown = [], False, set()
+ 
+     def lookup(self, work_id):
+         return self.lookup_many([work_id]).get(work_id)
+@@ -22,7 +22,8 @@ class FakeCatalogue:
+             raise CatalogueDown("switched off")
+         if len(work_ids) > MAX_BATCH:
+             raise ValueError("too many work ids")
+-        return {w: {"work_id": w, "title": f"Title of {w}", "author": f"Author of {w}"} for w in work_ids}
++        return {w: {"work_id": w, "title": f"Title of {w}", "author": f"Author of {w}"}
++                for w in work_ids if w not in self.unknown}
+ 
+ 
+ class Library:
+diff --git a/tests/test_loan_list.py b/tests/test_loan_list.py
+new file mode 100644
+index 0000000..21137af
+--- /dev/null
++++ b/tests/test_loan_list.py
+@@ -0,0 +1,109 @@
++def listing(lib, member, **query):
++    reply = lib.api.get(f"/members/{member}/loans", member=member, **query)
++    assert reply.status == 200, reply.data
++    return reply.data
++
++
++def test_each_loan_has_its_title_and_author(lib):
++    m = lib.member()
++    lib.loan(m, work="w1")
++    item = listing(lib, m)["items"][0]
++    assert (item["title"], item["author"]) == ("Title of w1", "Author of w1")
++
++
++def test_existing_fields_are_still_there(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    item = listing(lib, m)["items"][0]
++    for key in ("id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at"):
++        assert item[key] == loan[key]
++
++
++def test_soonest_due_comes_first(lib):
++    m = lib.member()
++    late, soon = lib.loan(m, work="w1"), lib.loan(m, work="w2")
++    # Make the first loan (lower id) due after the second one.
++    lib.db.execute("UPDATE loans SET due_on = '2026-12-01' WHERE id = ?", (late["id"],))
++    lib.db.execute("UPDATE loans SET due_on = '2026-11-01' WHERE id = ?", (soon["id"],))
++    assert [i["id"] for i in listing(lib, m)["items"]] == [soon["id"], late["id"]]
++
++
++def test_days_left_counts_down_and_goes_negative_when_late(lib):
++    m = lib.member()
++    lib.loan(m)                       # borrowed 2026-10-05, due 2026-10-26
++    assert listing(lib, m)["items"][0]["days_left"] == 21
++    lib.clock.advance(days=2)         # 2026-10-07
++    assert listing(lib, m)["items"][0]["days_left"] == 19
++    lib.clock.advance(days=21)        # 2026-10-28, two days past due
++    assert listing(lib, m)["items"][0]["days_left"] == -2
++
++
++def test_unknown_work_gets_unknown_title_and_no_author(lib):
++    m = lib.member()
++    lib.catalogue.unknown.add("w-mystery")
++    lib.loan(m, work="w-mystery")
++    item = listing(lib, m)["items"][0]
++    assert (item["title"], item["author"]) == ("Unknown title", None)
++
++
++def test_list_still_works_when_the_catalogue_is_down(lib):
++    m = lib.member()
++    lib.loan(m, work="w1")
++    lib.loan(m, work="w2")
++    lib.catalogue.down = True
++    reply = lib.api.get(f"/members/{m}/loans", member=m)
++    assert reply.status == 200
++    assert [(i["title"], i["author"]) for i in reply.data["items"]] == [(None, None), (None, None)]
++    assert all(isinstance(i["days_left"], int) for i in reply.data["items"])
++
++
++def test_one_catalogue_request_per_page_with_each_work_once(lib):
++    m = lib.member()
++    lib.loan(m, work="w1")
++    lib.loan(m, work="w1")
++    lib.loan(m, work="w2")
++    lib.catalogue.requests.clear()
++    listing(lib, m)
++    assert lib.catalogue.requests == [["w1", "w2"]]
++
++
++def test_paging_shows_every_loan_once_and_asks_the_catalogue_once_a_page(lib):
++    lib.app.ctx.config.max_loans = 60
++    m = lib.member()
++    ids = [lib.loan(m, work=f"w{i}")["id"] for i in range(55)]
++    lib.catalogue.requests.clear()
++
++    first = listing(lib, m)
++    assert len(first["items"]) == 50 and first["next"] is not None
++    assert lib.catalogue.requests == [[f"w{i}" for i in range(50)]]
++
++    second = listing(lib, m, after=first["next"])
++    assert len(second["items"]) == 5 and second["next"] is None
++    assert lib.catalogue.requests[-1] == [f"w{i}" for i in range(50, 55)]
++
++    shown = first["items"] + second["items"]
++    assert [i["id"] for i in shown] == ids
++    assert [i["title"] for i in shown] == [f"Title of w{i}" for i in range(55)]
++
++
++def test_cursor_from_another_members_loans_is_refused(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a)
++    reply = lib.api.get(f"/members/{b}/loans", member=b, after=loan["id"])
++    assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request")
++
++
++def test_single_loan_shows_title_and_author(lib):
++    m = lib.member()
++    loan = lib.loan(m, work="w7")
++    data = lib.api.get(f"/loans/{loan['id']}", member=m).data
++    assert (data["title"], data["author"]) == ("Title of w7", "Author of w7")
++    assert data["id"] == loan["id"] and data["due_on"] == loan["due_on"]
++
++
++def test_single_loan_when_the_catalogue_is_down(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.catalogue.down = True
++    data = lib.api.get(f"/loans/{loan['id']}", staff="s1").data
++    assert (data["title"], data["author"]) == (None, None)

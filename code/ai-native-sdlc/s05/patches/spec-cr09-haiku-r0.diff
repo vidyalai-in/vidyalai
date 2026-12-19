@@ -1,0 +1,471 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..2bfcd51 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -128,6 +128,26 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "loan.return", "loan", id)
+         return loan_view(loan)
+ 
++    def lose_loan(request, id):
++        who = caller(request)
++        require_staff(who)
++        reason = request.json().get("reason")
++        if reason is not None and not isinstance(reason, str):
++            raise bad_request("reason must be text.")
++        loan = loans.lose(ctx, id)
++        audit.record(ctx, who.staff_id, "loan.lost", "loan", id, reason)
++        return loan_view(loan)
++
++    def find_loan(request, id):
++        who = caller(request)
++        require_staff(who)
++        reason = request.json().get("reason")
++        if reason is not None and not isinstance(reason, str):
++            raise bad_request("reason must be text.")
++        loan = loans.find(ctx, id)
++        audit.record(ctx, who.staff_id, "loan.found", "loan", id, reason)
++        return loan_view(loan)
++
+     def place_hold(request):
+         who = caller(request)
+         data = request.json()
+@@ -174,6 +194,8 @@ def routes(router, ctx):
+     router.add("POST", "/loans", borrow)
+     router.add("GET", "/loans/{id}", show_loan)
+     router.add("POST", "/loans/{id}/return", return_loan)
++    router.add("POST", "/loans/{id}/lost", lose_loan)
++    router.add("POST", "/loans/{id}/found", find_loan)
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
+diff --git a/lendline/clock.py b/lendline/clock.py
+index e37dc26..ca4ed47 100644
+--- a/lendline/clock.py
++++ b/lendline/clock.py
+@@ -24,3 +24,8 @@ class FixedClock(Clock):
+ 
+ def stamp(moment):
+     return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
++
++
++def parse(text):
++    """The reverse of stamp(): a stored ISO 8601 UTC time back to a datetime."""
++    return datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..05910d4 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -18,8 +18,8 @@ def for_member(ctx, member_id):
+ 
+ def balance_cents(ctx, member_id):
+     """What the member owes now."""
+-    return one(ctx.db, "SELECT COALESCE(SUM(amount_cents - paid_cents), 0) AS owed FROM fines WHERE member_id = ?",
+-               member_id)["owed"]
++    return one(ctx.db, "SELECT COALESCE(SUM(amount_cents - paid_cents), 0) AS owed FROM fines "
++                       "WHERE member_id = ? AND cancelled_at IS NULL", member_id)["owed"]
+ 
+ 
+ def late_fee_cents(ctx, due_on, returned_on):
+@@ -32,11 +32,18 @@ def charge(ctx, member_id, loan_id, amount_cents):
+                   created_at=stamp(ctx.clock.now()))
+ 
+ 
++def cancel_for_loan(ctx, loan_id):
++    """A found item cancels the charge for its loss. Money already paid stays paid (open question 1)."""
++    ctx.db.execute("UPDATE fines SET cancelled_at = ? WHERE loan_id = ? AND cancelled_at IS NULL",
++                   (stamp(ctx.clock.now()), loan_id))
++
++
+ def pay(ctx, id_, amount_cents):
+     fine = get(ctx, id_)
+     if not isinstance(amount_cents, int) or isinstance(amount_cents, bool) or amount_cents <= 0:
+         raise bad_request("amount_cents must be a positive integer.")
+-    if amount_cents > fine["amount_cents"] - fine["paid_cents"]:
++    owed = 0 if fine["cancelled_at"] else fine["amount_cents"] - fine["paid_cents"]
++    if amount_cents > owed:
+         raise refused("too_much", "That is more than is owed on this fine.")
+     ctx.db.execute("UPDATE fines SET paid_cents = paid_cents + ? WHERE id = ?", (amount_cents, id_))
+     return get(ctx, id_)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..d199b88 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,10 +1,13 @@
+ from datetime import timedelta
+ 
+-from . import copies, fines, holds, members
+-from .clock import stamp
++from . import copies, fines, holds, members, outbox
++from .clock import parse, stamp
+ from .db import insert, one, rows
+ from .errors import not_found, refused
+ 
++LOSS_CHARGE_CENTS = 1500        # fixed by the intent; not in Config
++FOUND_CANCELS_WITHIN_DAYS = 30  # a find this soon after the loss cancels the charge (open question 3)
++
+ 
+ def get(ctx, id_):
+     loan = one(ctx.db, "SELECT * FROM loans WHERE id = ?", id_)
+@@ -52,3 +55,37 @@ def give_back(ctx, id_):
+         fines.charge(ctx, loan["member_id"], id_, fee)
+     holds.shelve(ctx, loan["copy_id"])
+     return get(ctx, id_)
++
++
++def money(cents):
++    return f"${cents // 100}.{cents % 100:02d}"
++
++
++def lose(ctx, id_):
++    """Staff record that the item on this loan is lost: the loan closes, the copy goes missing, one charge."""
++    loan = get(ctx, id_)
++    if loan["returned_at"]:
++        raise refused("already_returned", "This loan is already closed.")
++    now = stamp(ctx.clock.now())
++    ctx.db.execute("UPDATE loans SET returned_at = ? WHERE id = ?", (now, id_))
++    copies.set_status(ctx, loan["copy_id"], "missing")
++    # No late fee here: the loss charge is the whole charge, even if the loan was overdue.
++    fines.charge(ctx, loan["member_id"], id_, LOSS_CHARGE_CENTS)
++    outbox.send(ctx, loan["member_id"], "item_lost",
++                f"1 item on your loan was recorded as lost. A charge of {money(LOSS_CHARGE_CENTS)} "
++                "has been added to your account.")
++    return get(ctx, id_)
++
++
++def find(ctx, id_):
++    """Staff record that a lost item has been found: the copy returns to use, and the charge may be cancelled."""
++    loan = get(ctx, id_)
++    copy = copies.get(ctx, loan["copy_id"])
++    latest = one(ctx.db, "SELECT id FROM loans WHERE copy_id = ? ORDER BY id DESC LIMIT 1", loan["copy_id"])
++    if copy["status"] != "missing" or latest["id"] != id_:
++        raise refused("not_lost", "This item isn't recorded as lost.")
++    now = ctx.clock.now()
++    if now - parse(loan["returned_at"]) <= timedelta(days=FOUND_CANCELS_WITHIN_DAYS):
++        fines.cancel_for_loan(ctx, id_)
++    holds.shelve(ctx, loan["copy_id"])
++    return get(ctx, id_)
+diff --git a/lendline/migrations/002_fine_cancelled.sql b/lendline/migrations/002_fine_cancelled.sql
+new file mode 100644
+index 0000000..da835e0
+--- /dev/null
++++ b/lendline/migrations/002_fine_cancelled.sql
+@@ -0,0 +1,2 @@
++-- A found item cancels its loss charge (R10). Cancelled fines owe nothing; the row stays for the record.
++ALTER TABLE fines ADD COLUMN cancelled_at TEXT;
+diff --git a/tests/test_lost.py b/tests/test_lost.py
+new file mode 100644
+index 0000000..68d5a20
+--- /dev/null
++++ b/tests/test_lost.py
+@@ -0,0 +1,311 @@
++import logging
++
++import pytest
++
++
++def lose(lib, loan_id, **kw):
++    return lib.api.post(f"/loans/{loan_id}/lost", staff="s1", **kw)
++
++
++def find(lib, loan_id, **kw):
++    return lib.api.post(f"/loans/{loan_id}/found", staff="s1", **kw)
++
++
++def fines_of(lib, member):
++    return lib.rows("SELECT * FROM fines WHERE member_id = ?", member)
++
++
++def outbox_of(lib, member):
++    return lib.rows("SELECT * FROM outbox WHERE member_id = ?", member)
++
++
++def snapshot(lib):
++    """Everything a refused or failed request must leave alone."""
++    tables = ("loans", "copies", "fines", "outbox", "audit_log", "holds")
++    return {t: lib.rows(f"SELECT * FROM {t}") for t in tables}
++
++
++# R1: only staff
++
++def test_a_member_cannot_record_a_loss(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    before = snapshot(lib)
++    reply = lib.api.post(f"/loans/{loan['id']}/lost", member=m)
++    assert (reply.status, reply.data["error"]["code"]) == (403, "forbidden")
++    assert snapshot(lib) == before
++
++
++def test_a_member_cannot_record_a_find(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lose(lib, loan["id"])
++    before = snapshot(lib)
++    assert lib.api.post(f"/loans/{loan['id']}/found", member=m).status == 403
++    assert snapshot(lib) == before
++
++
++def test_no_one_signed_in_cannot_record_a_loss(lib):
++    loan = lib.loan(lib.member())
++    assert lib.api.post(f"/loans/{loan['id']}/lost").status == 403
++
++
++# R2 and R3: the loan closes and the copy goes missing
++
++def test_a_loss_closes_the_loan_and_removes_it_from_open_loans(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    reply = lose(lib, loan["id"])
++    assert reply.status == 200
++    assert reply.data["returned_at"] == "2026-10-05T10:00:00Z"
++    assert lib.api.get(f"/members/{m}/loans", member=m).data["items"] == []
++
++
++def test_a_lost_copy_cannot_be_borrowed(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a)
++    lose(lib, loan["id"])
++    assert lib.api.get(f"/copies/{loan['copy_id']}", member=a).data["status"] == "missing"
++    reply = lib.api.post("/loans", {"member_id": b, "copy_id": loan["copy_id"]}, member=b)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "not_available")
++
++
++# R4 and R5: the fixed charge, with no late fee
++
++def test_a_loss_charges_1500_cents(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lose(lib, loan["id"])
++    fines = fines_of(lib, m)
++    assert [(f["loan_id"], f["amount_cents"]) for f in fines] == [(loan["id"], 1500)]
++    assert lib.balance(m) == 1500
++
++
++def test_an_overdue_loss_has_no_late_fee(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=24)                      # due 2026-10-26, so three days overdue
++    assert lose(lib, loan["id"]).status == 200
++    assert [f["amount_cents"] for f in fines_of(lib, m)] == [1500]
++    assert lib.balance(m) == 1500
++
++
++# R6 and R7: the message
++
++def test_the_member_is_told_about_the_loss_without_the_title(lib):
++    m = lib.member()
++    loan = lib.loan(m, work="W-1")
++    lose(lib, loan["id"])
++    messages = outbox_of(lib, m)
++    assert len(messages) == 1
++    body = messages[0]["body"]
++    assert "recorded as lost" in body and "$15.00" in body
++    assert "1 item" in body
++    assert "W-1" not in body and "Title of" not in body
++
++
++def test_nobody_else_gets_the_loss_message(lib):
++    a, b = lib.member(), lib.member()
++    lose(lib, lib.loan(a)["id"])
++    assert lib.rows("SELECT * FROM outbox WHERE member_id = ?", b) == []
++
++
++# R8 and R9: a find puts the copy back into use
++
++def test_a_found_copy_goes_to_the_next_waiting_hold(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a, work="W-1")
++    lose(lib, loan["id"])
++    hold = lib.hold(b, work="W-1")
++    assert find(lib, loan["id"]).status == 200
++    assert lib.api.get(f"/copies/{loan['copy_id']}", member=b).data["status"] == "on_hold_shelf"
++    placed = lib.api.get(f"/members/{b}/holds", member=b).data["items"][0]
++    assert (placed["id"], placed["status"], placed["copy_id"]) == (hold["id"], "ready", loan["copy_id"])
++    bodies = [r["body"] for r in outbox_of(lib, b)]
++    assert any("1 item you asked for is ready" in body for body in bodies)
++    assert not any("W-1" in body for body in bodies)
++
++
++def test_a_found_copy_with_no_hold_goes_back_on_the_shelf(lib):
++    m = lib.member()
++    loan = lib.loan(m, work="W-1")
++    lose(lib, loan["id"])
++    assert find(lib, loan["id"]).status == 200
++    assert lib.api.get(f"/copies/{loan['copy_id']}", member=m).data["status"] == "available"
++
++
++def test_a_found_copy_can_be_borrowed_again(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a)
++    lose(lib, loan["id"])
++    find(lib, loan["id"])
++    assert lib.api.post("/loans", {"member_id": b, "copy_id": loan["copy_id"]}, member=b).status == 201
++
++
++# R10 and R11: the 30-day rule
++
++def test_a_find_within_30_days_cancels_the_charge(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lose(lib, loan["id"])
++    lib.clock.advance(days=6)
++    find(lib, loan["id"])
++    assert lib.balance(m) == 0
++
++
++def test_a_find_on_day_30_still_cancels_the_charge(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lose(lib, loan["id"])
++    lib.clock.advance(days=30)
++    find(lib, loan["id"])
++    assert lib.balance(m) == 0
++
++
++def test_a_find_after_30_days_keeps_the_charge(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lose(lib, loan["id"])
++    lib.clock.advance(days=31)
++    assert find(lib, loan["id"]).status == 200
++    assert lib.balance(m) == 1500
++
++
++def test_a_cancelled_charge_cannot_be_paid(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lose(lib, loan["id"])
++    find(lib, loan["id"])
++    fine = fines_of(lib, m)[0]
++    reply = lib.api.post(f"/fines/{fine['id']}/pay", {"amount_cents": 100}, staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (409, "too_much")
++
++
++# R12: both return the loan
++
++def test_a_find_returns_the_loan_unchanged(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lost = lose(lib, loan["id"]).data
++    reply = find(lib, loan["id"])
++    assert reply.status == 200
++    assert reply.data == lost
++    assert set(reply.data) == {"id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at"}
++
++
++# R13: one audit entry per action
++
++def test_a_loss_writes_one_audit_entry(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.rows("DELETE FROM audit_log")
++    lose(lib, loan["id"])
++    rows = lib.rows("SELECT * FROM audit_log")
++    assert [(r["staff_id"], r["action"], r["entity"], r["entity_id"], r["reason"]) for r in rows] == \
++        [("s1", "loan.lost", "loan", loan["id"], None)]
++
++
++def test_a_loss_keeps_the_reason_given(lib):
++    loan = lib.loan(lib.member())
++    lose(lib, loan["id"], body={"reason": "left on a bus"})
++    assert lib.rows("SELECT reason FROM audit_log WHERE action = 'loan.lost'")[0]["reason"] == "left on a bus"
++
++
++def test_a_find_writes_one_audit_entry(lib):
++    loan = lib.loan(lib.member())
++    lose(lib, loan["id"])
++    lib.rows("DELETE FROM audit_log")
++    find(lib, loan["id"])
++    rows = lib.rows("SELECT * FROM audit_log")
++    assert [(r["staff_id"], r["action"], r["entity"], r["entity_id"]) for r in rows] == \
++        [("s1", "loan.found", "loan", loan["id"])]
++
++
++def test_a_reason_must_be_text(lib):
++    loan = lib.loan(lib.member())
++    reply = lib.api.post(f"/loans/{loan['id']}/lost", {"reason": 5}, staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request")
++
++
++# R14: a refused or failed request changes nothing
++
++def test_an_unknown_loan_is_a_404_and_changes_nothing(lib):
++    lib.member()
++    before = snapshot(lib)
++    for action in ("lost", "found"):
++        reply = lib.api.post(f"/loans/99/{action}", staff="s1")
++        assert (reply.status, reply.data["error"]["code"], reply.data["error"]["message"]) == \
++            (404, "not_found", "No loan 99.")
++    assert snapshot(lib) == before
++
++
++def test_a_second_loss_is_refused_and_charges_once(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lose(lib, loan["id"])
++    before = snapshot(lib)
++    reply = lose(lib, loan["id"])
++    assert (reply.status, reply.data["error"]["code"]) == (409, "already_returned")
++    assert snapshot(lib) == before
++    assert lib.balance(m) == 1500
++
++
++def test_a_loss_on_a_returned_loan_is_refused(lib):
++    loan = lib.loan(lib.member())
++    lib.give_back(loan["id"])
++    before = snapshot(lib)
++    assert lose(lib, loan["id"]).status == 409
++    assert snapshot(lib) == before
++
++
+<email>("prepare", ["open", "returned", "found"])
++def test_a_find_on_an_item_not_recorded_as_lost_is_refused(lib, prepare):
++    m = lib.member()
++    loan = lib.loan(m)
++    if prepare == "returned":
++        lib.give_back(loan["id"])
++    if prepare == "found":
++        lose(lib, loan["id"])
++        find(lib, loan["id"])
++    before = snapshot(lib)
++    reply = find(lib, loan["id"])
++    assert (reply.status, reply.data["error"]["code"]) == (409, "not_lost")
++    assert snapshot(lib) == before
++
++
++def test_a_find_on_an_earlier_loan_of_a_lost_copy_is_refused(lib):
++    a, b = lib.member(), lib.member()
++    first = lib.loan(a)
++    lib.give_back(first["id"])
++    second = lib.loan(b, first["copy_id"])
++    lose(lib, second["id"])
++    before = snapshot(lib)
++    assert find(lib, first["id"]).status == 409
++    assert snapshot(lib) == before
++
++
++# R15: standard error body (covered above for 404); R16 and R17: logs and audit
++
++def test_logs_and_audit_hold_no_personal_details(lib, caplog):
++    caplog.set_level(logging.DEBUG)
++    reply = lib.api.post("/members", {"name": "Ana Silva", "email": "<email>",
++                                      "card_number": "C-0005"}, staff="s1")
++    m = reply.data["id"]
++    loan = lib.loan(m, work="W-1")
++    caplog.clear()
++    lose(lib, loan["id"])
++    find(lib, loan["id"])
++    text = caplog.text
++    for secret in ("Ana Silva", "<email>", "C-0005"):
++        assert secret not in text
++    audit = " ".join(str(dict(r)) for r in lib.rows("SELECT * FROM audit_log"))
++    assert "W-1" not in audit and "W-1" not in text
++
++
++def test_a_log_line_never_pairs_a_member_with_a_title(lib):
++    m = lib.member()
++    loan = lib.loan(m, work="W-1")
++    lose(lib, loan["id"])
++    for row in lib.rows("SELECT * FROM audit_log") + lib.rows("SELECT * FROM outbox"):
++        text = str(dict(row))
++        assert not ("W-1" in text and str(m) in text)

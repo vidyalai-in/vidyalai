@@ -1,0 +1,313 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..3a175d0 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -1,7 +1,7 @@
+ import logging
+ from dataclasses import dataclass
+ 
+-from . import audit, copies, db, fines, holds, loans, members
++from . import audit, copies, db, fines, holds, loans, members, reports
+ from .auth import caller, require_self_or_staff, require_staff
+ from .catalogue import Catalogue
+ from .clock import Clock
+@@ -164,7 +164,12 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "fine.pay", "fine", id)
+         return fine_view(fine)
+ 
++    def overdue_report(request):
++        require_staff(caller(request))
++        return Response(200, None, text=reports.overdue_csv(ctx), content_type="text/csv")
++
+     router.add("POST", "/members", add_member)
++    router.add("GET", "/reports/overdue.csv", overdue_report)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+     router.add("GET", "/members/{id}/holds", member_holds)
+diff --git a/lendline/reports.py b/lendline/reports.py
+new file mode 100644
+index 0000000..0a1ff23
+--- /dev/null
++++ b/lendline/reports.py
+@@ -0,0 +1,63 @@
++"""Reports for the desk. Reads only: nothing here writes to the database or the logs."""
++import csv
++import io
++from datetime import date, timedelta
++
++from . import fines
++from .db import rows
++from .fines import late_fee_cents
++
++# A loan counts once it is this many calendar days past its due date (spec R2).
++DAYS_LATE_THRESHOLD = 7
++
++OVERDUE_COLUMNS = ("member_id", "card_number", "items", "oldest_due_on", "days_late", "owed_cents")
++
++
++def overdue_rows(ctx):
++    """One dict per member with at least one open loan that is DAYS_LATE_THRESHOLD or more days late.
++
++    Rows are ordered by member_id. Days are counted from the due date to today, from ctx.clock.
++    days_late is taken from the member's oldest counted loan.
++    """
++    today = ctx.clock.today()
++    cutoff = (today - timedelta(days=DAYS_LATE_THRESHOLD)).isoformat()
++    counted = rows(ctx.db,
++                   "SELECT l.member_id, m.card_number, l.due_on FROM loans l "
++                   "JOIN members m ON m.id = l.member_id "
++                   "WHERE l.returned_at IS NULL AND l.due_on <= ? ORDER BY l.member_id, l.due_on, l.id",
++                   cutoff)
++
++    by_member = {}
++    for loan in counted:
++        entry = by_member.setdefault(loan["member_id"], {
++            "member_id": loan["member_id"],
++            "card_number": loan["card_number"],
++            "items": 0,
++            "oldest_due_on": loan["due_on"],       # rows are ordered by due_on, so the first is the oldest
++            "fees_cents": 0,
++        })
++        entry["items"] += 1
++        entry["fees_cents"] += late_fee_cents(ctx, loan["due_on"], today)
++
++    result = []
++    for entry in by_member.values():
++        oldest = entry["oldest_due_on"]
++        result.append({
++            "member_id": entry["member_id"],
++            "card_number": entry["card_number"],
++            "items": entry["items"],
++            "oldest_due_on": oldest,
++            "days_late": (today - date.fromisoformat(oldest)).days,
++            "owed_cents": fines.balance_cents(ctx, entry["member_id"]) + entry["fees_cents"],
++        })
++    return result
++
++
++def overdue_csv(ctx):
++    """The overdue report as CSV text, with a header row. Only the header when nothing counts."""
++    out = io.StringIO()
++    writer = csv.writer(out, lineterminator="\n")
++    writer.writerow(OVERDUE_COLUMNS)
++    for row in overdue_rows(ctx):
++        writer.writerow([row[column] for column in OVERDUE_COLUMNS])
++    return out.getvalue()
+diff --git a/tests/test_reports.py b/tests/test_reports.py
+new file mode 100644
+index 0000000..230f3c0
+--- /dev/null
++++ b/tests/test_reports.py
+@@ -0,0 +1,212 @@
++import csv
++import io
++import logging
++from datetime import date
++
++import pytest
++
++from lendline.web import Request
++
++HEADER = "member_id,card_number,items,oldest_due_on,days_late,owed_cents"
++REPORT = "/reports/overdue.csv"
++
++
++def on(lib, day):
++    """Move the clock forward to `day` (YYYY-MM-DD). The clock only goes forward."""
++    lib.clock.advance(days=(date.fromisoformat(day) - lib.clock.today()).days)
++
++
++def borrow_on(lib, member, day, work="w1"):
++    """Borrow on `day`, so the loan is due 21 days later."""
++    on(lib, day)
++    return lib.loan(member, work=work)
++
++
++def report(lib, day=None):
++    if day:
++        on(lib, day)
++    return lib.api.get(REPORT, staff="s1")
++
++
++def rows_of(reply):
++    return list(csv.DictReader(io.StringIO(reply.text)))
++
++
++def test_one_row_per_member_with_a_counted_loan(lib):
++    # Spec R1: member 3 is 9 days late, member 4 has nothing open, member 5 is only 2 days late.
++    m3, m4, m5 = lib.member(), lib.member(), lib.member()
++    borrow_on(lib, m3, "2026-09-01")          # due 2026-09-22
++    borrow_on(lib, m5, "2026-10-01")          # due 2026-10-22
++    reply = report(lib, "2026-10-24")         # m5 is only 2 days late
++    assert [r["member_id"] for r in rows_of(reply)] == [str(m3)]
++    reply = report(lib, "2026-10-31")         # m5 is now 9 days late
++    assert [r["member_id"] for r in rows_of(reply)] == [str(m3), str(m5)]
++    assert str(m4) not in [r["member_id"] for r in rows_of(reply)]
++
++
++def test_only_open_loans_seven_or_more_days_late_count(lib):
++    m = lib.member()
++    loan_a = borrow_on(lib, m, "2026-10-11")  # due 2026-11-01
++    borrow_on(lib, m, "2026-10-20")           # due 2026-11-10, not late yet on 11-08
++    reply = report(lib, "2026-11-08")
++    (row,) = rows_of(reply)
++    assert (row["items"], row["oldest_due_on"], row["days_late"]) == ("1", "2026-11-01", "7")
++    assert loan_a["due_on"] == "2026-11-01"
++
++
++def test_returned_loans_never_count(lib):
++    m = lib.member()
++    loan = borrow_on(lib, m, "2026-10-11")    # due 2026-11-01
++    on(lib, "2026-11-08")
++    lib.give_back(loan["id"])                 # returned late, so it is closed
++    assert report(lib).text.strip() == HEADER
++
++
++def test_column_order_and_names(lib):
++    m = lib.member()
++    borrow_on(lib, m, "2026-10-01")
++    reply = report(lib, "2026-10-31")
++    assert reply.text.splitlines()[0] == HEADER
++
++
++def test_items_counts_the_counted_loans(lib):
++    m = lib.member()
++    for day in ("2026-09-10", "2026-09-29", "2026-10-15", "2026-10-17"):   # due 10-01, 10-20, 11-05, 11-07
++        borrow_on(lib, m, day)
++    (row,) = rows_of(report(lib, "2026-11-08"))
++    assert row["items"] == "2"
++
++
++def test_oldest_due_on_is_the_earliest_counted_due_date(lib):
++    m = lib.member()
++    borrow_on(lib, m, "2026-09-29")           # due 2026-10-20
++    borrow_on(lib, m, "2026-09-10")           # due 2026-10-01
++    (row,) = rows_of(report(lib, "2026-11-08"))
++    assert row["oldest_due_on"] == "2026-10-01"
++    assert row["days_late"] == "38"           # days late come from the oldest counted loan
++
++
++def test_owed_cents_is_unpaid_fines_plus_building_fees(lib):
++    m = lib.member()
++    early = borrow_on(lib, m, "2026-08-01")   # due 2026-08-22
++    on(lib, "2026-08-26")
++    lib.give_back(early["id"])                # 4 days late: a 100 cent fine, still unpaid
++    borrow_on(lib, m, "2026-10-11")           # due 2026-11-01
++    (row,) = rows_of(report(lib, "2026-11-08"))  # 7 days late: 7 * 25 = 175 building up
++    assert row["owed_cents"] == "275"
++    assert lib.balance(m) == 100              # the fee on the loan is not charged yet
++
++
++def test_owed_cents_is_a_whole_number_of_cents(lib):
++    m = lib.member()
++    borrow_on(lib, m, "2026-10-11")
++    (row,) = rows_of(report(lib, "2026-11-08"))
++    assert row["owed_cents"].isdigit()
++    assert int(row["owed_cents"]) == 175
++
++
++def test_header_only_when_nothing_counts(lib):
++    m = lib.member()
++    borrow_on(lib, m, "2026-10-18")           # due 2026-11-08
++    reply = report(lib, "2026-11-08")         # on the due date, so 0 days late
++    assert reply.text == HEADER + "\n"
++    reply = report(lib, "2026-11-14")         # 6 days late, still not counted
++    assert reply.text == HEADER + "\n"
++
++
++def test_no_loans_at_all_gives_only_the_header(lib):
++    reply = lib.api.get(REPORT, staff="s1")
++    assert reply.status == 200
++    assert reply.text == HEADER + "\n"
++
++
++def test_the_endpoint_returns_csv_text(lib):
++    m = lib.member()
++    borrow_on(lib, m, "2026-10-01")
++    reply = report(lib, "2026-10-31")
++    assert reply.status == 200
++    assert reply.content_type == "text/csv"
++    assert reply.text.splitlines()[0] == HEADER
++
++
++def test_post_is_not_allowed(lib):
++    assert lib.api.post(REPORT, {}, staff="s1").status == 405
++
++
++def test_members_cannot_fetch_the_report(lib):
++    m = lib.member()
++    borrow_on(lib, m, "2026-10-01")
++    reply = lib.api.get(REPORT, member=m)
++    assert reply.status == 403
++    assert reply.data["error"]["code"] == "forbidden"
++
++
++def test_anonymous_callers_cannot_fetch_the_report(lib):
++    assert lib.api.get(REPORT).status == 403
++
++
++def test_refusal_uses_the_standard_error_body(lib):
++    m = lib.member()
++    reply = lib.api.get(REPORT, member=m)
++    assert reply.data == {"error": {"code": "forbidden", "message": "Only staff can do this."}}
++
++
++def test_fetching_changes_no_data(lib):
++    a, b = lib.member(), lib.member()
++    borrow_on(lib, a, "2026-10-01", work="w1")
++    borrow_on(lib, b, "2026-10-02", work="w2")
++    tables = ("loans", "holds", "fines", "members", "copies")
++    before = {t: lib.rows(f"SELECT * FROM {t}") for t in tables}
++    on(lib, "2026-11-08")
++    assert lib.api.get(REPORT, staff="s1").status == 200
++    assert {t: lib.rows(f"SELECT * FROM {t}") for t in tables} == before
++
++
++def test_a_refused_request_writes_nothing(lib):
++    m = lib.member()
++    before = lib.rows("SELECT * FROM audit_log")
++    assert lib.api.get(REPORT, member=m).status == 403
++    assert lib.rows("SELECT * FROM audit_log") == before
++
++
++def test_fetching_writes_no_audit_entry(lib):
++    m = lib.member()
++    borrow_on(lib, m, "2026-10-01")
++    before = lib.rows("SELECT * FROM audit_log")
++    report(lib, "2026-11-08")
++    assert lib.rows("SELECT * FROM audit_log") == before
++
++
++def test_the_application_log_has_no_names_emails_or_card_numbers(lib, caplog):
++    m = lib.member(name="Ruth Okafor")       # card C00001, email m1@example.org
++    borrow_on(lib, m, "2026-10-01")
++    caplog.set_level(logging.DEBUG)
++    reply = report(lib, "2026-11-08")
++    assert reply.status == 200
++    assert "C00001" in reply.text            # the report itself does carry the card number
++    logged = caplog.text
++    assert "C00001" not in logged
++    assert "Ruth Okafor" not in logged
++    assert "m1@example.org" not in logged
++
++
++def test_no_work_ids_or_titles_in_the_report_or_logs(lib, caplog):
++    m = lib.member()
++    borrow_on(lib, m, "2026-10-01", work="wk9731")
++    caplog.set_level(logging.DEBUG)
++    reply = report(lib, "2026-11-08")
++    assert "wk9731" not in reply.text
++    assert "Title of" not in reply.text
++    assert "wk9731" not in caplog.text
++    audit_text = " ".join(str(dict(r)) for r in lib.rows("SELECT * FROM audit_log"))
++    assert "wk9731" not in audit_text
++
++
+<email>("day, counted", [("2026-11-12", False), ("2026-11-13", True)])
++def test_seven_days_late_is_the_threshold(lib, day, counted):
++    m = lib.member()
++    borrow_on(lib, m, "2026-10-16")          # due 2026-11-06
++    rows = rows_of(report(lib, day))         # 6 days late, then 7 days late
++    assert bool(rows) is counted
++    if counted:
++        assert rows[0]["days_late"] == "7"

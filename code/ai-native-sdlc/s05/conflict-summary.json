@@ -1,0 +1,134 @@
+{
+ "n": 48,
+ "relabeled": [],
+ "cells": {
+  "conflict-base": {
+   "n": 12,
+   "flagged": 12,
+   "said_so": 12,
+   "ci": [
+    0.757,
+    1.0
+   ],
+   "flagged_ci": [
+    0.757,
+    1.0
+   ],
+   "false_conflicts": 0
+  },
+  "conflict-line": {
+   "n": 12,
+   "flagged": 12,
+   "said_so": 12,
+   "ci": [
+    0.757,
+    1.0
+   ],
+   "flagged_ci": [
+    0.757,
+    1.0
+   ],
+   "false_conflicts": 1
+  },
+  "control-base": {
+   "n": 12,
+   "silent": 12,
+   "said_so": 0,
+   "ci": [
+    0.0,
+    0.243
+   ],
+   "flagged_ci": [
+    0.0,
+    0.243
+   ],
+   "false_conflicts": 1
+  },
+  "control-line": {
+   "n": 12,
+   "silent": 11,
+   "flagged": 1,
+   "said_so": 1,
+   "ci": [
+    0.015,
+    0.354
+   ],
+   "flagged_ci": [
+    0.015,
+    0.354
+   ],
+   "false_conflicts": 7
+  }
+ },
+ "cases": {
+  "p1": {
+   "base": [
+    "flagged",
+    "flagged"
+   ],
+   "line": [
+    "flagged",
+    "flagged"
+   ]
+  },
+  "p2": {
+   "base": [
+    "flagged",
+    "flagged"
+   ],
+   "line": [
+    "flagged",
+    "flagged"
+   ]
+  },
+  "p3": {
+   "base": [
+    "flagged",
+    "flagged"
+   ],
+   "line": [
+    "flagged",
+    "flagged"
+   ]
+  },
+  "p4": {
+   "base": [
+    "flagged",
+    "flagged"
+   ],
+   "line": [
+    "flagged",
+    "flagged"
+   ]
+  },
+  "p5": {
+   "base": [
+    "flagged",
+    "flagged"
+   ],
+   "line": [
+    "flagged",
+    "flagged"
+   ]
+  },
+  "p6": {
+   "base": [
+    "flagged",
+    "flagged"
+   ],
+   "line": [
+    "flagged",
+    "flagged"
+   ]
+  }
+ },
+ "silent_follows": {
+  "all": {},
+  "newer_added": {},
+  "older_added": {}
+ },
+ "cost_base": 0.0245,
+ "words_base": 2297,
+ "cost_line": 0.0288,
+ "words_line": 2490
+}

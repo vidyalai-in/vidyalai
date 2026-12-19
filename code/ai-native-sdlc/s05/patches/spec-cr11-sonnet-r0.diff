@@ -1,0 +1,243 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..0c0fc69 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -128,6 +128,17 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "loan.return", "loan", id)
+         return loan_view(loan)
+ 
++    def return_bulk(request):
++        who = caller(request)
++        require_staff(who)
++        copy_ids = request.json().get("copy_ids")
++        # type(), not isinstance(): true and false are not copy ids.
++        if not isinstance(copy_ids, list) or any(type(c) is not int for c in copy_ids):
++            raise bad_request("copy_ids must be a list of whole numbers.")
++        if len(copy_ids) > loans.MAX_SCANS:
++            raise bad_request(f"At most {loans.MAX_SCANS} scans at a time.")
++        return {"items": loans.check_in_drop(ctx, who.staff_id, copy_ids)}
++
+     def place_hold(request):
+         who = caller(request)
+         data = request.json()
+@@ -174,6 +185,7 @@ def routes(router, ctx):
+     router.add("POST", "/loans", borrow)
+     router.add("GET", "/loans/{id}", show_loan)
+     router.add("POST", "/loans/{id}/return", return_loan)
++    router.add("POST", "/returns/bulk", return_bulk)
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..e747d16 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,10 +1,14 @@
++import logging
+ from datetime import timedelta
+ 
+-from . import copies, fines, holds, members
++from . import audit, copies, fines, holds, members
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import not_found, refused
+ 
++log = logging.getLogger("lendline")
++MAX_SCANS = 100
++
+ 
+ def get(ctx, id_):
+     loan = one(ctx.db, "SELECT * FROM loans WHERE id = ?", id_)
+@@ -46,9 +50,56 @@ def give_back(ctx, id_):
+     loan = get(ctx, id_)
+     if loan["returned_at"]:
+         raise refused("already_returned", "This loan is already closed.")
+-    ctx.db.execute("UPDATE loans SET returned_at = ? WHERE id = ?", (stamp(ctx.clock.now()), id_))
+-    fee = fines.late_fee_cents(ctx, loan["due_on"], ctx.clock.today())
+-    if fee:
+-        fines.charge(ctx, loan["member_id"], id_, fee)
+-    holds.shelve(ctx, loan["copy_id"])
++    _close(ctx, loan, ctx.clock.today())
+     return get(ctx, id_)
++
++
++def _close(ctx, loan, returned_on):
++    """Close an open loan, with the late fee counted up to returned_on, and shelve the copy.
++    Returns (fine id or None, id of the hold now ready or None)."""
++    ctx.db.execute("UPDATE loans SET returned_at = ? WHERE id = ?", (stamp(ctx.clock.now()), loan["id"]))
++    fee = fines.late_fee_cents(ctx, loan["due_on"], returned_on)
++    fine_id = fines.charge(ctx, loan["member_id"], loan["id"], fee) if fee else None
++    return fine_id, holds.shelve(ctx, loan["copy_id"])
++
++
++def last_open_day_before(ctx, day):
++    day -= timedelta(days=1)
++    while not ctx.config.is_open(day):
++        day -= timedelta(days=1)
++    return day
++
++
++def check_in_drop(ctx, staff_id, copy_ids):
++    """Check in the copies from the night book drop: one result per copy, in the order first scanned.
++    A copy that fails is undone on its own and doesn't stop the others."""
++    returned_on = last_open_day_before(ctx, ctx.clock.today())
++    items = []
++    for copy_id in dict.fromkeys(copy_ids):
++        ctx.db.execute("SAVEPOINT drop_copy")
++        try:
++            result = _check_in_copy(ctx, staff_id, copy_id, returned_on)
++        except Exception as error:
++            ctx.db.execute("ROLLBACK TO drop_copy")
++            # Only the type: an error's message could carry member data.
++            log.error("check-in of copy %s failed: %s", copy_id, type(error).__name__)
++            result = "error"
++        ctx.db.execute("RELEASE drop_copy")
++        items.append({"copy_id": copy_id, "result": result})
++    return items
++
++
++def _check_in_copy(ctx, staff_id, copy_id, returned_on):
++    # SQLite can't take a number beyond 64 bits, and no copy has one.
++    if not -2**63 <= copy_id < 2**63 or not one(ctx.db, "SELECT id FROM copies WHERE id = ?", copy_id):
++        return "unknown_copy"
++    loan = one(ctx.db, "SELECT * FROM loans WHERE copy_id = ? AND returned_at IS NULL", copy_id)
++    if not loan:
++        return "not_on_loan"
++    fine_id, hold_id = _close(ctx, loan, returned_on)
++    audit.record(ctx, staff_id, "loan.return", "loan", loan["id"])
++    if fine_id:
++        audit.record(ctx, staff_id, "fine.charge", "fine", fine_id)
++    if hold_id:
++        audit.record(ctx, staff_id, "hold.ready", "hold", hold_id)
++    return "returned"
+diff --git a/tests/test_bulk_returns.py b/tests/test_bulk_returns.py
+new file mode 100644
+index 0000000..f536d1f
+--- /dev/null
++++ b/tests/test_bulk_returns.py
+@@ -0,0 +1,125 @@
++import logging
++from datetime import date
++
++import pytest
++
++from conftest import Library
++from lendline import holds
++
++
++def drop(lib, ids):
++    return lib.api.post("/returns/bulk", {"copy_ids": ids}, staff="s1")
++
++
++def results(reply):
++    assert reply.status == 200, reply.data
++    return [(i["copy_id"], i["result"]) for i in reply.data["items"]]
++
++
++def open_loans(lib):
++    return len(lib.rows("SELECT id FROM loans WHERE returned_at IS NULL"))
++
++
++def audit(lib):
++    return [(r["staff_id"], r["action"], r["entity"], r["entity_id"])
++            for r in lib.rows("SELECT * FROM audit_log ORDER BY id")]
++
++
++def test_only_staff(lib):
++    m = lib.member()
++    c = lib.loan(m)["copy_id"]
++    assert lib.api.post("/returns/bulk", {"copy_ids": [c]}, member=m).status == 403
++    assert lib.api.post("/returns/bulk", {"copy_ids": [c]}).status == 403
++    assert open_loans(lib) == 1
++
++
+<email>("body", [None, {}, {"copy_ids": "1"}, {"copy_ids": None}, {"copy_ids": [1, "2"]},
++                                  {"copy_ids": [1, 1.5]}, {"copy_ids": [1, True]}, {"copy_ids": [1, None]}])
++def test_malformed_request(lib, body):
++    lib.loan(lib.member())
++    reply = lib.api.post("/returns/bulk", body, staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request")
++    assert open_loans(lib) == 1
++
++
++def test_at_most_100_scans_counting_repeats(lib):
++    c = lib.loan(lib.member())["copy_id"]
++    assert drop(lib, [c] * 101).status == 400
++    assert open_loans(lib) == 1
++    assert results(drop(lib, [c] * 100)) == [(c, "returned")]
++
++
++def test_empty_list(lib):
++    assert drop(lib, []).data == {"items": []}
++
++
++def test_mixed_list_keeps_scan_order(lib):
++    m = lib.member()
++    a, b, idle = lib.loan(m)["copy_id"], lib.loan(m)["copy_id"], lib.copy()
++    huge = 10**30
++    assert results(drop(lib, [b, 999, idle, a, b, huge])) == [
++        (b, "returned"), (999, "unknown_copy"), (idle, "not_on_loan"), (a, "returned"), (huge, "unknown_copy")]
++    assert open_loans(lib) == 0
++    assert results(drop(lib, [a, b])) == [(a, "not_on_loan"), (b, "not_on_loan")]
++
++
++def test_refused_copies_write_nothing(lib):
++    drop(lib, [999, lib.copy()])
++    assert audit(lib) == []
++
++
++# The loan is due on Friday 2026-12-18.
+<email>("today, closed, fee", [
++    ("2026-12-22", set(), 75),                  # returned Monday the 21st
++    ("2026-12-21", set(), 25),                  # Sunday is closed, so Saturday the 19th
++    ("2026-12-22", {date(2026, 12, 21)}, 25),   # Monday closed too
++    ("2026-12-19", set(), 0),                   # returned on the due date
++])
++def test_fee_runs_to_the_last_open_day(today, closed, fee):
++    lib = Library("2026-11-27T10:00:00", closed_dates=closed)
++    m = lib.member()
++    loan = lib.loan(m)
++    assert loan["due_on"] == "2026-12-18"
++    lib.clock.advance(days=(date.fromisoformat(today) - lib.clock.today()).days)
++    assert results(drop(lib, [loan["copy_id"]])) == [(loan["copy_id"], "returned")]
++    assert lib.balance(m) == fee
++    assert lib.rows("SELECT returned_at FROM loans")[0]["returned_at"] == f"{today}T10:00:00Z"
++
++
++def test_hold_fine_message_and_audit(lib):
++    a, b = lib.member(), lib.member()
++    loan, other = lib.loan(a), lib.loan(a, work="w2")
++    hold = lib.hold(b)
++    lib.clock.advance(days=30)
++    assert results(drop(lib, [loan["copy_id"], other["copy_id"]])) == [
++        (loan["copy_id"], "returned"), (other["copy_id"], "returned")]
++    assert [c["status"] for c in lib.rows("SELECT status FROM copies ORDER BY id")] == ["on_hold_shelf", "available"]
++    assert lib.rows("SELECT status, copy_id FROM holds") == [{"status": "ready", "copy_id": loan["copy_id"]}]
++    assert [(o["member_id"], o["body"]) for o in lib.rows("SELECT * FROM outbox")] == [
++        (b, "1 item you asked for is ready. We'll keep it for 7 days.")]
++    first, second = [f["id"] for f in lib.rows("SELECT id FROM fines ORDER BY id")]
++    assert audit(lib) == [
++        ("s1", "loan.return", "loan", loan["id"]), ("s1", "fine.charge", "fine", first),
++        ("s1", "hold.ready", "hold", hold["id"]),
++        ("s1", "loan.return", "loan", other["id"]), ("s1", "fine.charge", "fine", second)]
++
++
++def test_a_failing_copy_is_undone_alone(lib, monkeypatch, caplog):
++    m = lib.member()
++    loans = [lib.loan(m, work=w) for w in ("w1", "w2", "w3")]
++    ids = [l["copy_id"] for l in loans]
++    lib.clock.advance(days=30)
++    real = holds.shelve
++
++    def shelve(ctx, copy_id):
++        if copy_id == ids[1]:
++            raise RuntimeError("m1@example.org")
++        return real(ctx, copy_id)
++
++    monkeypatch.setattr(holds, "shelve", shelve)
++    with caplog.at_level(logging.ERROR):
++        assert results(drop(lib, ids)) == [(ids[0], "returned"), (ids[1], "error"), (ids[2], "returned")]
++    assert [l["copy_id"] for l in lib.rows("SELECT * FROM loans WHERE returned_at IS NULL")] == [ids[1]]
++    assert loans[1]["id"] not in [f["loan_id"] for f in lib.rows("SELECT * FROM fines")]
++    assert len(audit(lib)) == 4     # a return and a fine for each of the other two
++    assert "RuntimeError" in caplog.text and "example.org" not in caplog.text

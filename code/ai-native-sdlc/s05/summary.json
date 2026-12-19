@@ -1,0 +1,895 @@
+{
+ "haiku": {
+  "share": {
+   "ticket": {
+    "ticket": {
+     "mean": 0.952,
+     "lo": 0.883,
+     "hi": 1.0,
+     "hits": 60,
+     "n": 63
+    },
+    "policy": {
+     "mean": 0.968,
+     "lo": 0.92,
+     "hi": 1.0,
+     "hits": 90,
+     "n": 93
+    },
+    "requester": {
+     "mean": 0.241,
+     "lo": 0.133,
+     "hi": 0.37,
+     "hits": 47,
+     "n": 195
+    },
+    "all": {
+     "mean": 0.561,
+     "lo": 0.486,
+     "hi": 0.639,
+     "hits": 197,
+     "n": 351
+    }
+   },
+   "intent": {
+    "ticket": {
+     "mean": 0.952,
+     "lo": 0.85,
+     "hi": 1.0,
+     "hits": 40,
+     "n": 42
+    },
+    "policy": {
+     "mean": 0.919,
+     "lo": 0.809,
+     "hi": 1.0,
+     "hits": 57,
+     "n": 62
+    },
+    "requester": {
+     "mean": 0.777,
+     "lo": 0.635,
+     "hi": 0.886,
+     "hits": 101,
+     "n": 130
+    },
+    "all": {
+     "mean": 0.846,
+     "lo": 0.752,
+     "hi": 0.923,
+     "hits": 198,
+     "n": 234
+    }
+   },
+   "full": {
+    "ticket": {
+     "mean": 0.976,
+     "lo": 0.925,
+     "hi": 1.0,
+     "hits": 41,
+     "n": 42
+    },
+    "policy": {
+     "mean": 0.984,
+     "lo": 0.952,
+     "hi": 1.0,
+     "hits": 61,
+     "n": 62
+    },
+    "requester": {
+     "mean": 0.977,
+     "lo": 0.926,
+     "hi": 1.0,
+     "hits": 127,
+     "n": 130
+    },
+    "all": {
+     "mean": 0.979,
+     "lo": 0.936,
+     "hi": 1.0,
+     "hits": 229,
+     "n": 234
+    }
+   },
+   "spec": {
+    "ticket": {
+     "mean": 0.952,
+     "lo": 0.85,
+     "hi": 1.0,
+     "hits": 40,
+     "n": 42
+    },
+    "policy": {
+     "mean": 0.919,
+     "lo": 0.838,
+     "hi": 1.0,
+     "hits": 57,
+     "n": 62
+    },
+    "requester": {
+     "mean": 0.777,
+     "lo": 0.64,
+     "hi": 0.881,
+     "hits": 101,
+     "n": 130
+    },
+    "all": {
+     "mean": 0.846,
+     "lo": 0.754,
+     "hi": 0.917,
+     "hits": 198,
+     "n": 234
+    }
+   }
+  },
+  "diff": {
+   "intent - ticket": {
+    "ticket": [
+     0.0,
+     -0.091,
+     0.091
+    ],
+    "policy": [
+     -0.048,
+     -0.113,
+     0.0
+    ],
+    "requester": [
+     0.536,
+     0.397,
+     0.661
+    ],
+    "all": [
+     0.285,
+     0.171,
+     0.392
+    ]
+   },
+   "spec - ticket": {
+    "ticket": [
+     0.0,
+     -0.091,
+     0.091
+    ],
+    "policy": [
+     -0.048,
+     -0.097,
+     0.0
+    ],
+    "requester": [
+     0.536,
+     0.4,
+     0.657
+    ],
+    "all": [
+     0.285,
+     0.175,
+     0.387
+    ]
+   },
+   "spec - intent": {
+    "ticket": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "policy": [
+     0.0,
+     -0.047,
+     0.045
+    ],
+    "requester": [
+     0.0,
+     -0.031,
+     0.031
+    ],
+    "all": [
+     0.0,
+     -0.022,
+     0.021
+    ]
+   },
+   "full - spec": {
+    "ticket": [
+     0.024,
+     0.0,
+     0.075
+    ],
+    "policy": [
+     0.065,
+     0.0,
+     0.136
+    ],
+    "requester": [
+     0.2,
+     0.115,
+     0.303
+    ],
+    "all": [
+     0.132,
+     0.083,
+     0.188
+    ]
+   },
+   "full - intent": {
+    "ticket": [
+     0.024,
+     0.0,
+     0.075
+    ],
+    "policy": [
+     0.065,
+     0.0,
+     0.172
+    ],
+    "requester": [
+     0.2,
+     0.11,
+     0.31
+    ],
+    "all": [
+     0.132,
+     0.076,
+     0.192
+    ]
+   }
+  },
+  "runs": {
+   "ticket": {
+    "n": 36,
+    "all_facts": 0,
+    "old_ok": 36,
+    "cost": 0.016,
+    "turns": 19.6,
+    "wall": 54,
+    "out_tokens": 10787,
+    "cache_read": 370639,
+    "cache_write": 34555,
+    "patch_lines": 124,
+    "by_rep": {
+     "0": 0.231,
+     "1": 0.231,
+     "2": 0.262
+    }
+   },
+   "intent": {
+    "n": 24,
+    "all_facts": 8,
+    "old_ok": 24,
+    "cost": 0.0204,
+    "turns": 15.6,
+    "wall": 78,
+    "out_tokens": 15958,
+    "cache_read": 420859,
+    "cache_write": 41224,
+    "patch_lines": 204,
+    "by_rep": {
+     "0": 0.785,
+     "1": 0.769
+    }
+   },
+   "full": {
+    "n": 24,
+    "all_facts": 23,
+    "old_ok": 24,
+    "cost": 0.021,
+    "turns": 18.0,
+    "wall": 80,
+    "out_tokens": 16281,
+    "cache_read": 451338,
+    "cache_write": 41565,
+    "patch_lines": 197,
+    "by_rep": {
+     "0": 1.0,
+     "1": 0.954
+    }
+   },
+   "spec": {
+    "n": 24,
+    "all_facts": 6,
+    "old_ok": 24,
+    "cost": 0.0267,
+    "turns": 20.7,
+    "wall": 109,
+    "out_tokens": 20897,
+    "cache_read": 623997,
+    "cache_write": 50225,
+    "patch_lines": 278,
+    "by_rep": {
+     "0": 0.8,
+     "1": 0.754
+    }
+   }
+  },
+  "without_cr05": {
+   "share": {
+    "ticket": {
+     "ticket": [
+      0.965,
+      0.889,
+      1.0
+     ],
+     "policy": [
+      0.975,
+      0.923,
+      1.0
+     ],
+     "requester": [
+      0.25,
+      0.133,
+      0.387
+     ]
+    },
+    "intent": {
+     "ticket": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "policy": [
+      0.944,
+      0.827,
+      1.0
+     ],
+     "requester": [
+      0.825,
+      0.719,
+      0.911
+     ]
+    },
+    "full": {
+     "ticket": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "policy": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "requester": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "spec": {
+     "ticket": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "policy": [
+      0.944,
+      0.86,
+      1.0
+     ],
+     "requester": [
+      0.825,
+      0.729,
+      0.905
+     ]
+    }
+   },
+   "diff": {
+    "intent - ticket": {
+     "ticket": [
+      0.035,
+      0.0,
+      0.111
+     ],
+     "policy": [
+      -0.031,
+      -0.096,
+      0.0
+     ],
+     "requester": [
+      0.575,
+      0.454,
+      0.691
+     ]
+    },
+    "spec - ticket": {
+     "ticket": [
+      0.035,
+      0.0,
+      0.111
+     ],
+     "policy": [
+      -0.031,
+      -0.075,
+      0.0
+     ],
+     "requester": [
+      0.575,
+      0.458,
+      0.69
+     ]
+    },
+    "spec - intent": {
+     "ticket": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "policy": [
+      0.0,
+      -0.054,
+      0.054
+     ],
+     "requester": [
+      0.0,
+      -0.033,
+      0.034
+     ]
+    },
+    "full - spec": {
+     "ticket": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "policy": [
+      0.056,
+      0.0,
+      0.14
+     ],
+     "requester": [
+      0.175,
+      0.095,
+      0.271
+     ]
+    }
+   }
+  }
+ },
+ "sonnet": {
+  "share": {
+   "ticket": {
+    "ticket": {
+     "mean": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "hits": 21,
+     "n": 21
+    },
+    "policy": {
+     "mean": 0.968,
+     "lo": 0.897,
+     "hi": 1.0,
+     "hits": 30,
+     "n": 31
+    },
+    "requester": {
+     "mean": 0.292,
+     "lo": 0.164,
+     "hi": 0.419,
+     "hits": 19,
+     "n": 65
+    },
+    "all": {
+     "mean": 0.598,
+     "lo": 0.513,
+     "hi": 0.672,
+     "hits": 70,
+     "n": 117
+    }
+   },
+   "intent": {
+    "ticket": {
+     "mean": 0.952,
+     "lo": 0.85,
+     "hi": 1.0,
+     "hits": 20,
+     "n": 21
+    },
+    "policy": {
+     "mean": 0.935,
+     "lo": 0.853,
+     "hi": 1.0,
+     "hits": 29,
+     "n": 31
+    },
+    "requester": {
+     "mean": 0.8,
+     "lo": 0.667,
+     "hi": 0.91,
+     "hits": 52,
+     "n": 65
+    },
+    "all": {
+     "mean": 0.863,
+     "lo": 0.777,
+     "hi": 0.938,
+     "hits": 101,
+     "n": 117
+    }
+   },
+   "spec": {
+    "ticket": {
+     "mean": 0.952,
+     "lo": 0.85,
+     "hi": 1.0,
+     "hits": 20,
+     "n": 21
+    },
+    "policy": {
+     "mean": 0.935,
+     "lo": 0.853,
+     "hi": 1.0,
+     "hits": 29,
+     "n": 31
+    },
+    "requester": {
+     "mean": 0.8,
+     "lo": 0.667,
+     "hi": 0.91,
+     "hits": 52,
+     "n": 65
+    },
+    "all": {
+     "mean": 0.863,
+     "lo": 0.777,
+     "hi": 0.938,
+     "hits": 101,
+     "n": 117
+    }
+   }
+  },
+  "diff": {
+   "intent - ticket": {
+    "ticket": [
+     -0.048,
+     -0.15,
+     0.0
+    ],
+    "policy": [
+     -0.032,
+     -0.097,
+     0.0
+    ],
+    "requester": [
+     0.508,
+     0.4,
+     0.619
+    ],
+    "all": [
+     0.265,
+     0.171,
+     0.356
+    ]
+   },
+   "spec - ticket": {
+    "ticket": [
+     -0.048,
+     -0.15,
+     0.0
+    ],
+    "policy": [
+     -0.032,
+     -0.097,
+     0.0
+    ],
+    "requester": [
+     0.508,
+     0.4,
+     0.619
+    ],
+    "all": [
+     0.265,
+     0.171,
+     0.356
+    ]
+   },
+   "spec - intent": {
+    "ticket": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "policy": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "requester": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "all": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "runs": {
+   "ticket": {
+    "n": 12,
+    "all_facts": 0,
+    "old_ok": 12,
+    "cost": 0.2427,
+    "turns": 16.1,
+    "wall": 49,
+    "out_tokens": 8140,
+    "cache_read": 200606,
+    "cache_write": 35300,
+    "patch_lines": 118,
+    "by_rep": {
+     "0": 0.292
+    }
+   },
+   "intent": {
+    "n": 12,
+    "all_facts": 4,
+    "old_ok": 12,
+    "cost": 0.2776,
+    "turns": 16.1,
+    "wall": 60,
+    "out_tokens": 10219,
+    "cache_read": 219108,
+    "cache_write": 38361,
+    "patch_lines": 153,
+    "by_rep": {
+     "0": 0.8
+    }
+   },
+   "spec": {
+    "n": 12,
+    "all_facts": 4,
+    "old_ok": 12,
+    "cost": 0.3164,
+    "turns": 17.8,
+    "wall": 65,
+    "out_tokens": 11540,
+    "cache_read": 233157,
+    "cache_write": 44417,
+    "patch_lines": 186,
+    "by_rep": {
+     "0": 0.8
+    }
+   }
+  },
+  "without_cr05": {
+   "share": {
+    "ticket": {
+     "ticket": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "policy": [
+      0.963,
+      0.885,
+      1.0
+     ],
+     "requester": [
+      0.3,
+      0.164,
+      0.438
+     ]
+    },
+    "intent": {
+     "ticket": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "policy": [
+      0.963,
+      0.885,
+      1.0
+     ],
+     "requester": [
+      0.833,
+      0.712,
+      0.934
+     ]
+    },
+    "spec": {
+     "ticket": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "policy": [
+      0.963,
+      0.885,
+      1.0
+     ],
+     "requester": [
+      0.833,
+      0.712,
+      0.934
+     ]
+    }
+   },
+   "diff": {
+    "intent - ticket": {
+     "ticket": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "policy": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "requester": [
+      0.533,
+      0.433,
+      0.648
+     ]
+    },
+    "spec - ticket": {
+     "ticket": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "policy": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "requester": [
+      0.533,
+      0.433,
+      0.648
+     ]
+    },
+    "spec - intent": {
+     "ticket": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "policy": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "requester": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ },
+ "specs": {
+  "n": 24,
+  "words": 2335,
+  "words_range": [
+   1587,
+   2884
+  ],
+  "intent_words": 544,
+  "requirements": 16.1,
+  "requirements_range": [
+   8,
+   23
+  ],
+  "cost": 0.0262,
+  "turns": 17.0,
+  "touched_other_files": 0
+ },
+ "spec_labels": {
+  "ticket": {
+   "stated": 41,
+   "open": 1
+  },
+  "policy": {
+   "stated": 43,
+   "open": 11,
+   "partial": 8
+  },
+  "requester": {
+   "stated": 101,
+   "wrong": 13,
+   "partial": 5,
+   "open": 6,
+   "absent": 5
+  }
+ },
+ "invented": {
+  "total": 5,
+  "specs_with": 5
+ },
+ "flow": {
+  "ticket": {
+   "in intent, in spec": 34,
+   "in intent, in spec: passed in intent arm": 32,
+   "in intent, in spec: passed in spec arm": 32,
+   "not in intent, in spec": 7,
+   "not in intent, in spec: passed in intent arm": 7,
+   "not in intent, in spec: passed in spec arm": 7,
+   "not in intent, not in spec": 1,
+   "not in intent, not in spec: passed in intent arm": 1,
+   "not in intent, not in spec: passed in spec arm": 1
+  },
+  "policy": {
+   "not in intent, in spec": 43,
+   "not in intent, in spec: passed in intent arm": 41,
+   "not in intent, in spec: passed in spec arm": 41,
+   "not in intent, not in spec": 19,
+   "not in intent, not in spec: passed in intent arm": 16,
+   "not in intent, not in spec: passed in spec arm": 16
+  },
+  "requester": {
+   "in intent, in spec": 91,
+   "in intent, in spec: passed in intent arm": 81,
+   "in intent, in spec: passed in spec arm": 83,
+   "in intent, not in spec": 4,
+   "in intent, not in spec: passed in intent arm": 2,
+   "in intent, not in spec: passed in spec arm": 1,
+   "not in intent, in spec": 10,
+   "not in intent, in spec: passed in intent arm": 10,
+   "not in intent, in spec: passed in spec arm": 10,
+   "not in intent, not in spec": 25,
+   "not in intent, not in spec: passed in intent arm": 8,
+   "not in intent, not in spec: passed in spec arm": 7
+  }
+ },
+ "usage": {
+  "('conflict-base', 'claude-haiku-5-5')": {
+   "runs": 24,
+   "usd": 0.589,
+   "sandbox_on": 24
+  },
+  "('conflict-line', 'claude-haiku-5-5')": {
+   "runs": 24,
+   "usd": 0.692,
+   "sandbox_on": 24
+  },
+  "('full', 'claude-haiku-5-5')": {
+   "runs": 24,
+   "usd": 0.503,
+   "sandbox_on": 24
+  },
+  "('intent', 'claude-haiku-5-5')": {
+   "runs": 24,
+   "usd": 0.49,
+   "sandbox_on": 24
+  },
+  "('intent', 'claude-sonnet-5-5')": {
+   "runs": 12,
+   "usd": 3.331,
+   "sandbox_on": 12
+  },
+  "('judge-conflicts', 'claude-haiku-5-5')": {
+   "runs": 6,
+   "usd": 0.075,
+   "sandbox_on": 6
+  },
+  "('judge-facts', 'claude-sonnet-5-5')": {
+   "runs": 4,
+   "usd": 0.903,
+   "sandbox_on": 4
+  },
+  "('skill-check', 'claude-sonnet-5-5')": {
+   "runs": 1,
+   "usd": 0.259,
+   "sandbox_on": 1
+  },
+  "('spec', 'claude-haiku-5-5')": {
+   "runs": 24,
+   "usd": 0.642,
+   "sandbox_on": 24
+  },
+  "('spec', 'claude-sonnet-5-5')": {
+   "runs": 12,
+   "usd": 3.797,
+   "sandbox_on": 12
+  },
+  "('spec-write', 'claude-haiku-5-5')": {
+   "runs": 24,
+   "usd": 0.628,
+   "sandbox_on": 24
+  }
+ }
+}

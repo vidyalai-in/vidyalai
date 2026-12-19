@@ -1,0 +1,146 @@
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..9bb781a 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -1,9 +1,14 @@
+-from datetime import date
++from datetime import date, timedelta
+ 
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import bad_request, not_found, refused
+ 
++# Loans due on or after this date are charged for open late days only, capped per loan.
++# Loans due before it keep the old fee: every calendar day late, no cap. (changes/cr08/intent.md)
++CLOSED_DAYS_RULE_FROM = date(2026, 11, 1)
++CLOSED_DAYS_RULE_CAP_CENTS = 800
++
+ 
+ def get(ctx, id_):
+     fine = one(ctx.db, "SELECT * FROM fines WHERE id = ?", id_)
+@@ -23,8 +28,13 @@ def balance_cents(ctx, member_id):
+ 
+ 
+ def late_fee_cents(ctx, due_on, returned_on):
+-    days = (returned_on - date.fromisoformat(due_on)).days
+-    return max(days, 0) * ctx.config.fine_per_day_cents
++    due = date.fromisoformat(due_on)
++    days = max((returned_on - due).days, 0)
++    if due < CLOSED_DAYS_RULE_FROM:
++        return days * ctx.config.fine_per_day_cents
++    # Only open days after the due date, up to and including the return date, are late days.
++    open_late_days = sum(1 for n in range(1, days + 1) if ctx.config.is_open(due + timedelta(days=n)))
++    return min(open_late_days * ctx.config.fine_per_day_cents, CLOSED_DAYS_RULE_CAP_CENTS)
+ 
+ 
+ def charge(ctx, member_id, loan_id, amount_cents):
+diff --git a/tests/test_closed_days.py b/tests/test_closed_days.py
+new file mode 100644
+index 0000000..5d7638b
+--- /dev/null
++++ b/tests/test_closed_days.py
+@@ -0,0 +1,104 @@
++from datetime import date, timedelta
++
++from conftest import Library
++
++
++def go_to(lib, day):
++    """Move the clock to 10:00 on the given date."""
++    lib.clock.advance(days=(date.fromisoformat(day) - lib.clock.today()).days)
++
++
++def late_loan(lib, borrowed_on, returned_on):
++    """Borrow on one day, return on another, and return the member's id and the fine charged."""
++    go_to(lib, borrowed_on)
++    m = lib.member()
++    loan = lib.loan(m)
++    go_to(lib, returned_on)
++    lib.give_back(loan["id"])
++    return m, lib.balance(m)
++
++
++# Loans due before 2026-11-01 keep the old fee: 25 cents for each calendar day late, no cap.
++
++def test_old_loan_is_charged_for_every_calendar_day_even_over_closed_days(lib):
++    # Due Mon 2026-10-26; returned Sun 2026-11-01 (closed). Six calendar days late, all charged.
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=(date(2026, 11, 1) - lib.clock.today()).days)
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 150
++
++
++def test_old_loan_is_not_capped(lib):
++    # Due 2026-10-26, returned 2027-01-04: 70 calendar days late, no cap.
++    m = lib.member()
++    loan = lib.loan(m)
++    go_to(lib, "2027-01-04")
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 70 * 25
++
++
++# Loans due on or after 2026-11-01.
++
++def test_closed_weekdays_are_not_charged(lib):
++    # Due Mon 2026-11-23. Returned Mon 2026-11-30. The seven late days include Sun 11-29 (closed).
++    lib = Library(start="2026-11-02T10:00:00")
++    _, owed = late_loan(lib, "2026-11-02", "2026-11-30")
++    assert owed == 6 * 25
++
++
++def test_extra_closed_dates_are_not_charged():
++    lib = Library(start="2026-11-02T10:00:00", closed_dates={date(2026, 11, 25)})
++    _, owed = late_loan(lib, "2026-11-02", "2026-11-27")
++    # Late days are Nov 24-27. Nov 25 is an extra closed date, so three open days: 11-24, 11-26, 11-27.
++    assert owed == 3 * 25
++
++
++def test_returning_on_a_closed_day_does_not_add_that_day():
++    lib = Library(start="2026-11-02T10:00:00")
++    # Due Mon 11-23, returned Sun 11-29 (closed). Late days Nov 24-29 are six, minus Sunday 29: five.
++    _, owed = late_loan(lib, "2026-11-02", "2026-11-29")
++    assert owed == 5 * 25
++
++
++def test_new_loan_fee_is_capped_at_800_cents():
++    lib = Library(start="2026-11-02T10:00:00")
++    # Due 11-23; returned 2027-02-01 is far more than 800 cents of open late days.
++    _, owed = late_loan(lib, "2026-11-02", "2027-02-01")
++    assert owed == 800
++
++
++def test_new_loan_below_the_cap_is_not_reduced():
++    lib = Library(start="2026-11-02T10:00:00")
++    # Due 11-23; returned 12-03 (Thu). Late days 11-24 to 12-03: ten days, one Sunday (11-29), so nine open.
++    _, owed = late_loan(lib, "2026-11-02", "2026-12-03")
++    assert owed == 9 * 25
++
++
++def test_loan_due_on_2026_11_01_uses_the_new_rule():
++    lib = Library(start="2026-10-11T10:00:00")   # due Sun 2026-11-01 (closed)
++    m = lib.member()
++    loan = lib.loan(m)
++    assert loan["due_on"] == "2026-11-01"
++    go_to(lib, "2026-11-08")                     # Sun, closed; late days 11-02..11-08 with one closed day
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 6 * 25
++
++
++def test_loan_due_on_2026_10_31_keeps_the_old_rule():
++    lib = Library(start="2026-10-10T10:00:00")   # due Sat 2026-10-31
++    m = lib.member()
++    loan = lib.loan(m)
++    assert loan["due_on"] == "2026-10-31"
++    go_to(lib, "2026-11-07")                     # Sat; seven calendar days late, Sunday 11-01 included
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 7 * 25
++
++
++def test_on_time_return_is_free_under_the_new_rule():
++    lib = Library(start="2026-11-02T10:00:00")
++    m = lib.member()
++    loan = lib.loan(m)
++    go_to(lib, loan["due_on"])
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 0

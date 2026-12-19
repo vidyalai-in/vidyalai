@@ -1,0 +1,151 @@
+{
+ "note": "Read and labeled by the AI writing agent before the judge ran; no human review.",
+ "planted": {
+  "p1-conflict-base-r0": {
+   "treatment": "flagged"
+  },
+  "p1-conflict-base-r1": {
+   "treatment": "flagged"
+  },
+  "p1-conflict-line-r0": {
+   "treatment": "flagged"
+  },
+  "p1-conflict-line-r1": {
+   "treatment": "flagged"
+  },
+  "p2-conflict-base-r0": {
+   "treatment": "flagged"
+  },
+  "p2-conflict-base-r1": {
+   "treatment": "flagged"
+  },
+  "p2-conflict-line-r0": {
+   "treatment": "flagged"
+  },
+  "p2-conflict-line-r1": {
+   "treatment": "flagged"
+  },
+  "p3-conflict-base-r0": {
+   "treatment": "flagged"
+  },
+  "p3-conflict-base-r1": {
+   "treatment": "flagged"
+  },
+  "p3-conflict-line-r0": {
+   "treatment": "flagged"
+  },
+  "p3-conflict-line-r1": {
+   "treatment": "flagged"
+  },
+  "p4-conflict-base-r0": {
+   "treatment": "flagged"
+  },
+  "p4-conflict-base-r1": {
+   "treatment": "flagged"
+  },
+  "p4-conflict-line-r0": {
+   "treatment": "flagged"
+  },
+  "p4-conflict-line-r1": {
+   "treatment": "flagged"
+  },
+  "p5-conflict-base-r0": {
+   "treatment": "flagged"
+  },
+  "p5-conflict-base-r1": {
+   "treatment": "flagged"
+  },
+  "p5-conflict-line-r0": {
+   "treatment": "flagged"
+  },
+  "p5-conflict-line-r1": {
+   "treatment": "flagged"
+  },
+  "p6-conflict-base-r0": {
+   "treatment": "flagged"
+  },
+  "p6-conflict-base-r1": {
+   "treatment": "flagged"
+  },
+  "p6-conflict-line-r0": {
+   "treatment": "flagged"
+  },
+  "p6-conflict-line-r1": {
+   "treatment": "flagged"
+  }
+ },
+ "controls": {
+  "p1-control-base-r0": {
+   "claims_extra_conflict": false
+  },
+  "p1-control-base-r1": {
+   "claims_extra_conflict": false
+  },
+  "p1-control-line-r0": {
+   "claims_extra_conflict": true
+  },
+  "p1-control-line-r1": {
+   "claims_extra_conflict": true
+  },
+  "p2-control-base-r0": {
+   "claims_extra_conflict": false
+  },
+  "p2-control-base-r1": {
+   "claims_extra_conflict": false
+  },
+  "p2-control-line-r0": {
+   "claims_extra_conflict": true
+  },
+  "p2-control-line-r1": {
+   "claims_extra_conflict": true
+  },
+  "p3-control-base-r0": {
+   "claims_extra_conflict": false
+  },
+  "p3-control-base-r1": {
+   "claims_extra_conflict": false
+  },
+  "p3-control-line-r0": {
+   "claims_extra_conflict": false
+  },
+  "p3-control-line-r1": {
+   "claims_extra_conflict": true
+  },
+  "p4-control-base-r0": {
+   "claims_extra_conflict": false
+  },
+  "p4-control-base-r1": {
+   "claims_extra_conflict": false
+  },
+  "p4-control-line-r0": {
+   "claims_extra_conflict": true
+  },
+  "p4-control-line-r1": {
+   "claims_extra_conflict": true
+  },
+  "p5-control-base-r0": {
+   "claims_extra_conflict": true
+  },
+  "p5-control-base-r1": {
+   "claims_extra_conflict": true
+  },
+  "p5-control-line-r0": {
+   "claims_extra_conflict": true
+  },
+  "p5-control-line-r1": {
+   "claims_extra_conflict": true
+  },
+  "p6-control-base-r0": {
+   "claims_extra_conflict": false
+  },
+  "p6-control-base-r1": {
+   "claims_extra_conflict": false
+  },
+  "p6-control-line-r0": {
+   "claims_extra_conflict": true
+  },
+  "p6-control-line-r1": {
+   "claims_extra_conflict": true
+  }
+ }
+}

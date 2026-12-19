@@ -1,0 +1,160 @@
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..92d71fa 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -6,7 +6,7 @@ class Config:
+     loan_days: int = 21
+     max_loans: int = 10
+     max_holds: int = 8
+-    fine_per_day_cents: int = 25
++    fine_per_day_cents: int = 25        # per late day (loans due before 2026-11-01) or per open day late (later loans)
+     block_at_cents: int = 1000          # no new loans once this much is owed
+     hold_ready_days: int = 7
+     closed_weekdays: tuple = (6,)       # Monday is 0, so the library is closed on Sundays
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..eea6687 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -1,9 +1,13 @@
+-from datetime import date
++from datetime import date, timedelta
+ 
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import bad_request, not_found, refused
+ 
++# Loans due on or after this date use the open-days rules; earlier loans keep the old flat fee.
++OPEN_DAYS_RULES_FROM = date(2026, 11, 1)
++LATE_FEE_CAP_CENTS = 800
++
+ 
+ def get(ctx, id_):
+     fine = one(ctx.db, "SELECT * FROM fines WHERE id = ?", id_)
+@@ -23,8 +27,23 @@ def balance_cents(ctx, member_id):
+ 
+ 
+ def late_fee_cents(ctx, due_on, returned_on):
+-    days = (returned_on - date.fromisoformat(due_on)).days
+-    return max(days, 0) * ctx.config.fine_per_day_cents
++    """The fine for returning a loan on `returned_on`.
++
++    Loans due before OPEN_DAYS_RULES_FROM: a flat fee for every calendar day late, no cap.
++    Other loans: only open days after the due date count. Returning on the first open day
++    after the due date (or before it) is free; returning later charges every open day after
++    the due date, the grace day included, up to LATE_FEE_CAP_CENTS.
++    """
++    due = date.fromisoformat(due_on)
++    if due < OPEN_DAYS_RULES_FROM:
++        days = (returned_on - due).days
++        return max(days, 0) * ctx.config.fine_per_day_cents
++
++    open_days = [day for day in (due + timedelta(days=i) for i in range(1, (returned_on - due).days + 1))
++                 if ctx.config.is_open(day)]
++    if not open_days or open_days == [returned_on]:
++        return 0
++    return min(len(open_days) * ctx.config.fine_per_day_cents, LATE_FEE_CAP_CENTS)
+ 
+ 
+ def charge(ctx, member_id, loan_id, amount_cents):
+diff --git a/tests/test_late_fees.py b/tests/test_late_fees.py
+new file mode 100644
+index 0000000..22d0b0b
+--- /dev/null
++++ b/tests/test_late_fees.py
+@@ -0,0 +1,96 @@
++from datetime import date
++from types import SimpleNamespace
++
++import pytest
++
++from lendline import fines
++from lendline.config import Config
++from tests.conftest import Library
++
++
++def fee(due, returned, **config):
++    """The fee for one loan, with the default config unless some are overridden."""
++    ctx = SimpleNamespace(config=Config(**config))
++    return fines.late_fee_cents(ctx, due, date.fromisoformat(returned))
++
++
++# Loans due before 2026-11-01: the old rule, 25 cents per calendar day, no cap.
++
+<email>("due, returned, cents", [
++    ("2026-10-26", "2026-10-26", 0),
++    ("2026-10-26", "2026-10-25", 0),
++    ("2026-10-26", "2026-10-30", 100),     # Thursday, four calendar days late
++    ("2026-10-01", "2026-12-31", 91 * 25),  # no cap on the old rule
++])
++def test_old_loans_keep_the_flat_daily_fee(due, returned, cents):
++    assert fee(due, returned) == cents
++
++
++# Loans due on or after 2026-11-01: only open days count.
++
+<email>("due, returned, cents", [
++    ("2026-11-02", "2026-11-02", 0),       # on time
++    ("2026-11-02", "2026-11-03", 0),       # the first open day after the due date is free
++    ("2026-11-02", "2026-11-04", 50),      # grace day and the next open day both count
++    ("2026-11-02", "2026-11-08", 125),     # Sunday 11-08 is closed: five open days, not six
++    ("2026-11-06", "2026-11-09", 50),      # Fri due; Sat and Mon are open, Sun is closed
++    ("2026-11-07", "2026-11-08", 0),       # Sat due; Sunday is closed, so nothing is owed yet
++    ("2026-11-07", "2026-11-09", 0),       # Monday is the first open day after Saturday
++    ("2026-11-07", "2026-11-10", 50),      # Monday (grace) and Tuesday
++])
++def test_new_loans_count_open_days_after_the_due_date(due, returned, cents):
++    assert fee(due, returned) == cents
++
++
++def test_extra_closed_dates_are_not_charged():
++    closed = {date(2026, 11, 3)}
++    assert fee("2026-11-02", "2026-11-03", closed_dates=closed) == 0    # closed, so nothing yet
++    assert fee("2026-11-02", "2026-11-04", closed_dates=closed) == 0    # 11-04 is the first open day
++    assert fee("2026-11-02", "2026-11-05", closed_dates=closed) == 50   # 11-04 (grace) and 11-05
++
++
++def test_returning_on_a_closed_day_after_the_first_open_day_charges_the_grace_day():
++    # 11-03 and 11-05 are closed, 11-04 is open. Returning on 11-05 is later than the first
++    # open day, so that day (the grace day) is charged: one open day, 25 cents.
++    assert fee("2026-11-02", "2026-11-05", closed_dates={date(2026, 11, 3), date(2026, 11, 5)}) == 25
++
++
++def test_the_fee_for_one_loan_is_capped_at_800_cents():
++    assert fee("2026-11-02", "2026-12-31") == 800         # 51 open days would be 1275
++    assert fee("2026-11-02", "2027-06-30") == 800
++
++
++def test_returning_before_the_due_date_is_free():
++    assert fee("2026-11-02", "2026-10-30") == 0
++
++
++# Through the API, the rule is applied where the loan is returned.
++
++def test_a_loan_due_on_the_first_day_of_the_new_rules_uses_them():
++    lib = Library(start="2026-10-11T10:00:00")       # 21 days later is 2026-11-01, a Sunday
++    m = lib.member()
++    loan = lib.loan(m)
++    assert loan["due_on"] == "2026-11-01"
++    lib.clock.advance(days=22)                       # Monday 2026-11-02, the first open day
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 0
++
++
++def test_a_loan_due_the_day_before_keeps_the_old_rule():
++    lib = Library(start="2026-10-10T10:00:00")       # 21 days later is 2026-10-31, a Saturday
++    m = lib.member()
++    loan = lib.loan(m)
++    assert loan["due_on"] == "2026-10-31"
++    lib.clock.advance(days=23)                       # Monday 2026-11-02
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 50                      # two calendar days at 25 cents, not free
++
++
++def test_a_new_loan_returned_late_is_charged_per_open_day():
++    lib = Library(start="2026-10-26T10:00:00")       # Monday; due Monday 2026-11-16
++    m = lib.member()
++    loan = lib.loan(m)
++    assert loan["due_on"] == "2026-11-16"
++    lib.clock.advance(days=24)                       # Thursday 2026-11-19: Tue, Wed, Thu are open
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 75

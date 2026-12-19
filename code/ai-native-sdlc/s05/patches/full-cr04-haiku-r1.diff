@@ -1,0 +1,291 @@
+diff --git a/docs/architecture.md b/docs/architecture.md
+index 54a1911..198a6b2 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -10,6 +10,7 @@
+ | `members.py`, `copies.py`, `loans.py`, `holds.py`, `fines.py` | One module per table family; business rules live here |
+ | `catalogue.py` | Client for the legacy catalogue, which owns titles and authors |
+ | `outbox.py` | Messages to members. Rows are picked up by the mail service; nothing is sent from here |
++| `reminders.py` | The due-reminder job: members with loans due in 2 days (3 if the library is closed then) |
+ | `audit.py` | The audit log of staff actions |
+ | `config.py` | Loan rules that the library can change |
+ 
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..d42499b 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -1,7 +1,7 @@
+ import logging
+ from dataclasses import dataclass
+ 
+-from . import audit, copies, db, fines, holds, loans, members
++from . import audit, copies, db, fines, holds, loans, members, reminders
+ from .auth import caller, require_self_or_staff, require_staff
+ from .catalogue import Catalogue
+ from .clock import Clock
+@@ -164,6 +164,11 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "fine.pay", "fine", id)
+         return fine_view(fine)
+ 
++    def due_reminders(request):
++        require_staff(caller(request))
++        return {"sent": reminders.send(ctx)}
++
++    router.add("POST", "/jobs/due-reminders", due_reminders)
+     router.add("POST", "/members", add_member)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+diff --git a/lendline/migrations/002_reminders.sql b/lendline/migrations/002_reminders.sql
+new file mode 100644
+index 0000000..7d14249
+--- /dev/null
++++ b/lendline/migrations/002_reminders.sql
+@@ -0,0 +1,3 @@
++CREATE TABLE reminder_runs (
++  day TEXT PRIMARY KEY                -- YYYY-MM-DD: the day the due-reminder job ran
++);
+diff --git a/lendline/reminders.py b/lendline/reminders.py
+new file mode 100644
+index 0000000..f5e1b19
+--- /dev/null
++++ b/lendline/reminders.py
+@@ -0,0 +1,75 @@
++"""Reminders to members whose loans fall due soon. Called once a day by the scheduled job.
++
++Rules are in changes/cr04/rules.md. Messages go to the outbox and never name a title or an author
++(docs/policies/privacy.md). The job writes no audit entries (docs/policies/audit.md).
++"""
++from datetime import timedelta
++
++from . import outbox
++from .db import insert, one, rows
++
++LEAD_DAYS = 2           # remind this many days before the due date...
++CLOSED_LEAD_DAYS = 3    # ...or this many, when the library is closed on the due date
++
++
++def due_dates_today(ctx):
++    """The due dates that get a reminder today."""
++    today = ctx.clock.today()
++    soon = today + timedelta(days=LEAD_DAYS)
++    later = today + timedelta(days=CLOSED_LEAD_DAYS)
++    dates = []
++    if ctx.config.is_open(soon):
++        dates.append(soon)
++    if not ctx.config.is_open(later):
++        dates.append(later)
++    return dates
++
++
++def _open_loans_due(ctx, due_on):
++    return rows(ctx.db,
++                "SELECT l.id, l.member_id, l.due_on, c.work_id FROM loans l JOIN copies c ON c.id = l.copy_id "
++                "WHERE l.due_on = ? AND l.returned_at IS NULL ORDER BY l.id", due_on)
++
++
++def _someone_waiting(ctx, work_id, borrower_id):
++    """Another member has a hold on this title that is still waiting for a copy."""
++    return one(ctx.db, "SELECT id FROM holds WHERE work_id = ? AND status = 'waiting' AND member_id != ? LIMIT 1",
++               work_id, borrower_id) is not None
++
++
++def _items(n):
++    return "1 item" if n == 1 else f"{n} items"
++
++
++def _body(due, waiting):
++    """`due` maps each due date (YYYY-MM-DD) to how many items fall due on it."""
++    total = sum(due.values())
++    if len(due) == 1:
++        (day,) = due
++        text = f"{_items(total)} {'is' if total == 1 else 'are'} due on {day}."
++    else:
++        parts = " and ".join(f"{_items(n)} on {day}" for day, n in sorted(due.items()))
++        text = f"{_items(total)} are due: {parts}."
++    if waiting:
++        text += " Please return on time: someone is waiting."
++    return text
++
++
++def send(ctx):
++    """Queue one reminder per member with loans due in the window. Returns how many messages were queued."""
++    today = ctx.clock.today().isoformat()
++    if one(ctx.db, "SELECT day FROM reminder_runs WHERE day = ?", today):
++        return 0
++    insert(ctx.db, "reminder_runs", day=today)
++
++    by_member = {}
++    for day in due_dates_today(ctx):
++        for loan in _open_loans_due(ctx, day.isoformat()):
++            entry = by_member.setdefault(loan["member_id"], {"due": {}, "waiting": False})
++            entry["due"][loan["due_on"]] = entry["due"].get(loan["due_on"], 0) + 1
++            entry["waiting"] = entry["waiting"] or _someone_waiting(ctx, loan["work_id"], loan["member_id"])
++
++    for member_id in sorted(by_member):
++        entry = by_member[member_id]
++        outbox.send(ctx, member_id, "due_reminder", _body(entry["due"], entry["waiting"]))
++    return len(by_member)
+diff --git a/tests/test_reminders.py b/tests/test_reminders.py
+new file mode 100644
+index 0000000..4280954
+--- /dev/null
++++ b/tests/test_reminders.py
+@@ -0,0 +1,158 @@
++from datetime import date
++
++from conftest import Library
++
++JOB = "/jobs/due-reminders"
++
++
++def run(lib):
++    reply = lib.api.post(JOB, staff="s1")
++    assert reply.status == 200, reply.data
++    return reply.data["sent"]
++
++
++def messages(lib):
++    return lib.rows("SELECT member_id, kind, body FROM outbox ORDER BY id")
++
++
++def test_reminder_goes_out_two_days_before_the_due_date(lib):
++    m = lib.member()
++    lib.loan(m)                                  # Mon 2026-10-05, due Mon 2026-10-26
++    lib.clock.advance(days=18)                   # Fri 2026-10-23: one day too early
++    assert run(lib) == 0
++    lib.clock.advance(days=1)                    # Sat 2026-10-24: two days before
++    assert run(lib) == 1
++    assert messages(lib) == [{"member_id": m, "kind": "due_reminder",
++                              "body": "1 item is due on 2026-10-26."}]
++
++
++def test_nothing_on_the_due_date_itself(lib):
++    m = lib.member()
++    lib.loan(m)
++    lib.clock.advance(days=21)                   # Mon 2026-10-26, the due date
++    assert run(lib) == 0
++    assert messages(lib) == []
++
++
++def test_one_message_per_member_counts_the_items(lib):
++    m = lib.member()
++    for i in range(3):
++        lib.loan(m, work=f"w{i}")
++    lib.clock.advance(days=19)
++    assert run(lib) == 1
++    assert [r["body"] for r in messages(lib)] == ["3 items are due on 2026-10-26."]
++
++
++def test_each_member_gets_their_own_message(lib):
++    a, b = lib.member(), lib.member()
++    lib.loan(a, work="w1")
++    lib.loan(b, work="w2")
++    lib.loan(b, work="w3")
++    lib.clock.advance(days=19)
++    assert run(lib) == 2
++    assert {r["member_id"]: r["body"] for r in messages(lib)} == {
++        a: "1 item is due on 2026-10-26.",
++        b: "2 items are due on 2026-10-26.",
++    }
++
++
++def test_closed_due_date_moves_the_reminder_to_three_days_before():
++    # Sunday 2026-10-04: a loan taken today is due on Sunday 2026-10-25, when we are closed.
++    lib = Library(start="2026-10-04T10:00:00")
++    m = lib.member()
++    loan = lib.loan(m)
++    assert loan["due_on"] == "2026-10-25"
++    lib.clock.advance(days=17)                   # Wed 2026-10-21: two days before, but closed
++    assert run(lib) == 0
++    lib.clock.advance(days=1)                    # Thu 2026-10-22: three days before
++    assert run(lib) == 1
++    assert messages(lib)[0]["body"] == "1 item is due on 2026-10-25."
++    lib.clock.advance(days=1)                    # Fri 2026-10-23: no second reminder
++    assert run(lib) == 0
++
++
++def test_closed_day_set_in_config_also_moves_the_reminder():
++    lib = Library(closed_dates={date(2026, 10, 26)})   # a Monday closure
++    m = lib.member()
++    lib.loan(m)                                  # due Mon 2026-10-26, closed
++    lib.clock.advance(days=18)                   # Fri 2026-10-23
++    assert run(lib) == 1
++    lib.clock.advance(days=1)                    # Sat 2026-10-24: not the reminder day
++    assert run(lib) == 0
++
++
++def test_calling_twice_on_one_day_sends_nothing_the_second_time(lib):
++    m = lib.member()
++    lib.loan(m)
++    lib.clock.advance(days=19)
++    assert run(lib) == 1
++    assert run(lib) == 0
++    assert len(messages(lib)) == 1
++
++
++def test_returned_loans_get_nothing(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=18)
++    lib.give_back(loan["id"])
++    lib.clock.advance(days=1)
++    assert run(lib) == 0
++    assert messages(lib) == []
++
++
++def test_message_says_someone_is_waiting_when_another_member_holds_the_title(lib):
++    borrower, other = lib.member(), lib.member()
++    lib.loan(borrower, work="w1")
++    lib.hold(other, work="w1")
++    lib.clock.advance(days=19)
++    assert run(lib) == 1
++    body = messages(lib)[0]["body"]
++    assert body == "1 item is due on 2026-10-26. Please return on time: someone is waiting."
++
++
++def test_own_hold_does_not_count_as_someone_waiting(lib):
++    m = lib.member()
++    lib.loan(m, work="w1")
++    lib.hold(m, work="w1")
++    lib.clock.advance(days=19)
++    run(lib)
++    assert "someone is waiting" not in messages(lib)[0]["body"]
++
++
++def test_waiting_flag_is_per_member(lib):
++    a, b = lib.member(), lib.member()
++    lib.loan(a, work="w1")
++    lib.loan(b, work="w2")
++    lib.hold(lib.member(), work="w1")
++    lib.clock.advance(days=19)
++    run(lib)
++    bodies = {r["member_id"]: r["body"] for r in messages(lib)}
++    assert "someone is waiting" in bodies[a]
++    assert "someone is waiting" not in bodies[b]
++
++
++def test_messages_never_name_a_title_or_author(lib):
++    m = lib.member("Asha Rao")
++    lib.loan(m, work="w1")
++    lib.hold(lib.member(), work="w1")
++    lib.clock.advance(days=19)
++    run(lib)
++    body = messages(lib)[0]["body"]
++    for leak in ("Title", "Author", "w1", "Asha", "Rao"):
++        assert leak not in body
++
++
++def test_job_writes_no_audit_entries(lib):
++    lib.loan(lib.member())
++    lib.clock.advance(days=19)
++    run(lib)
++    assert lib.rows("SELECT * FROM audit_log") == []
++
++
++def test_only_staff_can_run_the_job(lib):
++    m = lib.member()
++    lib.loan(m)
++    lib.clock.advance(days=19)
++    assert lib.api.post(JOB, member=m).status == 403
++    assert lib.api.post(JOB).status == 403
++    assert messages(lib) == []

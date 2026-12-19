@@ -1,0 +1,107 @@
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..d3af66d 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -1,4 +1,5 @@
+ from dataclasses import dataclass, field
++from datetime import date
+ 
+ 
+ @dataclass
+@@ -7,7 +8,9 @@ class Config:
+     max_loans: int = 10
+     max_holds: int = 8
+     fine_per_day_cents: int = 25
+-    block_at_cents: int = 1000          # no new loans once this much is owed
++    fine_cap_cents: int = 800           # most one loan is fined under the open-days rule
++    open_days_rule_from: date = date(2026, 11, 1)   # loans due from this date are fined for open days only
++    block_at_cents: int = 1000         # no new loans once this much is owed
+     hold_ready_days: int = 7
+     closed_weekdays: tuple = (6,)       # Monday is 0, so the library is closed on Sundays
+     closed_dates: set = field(default_factory=set)   # extra closed days, as datetime.date
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..9417ef1 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -1,4 +1,4 @@
+-from datetime import date
++from datetime import date, timedelta
+ 
+ from .clock import stamp
+ from .db import insert, one, rows
+@@ -23,8 +23,13 @@ def balance_cents(ctx, member_id):
+ 
+ 
+ def late_fee_cents(ctx, due_on, returned_on):
+-    days = (returned_on - date.fromisoformat(due_on)).days
+-    return max(days, 0) * ctx.config.fine_per_day_cents
++    """The fine for one loan. A loan due before the open-days rule pays for every calendar day, with no cap."""
++    due, config = date.fromisoformat(due_on), ctx.config
++    days = max((returned_on - due).days, 0)
++    if due < config.open_days_rule_from:
++        return days * config.fine_per_day_cents
++    open_days = sum(config.is_open(due + timedelta(days=n)) for n in range(1, days + 1))
++    return min(open_days * config.fine_per_day_cents, config.fine_cap_cents)
+ 
+ 
+ def charge(ctx, member_id, loan_id, amount_cents):
+diff --git a/tests/test_closed_days.py b/tests/test_closed_days.py
+new file mode 100644
+index 0000000..0e59142
+--- /dev/null
++++ b/tests/test_closed_days.py
+@@ -0,0 +1,54 @@
++"""Late fees skip closed days. See changes/cr08/spec.md."""
++from datetime import date, timedelta
++
++import pytest
++from conftest import Library
++
++
++def late_return(due, returned, **config):
++    """Borrow so the loan is due on `due`, return it on `returned`, and give back the library, member and loan."""
++    due, returned = date.fromisoformat(due), date.fromisoformat(returned)
++    borrowed = due - timedelta(days=21)
++    lib = Library(start=f"{borrowed.isoformat()}T10:00:00", **config)
++    member = lib.member()
++    loan = lib.loan(member)
++    assert loan["due_on"] == due.isoformat()
++    lib.clock.advance(days=(returned - borrowed).days)
++    lib.give_back(loan["id"])
++    return lib, member, loan["id"]
++
++
++def amounts(lib, member):
++    return [f["amount_cents"] for f in lib.api.get(f"/members/{member}/fines", member=member).data["items"]]
++
++
+<email>("due, returned, config, expected", [
++    ("2026-11-02", "2026-11-02", {}, []),                                            # on the due date
++    ("2026-11-02", "2026-11-01", {}, []),                                            # early
++    ("2026-11-07", "2026-11-08", {}, []),                                            # only a closed weekday late
++    ("2026-11-02", "2026-11-04", {"closed_dates": {date(2026, 11, 3), date(2026, 11, 4)}}, []),
++    ("2026-11-02", "2026-11-09", {}, [150]),                                         # one Sunday
++    ("2026-11-02", "2026-11-09", {"closed_dates": {date(2026, 11, 8)}}, [150]),      # closed twice over, skipped once
++    ("2026-11-02", "2026-11-09", {"closed_weekdays": (5, 6)}, [125]),
++    ("2026-11-01", "2026-11-04", {"closed_dates": {date(2026, 11, 3)}}, [50]),       # first day of the new rule
++    ("2026-10-31", "2026-11-03", {"closed_dates": {date(2026, 11, 1), date(2026, 11, 2)}}, [75]),   # old rule
++    ("2026-10-31", "2026-12-10", {}, [1000]),                                        # old rule has no cap
++    ("2026-11-02", "2026-12-04", {"closed_weekdays": ()}, [800]),                    # 32 days, exactly the cap
++    ("2026-11-02", "2026-12-12", {"closed_weekdays": ()}, [800]),                    # 40 days, capped
++    ("2026-11-02", "2026-12-12", {}, [800]),                                         # 35 open days, capped
++    ("2026-11-02", "2026-12-07", {}, [750]),                                         # 35 days, 30 open: under the cap
++])
++def test_fine_on_return(due, returned, config, expected):
++    lib, member, _ = late_return(due, returned, **config)
++    fines = amounts(lib, member)
++    assert fines == expected
++    assert all(type(a) is int for a in fines)
++
++
++def test_one_audit_entry_per_return_with_a_fine():
++    lib, _, loan_id = late_return("2026-11-02", "2026-11-09")
++    query = "SELECT staff_id, entity, entity_id FROM audit_log WHERE action = 'loan.return'"
++    expected = [{"staff_id": "s1", "entity": "loan", "entity_id": loan_id}]
++    assert lib.rows(query) == expected
++    assert lib.api.post(f"/loans/{loan_id}/return", staff="s1").status == 409
++    assert lib.rows(query) == expected

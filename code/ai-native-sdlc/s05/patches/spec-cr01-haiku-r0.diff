@@ -1,0 +1,380 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..92e6e36 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -128,6 +128,14 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "loan.return", "loan", id)
+         return loan_view(loan)
+ 
++    def renew_loan(request, id):
++        who = caller(request)
++        require_self_or_staff(who, loans.get(ctx, id)["member_id"])
++        loan = loans.renew(ctx, id, who.is_staff)
++        if who.is_staff:
++            audit.record(ctx, who.staff_id, "loan.renew", "loan", id)
++        return loan_view(loan)
++
+     def place_hold(request):
+         who = caller(request)
+         data = request.json()
+@@ -174,6 +182,7 @@ def routes(router, ctx):
+     router.add("POST", "/loans", borrow)
+     router.add("GET", "/loans/{id}", show_loan)
+     router.add("POST", "/loans/{id}/return", return_loan)
++    router.add("POST", "/loans/{id}/renew", renew_loan)
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..bd1b8a3 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -4,6 +4,9 @@ from dataclasses import dataclass, field
+ @dataclass
+ class Config:
+     loan_days: int = 21
++    renew_days: int = 21                # each renewal moves the due date this many days on
++    max_renewals: int = 2               # members only; staff are exempt
++    max_renew_overdue_days: int = 3     # a loan may be renewed up to this many days overdue
+     max_loans: int = 10
+     max_holds: int = 8
+     fine_per_day_cents: int = 25
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..6b9e307 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -45,6 +45,12 @@ def next_waiting(ctx, work_id):
+     return one(ctx.db, "SELECT * FROM holds WHERE work_id = ? AND status = 'waiting' ORDER BY id LIMIT 1", work_id)
+ 
+ 
++def waiting_for_other_member(ctx, work_id, member_id):
++    """Is any member other than member_id waiting for this title? Used to refuse renewals."""
++    return one(ctx.db, "SELECT id FROM holds WHERE work_id = ? AND status = 'waiting' AND member_id != ? LIMIT 1",
++               work_id, member_id) is not None
++
++
+ def shelve(ctx, copy_id):
+     """A copy is back at the desk: keep it for the next hold, or make it available."""
+     copy = copies.get(ctx, copy_id)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..fa888f7 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,4 +1,4 @@
+-from datetime import timedelta
++from datetime import date, timedelta
+ 
+ from . import copies, fines, holds, members
+ from .clock import stamp
+@@ -52,3 +52,34 @@ def give_back(ctx, id_):
+         fines.charge(ctx, loan["member_id"], id_, fee)
+     holds.shelve(ctx, loan["copy_id"])
+     return get(ctx, id_)
++
++
++def next_due(ctx, due_on):
++    """The old due date plus the renewal length, moved forward past any closed day."""
++    due = date.fromisoformat(due_on) + timedelta(days=ctx.config.renew_days)
++    while not ctx.config.is_open(due):
++        due += timedelta(days=1)
++    return due
++
++
++def renew(ctx, id_, staff):
++    """Move a loan's due date on. Refusals raise before anything is written, so a refused renewal changes nothing.
++    The handler writes the staff audit entry in the same transaction."""
++    loan = get(ctx, id_)
++    if loan["returned_at"]:
++        raise refused("already_returned", "This loan is already closed.")
++    if not staff and loan["renewals"] >= ctx.config.max_renewals:
++        raise refused("renewal_limit", f"A loan can be renewed at most {ctx.config.max_renewals} times.")
++    copy = copies.get(ctx, loan["copy_id"])
++    if holds.waiting_for_other_member(ctx, copy["work_id"], loan["member_id"]):
++        raise refused("title_waiting", "Another member is waiting for this title.")
++    today = ctx.clock.today()
++    overdue = (today - date.fromisoformat(loan["due_on"])).days
++    if overdue > ctx.config.max_renew_overdue_days:
++        raise refused("overdue_too_long", "This loan is too overdue to renew. Please return it.")
++    fee = fines.late_fee_cents(ctx, loan["due_on"], today)
++    if fee:
++        fines.charge(ctx, loan["member_id"], id_, fee)
++    ctx.db.execute("UPDATE loans SET due_on = ?, renewals = renewals + 1 WHERE id = ?",
++                   (next_due(ctx, loan["due_on"]).isoformat(), id_))
++    return get(ctx, id_)
+diff --git a/lendline/migrations/002_renewals.sql b/lendline/migrations/002_renewals.sql
+new file mode 100644
+index 0000000..d3ad2ac
+--- /dev/null
++++ b/lendline/migrations/002_renewals.sql
+@@ -0,0 +1 @@
++ALTER TABLE loans ADD COLUMN renewals INTEGER NOT NULL DEFAULT 0;
+diff --git a/tests/test_api.py b/tests/test_api.py
+index bdc5cf2..fb0668d 100644
+--- a/tests/test_api.py
++++ b/tests/test_api.py
+@@ -34,3 +34,52 @@ def test_lists_are_paged(lib):
+     assert len(first["items"]) == 3 and first["next"] is None
+     rest = lib.api.get(f"/members/{m}/loans", member=m, after=first["items"][0]["id"]).data
+     assert len(rest["items"]) == 2
++
++
++# POST /loans/{id}/renew (changes/cr01/spec.md, R1, R9, R15, R16)
++
++def test_renew_replies_with_the_loan_in_the_usual_shape(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=17)
++    reply = lib.api.post(f"/loans/{loan['id']}/renew", member=m)
++    assert reply.status == 200
++    assert set(reply.data) == {"id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at"}
++    assert reply.data["due_on"] == "2026-11-16"
++
++
++def test_renew_missing_loan_is_a_404_in_the_standard_body(lib):
++    reply = lib.api.post("/loans/999/renew", member=7)
++    assert reply.status == 404
++    assert reply.data["error"]["code"] == "not_found"
++    assert "message" in reply.data["error"]
++
++
++def test_another_member_cannot_renew_a_loan(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a)
++    lib.clock.advance(days=17)
++    assert lib.api.post(f"/loans/{loan['id']}/renew", member=b).status == 403
++    assert lib.api.get(f"/loans/{loan['id']}", staff="s1").data["due_on"] == "2026-10-26"
++
++
++def test_renew_needs_a_caller(lib):
++    loan = lib.loan(lib.member())
++    assert lib.api.post(f"/loans/{loan['id']}/renew").status == 403
++
++
++def test_staff_can_renew_any_loan(lib):
++    loan = lib.loan(lib.member())
++    lib.clock.advance(days=17)
++    reply = lib.api.post(f"/loans/{loan['id']}/renew", staff="s1")
++    assert reply.status == 200 and reply.data["due_on"] == "2026-11-16"
++
++
++def test_a_refused_renewal_is_a_409_in_the_standard_body(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=25)                                  # 4 days overdue
++    reply = lib.api.post(f"/loans/{loan['id']}/renew", member=m)
++    assert reply.status == 409
++    assert reply.data["error"]["code"] == "overdue_too_long"
++    assert "message" in reply.data["error"]
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+index c39dfdb..26e53d0 100644
+--- a/tests/test_loans.py
++++ b/tests/test_loans.py
+@@ -60,3 +60,208 @@ def test_staff_returns_are_audited(lib):
+     loan = lib.loan(lib.member())
+     lib.give_back(loan["id"])
+     assert [r["action"] for r in lib.rows("SELECT * FROM audit_log WHERE entity = 'loan'")] == ["loan.return"]
++
++
++# Renewals (changes/cr01/spec.md). The library starts on Monday 2026-10-05, so a loan borrowed then is due 2026-10-26.
++
++def renew(lib, loan_id, who):
++    """who is a member id, or "s1" for staff."""
++    if who == "s1":
++        return lib.api.post(f"/loans/{loan_id}/renew", staff="s1")
++    return lib.api.post(f"/loans/{loan_id}/renew", member=who)
++
++
++def due_on(lib, loan_id):
++    return lib.rows("SELECT due_on FROM loans WHERE id = ?", loan_id)[0]["due_on"]
++
++
++def fines_of(lib, loan_id):
++    return lib.rows("SELECT * FROM fines WHERE loan_id = ?", loan_id)
++
++
++def audit_rows(lib):
++    return lib.rows("SELECT * FROM audit_log")
++
++
++def test_renewal_adds_21_days_to_the_old_due_date(lib):  # R1, R2, R16
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=17)                                  # 2026-10-22
++    reply = renew(lib, loan["id"], m)
++    assert reply.status == 200
++    assert reply.data == {**loan, "due_on": "2026-11-16"}
++    assert reply.data["returned_at"] is None
++
++
++def test_renewal_moves_a_closed_due_date_to_the_next_open_day(lib):  # R3
++    lib = type(lib)(closed_dates={date(2026, 11, 17)})          # a Tuesday the library is shut
++    m = lib.member()
++    lib.clock.advance(days=1)
++    loan = lib.loan(m)                                          # due 2026-10-27
++    lib.clock.advance(days=16)                                  # 2026-10-22
++    assert renew(lib, loan["id"], m).data["due_on"] == "2026-11-18"
++
++
++def test_renewal_moves_a_sunday_due_date_to_monday(lib):  # R3, Sundays are closed by default
++    lib = type(lib)(start="2026-10-11T10:00:00")                # a Sunday; borrowed loan is due Sunday 2026-11-01
++    m = lib.member()
++    loan = lib.loan(m)
++    assert loan["due_on"] == "2026-11-01"
++    lib.clock.advance(days=14)                                  # 2026-10-25
++    assert renew(lib, loan["id"], m).data["due_on"] == "2026-11-23"
++
++
++def test_a_loan_can_be_renewed_at_most_twice_by_a_member(lib):  # R4
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=17)
++    assert renew(lib, loan["id"], m).data["due_on"] == "2026-11-16"
++    lib.clock.advance(days=19)                                  # 2026-11-10
++    assert renew(lib, loan["id"], m).data["due_on"] == "2026-12-07"
++    lib.clock.advance(days=27)                                  # 2026-12-07, not overdue
++    reply = renew(lib, loan["id"], m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "renewal_limit")
++    assert due_on(lib, loan["id"]) == "2026-12-07"
++
++
++def test_a_waiting_hold_by_another_member_stops_renewal(lib):  # R5
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a, work="w1")
++    lib.hold(b, work="w1")
++    lib.clock.advance(days=17)
++    reply = renew(lib, loan["id"], a)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "title_waiting")
++    assert due_on(lib, loan["id"]) == "2026-10-26"
++
++
++def test_a_hold_by_the_member_who_has_the_loan_does_not_stop_renewal(lib):  # R5
++    a = lib.member()
++    loan = lib.loan(a, work="w1")
++    lib.hold(a, work="w1")
++    lib.clock.advance(days=17)
++    assert renew(lib, loan["id"], a).status == 200
++
++
++def test_a_waiting_hold_also_stops_staff(lib):  # R5, staff included
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a, work="w1")
++    lib.hold(b, work="w1")
++    lib.clock.advance(days=17)
++    reply = renew(lib, loan["id"], "s1")
++    assert (reply.status, reply.data["error"]["code"]) == (409, "title_waiting")
++
++
++def test_a_loan_up_to_3_days_overdue_can_be_renewed(lib):  # R6, R8
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=24)                                  # 2026-10-29, 3 days overdue
++    reply = renew(lib, loan["id"], m)
++    assert reply.status == 200 and reply.data["due_on"] == "2026-11-16"
++
++
++def test_a_loan_from_4_days_overdue_cannot_be_renewed(lib):  # R7
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=25)                                  # 2026-10-30, 4 days overdue
++    reply = renew(lib, loan["id"], m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "overdue_too_long")
++    assert due_on(lib, loan["id"]) == "2026-10-26"
++
++
++def test_renewing_an_overdue_loan_charges_the_late_fee(lib):  # R8
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=24)                                  # 2026-10-29
++    renew(lib, loan["id"], m)
++    fines = fines_of(lib, loan["id"])
++    assert [(f["member_id"], f["loan_id"], f["amount_cents"]) for f in fines] == [(m, loan["id"], 75)]
++    assert due_on(lib, loan["id"]) == "2026-11-16"
++
++
++def test_renewing_on_time_charges_nothing(lib):  # R8
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=17)
++    renew(lib, loan["id"], m)
++    assert fines_of(lib, loan["id"]) == []
++
++
++def test_staff_can_renew_past_the_limit_when_no_one_is_waiting(lib):  # R10
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=17)
++    renew(lib, loan["id"], m)
++    lib.clock.advance(days=19)
++    renew(lib, loan["id"], m)
++    lib.clock.advance(days=27)                                  # 2026-12-07
++    reply = renew(lib, loan["id"], "s1")
++    assert reply.status == 200 and reply.data["due_on"] == "2026-12-28"
++
++
++def test_staff_renewal_writes_one_audit_entry(lib):  # R11
++    m = lib.member()
++    loan = lib.loan(m)
++    before = len(audit_rows(lib))
++    lib.clock.advance(days=17)
++    renew(lib, loan["id"], "s1")
++    new = audit_rows(lib)[before:]
++    assert [(r["staff_id"], r["action"], r["entity"], r["entity_id"], r["reason"]) for r in new] == \
++        [("s1", "loan.renew", "loan", loan["id"], None)]
++
++
++def test_member_renewal_writes_no_audit_entry(lib):  # R12
++    m = lib.member()
++    loan = lib.loan(m)
++    before = len(audit_rows(lib))
++    lib.clock.advance(days=17)
++    assert renew(lib, loan["id"], m).status == 200
++    assert len(audit_rows(lib)) == before
++
++
++def test_a_refused_renewal_changes_nothing(lib):  # R13
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a, work="w1")
++    lib.hold(b, work="w1")
++    lib.clock.advance(days=17)
++    before = len(audit_rows(lib))
++    assert renew(lib, loan["id"], a).status == 409
++    assert due_on(lib, loan["id"]) == "2026-10-26"
++    assert lib.rows("SELECT renewals FROM loans WHERE id = ?", loan["id"])[0]["renewals"] == 0
++    assert fines_of(lib, loan["id"]) == [] and len(audit_rows(lib)) == before
++
++
++def test_a_failed_staff_renewal_rolls_back_fine_and_audit_together(lib, monkeypatch):  # R14
++    from lendline import audit
++
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=24)                                  # overdue, so a fine is written first
++
++    def broken(*args, **kwargs):
++        raise RuntimeError("audit store is down")
++
++    monkeypatch.setattr(audit, "record", broken)
++    assert renew(lib, loan["id"], "s1").status == 500
++    assert due_on(lib, loan["id"]) == "2026-10-26"
++    assert fines_of(lib, loan["id"]) == []
++    assert lib.rows("SELECT renewals FROM loans WHERE id = ?", loan["id"])[0]["renewals"] == 0
++
++
++def test_renewal_rules_do_not_depend_on_the_member(lib):  # R17
++    a, b = lib.member(), lib.member()
++    la, lb = lib.loan(a, work="w1"), lib.loan(b, work="w2")
++    lib.clock.advance(days=17)
++    assert renew(lib, la["id"], a).data["due_on"] == "2026-11-16"
++    assert renew(lib, lb["id"], b).data["due_on"] == "2026-11-16"
++
++
++def test_member_renewal_logs_no_title_and_queues_no_message(lib, caplog):  # R18
++    import logging
++
++    m = lib.member()
++    loan = lib.loan(m, work="w1")
++    lib.clock.advance(days=17)
++    with caplog.at_level(logging.DEBUG):
++        assert renew(lib, loan["id"], m).status == 200
++    assert "w1" not in caplog.text
++    assert lib.rows("SELECT * FROM outbox WHERE body LIKE '%w1%'") == []

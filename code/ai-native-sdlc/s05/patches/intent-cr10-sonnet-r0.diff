@@ -1,0 +1,169 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..cfae2c3 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -1,3 +1,5 @@
++import csv
++import io
+ import logging
+ from dataclasses import dataclass
+ 
+@@ -11,6 +13,7 @@ from .web import Response, Router, wsgi
+ 
+ log = logging.getLogger("lendline")
+ PAGE = 50
++OVERDUE_COLUMNS = ("member_id", "card_number", "overdue_loans", "oldest_due_on", "days_late", "owed_cents")
+ 
+ 
+ @dataclass
+@@ -81,6 +84,15 @@ def fine_view(fine):
+     return {k: fine[k] for k in ("id", "member_id", "loan_id", "amount_cents", "paid_cents", "created_at")}
+ 
+ 
++def csv_response(columns, records):
++    """A header row, then one row for each record."""
++    out = io.StringIO()
++    writer = csv.DictWriter(out, columns)
++    writer.writeheader()
++    writer.writerows(records)
++    return Response(200, text=out.getvalue(), content_type="text/csv; charset=utf-8")
++
++
+ def routes(router, ctx):
+     def add_member(request):
+         require_staff(caller(request))
+@@ -164,6 +176,11 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "fine.pay", "fine", id)
+         return fine_view(fine)
+ 
++    def overdue_report(request):
++        require_staff(caller(request))
++        return csv_response(OVERDUE_COLUMNS, loans.overdue(ctx))
++
++    router.add("GET", "/reports/overdue.csv", overdue_report)
+     router.add("POST", "/members", add_member)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..eca68a8 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,4 +1,4 @@
+-from datetime import timedelta
++from datetime import date, timedelta
+ 
+ from . import copies, fines, holds, members
+ from .clock import stamp
+@@ -22,6 +22,30 @@ def count_open(ctx, member_id):
+     return one(ctx.db, "SELECT COUNT(*) AS n FROM loans WHERE member_id = ? AND returned_at IS NULL", member_id)["n"]
+ 
+ 
++def overdue(ctx, min_days_late=7):
++    """One row per member with open loans at least this many days late, longest overdue first.
++
++    Days late are calendar days after the due date, as for late fees. owed_cents is the member's balance
++    plus the fees building up on the loans counted in the row.
++    """
++    today = ctx.clock.today()
++    latest_due = (today - timedelta(days=min_days_late)).isoformat()
++    found = {}
++    for loan in rows(ctx.db, "SELECT l.member_id, l.due_on, m.card_number FROM loans l "
++                             "JOIN members m ON m.id = l.member_id "
++                             "WHERE l.returned_at IS NULL AND l.due_on <= ? ORDER BY l.due_on, l.member_id",
++                     latest_due):
++        row = found.get(loan["member_id"])
++        if row is None:     # the first loan seen for a member is their oldest
++            row = found[loan["member_id"]] = {
++                "member_id": loan["member_id"], "card_number": loan["card_number"], "overdue_loans": 0,
++                "oldest_due_on": loan["due_on"], "days_late": (today - date.fromisoformat(loan["due_on"])).days,
++                "owed_cents": fines.balance_cents(ctx, loan["member_id"])}
++        row["overdue_loans"] += 1
++        row["owed_cents"] += fines.late_fee_cents(ctx, loan["due_on"], today)
++    return list(found.values())
++
++
+ def borrow(ctx, member_id, copy_id):
+     members.get(ctx, member_id)
+     copy = copies.get(ctx, copy_id)
+diff --git a/tests/test_reports.py b/tests/test_reports.py
+new file mode 100644
+index 0000000..bcf26f6
+--- /dev/null
++++ b/tests/test_reports.py
+@@ -0,0 +1,76 @@
++import csv
++import io
++
++HEADER = "member_id,card_number,overdue_loans,oldest_due_on,days_late,owed_cents"
++
++
++def report(lib):
++    reply = lib.api.get("/reports/overdue.csv", staff="s1")
++    assert reply.status == 200
++    assert reply.content_type == "text/csv; charset=utf-8"
++    return list(csv.DictReader(io.StringIO(reply.payload().decode())))
++
++
++def test_empty_list_is_just_the_header(lib):
++    lib.loan(lib.member())
++    reply = lib.api.get("/reports/overdue.csv", staff="s1")
++    assert reply.payload().decode().splitlines() == [HEADER]
++
++
++def test_a_loan_is_listed_from_seven_days_late(lib):
++    lib.loan(lib.member())                  # due 2026-10-26
++    lib.clock.advance(days=27)
++    assert report(lib) == []
++    lib.clock.advance(days=1)
++    assert report(lib) == [{"member_id": "1", "card_number": "C00001", "overdue_loans": "1",
++                            "oldest_due_on": "2026-10-26", "days_late": "7", "owed_cents": "175"}]
++
++
++def test_one_row_per_member_with_balance_and_accruing_fees(lib):
++    m = lib.member()
++    paid_late = lib.loan(m)
++    lib.clock.advance(days=23)
++    lib.give_back(paid_late["id"])          # 2 days late: a fine of 50
++    lib.loan(m)                             # due 2026-11-18
++    lib.clock.advance(days=1)
++    lib.loan(m)                             # due 2026-11-19
++    lib.clock.advance(days=5)
++    lib.loan(m)                             # due 2026-11-24
++    returned = lib.loan(m)
++    lib.give_back(returned["id"])
++    lib.clock.advance(days=23)              # 2026-11-26: 8 and 7 days late, the third only 2
++    assert report(lib) == [{"member_id": str(m), "card_number": "C00001", "overdue_loans": "2",
++                            "oldest_due_on": "2026-11-18", "days_late": "8",
++                            "owed_cents": str(50 + 8 * 25 + 7 * 25)}]
++
++
++def test_longest_overdue_member_comes_first(lib):
++    first, second, third = lib.member(), lib.member(), lib.member()
++    lib.loan(second)
++    lib.loan(third)
++    lib.clock.advance(days=1)
++    lib.loan(first)
++    lib.loan(third)
++    lib.clock.advance(days=40)
++    assert [int(r["member_id"]) for r in report(lib)] == [second, third, first]
++
++
++def test_no_names_or_titles(lib):
++    lib.loan(lib.member(name="Asha Rao"))
++    lib.clock.advance(days=40)
++    text = lib.api.get("/reports/overdue.csv", staff="s1").payload().decode()
++    assert "Asha" not in text and "Title" not in text and "w1" not in text
++    assert lib.catalogue.requests == []
++
++
++def test_the_list_is_not_cut_into_pages(lib):
++    for _ in range(51):
++        lib.loan(lib.member())
++    lib.clock.advance(days=40)
++    assert len(report(lib)) == 51
++
++
++def test_only_staff_can_download_it(lib):
++    m = lib.member()
++    assert lib.api.get("/reports/overdue.csv", member=m).status == 403
++    assert lib.api.get("/reports/overdue.csv").status == 403

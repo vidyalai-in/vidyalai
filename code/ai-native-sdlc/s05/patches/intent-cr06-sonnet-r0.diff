@@ -1,0 +1,174 @@
+diff --git a/changes/cr06/decisions.md b/changes/cr06/decisions.md
+new file mode 100644
+index 0000000..6b7ae10
+--- /dev/null
++++ b/changes/cr06/decisions.md
+@@ -0,0 +1,13 @@
++# Decisions on the open questions
++
++Made during implementation because nobody could answer. They are provisional: please confirm or change them.
++
++| Question | Decision |
++|---|---|
++| Open loans only, or returned ones too? | Open loans only, as before. |
++| Several authors, or none for a known work? | `author` is passed through as the catalogue gives it (null if it gives none). No joining or reformatting. |
++| Who reads the list, and why? | Not decided. Nothing in the change depends on it. |
++| Titles on holds and fines? | No, loans only. |
++
++Also, from `docs/policies/catalogue.md`: when the catalogue is down, `title` and `author` are both null.
++"Unknown title" is only for a work the catalogue doesn't know.
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..db958c5 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -119,7 +119,9 @@ def routes(router, ctx):
+     def member_loans(request, id):
+         require_self_or_staff(caller(request), id)
+         members.get(ctx, id)
+-        return page([loan_view(l) for l in loans.open_for_member(ctx, id, after(request), PAGE + 1)])
++        found = loans.open_for_member(ctx, id, after(request), PAGE + 1)
++        about = loans.titles(ctx, [l["work_id"] for l in found[:PAGE]])   # the extra row is never shown
++        return page([{**loan_view(l), **about.get(l["work_id"], {})} for l in found])
+ 
+     def return_loan(request, id):
+         who = caller(request)
+diff --git a/lendline/catalogue.py b/lendline/catalogue.py
+index 93b8ad5..d02f145 100644
+--- a/lendline/catalogue.py
++++ b/lendline/catalogue.py
+@@ -1,5 +1,6 @@
+ """Client for the legacy catalogue, which owns titles and authors. Read docs/policies/catalogue.md first."""
+ import json
++from http.client import HTTPException
+ from urllib.request import urlopen
+ 
+ MAX_BATCH = 50
+@@ -24,5 +25,5 @@ class Catalogue:
+         try:
+             with urlopen(f"{self.base_url}/works?ids={','.join(work_ids)}", timeout=2) as reply:
+                 return {r["work_id"]: r for r in json.load(reply)}
+-        except OSError as error:
++        except (OSError, HTTPException, ValueError) as error:   # unreachable, cut off or garbled
+             raise CatalogueDown(str(error)) from error
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..04c644f 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,6 +1,7 @@
+ from datetime import timedelta
+ 
+ from . import copies, fines, holds, members
++from .catalogue import CatalogueDown
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import not_found, refused
+@@ -14,10 +15,24 @@ def get(ctx, id_):
+ 
+ 
+ def open_for_member(ctx, member_id, after=0, limit=50):
+-    return rows(ctx.db, "SELECT * FROM loans WHERE member_id = ? AND returned_at IS NULL AND id > ? ORDER BY id LIMIT ?",
++    return rows(ctx.db, "SELECT loans.*, copies.work_id FROM loans JOIN copies ON copies.id = loans.copy_id "
++                        "WHERE member_id = ? AND returned_at IS NULL AND loans.id > ? ORDER BY loans.id LIMIT ?",
+                 member_id, after, limit)
+ 
+ 
++def titles(ctx, work_ids):
++    """A dict of work id to {"title", "author"}, from one catalogue request. Both are None if it is down."""
++    wanted = list(dict.fromkeys(work_ids))
++    if not wanted:
++        return {}
++    try:
++        found = ctx.catalogue.lookup_many(wanted)
++    except CatalogueDown:
++        return {w: {"title": None, "author": None} for w in wanted}
++    unknown = {"title": "Unknown title", "author": None}
++    return {w: {k: found[w].get(k) for k in unknown} if w in found else unknown for w in wanted}
++
++
+ def count_open(ctx, member_id):
+     return one(ctx.db, "SELECT COUNT(*) AS n FROM loans WHERE member_id = ? AND returned_at IS NULL", member_id)["n"]
+ 
+diff --git a/tests/test_loan_titles.py b/tests/test_loan_titles.py
+new file mode 100644
+index 0000000..1026d62
+--- /dev/null
++++ b/tests/test_loan_titles.py
+@@ -0,0 +1,78 @@
++import io
++from http.client import IncompleteRead
++
++import pytest
++from conftest import Library
++
++from lendline import catalogue
++
++
++def listed(lib, member, **query):
++    reply = lib.api.get(f"/members/{member}/loans", member=member, **query)
++    assert reply.status == 200, reply.data
++    return reply.data
++
++
++def test_each_loan_has_title_and_author(lib):
++    m = lib.member()
++    loan = lib.loan(m, work="w7")
++    assert set(loan) == {"id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at"}
++    assert listed(lib, m)["items"] == [{**loan, "title": "Title of w7", "author": "Author of w7"}]
++
++
++def test_one_request_with_each_work_once(lib):
++    m = lib.member()
++    for work in ("w1", "w2", "w1"):
++        lib.loan(m, work=work)
++    assert [i["title"] for i in listed(lib, m)["items"]] == ["Title of w1", "Title of w2", "Title of w1"]
++    assert lib.catalogue.requests == [["w1", "w2"]]
++
++
++def test_no_loans_no_request(lib):
++    assert listed(lib, lib.member()) == {"items": [], "next": None}
++    assert lib.catalogue.requests == []
++
++
++def test_unknown_work(lib):
++    m = lib.member()
++    lib.loan(m)
++    lib.catalogue.lookup_many = lambda ids: {}
++    item = listed(lib, m)["items"][0]
++    assert (item["title"], item["author"]) == ("Unknown title", None)
++
++
++def test_catalogue_down(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.catalogue.down = True
++    assert listed(lib, m)["items"] == [{**loan, "title": None, "author": None}]
++    assert len(lib.catalogue.requests) == 1
++
++
++def test_returned_loans_stay_off_the_list(lib):
++    m = lib.member()
++    lib.give_back(lib.loan(m)["id"])
++    assert listed(lib, m)["items"] == []
++
++
++def test_full_pages_stay_within_the_batch_limit():
++    lib = Library(max_loans=60)
++    m = lib.member()
++    for i in range(51):
++        lib.loan(m, work=f"w{i}")
++    first = listed(lib, m)
++    rest = listed(lib, m, after=first["next"])
++    assert [i["title"] for i in first["items"] + rest["items"]] == [f"Title of w{i}" for i in range(51)]
++    assert [len(r) for r in lib.catalogue.requests] == [50, 1]
++
++
+<email>("reply", [b"<html>", IncompleteRead(b"")])
++def test_a_broken_reply_counts_as_down(monkeypatch, reply):
++    def urlopen(url, timeout):
++        if isinstance(reply, Exception):
++            raise reply
++        return io.BytesIO(reply)
++
++    monkeypatch.setattr(catalogue, "urlopen", urlopen)
++    with pytest.raises(catalogue.CatalogueDown):
++        catalogue.Catalogue().lookup_many(["w1"])

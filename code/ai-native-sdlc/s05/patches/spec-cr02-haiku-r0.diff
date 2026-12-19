@@ -1,0 +1,338 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..14b3b92 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -164,6 +164,10 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "fine.pay", "fine", id)
+         return fine_view(fine)
+ 
++    def expire_holds(request):
++        require_staff(caller(request))
++        return {"expired": holds.expire_ready(ctx)}
++
+     router.add("POST", "/members", add_member)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+@@ -177,3 +181,4 @@ def routes(router, ctx):
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
++    router.add("POST", "/jobs/expire-holds", expire_holds)
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..4833819 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -1,3 +1,5 @@
++from datetime import date, timedelta
++
+ from . import copies, members, outbox
+ from .clock import stamp
+ from .db import insert, one, rows
+@@ -58,3 +60,35 @@ def shelve(ctx, copy_id):
+     outbox.send(ctx, hold["member_id"], "hold_ready",
+                 f"1 item you asked for is ready. We'll keep it for {ctx.config.hold_ready_days} days.")
+     return hold["id"]
++
++
++def expiry_day(ctx, ready_on):
++    """The day after the seventh open day counted from ready_on. ready_on itself is not counted."""
++    day, counted = ready_on, 0
++    while counted < ctx.config.hold_ready_days:
++        day += timedelta(days=1)
++        if ctx.config.is_open(day):
++            counted += 1
++    return day + timedelta(days=1)
++
++
++def expire_ready(ctx):
++    """Expire ready holds whose expiry day has come. Returns how many holds expired.
++
++    Runs inside the request transaction, so any error leaves every hold and copy as it was.
++    Each expired copy goes to the next waiting hold, or becomes available (see shelve).
++    """
++    today = ctx.clock.today()
++    due = [h for h in rows(ctx.db, "SELECT * FROM holds WHERE status = 'ready' ORDER BY id")
++           if expiry_day(ctx, date.fromisoformat(h["ready_on"])) <= today]
++    by_member = {}
++    for hold in due:
++        ctx.db.execute("UPDATE holds SET status = 'expired' WHERE id = ?", (hold["id"],))
++        by_member.setdefault(hold["member_id"], []).append(hold)
++    for member_id, held in by_member.items():
++        count = len(held)
++        outbox.send(ctx, member_id, "hold_expired",
++                    f"Your hold has expired: {count} item{'' if count == 1 else 's'}.")
++    for hold in due:
++        shelve(ctx, hold["copy_id"])
++    return len(due)
+diff --git a/tests/test_expiry.py b/tests/test_expiry.py
+new file mode 100644
+index 0000000..9ff2d9c
+--- /dev/null
++++ b/tests/test_expiry.py
+@@ -0,0 +1,266 @@
++import logging
++from datetime import date
++
++from lendline import holds
++
++from conftest import Library
++
++JOB = "/jobs/expire-holds"
++
++
++def ready_hold(lib, work="w1"):
++    """The lender borrows a copy, the holder waits, and the lender gives it back on Monday 2026-10-05,
++    so the holder's hold is ready that day. Returns (holder, copy_id, hold_id)."""
++    lender, holder = lib.member(), lib.member()
++    loan = lib.loan(lender, work=work)
++    hold = lib.hold(holder, work=work)
++    lib.give_back(loan["id"])
++    return holder, loan["copy_id"], hold["id"]
++
++
++def run_job(lib):
++    reply = lib.api.post(JOB, staff="s1")
++    assert reply.status == 200, reply.data
++    return reply.data
++
++
++def hold_status(lib, hold_id):
++    return lib.rows("SELECT status FROM holds WHERE id = ?", hold_id)[0]["status"]
++
++
++def expired_messages(lib, member):
++    return lib.rows("SELECT * FROM outbox WHERE member_id = ? AND kind = 'hold_expired'", member)
++
++
++# R1: endpoint and response body
++
++def test_response_is_only_the_count(lib):
++    ready_hold(lib)
++    lib.clock.advance(days=9)  # Wed 2026-10-14, the expiry day
++    assert set(run_job(lib)) == {"expired"}
++
++
++def test_nothing_due_returns_zero(lib):
++    assert lib.api.post(JOB, staff="s1").data == {"expired": 0}
++
++
++def test_get_is_not_allowed(lib):
++    assert lib.api.get(JOB, staff="s1").status == 405
++
++
++# R2: one per hold
++
++def test_counts_holds_not_copies_or_messages(lib):
++    lender, holder = lib.member(), lib.member()
++    for work in ("w1", "w2", "w3"):
++        loan = lib.loan(lender, work=work)
++        lib.hold(holder, work=work)
++        lib.give_back(loan["id"])
++    lib.clock.advance(days=9)
++    assert run_job(lib) == {"expired": 3}
++
++
++# R3: only ready holds
++
++def test_waiting_holds_are_left_alone(lib):
++    lender, waiting = lib.member(), lib.member()
++    lib.loan(lender)
++    hold = lib.hold(waiting)
++    lib.clock.advance(days=9)
++    assert run_job(lib) == {"expired": 0}
++    assert hold_status(lib, hold["id"]) == "waiting"
++
++
++def test_cancelled_holds_are_left_alone(lib):
++    lender, cancelled_by, next_in_line = lib.member(), lib.member(), lib.member()
++    loan = lib.loan(lender)
++    cancelled = lib.hold(cancelled_by)
++    lib.hold(next_in_line)
++    lib.api.delete(f"/holds/{cancelled['id']}", member=cancelled_by)
++    lib.give_back(loan["id"])            # next_in_line's hold is ready
++    lib.clock.advance(days=9)
++    assert run_job(lib) == {"expired": 1}
++    assert hold_status(lib, cancelled["id"]) == "cancelled"
++
++
++# R4: expiry day
++
++def test_expires_the_day_after_the_seventh_open_day(lib):
++    _, _, hold_id = ready_hold(lib)      # ready Mon 2026-10-05
++    lib.clock.advance(days=8)            # Tue 2026-10-13: the seventh open day
++    assert run_job(lib) == {"expired": 0}
++    assert hold_status(lib, hold_id) == "ready"
++    lib.clock.advance(days=1)            # Wed 2026-10-14
++    assert run_job(lib) == {"expired": 1}
++    assert hold_status(lib, hold_id) == "expired"
++
++
++def test_sundays_are_skipped(lib):
++    lender, holder = lib.member(), lib.member()
++    lib.clock.advance(days=4)            # Fri 2026-10-09
++    loan = lib.loan(lender)
++    hold = lib.hold(holder)
++    lib.give_back(loan["id"])            # ready Fri 2026-10-09
++    lib.clock.advance(days=8)            # Sat 2026-10-17: the seventh open day (Sunday 10-11 is skipped)
++    assert run_job(lib) == {"expired": 0}
++    lib.clock.advance(days=1)            # Sun 2026-10-18: the day after
++    assert run_job(lib) == {"expired": 1}
++    assert hold_status(lib, hold["id"]) == "expired"
++
++
++def test_closed_dates_are_skipped():
++    lib = Library(closed_dates={date(2026, 10, 6)})   # a Tuesday closure
++    _, _, hold_id = ready_hold(lib)      # ready Mon 2026-10-05
++    lib.clock.advance(days=9)            # Wed 2026-10-14: only the sixth open day, so not yet
++    assert run_job(lib) == {"expired": 0}
++    lib.clock.advance(days=1)            # Thu 2026-10-15: the day after the seventh open day
++    assert run_job(lib) == {"expired": 1}
++    assert hold_status(lib, hold_id) == "expired"
++
++
++def test_a_late_run_still_expires_the_hold(lib):
++    ready_hold(lib)
++    lib.clock.advance(days=20)
++    assert run_job(lib) == {"expired": 1}
++
++
++def test_expiry_day_does_not_count_the_ready_day(lib):
++    assert holds.expiry_day(lib.app.ctx, date(2026, 10, 5)) == date(2026, 10, 14)
++
++
++# R5: the next waiting person gets the copy, with their own seven days
++
++def test_next_waiting_hold_becomes_ready_and_gets_its_own_days(lib):
++    lender, expiring, waiting = lib.member(), lib.member(), lib.member()
++    loan = lib.loan(lender)
++    lib.hold(expiring)
++    lib.hold(waiting)
++    lib.give_back(loan["id"])            # expiring's hold is ready on Mon 2026-10-05
++    lib.clock.advance(days=9)            # Wed 2026-10-14
++    assert run_job(lib) == {"expired": 1}
++    w_hold = lib.api.get(f"/members/{waiting}/holds", member=waiting).data["items"][0]
++    assert (w_hold["status"], w_hold["ready_on"], w_hold["copy_id"]) == ("ready", "2026-10-14", loan["copy_id"])
++    assert lib.api.post("/loans", {"member_id": lender, "copy_id": loan["copy_id"]}, member=lender).status == 409
++    lib.clock.advance(days=8)            # Thu 2026-10-22: the seventh open day after 10-14
++    assert run_job(lib) == {"expired": 0}
++    lib.clock.advance(days=1)            # Fri 2026-10-23: the day after
++    assert run_job(lib) == {"expired": 1}
++
++
++# R6: nobody waiting
++
++def test_copy_is_available_when_nobody_waits(lib):
++    _, copy_id, _ = ready_hold(lib)
++    other = lib.member()
++    lib.clock.advance(days=9)
++    assert run_job(lib) == {"expired": 1}
++    assert lib.api.get(f"/copies/{copy_id}", staff="s1").data["status"] == "available"
++    assert lib.api.post("/loans", {"member_id": other, "copy_id": copy_id}, member=other).status == 201
++
++
++# R7: the expired member is told, once
++
++def test_expired_member_gets_one_new_message(lib):
++    holder, _, _ = ready_hold(lib)
++    before = len(lib.rows("SELECT * FROM outbox WHERE member_id = ?", holder))
++    lib.clock.advance(days=9)
++    run_job(lib)
++    assert len(lib.rows("SELECT * FROM outbox WHERE member_id = ?", holder)) == before + 1
++    assert len(expired_messages(lib, holder)) == 1
++
++
++def test_several_expired_holds_make_one_message_that_counts_items(lib):
++    lender, holder = lib.member(), lib.member()
++    for work in ("w1", "w2"):
++        loan = lib.loan(lender, work=work)
++        lib.hold(holder, work=work)
++        lib.give_back(loan["id"])
++    lib.clock.advance(days=9)
++    assert run_job(lib) == {"expired": 2}
++    assert [r["body"] for r in expired_messages(lib, holder)] == ["Your hold has expired: 2 items."]
++
++
++# R8: no title or author in the message
++
++def test_expiry_message_names_no_title(lib):
++    holder, _, _ = ready_hold(lib, work="w1")
++    lib.clock.advance(days=9)
++    run_job(lib)
++    body = expired_messages(lib, holder)[0]["body"]
++    assert "w1" not in body and "Title of w1" not in body and "Author of w1" not in body
++    assert "1 item" in body
++
++
++# R9: logs
++
++def test_logs_have_no_member_details_or_work_ids(lib, caplog):
++    ready_hold(lib, work="w1")           # the lender is m1 and the holder is m2
++    lib.clock.advance(days=9)
++    with caplog.at_level(logging.DEBUG):
++        run_job(lib)
++    text = "\n".join(r.getMessage() for r in caplog.records)
++    assert "m2@example.org" not in text
++    assert "Asha Rao" not in text
++    assert "w1" not in text
++
++
++# R10: scheduled runs write no audit entries
++
++def test_scheduled_run_writes_no_audit_entries(lib):
++    ready_hold(lib)
++    ready_hold(lib, work="w2")
++    lib.clock.advance(days=9)
++    before = lib.rows("SELECT * FROM audit_log")
++    assert run_job(lib) == {"expired": 2}
++    assert lib.rows("SELECT * FROM audit_log") == before
++
++
++# R11: all or nothing
++
++def test_a_failure_part_way_changes_nothing_and_can_be_retried(lib, monkeypatch):
++    lender, holder = lib.member(), lib.member()
++    holds_made = []
++    for work in ("w1", "w2"):
++        loan = lib.loan(lender, work=work)
++        holds_made.append(lib.hold(holder, work=work))
++        lib.give_back(loan["id"])
++    copies_before = lib.rows("SELECT id, status FROM copies ORDER BY id")
++    outbox_before = lib.rows("SELECT * FROM outbox")
++    lib.clock.advance(days=9)
++
++    real_shelve, calls = holds.shelve, []
++
++    def failing_shelve(ctx, copy_id):
++        calls.append(copy_id)
++        if len(calls) == 2:
++            raise RuntimeError("disk full")
++        return real_shelve(ctx, copy_id)
++
++    monkeypatch.setattr(holds, "shelve", failing_shelve)
++    reply = lib.api.post(JOB, staff="s1")
++    assert (reply.status, reply.data["error"]["code"]) == (500, "internal")
++    assert [hold_status(lib, h["id"]) for h in holds_made] == ["ready", "ready"]
++    assert lib.rows("SELECT id, status FROM copies ORDER BY id") == copies_before
++    assert lib.rows("SELECT * FROM outbox") == outbox_before
++
++    monkeypatch.setattr(holds, "shelve", real_shelve)
++    assert run_job(lib) == {"expired": 2}
++
++
++# R12: error body and sign-in
++
++def test_no_sign_in_is_refused_and_changes_nothing(lib):
++    _, _, hold_id = ready_hold(lib)
++    lib.clock.advance(days=9)
++    reply = lib.api.post(JOB)
++    assert reply.status == 403
++    assert reply.data["error"]["code"] == "forbidden"
++    assert hold_status(lib, hold_id) == "ready"
++
++
++def test_a_member_cannot_run_the_job(lib):
++    holder, _, hold_id = ready_hold(lib)
++    lib.clock.advance(days=9)
++    reply = lib.api.post(JOB, member=holder)
++    assert reply.status == 403
++    assert hold_status(lib, hold_id) == "ready"
