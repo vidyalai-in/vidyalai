@@ -1,0 +1,8 @@
+flowchart TD
+  A["Pull request changes<br/>the agent setup"] --> C["File checks, no model:<br/>size, commands, descriptions"]
+  C --> D["Run every case once"]
+  D -- "all pass" --> R["Owner reviews<br/>and merges"]
+  D -- "some fail" --> E["Run those cases again"]
+  E -- "passed twice" --> R
+  E -- "failed twice" --> X["Blocked, with the<br/>failed checks named"]
+  R -- "later incident<br/>becomes a case" --> D

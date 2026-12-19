@@ -269,7 +269,7 @@ Take the definition of done and the first two checks of the script. Skip the app
 
 ## What's next
 
-The definition of done above is a short block of instructions that will change how an agent behaves. How would you know if someone's edit to it made things worse? Part 8 treats the agent's setup as code, breaks it on purpose in five ways, and works out what kind of test would catch each one.
+The definition of done above is a short block of instructions that will change how an agent behaves. How would you know if someone's edit to it made things worse? [Part 8](/blog/agent-config-evals/) treats the agent's setup as code, breaks it on purpose in five ways, and works out what kind of test would catch each one.
 
 ## Further reading
 

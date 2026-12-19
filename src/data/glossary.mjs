@@ -7555,4 +7555,20 @@ export const GLOSSARY = [
     article: 'verifying-agent-code',
     source: { title: 'Coverage Is Not Strongly Correlated with Test Suite Effectiveness (Inozemtseva and Holmes, 2014)', url: 'https://www.cs.ubc.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf' },
   },
+  {
+    id: 'regression-eval',
+    term: 'Regression eval',
+    match: ['regression eval', 'regression evals'],
+    def: 'A set of tasks an AI system already handles, run again after a change to see whether it still does.',
+    article: 'agent-config-evals',
+    source: { title: 'Demystifying evals for AI agents (Anthropic, 2026)', url: 'https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents' },
+  },
+  {
+    id: 'flaky-test',
+    term: 'Flaky test',
+    match: ['flaky test', 'flaky tests'],
+    def: 'A test that passes and fails on the same code.',
+    article: 'agent-config-evals',
+    source: { title: 'Flaky Tests at Google and How We Mitigate Them (Google Testing Blog, 2016)', url: 'https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html' },
+  },
 ];
