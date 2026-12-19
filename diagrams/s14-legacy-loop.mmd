@@ -1,0 +1,9 @@
+flowchart TD
+  A["Pick one small,<br/>tested area"] --> B["Map the repo,<br/>note the area"]
+  B --> C["Pin behavior<br/>with tests"]
+  C --> D["Change one slice"]
+  D --> E{"Old and new<br/>agree?"}
+  E -- "no" --> F["Bug, or relied on?<br/>Owner decides"]
+  F --> D
+  E -- "yes" --> G["Merge a small PR"]
+  G -- "next slice" --> C

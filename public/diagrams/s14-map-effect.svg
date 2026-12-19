@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 530" width="720" height="530" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="720" height="530" fill="#ffffff"/>
+<text x="16" y="26" fill="#0b1a33" font-size="18" font-weight="bold">Tool calls to the first correct file</text>
+<text x="16" y="55" fill="#4a5b78" font-size="15">SymPy as it is</text>
+<line x1="16" x2="704" y1="61" y2="61" stroke="#dde5f2" stroke-width="1"/>
+<text x="150" y="84" fill="#0b1a33" font-size="15" text-anchor="end">No map</text>
+<rect x="160" y="68" width="86.0" height="23" fill="#4a5b78"/>
+<text x="254.0" y="85" fill="#0b1a33" font-size="15">1.0</text>
+<text x="150" y="114" fill="#0b1a33" font-size="15" text-anchor="end">Map</text>
+<rect x="160" y="98" width="86.0" height="23" fill="#0b5fd6"/>
+<text x="254.0" y="115" fill="#0b1a33" font-size="15">1.0</text>
+<text x="150" y="144" fill="#0b1a33" font-size="15" text-anchor="end">Map + area notes</text>
+<rect x="160" y="128" width="86.0" height="23" fill="#0b5fd6"/>
+<text x="254.0" y="145" fill="#0b1a33" font-size="15">1.0</text>
+<text x="16" y="175" fill="#4a5b78" font-size="15">SymPy with folders renamed</text>
+<line x1="16" x2="704" y1="181" y2="181" stroke="#dde5f2" stroke-width="1"/>
+<text x="150" y="204" fill="#0b1a33" font-size="15" text-anchor="end">No map</text>
+<rect x="160" y="188" width="415.5" height="23" fill="#4a5b78"/>
+<path d="M514.6 199.5H640.0M514.6 194v11M640.0 194v11" stroke="#0b1a33" stroke-width="2" fill="none"/>
+<text x="648.0" y="205" fill="#0b1a33" font-size="15">4.8</text>
+<text x="150" y="234" fill="#0b1a33" font-size="15" text-anchor="end">Map</text>
+<rect x="160" y="218" width="189.8" height="23" fill="#0b5fd6"/>
+<path d="M335.5 229.5H367.8M335.5 224v11M367.8 224v11" stroke="#0b1a33" stroke-width="2" fill="none"/>
+<text x="375.8" y="235" fill="#0b1a33" font-size="15">2.2</text>
+<text x="16" y="288" fill="#0b1a33" font-size="18" font-weight="bold">Input tokens per run, in thousands</text>
+<text x="16" y="317" fill="#4a5b78" font-size="15">SymPy as it is</text>
+<line x1="16" x2="704" y1="323" y2="323" stroke="#dde5f2" stroke-width="1"/>
+<text x="150" y="346" fill="#0b1a33" font-size="15" text-anchor="end">No map</text>
+<rect x="160" y="330" width="279.8" height="23" fill="#4a5b78"/>
+<path d="M360.5 341.5H545.7M360.5 336v11M545.7 336v11" stroke="#0b1a33" stroke-width="2" fill="none"/>
+<text x="553.7" y="347" fill="#0b1a33" font-size="15">956</text>
+<text x="150" y="376" fill="#0b1a33" font-size="15" text-anchor="end">Map</text>
+<rect x="160" y="360" width="249.1" height="23" fill="#0b5fd6"/>
+<path d="M359.8 371.5H460.5M359.8 366v11M460.5 366v11" stroke="#0b1a33" stroke-width="2" fill="none"/>
+<text x="468.5" y="377" fill="#0b1a33" font-size="15">851</text>
+<text x="150" y="406" fill="#0b1a33" font-size="15" text-anchor="end">Map + area notes</text>
+<rect x="160" y="390" width="184.4" height="23" fill="#0b5fd6"/>
+<path d="M295.8 401.5H397.1M295.8 396v11M397.1 396v11" stroke="#0b1a33" stroke-width="2" fill="none"/>
+<text x="405.1" y="407" fill="#0b1a33" font-size="15">630</text>
+<text x="16" y="437" fill="#4a5b78" font-size="15">SymPy with folders renamed</text>
+<line x1="16" x2="704" y1="443" y2="443" stroke="#dde5f2" stroke-width="1"/>
+<text x="150" y="466" fill="#0b1a33" font-size="15" text-anchor="end">No map</text>
+<rect x="160" y="450" width="378.1" height="23" fill="#4a5b78"/>
+<path d="M455.0 461.5H640.0M455.0 456v11M640.0 456v11" stroke="#0b1a33" stroke-width="2" fill="none"/>
+<text x="648.0" y="467" fill="#0b1a33" font-size="15">1,291</text>
+<text x="150" y="496" fill="#0b1a33" font-size="15" text-anchor="end">Map</text>
+<rect x="160" y="480" width="335.2" height="23" fill="#0b5fd6"/>
+<path d="M403.2 491.5H636.6M403.2 486v11M636.6 486v11" stroke="#0b1a33" stroke-width="2" fill="none"/>
+<text x="644.6" y="497" fill="#0b1a33" font-size="15">1,145</text>
+</svg>

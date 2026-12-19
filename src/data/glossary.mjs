@@ -7691,4 +7691,28 @@ export const GLOSSARY = [
     article: 'securing-ai-sdlc',
     source: { title: 'Secure use reference (GitHub docs)', url: 'https://docs.github.com/en/actions/reference/security/secure-use' },
   },
+  {
+    id: 'characterization-test',
+    term: 'Characterization test',
+    match: ['characterization test', 'characterization tests'],
+    def: 'A test that records what code does today, bugs included, so that any later change in its behavior is noticed.',
+    article: 'ai-sdlc-legacy-code',
+    source: { title: 'Characterization Testing (Michael Feathers)', url: 'https://michaelfeathers.silvrback.com/characterization-testing' },
+  },
+  {
+    id: 'strangler-fig',
+    term: 'Strangler fig',
+    match: ['strangler fig'],
+    def: 'A way to replace an old system piece by piece: new code grows beside it until nothing calls the old part, which is then removed.',
+    article: 'ai-sdlc-legacy-code',
+    source: { title: 'Strangler Fig Application (Martin Fowler)', url: 'https://martinfowler.com/bliki/StranglerFigApplication.html' },
+  },
+  {
+    id: 'parallel-change',
+    term: 'Parallel change',
+    match: ['parallel change', 'expand and contract'],
+    def: 'Changing an interface in three safe steps: add the new form beside the old, move every caller, then remove the old.',
+    article: 'ai-sdlc-legacy-code',
+    source: { title: 'Parallel Change (martinfowler.com)', url: 'https://martinfowler.com/bliki/ParallelChange.html' },
+  },
 ];

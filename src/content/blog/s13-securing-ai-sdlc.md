@@ -302,7 +302,7 @@ Do three things: take instruction files from the base branch, run the path check
 
 ## What's next
 
-So far the sample app has been small, tidy and documented, which flatters any agent. Part 14 moves to a large, old codebase and asks what helps there: a map of the repository, per-area commands, or tests that pin down today's behavior before anything changes.
+So far the sample app has been small, tidy and documented, which flatters any agent. [Part 14](/blog/ai-sdlc-legacy-code/) moves to a large, old codebase and asks what helps there: a map of the repository, per-area commands, or tests that pin down today's behavior before anything changes.
 
 ## Further reading
 
