@@ -215,11 +215,17 @@ To use the bundled reviewer instead, pass the skill as the prompt and read the f
 
 ```bash
 claude -p "/code-review low main...HEAD" --model claude-haiku-5-5 --permission-mode dontAsk \
-  --allowedTools "Bash(git *),Read,Grep,Glob" --disallowedTools "Edit,Write,NotebookEdit" \
-  --max-budget-usd 0.25 --output-format json | jq -r '.result'
+  --tools "Read,Grep,Glob,Bash,Skill" --allowedTools "Bash(git *)" \
+  --max-budget-usd 0.25 --output-format json |
+  jq -er 'if .is_error or (.permission_denials | length > 0)
+    then "review incomplete: \(.result)\n" | halt_error(2) else .result end'
 ```
 
-For GitHub Actions, add a repository secret, then commit `.github/workflows/claude-review.yml`. This is the review job that ran, minus its `concurrency` block and artifact upload. For a shared pipeline, swap the token line for `anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}`.
+Name the reading tools in `--tools` only. Reads inside the project need no rule, and a bare `Read`, `Grep` or `Glob` in `--allowedTools` [also allows paths outside it](https://code.claude.com/docs/en/permissions). An earlier version of this article made that mistake here and in the workflow below.
+
+The last lines catch refused commands. The skill sometimes wraps its git commands in parentheses, which `Bash(git *)` didn't match in Claude Code 2.1.353. The review then stops, but the run still reports success. That happened in 10 of 30 runs on a one-line change, so expect to rerun it about a third of the time.
+
+For GitHub Actions, add a repository secret, then commit `.github/workflows/claude-review.yml`. This is the review job that ran, minus its `concurrency` block and artifact upload, and with `Read`, `Grep` and `Glob` moved from `--allowedTools` to `--tools`. The new arguments were tested with `claude -p` on a small repository, not in Actions. For a shared pipeline, swap the token line for `anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}`.
 
 ```yaml
 name: Claude review
@@ -249,7 +255,7 @@ jobs:
             and a one- or two-sentence description. Return an empty list if there are none.
           claude_args: |
             --model claude-haiku-5-5 --max-turns 8 --max-budget-usd 0.50
-            --permission-mode dontAsk --allowedTools "Read,Grep,Glob,Bash(git diff *)"
+            --permission-mode dontAsk --tools "Read,Grep,Glob,Bash" --allowedTools "Bash(git diff *)"
             --json-schema '{"type":"object","properties":{"findings":{"type":"array","items":{"type":"object","properties":{"file":{"type":"string"},"line":{"type":"integer"},"severity":{"type":"string","enum":["high","medium","low"]},"description":{"type":"string"}},"required":["file","line","severity","description"]}}},"required":["findings"]}'
 ```
 

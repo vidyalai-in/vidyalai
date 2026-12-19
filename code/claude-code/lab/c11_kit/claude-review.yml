@@ -26,12 +26,14 @@ jobs:
             Report only correctness bugs the change introduces, not style. Do not modify files.
             For each finding give file, line (in the new file), severity (high, medium or low)
             and a one- or two-sentence description. Return an empty list if there are none.
+          # Keep Read, Grep and Glob out of --allowedTools: a bare name also allows paths outside the checkout.
           claude_args: |
             --model claude-haiku-5-5
             --max-turns 8
             --max-budget-usd 0.50
             --permission-mode dontAsk
-            --allowedTools "Read,Grep,Glob,Bash(git diff *)"
+            --tools "Read,Grep,Glob,Bash"
+            --allowedTools "Bash(git diff *)"
             --json-schema '{"type":"object","properties":{"findings":{"type":"array","items":{"type":"object","properties":{"file":{"type":"string"},"line":{"type":"integer"},"severity":{"type":"string","enum":["high","medium","low"]},"description":{"type":"string"}},"required":["file","line","severity","description"]}}},"required":["findings"]}'
       - name: Post findings and fail on high severity
         if: steps.review.outputs.structured_output != ''
