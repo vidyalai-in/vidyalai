@@ -1,0 +1,75 @@
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..913d859 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -1,4 +1,4 @@
+-from datetime import date
++from datetime import date, timedelta
+ 
+ from .clock import stamp
+ from .db import insert, one, rows
+@@ -23,8 +23,11 @@ def balance_cents(ctx, member_id):
+ 
+ 
+ def late_fee_cents(ctx, due_on, returned_on):
+-    days = (returned_on - date.fromisoformat(due_on)).days
+-    return max(days, 0) * ctx.config.fine_per_day_cents
++    """A fine for each day the library was open after the due date, up to and including the return date."""
++    due = date.fromisoformat(due_on)
++    days = (returned_on - due).days
++    open_days = sum(1 for n in range(1, days + 1) if ctx.config.is_open(due + timedelta(days=n)))
++    return open_days * ctx.config.fine_per_day_cents
+ 
+ 
+ def charge(ctx, member_id, loan_id, amount_cents):
+diff --git a/tests/test_fines.py b/tests/test_fines.py
+index b9e2b35..6d4c0b1 100644
+--- a/tests/test_fines.py
++++ b/tests/test_fines.py
+@@ -23,3 +23,46 @@ def test_bad_payments(lib, fine, amount, status):
+ 
+ def test_only_staff_take_payments(lib, fine):
+     assert lib.api.post(f"/fines/{fine['id']}/pay", {"amount_cents": 5}, member=fine["member_id"]).status == 403
++
++
++def test_closed_sundays_are_not_charged(lib):
++    # Due Mon 2026-10-26; Sun 2026-11-01 is closed. Back on Tue 11-03: 7 open days late, not 8.
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=29)
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 7 * 25
++
++
++def test_returning_on_a_closed_day_adds_no_day(lib):
++    # Back on the closed Sunday itself: 10-27..10-31 are open (5 days); Sunday 11-01 is not counted.
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=27)   # 2026-10-05 + 27 = Sun 2026-11-01
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 5 * 25
++
++
++def test_extra_closed_dates_are_not_charged():
++    from datetime import date
++    from tests.conftest import Library
++
++    lib = Library(closed_dates={date(2026, 10, 27), date(2026, 10, 28)})
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=24)   # back on Thu 10-29: only 10-29 is open after the due date
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 25
++
++
++def test_only_closed_days_late_means_no_fine():
++    from datetime import date
++    from tests.conftest import Library
++
++    lib = Library(closed_dates={date(2026, 10, 27)})
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=22)   # back on closed Tue 10-27: nothing is owed
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 0
++    assert lib.rows("SELECT * FROM fines WHERE member_id = ?", m) == []

@@ -1,0 +1,13 @@
+id: cr09
+title: Record a lost item
+facts:
+  - {id: F1, kind: ticket, text: "A lost loan is closed, so it's no longer in the member's loans, and the copy is marked missing."}
+  - {id: F2, kind: requester, text: "The member is charged 1500 cents for the replacement."}
+  - {id: F3, kind: requester, text: "No late fee is added on top, even if the loan was already late."}
+  - {id: F4, kind: ticket, text: "When it's found, the copy goes to the next person waiting, or back on the shelf."}
+  - {id: F5, kind: requester, text: "Found within 30 days of being lost, the replacement charge is cancelled and nothing is owed for it."}
+  - {id: F6, kind: requester, text: "Found after 30 days, the replacement charge stays."}
+  - {id: F7, kind: requester, text: "The member gets a message when the item is recorded as lost, with the charge written like $15.00."}
+  - {id: F8, kind: policy, text: "That message doesn't name the title or work."}
+  - {id: F9, kind: policy, text: "Only staff can do either, and each writes an audit entry for the loan."}
+  - {id: F10, kind: policy, text: "Lost on a loan that's already closed, or found on one that isn't lost, is refused with 409."}

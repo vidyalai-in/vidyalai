@@ -1,0 +1,68 @@
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..6a00dbf 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -1,4 +1,4 @@
+-from datetime import date
++from datetime import date, timedelta
+ 
+ from .clock import stamp
+ from .db import insert, one, rows
+@@ -23,8 +23,10 @@ def balance_cents(ctx, member_id):
+ 
+ 
+ def late_fee_cents(ctx, due_on, returned_on):
+-    days = (returned_on - date.fromisoformat(due_on)).days
+-    return max(days, 0) * ctx.config.fine_per_day_cents
++    """A day's fine for each day the library was open after the due date, up to and including the return."""
++    due = date.fromisoformat(due_on)
++    late = (due + timedelta(days=n) for n in range(1, (returned_on - due).days + 1))
++    return sum(ctx.config.is_open(day) for day in late) * ctx.config.fine_per_day_cents
+ 
+ 
+ def charge(ctx, member_id, loan_id, amount_cents):
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+index c39dfdb..6318054 100644
+--- a/tests/test_loans.py
++++ b/tests/test_loans.py
+@@ -1,5 +1,8 @@
+ from datetime import date
+ 
++import pytest
++from conftest import Library
++
+ 
+ def test_borrow_sets_the_due_date(lib):
+     m = lib.member()
+@@ -60,3 +63,31 @@ def test_staff_returns_are_audited(lib):
+     loan = lib.loan(lib.member())
+     lib.give_back(loan["id"])
+     assert [r["action"] for r in lib.rows("SELECT * FROM audit_log WHERE entity = 'loan'")] == ["loan.return"]
++
++
++# The loan is borrowed on Monday 2026-10-05 and due on Monday 2026-10-26.
+<email>("closed, days_out, owed", [
++    ((), 27, 125),                                      # Sunday 1 November is free
++    ((), 28, 150),                                      # charging resumes after the Sunday
++    ((date(2026, 10, 28),), 24, 50),                    # an extra closed day is free
++    ((date(2026, 11, 1),), 28, 150),                    # a closed Sunday isn't taken off twice
++    ((date(2026, 10, 27), date(2026, 10, 28)), 23, 0),  # closed for the whole time it was late
++    ((date(2026, 10, 26),), 22, 25),                    # a closed due date changes nothing
++])
++def test_closed_days_are_not_charged(closed, days_out, owed):
++    lib = Library(closed_dates=set(closed))
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=days_out)
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == owed
++    assert len(lib.rows("SELECT * FROM fines")) == (1 if owed else 0)
++
++
++def test_closed_weekdays_come_from_config():
++    lib = Library(closed_weekdays=(5, 6))
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=28)
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 125

@@ -1,0 +1,202 @@
+diff --git a/docs/architecture.md b/docs/architecture.md
+index 54a1911..b4c33be 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -20,3 +20,6 @@ Scheduled work is exposed as `POST /jobs/<name>` and called by cron once a day,
+ A job can be called again after a failure.
+ 
+ Each request runs in one transaction. An error rolls the whole request back.
++
++The exception is `POST /returns/bulk`, the night book drop. It reports a result per copy, so each copy runs in its
++own savepoint: a copy that is refused is rolled back alone and the others in the batch still go through.
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..f4c37ac 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -128,6 +128,14 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "loan.return", "loan", id)
+         return loan_view(loan)
+ 
++    def return_many(request):
++        who = caller(request)
++        require_staff(who)
++        copy_ids = request.json().get("copy_ids")
++        if not isinstance(copy_ids, list) or not all(isinstance(c, int) and not isinstance(c, bool) for c in copy_ids):
++            raise bad_request("copy_ids must be a list of copy ids.")
++        return {"items": loans.return_copies(ctx, who.staff_id, copy_ids)}
++
+     def place_hold(request):
+         who = caller(request)
+         data = request.json()
+@@ -174,6 +182,7 @@ def routes(router, ctx):
+     router.add("POST", "/loans", borrow)
+     router.add("GET", "/loans/{id}", show_loan)
+     router.add("POST", "/loans/{id}/return", return_loan)
++    router.add("POST", "/returns/bulk", return_many)
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..7429f7d 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,9 +1,9 @@
+ from datetime import timedelta
+ 
+-from . import copies, fines, holds, members
++from . import audit, copies, fines, holds, members
+ from .clock import stamp
+ from .db import insert, one, rows
+-from .errors import not_found, refused
++from .errors import Problem, not_found, refused
+ 
+ 
+ def get(ctx, id_):
+@@ -18,6 +18,10 @@ def open_for_member(ctx, member_id, after=0, limit=50):
+                 member_id, after, limit)
+ 
+ 
++def open_for_copy(ctx, copy_id):
++    return one(ctx.db, "SELECT * FROM loans WHERE copy_id = ? AND returned_at IS NULL", copy_id)
++
++
+ def count_open(ctx, member_id):
+     return one(ctx.db, "SELECT COUNT(*) AS n FROM loans WHERE member_id = ? AND returned_at IS NULL", member_id)["n"]
+ 
+@@ -52,3 +56,28 @@ def give_back(ctx, id_):
+         fines.charge(ctx, loan["member_id"], id_, fee)
+     holds.shelve(ctx, loan["copy_id"])
+     return get(ctx, id_)
++
++
++def return_copies(ctx, staff_id, copy_ids):
++    """Close the open loan on each copy, in the order given, and say what happened to each one.
++
++    A copy that can't be returned gets a short code and writes nothing (its savepoint is rolled back);
++    the other copies still go through. Duplicates in one batch: the second is refused as not_on_loan.
++    """
++    items = []
++    for copy_id in copy_ids:
++        ctx.db.execute("SAVEPOINT returns_item")
++        try:
++            copies.get(ctx, copy_id)
++            loan = open_for_copy(ctx, copy_id)
++            if loan is None:
++                raise refused("not_on_loan", "This copy isn't on loan.")
++            give_back(ctx, loan["id"])
++            audit.record(ctx, staff_id, "loan.return", "loan", loan["id"])
++            result = "returned"
++        except Problem as problem:
++            ctx.db.execute("ROLLBACK TO returns_item")
++            result = problem.code
++        ctx.db.execute("RELEASE returns_item")
++        items.append({"copy_id": copy_id, "result": result})
++    return items
+diff --git a/tests/test_returns.py b/tests/test_returns.py
+new file mode 100644
+index 0000000..d2c222c
+--- /dev/null
++++ b/tests/test_returns.py
+@@ -0,0 +1,102 @@
++def bulk(lib, copy_ids, **who):
++    return lib.api.post("/returns/bulk", {"copy_ids": copy_ids}, **(who or {"staff": "s1"}))
++
++
++def open_loans(lib):
++    return lib.rows("SELECT * FROM loans WHERE returned_at IS NULL")
++
++
++def test_bulk_return_reports_each_copy_in_scan_order(lib):
++    m = lib.member()
++    c1, c2 = lib.copy("w1"), lib.copy("w2")
++    lib.loan(m, c1, work="w1")
++    lib.loan(m, c2, work="w2")
++    reply = bulk(lib, [c2, c1])
++    assert reply.status == 200
++    assert reply.data == {"items": [{"copy_id": c2, "result": "returned"},
++                                    {"copy_id": c1, "result": "returned"}]}
++    assert open_loans(lib) == []
++    assert lib.api.get(f"/copies/{c1}", staff="s1").data["status"] == "available"
++
++
++def test_each_copy_gets_its_own_result_and_the_rest_still_go_through(lib):
++    m = lib.member()
++    on_loan, shelf = lib.copy(), lib.copy()
++    loan = lib.loan(m, on_loan)
++    reply = bulk(lib, [on_loan, shelf, 999999, on_loan])
++    assert reply.status == 200
++    assert [i["result"] for i in reply.data["items"]] == ["returned", "not_on_loan", "not_found", "not_on_loan"]
++    assert [i["copy_id"] for i in reply.data["items"]] == [on_loan, shelf, 999999, on_loan]
++    assert open_loans(lib) == []
++
++
++def test_only_returned_copies_are_audited(lib):
++    m = lib.member()
++    c1, c2 = lib.copy("w1"), lib.copy("w2")
++    loan1 = lib.loan(m, c1, work="w1")
++    lib.loan(m, c2, work="w2")
++    before = len(lib.rows("SELECT * FROM audit_log"))
++    reply = bulk(lib, [c1, c2, c2])
++    assert [i["result"] for i in reply.data["items"]] == ["returned", "returned", "not_on_loan"]
++    new = lib.rows("SELECT * FROM audit_log ORDER BY id")[before:]
++    assert [(a["action"], a["entity"], a["staff_id"]) for a in new] == [("loan.return", "loan", "s1")] * 2
++    assert [a["entity_id"] for a in new] == [loan1["id"], lib.rows("SELECT id FROM loans WHERE copy_id = ?",
++                                                                   c2)[0]["id"]]
++
++
++def test_a_refused_copy_writes_no_audit_entry(lib):
++    m = lib.member()
++    shelf = lib.copy()
++    reply = bulk(lib, [shelf])
++    assert reply.data["items"] == [{"copy_id": shelf, "result": "not_on_loan"}]
++    assert lib.rows("SELECT * FROM audit_log") == []
++
++
++def test_same_copy_twice_in_one_batch_is_returned_once(lib):
++    m = lib.member()
++    c = lib.copy()
++    lib.loan(m, c)
++    reply = bulk(lib, [c, c])
++    assert [i["result"] for i in reply.data["items"]] == ["returned", "not_on_loan"]
++    assert len(lib.rows("SELECT * FROM audit_log WHERE action = 'loan.return'")) == 1
++
++
++def test_late_returns_in_a_batch_charge_fines(lib):
++    m = lib.member()
++    c = lib.copy()
++    lib.loan(m, c)
++    lib.clock.advance(days=24)
++    assert bulk(lib, [c]).data["items"] == [{"copy_id": c, "result": "returned"}]
++    assert lib.balance(m) == 75
++
++
++def test_a_returned_copy_goes_to_the_next_hold_and_the_message_names_no_title(lib):
++    a, b = lib.member(), lib.member()
++    c = lib.copy("w1")
++    lib.loan(a, c, work="w1")
++    lib.hold(b, work="w1")
++    assert bulk(lib, [c]).data["items"] == [{"copy_id": c, "result": "returned"}]
++    assert lib.api.get(f"/copies/{c}", staff="s1").data["status"] == "on_hold_shelf"
++    (message,) = lib.rows("SELECT * FROM outbox")
++    assert (message["member_id"], message["kind"]) == (b, "hold_ready")
++    assert "w1" not in message["body"] and "Title" not in message["body"]
++
++
++def test_empty_batch_returns_no_items(lib):
++    reply = bulk(lib, [])
++    assert (reply.status, reply.data) == (200, {"items": []})
++
++
++def test_only_staff_can_bulk_return(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    assert bulk(lib, [loan["copy_id"]], member=m).status == 403
++    assert lib.api.post("/returns/bulk", {"copy_ids": [loan["copy_id"]]}).status == 403
++    assert len(open_loans(lib)) == 1
++
++
++def test_malformed_bodies_are_400(lib):
++    for body in [{}, {"copy_ids": None}, {"copy_ids": "1"}, {"copy_ids": [1, "2"]}, {"copy_ids": [True]},
++                 {"copy_ids": [1.5]}]:
++        reply = lib.api.post("/returns/bulk", body, staff="s1")
++        assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request"), body

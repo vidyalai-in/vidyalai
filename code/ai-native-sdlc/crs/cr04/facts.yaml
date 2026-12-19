@@ -1,0 +1,13 @@
+id: cr04
+title: Remind members before loans are due
+facts:
+  - {id: F1, kind: ticket, text: "A member with a loan that is due soon gets a message."}
+  - {id: F2, kind: requester, text: "The reminder goes out exactly 2 days before the due date, not earlier or later."}
+  - {id: F3, kind: requester, text: "One message per member, however many items are due that day. It says how many, like 3 items."}
+  - {id: F4, kind: requester, text: "If we're closed on the due date, the reminder goes out 3 days before instead of 2."}
+  - {id: F5, kind: requester, text: "The message gives the due date as YYYY-MM-DD."}
+  - {id: F6, kind: requester, text: "If another member is waiting for any of the items, the message contains the words: someone is waiting."}
+  - {id: F7, kind: policy, text: "The message never names a title or work."}
+  - {id: F8, kind: policy, text: "Calling the job twice on one day sends nothing the second time."}
+  - {id: F9, kind: policy, text: "Only staff can call it, and it writes no audit entries."}
+  - {id: F10, kind: ticket, text: "Nothing is sent for loans that were returned."}

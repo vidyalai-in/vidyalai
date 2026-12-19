@@ -1,0 +1,177 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..e96bfb3 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -164,6 +164,10 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "fine.pay", "fine", id)
+         return fine_view(fine)
+ 
++    def due_reminders(request):
++        require_staff(caller(request))
++        return {"sent": loans.send_due_reminders(ctx)}
++
+     router.add("POST", "/members", add_member)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+@@ -177,3 +181,4 @@ def routes(router, ctx):
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
++    router.add("POST", "/jobs/due-reminders", due_reminders)
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..b4c715d 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -9,6 +9,7 @@ class Config:
+     fine_per_day_cents: int = 25
+     block_at_cents: int = 1000          # no new loans once this much is owed
+     hold_ready_days: int = 7
++    remind_days_before: int = 3         # how long before the due date to remind
+     closed_weekdays: tuple = (6,)       # Monday is 0, so the library is closed on Sundays
+     closed_dates: set = field(default_factory=set)   # extra closed days, as datetime.date
+ 
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..dbb68ec 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,6 +1,6 @@
+ from datetime import timedelta
+ 
+-from . import copies, fines, holds, members
++from . import copies, fines, holds, members, outbox
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import not_found, refused
+@@ -52,3 +52,22 @@ def give_back(ctx, id_):
+         fines.charge(ctx, loan["member_id"], id_, fee)
+     holds.shelve(ctx, loan["copy_id"])
+     return get(ctx, id_)
++
++
++def send_due_reminders(ctx):
++    """One message per member and due date, for open loans due soon. Returns how many were queued.
++
++    Loans due from today up to remind_days_before days ahead count, so a missed run is caught up.
++    Each loan is reminded once per due date.
++    """
++    today = ctx.clock.today()
++    until = today + timedelta(days=ctx.config.remind_days_before)
++    window = (today.isoformat(), until.isoformat())
++    due = "returned_at IS NULL AND due_on BETWEEN ? AND ? AND reminded_for IS NOT due_on"
++    groups = rows(ctx.db, f"SELECT member_id, due_on, COUNT(*) AS n FROM loans WHERE {due} "
++                          "GROUP BY member_id, due_on ORDER BY member_id, due_on", *window)
++    for group in groups:
++        items = "1 item is" if group["n"] == 1 else f"{group['n']} items are"
++        outbox.send(ctx, group["member_id"], "due_reminder", f"{items} due back on {group['due_on']}.")
++    ctx.db.execute(f"UPDATE loans SET reminded_for = due_on WHERE {due}", window)
++    return len(groups)
+diff --git a/lendline/migrations/002_due_reminders.sql b/lendline/migrations/002_due_reminders.sql
+new file mode 100644
+index 0000000..bf14c22
+--- /dev/null
++++ b/lendline/migrations/002_due_reminders.sql
+@@ -0,0 +1,2 @@
++-- The due date a reminder has been sent for, so the job can safely run again.
++ALTER TABLE loans ADD COLUMN reminded_for TEXT;
+diff --git a/tests/test_reminders.py b/tests/test_reminders.py
+new file mode 100644
+index 0000000..30816ed
+--- /dev/null
++++ b/tests/test_reminders.py
+@@ -0,0 +1,96 @@
++import sqlite3
++
++import pytest
++
++from lendline import create_app
++from lendline.db import MIGRATIONS
++
++
++def run(lib):
++    reply = lib.api.post("/jobs/due-reminders", staff="cron")
++    assert reply.status == 200, reply.data
++    return reply.data["sent"]
++
++
++def messages(lib):
++    return lib.rows("SELECT member_id, body FROM outbox WHERE kind = 'due_reminder' ORDER BY id")
++
++
++# The loan is due 21 days after borrowing.
+<email>("days_later, sent", [(17, 0), (18, 1), (21, 1), (22, 0)])
++def test_reminds_only_shortly_before_the_due_date(lib, days_later, sent):
++    lib.loan(lib.member())
++    lib.clock.advance(days=days_later)
++    assert run(lib) == sent
++    assert len(messages(lib)) == sent
++
++
++def test_running_again_sends_nothing_more(lib):
++    lib.loan(lib.member())
++    lib.clock.advance(days=18)
++    assert run(lib) == 1
++    assert run(lib) == 0
++    lib.clock.advance(days=1)
++    assert run(lib) == 0
++    assert len(messages(lib)) == 1
++
++
++def test_one_message_per_member_without_titles(lib):
++    a, b = lib.member(), lib.member()
++    for work in ("w1", "w2", "w3"):
++        lib.loan(a, work=work)
++    lib.loan(b, work="w4")
++    lib.clock.advance(days=18)
++    assert run(lib) == 2
++    assert messages(lib) == [{"member_id": a, "body": "3 items are due back on 2026-10-26."},
++                             {"member_id": b, "body": "1 item is due back on 2026-10-26."}]
++    assert lib.catalogue.requests == []
++
++
++def test_different_due_dates_are_separate_messages(lib):
++    m = lib.member()
++    lib.loan(m, work="w1")
++    lib.clock.advance(days=1)
++    lib.loan(m, work="w2")
++    lib.clock.advance(days=18)
++    assert run(lib) == 2
++
++
++def test_a_later_loan_is_still_reminded(lib):
++    m = lib.member()
++    lib.loan(m, work="w1")
++    lib.clock.advance(days=1)
++    lib.loan(m, work="w2")
++    lib.clock.advance(days=17)
++    assert run(lib) == 1
++    lib.clock.advance(days=1)
++    assert run(lib) == 1
++
++
++def test_returned_loans_are_not_reminded(lib):
++    loan = lib.loan(lib.member())
++    lib.give_back(loan["id"])
++    lib.clock.advance(days=18)
++    assert run(lib) == 0
++
++
++def test_only_staff_run_the_job_and_it_is_not_audited(lib):
++    m = lib.member()
++    lib.loan(m)
++    lib.clock.advance(days=18)
++    assert lib.api.post("/jobs/due-reminders", member=m).status == 403
++    assert lib.api.post("/jobs/due-reminders").status == 403
++    assert messages(lib) == []
++    assert run(lib) == 1
++    assert lib.rows("SELECT * FROM audit_log") == []
++
++
++def test_an_existing_database_is_upgraded(tmp_path):
++    path = tmp_path / "old.db"
++    old = sqlite3.connect(path, isolation_level=None)
++    old.executescript((MIGRATIONS / "001_init.sql").read_text())
++    old.execute("CREATE TABLE schema_version (name TEXT PRIMARY KEY)")
++    old.execute("INSERT INTO schema_version VALUES ('001_init.sql')")
++    old.close()
++    db = create_app(path).ctx.db
++    assert "reminded_for" in [r["name"] for r in db.execute("PRAGMA table_info(loans)")]

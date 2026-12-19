@@ -1,0 +1,194 @@
+diff --git a/docs/architecture.md b/docs/architecture.md
+index 54a1911..f7e38a5 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -8,6 +8,7 @@
+ | `db.py`, `migrations/` | SQLite connection and numbered SQL migrations, applied at start |
+ | `clock.py` | The only place that reads the time |
+ | `members.py`, `copies.py`, `loans.py`, `holds.py`, `fines.py` | One module per table family; business rules live here |
++| `reports.py` | Read-only reports for staff, such as `GET /reports/overdue.csv` |
+ | `catalogue.py` | Client for the legacy catalogue, which owns titles and authors |
+ | `outbox.py` | Messages to members. Rows are picked up by the mail service; nothing is sent from here |
+ | `audit.py` | The audit log of staff actions |
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..93e8e0f 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -1,7 +1,7 @@
+ import logging
+ from dataclasses import dataclass
+ 
+-from . import audit, copies, db, fines, holds, loans, members
++from . import audit, copies, db, fines, holds, loans, members, reports
+ from .auth import caller, require_self_or_staff, require_staff
+ from .catalogue import Catalogue
+ from .clock import Clock
+@@ -164,6 +164,11 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "fine.pay", "fine", id)
+         return fine_view(fine)
+ 
++    def overdue_report(request):
++        require_staff(caller(request))
++        return Response(text=reports.overdue_csv(ctx), content_type="text/csv; charset=utf-8")
++
++    router.add("GET", "/reports/overdue.csv", overdue_report)
+     router.add("POST", "/members", add_member)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+diff --git a/lendline/reports.py b/lendline/reports.py
+new file mode 100644
+index 0000000..8b5ddb2
+--- /dev/null
++++ b/lendline/reports.py
+@@ -0,0 +1,49 @@
++"""Read-only reports for staff."""
++import csv
++import io
++from datetime import date
++
++from .catalogue import MAX_BATCH, CatalogueDown
++from .db import rows
++
++OVERDUE_COLUMNS = ("member_id", "name", "card_number", "email", "loan_id", "copy_id", "title",
++                   "due_on", "days_overdue")
++
++
++def titles(ctx, work_ids):
++    """Titles by work id. Ids the catalogue can't supply are left out."""
++    wanted = list(dict.fromkeys(work_ids))
++    found = {}
++    try:
++        for start in range(0, len(wanted), MAX_BATCH):
++            records = ctx.catalogue.lookup_many(wanted[start:start + MAX_BATCH])
++            found.update({work_id: record["title"] for work_id, record in records.items()})
++    except CatalogueDown:
++        pass                                    # keep what we have, and don't retry
++    return found
++
++
++def cell(value):
++    """Stop a spreadsheet from running text that someone typed as a formula."""
++    if isinstance(value, str) and value.startswith(("=", "+", "-", "@", "\t", "\r")):
++        return "'" + value
++    return value
++
++
++def overdue_csv(ctx):
++    """Every open loan past its due date, one row each, with each member's loans together."""
++    today = ctx.clock.today()
++    loans = rows(ctx.db,
++                 "SELECT m.id AS member_id, m.name, m.card_number, m.email, l.id AS loan_id, l.copy_id, "
++                 "c.work_id, l.due_on FROM loans l JOIN members m ON m.id = l.member_id "
++                 "JOIN copies c ON c.id = l.copy_id WHERE l.returned_at IS NULL AND l.due_on < ? "
++                 "ORDER BY m.name COLLATE NOCASE, m.id, l.due_on, l.id", today.isoformat())
++    known = titles(ctx, [loan["work_id"] for loan in loans])
++    out = io.StringIO()
++    writer = csv.writer(out)
++    writer.writerow(OVERDUE_COLUMNS)
++    for loan in loans:
++        loan["title"] = known.get(loan["work_id"])          # None is written as an empty cell
++        loan["days_overdue"] = (today - date.fromisoformat(loan["due_on"])).days
++        writer.writerow([cell(loan[column]) for column in OVERDUE_COLUMNS])
++    return out.getvalue()
+diff --git a/tests/test_reports.py b/tests/test_reports.py
+new file mode 100644
+index 0000000..543ec8c
+--- /dev/null
++++ b/tests/test_reports.py
+@@ -0,0 +1,96 @@
++import csv
++import io
++
++from lendline.catalogue import CatalogueDown
++
++URL = "/reports/overdue.csv"
++HEADER = "member_id,name,card_number,email,loan_id,copy_id,title,due_on,days_overdue"
++
++
++def report(lib):
++    reply = lib.api.get(URL, staff="s1")
++    assert reply.status == 200
++    return list(csv.DictReader(io.StringIO(reply.text)))
++
++
++def test_only_staff_can_read_it(lib):
++    m = lib.member()
++    assert lib.api.get(URL).status == 403
++    assert lib.api.get(URL, member=m).status == 403
++
++
++def test_empty_report_is_just_the_header(lib):
++    reply = lib.api.get(URL, staff="s1")
++    assert reply.text.splitlines() == [HEADER]
++    assert reply.content_type == "text/csv; charset=utf-8"
++    assert lib.catalogue.requests == []
++
++
++def test_lists_open_loans_past_their_due_date(lib):
++    m = lib.member()
++    late, returned = lib.loan(m, work="w1"), lib.loan(m, work="w2")
++    lib.give_back(returned["id"])
++    lib.clock.advance(days=21)
++    assert report(lib) == []                    # due today is not overdue
++    lib.clock.advance(days=3)
++    lib.loan(m, work="w3")                      # not due yet
++    assert report(lib) == [{
++        "member_id": str(m), "name": "Asha Rao", "card_number": "C00001", "email": "m1@example.org",
++        "loan_id": str(late["id"]), "copy_id": str(late["copy_id"]), "title": "Title of w1",
++        "due_on": late["due_on"], "days_overdue": "3"}]
++
++
++def test_each_members_loans_are_together(lib):
++    zed, amy = lib.member("zed"), lib.member("Amy")
++    lib.loan(zed, work="w1")
++    lib.loan(amy, work="w2")
++    lib.loan(zed, work="w3")
++    lib.clock.advance(days=30)
++    assert [r["name"] for r in report(lib)] == ["Amy", "zed", "zed"]
++
++
++def test_is_not_paged_and_asks_the_catalogue_in_batches(lib):
++    works = [f"w{i}" for i in range(60)]
++    for i, work in enumerate(works + works[:5]):
++        if i % 10 == 0:
++            m = lib.member()
++        lib.loan(m, work=work)
++    lib.clock.advance(days=30)
++    lib.catalogue.requests.clear()
++    assert len(report(lib)) == 65
++    assert [len(batch) for batch in lib.catalogue.requests] == [50, 10]
++    assert sorted(sum(lib.catalogue.requests, [])) == sorted(works)
++
++
++def test_titles_are_empty_when_the_catalogue_is_down(lib):
++    m = lib.member()
++    lib.loan(m)
++    lib.clock.advance(days=30)
++    lib.catalogue.down = True
++    lib.catalogue.requests.clear()
++    [row] = report(lib)
++    assert (row["title"], row["name"]) == ("", "Asha Rao")
++    assert len(lib.catalogue.requests) == 1
++
++
++def test_keeps_earlier_titles_if_a_later_batch_fails(lib):
++    for i in range(51):
++        if i % 10 == 0:
++            m = lib.member()
++        lib.loan(m, work=f"w{i}")
++    lib.clock.advance(days=30)
++    real = lib.catalogue.lookup_many
++
++    def fail_second(ids):
++        if len(ids) < 50:
++            raise CatalogueDown("gone")
++        return real(ids)
++
++    lib.catalogue.lookup_many = fail_second
++    assert sum(bool(r["title"]) for r in report(lib)) == 50
++
++
++def test_typed_text_cannot_become_a_formula(lib):
++    lib.loan(lib.member('=HYPERLINK("x")'))
++    lib.clock.advance(days=30)
++    assert report(lib)[0]["name"] == '\'=HYPERLINK("x")'

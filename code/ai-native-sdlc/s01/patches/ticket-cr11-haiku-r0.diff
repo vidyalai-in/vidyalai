@@ -1,0 +1,171 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..b92c9c8 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -128,6 +128,15 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "loan.return", "loan", id)
+         return loan_view(loan)
+ 
++    def bulk_return(request):
++        who = caller(request)
++        require_staff(who)
++        copy_ids = request.json().get("copy_ids")
++        if not isinstance(copy_ids, list) or not all(
++                isinstance(c, int) and not isinstance(c, bool) for c in copy_ids):
++            raise bad_request("copy_ids must be a list of copy ids.")
++        return {"items": loans.check_in(ctx, who.staff_id, copy_ids)}
++
+     def place_hold(request):
+         who = caller(request)
+         data = request.json()
+@@ -174,6 +183,7 @@ def routes(router, ctx):
+     router.add("POST", "/loans", borrow)
+     router.add("GET", "/loans/{id}", show_loan)
+     router.add("POST", "/loans/{id}/return", return_loan)
++    router.add("POST", "/returns/bulk", bulk_return)
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..21566fe 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,9 +1,9 @@
+ from datetime import timedelta
+ 
+-from . import copies, fines, holds, members
++from . import audit, copies, fines, holds, members
+ from .clock import stamp
+ from .db import insert, one, rows
+-from .errors import not_found, refused
++from .errors import Problem, not_found, refused
+ 
+ 
+ def get(ctx, id_):
+@@ -52,3 +52,29 @@ def give_back(ctx, id_):
+         fines.charge(ctx, loan["member_id"], id_, fee)
+     holds.shelve(ctx, loan["copy_id"])
+     return get(ctx, id_)
++
++
++def check_in(ctx, staff_id, copy_ids):
++    """Return a night-drop batch of copies, one result per scan, in the order scanned.
++
++    A scan that can't be returned gets a short code and changes nothing; the others still go through.
++    Each return is audited in the same transaction as the change, like a single return.
++    """
++    results = []
++    for copy_id in copy_ids:
++        try:
++            results.append({"copy_id": copy_id, "result": _check_in_one(ctx, staff_id, copy_id)})
++        except Problem as problem:
++            results.append({"copy_id": copy_id, "result": problem.code})
++    return results
++
++
++def _check_in_one(ctx, staff_id, copy_id):
++    if not one(ctx.db, "SELECT id FROM copies WHERE id = ?", copy_id):
++        raise Problem(404, "unknown_copy", f"No copy {copy_id}.")
++    loan = one(ctx.db, "SELECT id FROM loans WHERE copy_id = ? AND returned_at IS NULL", copy_id)
++    if not loan:
++        raise Problem(409, "not_on_loan", "This copy isn't on loan.")
++    give_back(ctx, loan["id"])
++    audit.record(ctx, staff_id, "loan.return", "loan", loan["id"])
++    return "returned"
+diff --git a/tests/test_returns.py b/tests/test_returns.py
+new file mode 100644
+index 0000000..ef77423
+--- /dev/null
++++ b/tests/test_returns.py
+@@ -0,0 +1,91 @@
++from lendline.web import Request
++
++
++def bulk(lib, copy_ids, **who):
++    return lib.api.post("/returns/bulk", {"copy_ids": copy_ids}, **who)
++
++
++def results(reply):
++    return [(i["copy_id"], i["result"]) for i in reply.data["items"]]
++
++
++def test_night_drop_reports_each_scan_in_the_order_scanned(lib):
++    m = lib.member()
++    c1, c2, c3 = lib.copy("w1"), lib.copy("w2"), lib.copy("w3")
++    lib.loan(m, c1, work="w1")
++    lib.loan(m, c2, work="w2")
++    reply = bulk(lib, [c2, c3, c1, 999], staff="s1")
++    assert reply.status == 200
++    assert results(reply) == [(c2, "returned"), (c3, "not_on_loan"), (c1, "returned"), (999, "unknown_copy")]
++    assert lib.rows("SELECT COUNT(*) AS n FROM loans WHERE returned_at IS NULL")[0]["n"] == 0
++
++
++def test_only_staff_can_check_in(lib):
++    m = lib.member()
++    c = lib.copy()
++    lib.loan(m, c)
++    assert bulk(lib, [c], member=m).status == 403
++    assert bulk(lib, [c]).status == 403
++    assert lib.rows("SELECT returned_at FROM loans WHERE copy_id = ?", c)[0]["returned_at"] is None
++    assert bulk(lib, [c], staff="s1").status == 200
++
++
++def test_malformed_bodies_are_a_400_and_change_nothing(lib):
++    m = lib.member()
++    c = lib.copy()
++    lib.loan(m, c)
++    bad = [None, {}, "5", [str(c)], [c, "2"], [c, None], [True], [1.5], [c, [c]]]
++    for copy_ids in bad:
++        reply = lib.api.post("/returns/bulk", {"copy_ids": copy_ids}, staff="s1")
++        assert (reply.status, reply.data["error"]["code"]) == (400, "bad_request"), copy_ids
++    reply = lib.app.handle(Request("POST", "/returns/bulk", {}, {"x-staff-id": "s1"}, b"[1]"))
++    assert reply.status == 400
++    assert lib.rows("SELECT returned_at FROM loans WHERE copy_id = ?", c)[0]["returned_at"] is None
++
++
++def test_empty_batch_is_fine(lib):
++    reply = bulk(lib, [], staff="s1")
++    assert (reply.status, reply.data) == (200, {"items": []})
++
++
++def test_each_return_is_audited_and_refusals_are_not(lib):
++    m = lib.member()
++    c1, c2 = lib.copy("w1"), lib.copy("w2")
++    loan1 = lib.loan(m, c1, work="w1")
++    lib.loan(m, c2, work="w2")
++    bulk(lib, [c1, c1, lib.copy("w3")], staff="s1")
++    audit = lib.rows("SELECT staff_id, action, entity, entity_id FROM audit_log WHERE action = 'loan.return'")
++    assert audit == [{"staff_id": "s1", "action": "loan.return", "entity": "loan", "entity_id": loan1["id"]}]
++
++
++def test_late_returns_charge_the_same_fine_as_a_single_return(lib):
++    m = lib.member()
++    c = lib.copy()
++    lib.loan(m, c)
++    lib.clock.advance(days=24)
++    assert results(bulk(lib, [c], staff="s1")) == [(c, "returned")]
++    assert lib.balance(m) == 75
++
++
++def test_a_returned_copy_is_kept_for_a_waiting_hold(lib):
++    a, b = lib.member("Asha Rao"), lib.member("Ben Lo")
++    c = lib.copy("w1")
++    lib.loan(a, c, work="w1")
++    lib.hold(b, work="w1")
++    assert results(bulk(lib, [c], staff="s1")) == [(c, "returned")]
++    assert lib.api.get(f"/copies/{c}", member=a).data["status"] == "on_hold_shelf"
++    notes = lib.rows("SELECT member_id, kind, body FROM outbox")
++    assert [(n["member_id"], n["kind"]) for n in notes] == [(b, "hold_ready")]
++    assert "Asha" not in notes[0]["body"] and "Title" not in notes[0]["body"]
++
++
++def test_a_copy_scanned_twice_is_returned_once(lib):
++    m = lib.member()
++    c = lib.copy()
++    lib.loan(m, c)
++    assert results(bulk(lib, [c, c], staff="s1")) == [(c, "returned"), (c, "not_on_loan")]
++    assert len(lib.rows("SELECT id FROM audit_log WHERE action = 'loan.return'")) == 1
++
++
++def test_the_route_exists_and_is_post_only(lib):
++    assert lib.api.get("/returns/bulk", staff="s1").status == 405

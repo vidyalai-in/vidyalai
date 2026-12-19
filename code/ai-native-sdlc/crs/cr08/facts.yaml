@@ -1,0 +1,10 @@
+id: cr08
+title: No late fees for closed days
+facts:
+  - {id: F1, kind: ticket, text: "Closed weekdays between the due date and the return aren't charged."}
+  - {id: F2, kind: ticket, text: "Extra closed dates in the config aren't charged either."}
+  - {id: F3, kind: requester, text: "One open day of grace: bringing it back on the first open day after the due date is free."}
+  - {id: F4, kind: requester, text: "Later than that, the grace day is charged too: every open day after the due date counts."}
+  - {id: F5, kind: requester, text: "The late fee for one loan is never more than 800 cents."}
+  - {id: F6, kind: requester, text: "The new rules are for loans due on or after 2026-11-01. Earlier ones keep the old fee: 25 cents for every calendar day, with no cap."}
+  - {id: F7, kind: ticket, text: "On-time returns are still free."}

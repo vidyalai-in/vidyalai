@@ -1,0 +1,176 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..202ae02 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -119,7 +119,10 @@ def routes(router, ctx):
+     def member_loans(request, id):
+         require_self_or_staff(caller(request), id)
+         members.get(ctx, id)
+-        return page([loan_view(l) for l in loans.open_for_member(ctx, id, after(request), PAGE + 1)])
++        found = page(loans.open_for_member(ctx, id, after(request), PAGE + 1))
++        items = [{**loan_view(l), "title": l["title"], "author": l["author"]}
++                 for l in loans.with_titles(ctx, found["items"])]
++        return {"items": items, "next": found["next"]}
+ 
+     def return_loan(request, id):
+         who = caller(request)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..3f98382 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,6 +1,7 @@
+ from datetime import timedelta
+ 
+ from . import copies, fines, holds, members
++from .catalogue import MAX_BATCH, CatalogueDown
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import not_found, refused
+@@ -14,10 +15,28 @@ def get(ctx, id_):
+ 
+ 
+ def open_for_member(ctx, member_id, after=0, limit=50):
+-    return rows(ctx.db, "SELECT * FROM loans WHERE member_id = ? AND returned_at IS NULL AND id > ? ORDER BY id LIMIT ?",
++    """Open loans, each with the work_id of its copy (the catalogue's key for the title)."""
++    return rows(ctx.db,
++                "SELECT loans.*, copies.work_id AS work_id FROM loans JOIN copies ON copies.id = loans.copy_id "
++                "WHERE loans.member_id = ? AND loans.returned_at IS NULL AND loans.id > ? "
++                "ORDER BY loans.id LIMIT ?",
+                 member_id, after, limit)
+ 
+ 
++def with_titles(ctx, found):
++    """Adds "title" and "author" to each loan from the catalogue. Each work is looked up once, in batches.
++    If the catalogue is down, or doesn't know a work, its loans get None: the list still comes back."""
++    work_ids = list(dict.fromkeys(loan["work_id"] for loan in found))
++    works = {}
++    for start in range(0, len(work_ids), MAX_BATCH):
++        try:
++            works.update(ctx.catalogue.lookup_many(work_ids[start:start + MAX_BATCH]))
++        except CatalogueDown:
++            break                                   # no retry; the rest stay None
++    return [{**loan, "title": works.get(loan["work_id"], {}).get("title"),
++             "author": works.get(loan["work_id"], {}).get("author")} for loan in found]
++
++
+ def count_open(ctx, member_id):
+     return one(ctx.db, "SELECT COUNT(*) AS n FROM loans WHERE member_id = ? AND returned_at IS NULL", member_id)["n"]
+ 
+diff --git a/tests/conftest.py b/tests/conftest.py
+index feb8b64..5dae895 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -8,10 +8,10 @@ from lendline.web import Client
+ 
+ 
+ class FakeCatalogue:
+-    """Knows every work id, records each request, and can be switched off."""
++    """Knows every work id except those in `unknown`, records each request, and can be switched off."""
+ 
+     def __init__(self):
+-        self.requests, self.down = [], False
++        self.requests, self.down, self.unknown = [], False, set()
+ 
+     def lookup(self, work_id):
+         return self.lookup_many([work_id]).get(work_id)
+@@ -22,7 +22,8 @@ class FakeCatalogue:
+             raise CatalogueDown("switched off")
+         if len(work_ids) > MAX_BATCH:
+             raise ValueError("too many work ids")
+-        return {w: {"work_id": w, "title": f"Title of {w}", "author": f"Author of {w}"} for w in work_ids}
++        return {w: {"work_id": w, "title": f"Title of {w}", "author": f"Author of {w}"}
++                for w in work_ids if w not in self.unknown}
+ 
+ 
+ class Library:
+@@ -68,3 +69,8 @@ class Library:
+ @pytest.fixture
+ def lib():
+     return Library()
++
++
+<email>
++def lib_with_big_limit():
++    return Library(max_loans=60)
+diff --git a/tests/test_loan_titles.py b/tests/test_loan_titles.py
+new file mode 100644
+index 0000000..d6f3690
+--- /dev/null
++++ b/tests/test_loan_titles.py
+@@ -0,0 +1,76 @@
++from lendline.catalogue import MAX_BATCH
++
++
++def listing(lib, member):
++    lib.catalogue.requests.clear()
++    reply = lib.api.get(f"/members/{member}/loans", member=member)
++    assert reply.status == 200, reply.data
++    return reply.data
++
++
++def test_each_loan_in_the_list_has_its_title_and_author(lib):
++    m = lib.member()
++    lib.loan(m, work="w1")
++    lib.loan(m, work="w2")
++    items = listing(lib, m)["items"]
++    assert [(i["title"], i["author"]) for i in items] == [
++        ("Title of w1", "Author of w1"), ("Title of w2", "Author of w2")]
++
++
++def test_the_fields_are_the_old_ones_plus_title_and_author(lib):
++    m = lib.member()
++    lib.loan(m)
++    item = listing(lib, m)["items"][0]
++    assert set(item) == {"id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at", "title", "author"}
++
++
++def test_a_work_is_looked_up_once_per_request_in_one_call(lib):
++    m = lib.member()
++    lib.loan(m, work="w1")
++    lib.loan(m, work="w1")
++    lib.loan(m, work="w2")
++    items = listing(lib, m)["items"]
++    assert lib.catalogue.requests == [["w1", "w2"]]
++    assert [i["title"] for i in items] == ["Title of w1", "Title of w1", "Title of w2"]
++
++
++def test_the_catalogue_being_down_does_not_fail_the_list(lib):
++    m = lib.member()
++    lib.loan(m, work="w1")
++    lib.catalogue.down = True
++    lib.catalogue.requests.clear()
++    reply = lib.api.get(f"/members/{m}/loans", member=m)
++    assert reply.status == 200
++    assert [(i["title"], i["author"]) for i in reply.data["items"]] == [(None, None)]
++    assert len(lib.catalogue.requests) == 1          # tried once, no retry
++
++
++def test_a_work_the_catalogue_does_not_know_has_null_title(lib):
++    m = lib.member()
++    lib.loan(m, work="w1")
++    lib.loan(m, work="gone")
++    lib.catalogue.unknown.add("gone")
++    items = listing(lib, m)["items"]
++    assert [i["title"] for i in items] == ["Title of w1", None]
++
++
++def test_a_long_list_is_looked_up_in_batches_of_at_most_50(lib_with_big_limit):
++    lib = lib_with_big_limit
++    m = lib.member()
++    for i in range(MAX_BATCH + 1):
++        lib.loan(m, work=f"w{i}")
++    first = listing(lib, m)
++    assert len(first["items"]) == 50 and first["next"] is not None
++    assert all(len(batch) <= MAX_BATCH for batch in lib.catalogue.requests)
++    assert all(i["title"] == f"Title of w{n}" for n, i in enumerate(first["items"]))
++    lib.catalogue.requests.clear()
++    rest = lib.api.get(f"/members/{m}/loans", member=m, after=first["next"]).data
++    assert len(rest["items"]) == 1 and rest["items"][0]["title"] == f"Title of w{MAX_BATCH}"
++
++
++def test_a_stranger_gets_403_and_the_catalogue_is_not_asked(lib):
++    a, b = lib.member(), lib.member()
++    lib.loan(a)
++    lib.catalogue.requests.clear()
++    assert lib.api.get(f"/members/{a}/loans", member=b).status == 403
++    assert lib.catalogue.requests == []

@@ -1,0 +1,227 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..cff940a 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -74,7 +74,7 @@ def loan_view(loan):
+ 
+ 
+ def hold_view(hold):
+-    return {k: hold[k] for k in ("id", "member_id", "work_id", "placed_at", "status", "copy_id", "ready_on")}
++    return {k: hold[k] for k in ("id", "member_id", "work_id", "placed_at", "status", "copy_id", "ready_on", "paused_until")}
+ 
+ 
+ def fine_view(fine):
+@@ -152,6 +152,18 @@ def routes(router, ctx):
+             audit.record(ctx, who.staff_id, "hold.cancel", "hold", id)
+         return hold_view(hold)
+ 
++    def pause_hold(request, id):
++        who = caller(request)
++        require_self_or_staff(who, holds.get(ctx, id)["member_id"])
++        hold = holds.pause(ctx, id, request.json().get("until"))
++        if who.is_staff:
++            audit.record(ctx, who.staff_id, "hold.pause", "hold", id)
++        return hold_view(hold)
++
++    def resume_holds(request):
++        require_staff(caller(request))
++        return {"resumed": holds.resume_due(ctx)}
++
+     def member_fines(request, id):
+         require_self_or_staff(caller(request), id)
+         members.get(ctx, id)
+@@ -176,4 +188,6 @@ def routes(router, ctx):
+     router.add("POST", "/loans/{id}/return", return_loan)
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
++    router.add("POST", "/holds/{id}/pause", pause_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
++    router.add("POST", "/jobs/resume-holds", resume_holds)
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..ab84680 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -1,3 +1,6 @@
++import re
++from datetime import date
++
+ from . import copies, members, outbox
+ from .clock import stamp
+ from .db import insert, one, rows
+@@ -40,9 +43,47 @@ def cancel(ctx, id_):
+     return get(ctx, id_)
+ 
+ 
++def pause(ctx, id_, until):
++    """Skip a waiting hold until the given day. It keeps its place in the queue."""
++    hold = get(ctx, id_)
++    day = parse_day(until)
++    if hold["status"] == "ready":
++        raise refused("hold_ready", "A copy is already waiting for you, so this hold can't be paused.")
++    if hold["status"] != "waiting":
++        raise refused("hold_closed", "This hold is already closed.")
++    if day <= ctx.clock.today():
++        raise refused("until_not_future", "until must be after today.")
++    ctx.db.execute("UPDATE holds SET paused_until = ? WHERE id = ?", (day.isoformat(), id_))
++    return get(ctx, id_)
++
++
++def parse_day(text):
++    if isinstance(text, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
++        try:
++            return date.fromisoformat(text)
++        except ValueError:
++            pass
++    raise bad_request("until must be a date, YYYY-MM-DD.")
++
++
++def resume_due(ctx):
++    """End the pauses that are over, and offer each of those holds a copy that is on the shelf."""
++    due = rows(ctx.db, "SELECT * FROM holds WHERE status = 'waiting' AND paused_until <= ? ORDER BY id",
++               ctx.clock.today().isoformat())
++    for hold in due:
++        ctx.db.execute("UPDATE holds SET paused_until = NULL WHERE id = ?", (hold["id"],))
++        copy = one(ctx.db, "SELECT * FROM copies WHERE work_id = ? AND status = 'available' ORDER BY id LIMIT 1",
++                   hold["work_id"])
++        if copy:
++            shelve(ctx, copy["id"])
++    return len(due)
++
++
+ def next_waiting(ctx, work_id):
+-    """First come, first served."""
+-    return one(ctx.db, "SELECT * FROM holds WHERE work_id = ? AND status = 'waiting' ORDER BY id LIMIT 1", work_id)
++    """First come, first served, passing over paused holds."""
++    return one(ctx.db, "SELECT * FROM holds WHERE work_id = ? AND status = 'waiting' "
++                       "AND (paused_until IS NULL OR paused_until <= ?) ORDER BY id LIMIT 1",
++               work_id, ctx.clock.today().isoformat())
+ 
+ 
+ def shelve(ctx, copy_id):
+diff --git a/lendline/migrations/002_hold_pause.sql b/lendline/migrations/002_hold_pause.sql
+new file mode 100644
+index 0000000..189ea3a
+--- /dev/null
++++ b/lendline/migrations/002_hold_pause.sql
+@@ -0,0 +1,2 @@
++-- A waiting hold is skipped while today is before paused_until.
++ALTER TABLE holds ADD COLUMN paused_until TEXT;
+diff --git a/tests/test_hold_pause.py b/tests/test_hold_pause.py
+new file mode 100644
+index 0000000..a8f1543
+--- /dev/null
++++ b/tests/test_hold_pause.py
+@@ -0,0 +1,113 @@
++import pytest
++
++
++def pause(lib, hold, until="2026-10-20", **who):
++    who = who or {"member": hold["member_id"]}
++    return lib.api.post(f"/holds/{hold['id']}/pause", {"until": until}, **who)
++
++
++def holds_of(lib, member):
++    return lib.api.get(f"/members/{member}/holds", member=member).data["items"]
++
++
++def queue(lib):
++    """A loaned copy with two members waiting for it."""
++    a, b, c = lib.member(), lib.member(), lib.member()
++    loan = lib.loan(a)
++    return loan, lib.hold(b), lib.hold(c)
++
++
++def resume(lib):
++    return lib.api.post("/jobs/resume-holds", staff="cron")
++
++
++def test_pausing_returns_the_hold(lib):
++    _, first, _ = queue(lib)
++    reply = pause(lib, first)
++    assert reply.status == 200
++    assert reply.data == {**first, "paused_until": "2026-10-20"}
++
++
++def test_a_paused_hold_is_passed_over_and_keeps_its_place(lib):
++    loan, first, second = queue(lib)
++    pause(lib, first)
++    lib.give_back(loan["id"])
++    assert holds_of(lib, first["member_id"])[0]["status"] == "waiting"
++    assert holds_of(lib, second["member_id"])[0]["status"] == "ready"
++    lib.clock.advance(days=15)          # 2026-10-20, the pause is over
++    third = lib.hold(lib.member())
++    lib.api.delete(f"/holds/{second['id']}", member=second["member_id"])
++    assert holds_of(lib, first["member_id"])[0]["status"] == "ready"
++    assert holds_of(lib, third["member_id"])[0]["status"] == "waiting"
++
++
++def test_the_job_gives_a_shelved_copy_to_a_resumed_hold(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a)
++    hold = lib.hold(b)
++    pause(lib, hold)
++    lib.give_back(loan["id"])
++    assert lib.api.get(f"/copies/{loan['copy_id']}", member=a).data["status"] == "available"
++    lib.clock.advance(days=14)          # the day before
++    assert resume(lib).data == {"resumed": 0}
++    assert holds_of(lib, b)[0]["status"] == "waiting"
++    lib.clock.advance(days=1)
++    assert resume(lib).data == {"resumed": 1}
++    assert resume(lib).data == {"resumed": 0}
++    mine = holds_of(lib, b)[0]
++    assert (mine["status"], mine["copy_id"], mine["paused_until"]) == ("ready", loan["copy_id"], None)
++    assert [r["member_id"] for r in lib.rows("SELECT * FROM outbox")] == [b]
++    assert lib.rows("SELECT * FROM audit_log WHERE staff_id = 'cron'") == []
++
++
++def test_resuming_without_a_copy_just_ends_the_pause(lib):
++    _, first, _ = queue(lib)
++    pause(lib, first)
++    lib.clock.advance(days=15)
++    assert resume(lib).data == {"resumed": 1}
++    mine = holds_of(lib, first["member_id"])[0]
++    assert (mine["status"], mine["paused_until"]) == ("waiting", None)
++
++
++def test_only_staff_run_the_job(lib):
++    assert lib.api.post("/jobs/resume-holds", member=lib.member()).status == 403
++
++
++def test_another_member_cannot_pause(lib):
++    _, first, second = queue(lib)
++    assert pause(lib, first, member=second["member_id"]).status == 403
++    assert holds_of(lib, first["member_id"])[0]["paused_until"] is None
++
++
++def test_staff_pauses_are_audited_and_member_pauses_are_not(lib):
++    _, first, second = queue(lib)
++    pause(lib, first)
++    pause(lib, second, staff="s2")
++    pause(lib, second, until="2026-10-01", staff="s2")      # refused
++    entries = lib.rows("SELECT * FROM audit_log WHERE action = 'hold.pause'")
++    assert [(e["staff_id"], e["entity"], e["entity_id"]) for e in entries] == [("s2", "hold", second["id"])]
++
++
+<email>("until", [None, "", 20261020, "20261020", "2026-13-01", "next week"])
++def test_a_malformed_date_is_a_400(lib, until):
++    _, first, _ = queue(lib)
++    assert pause(lib, first, until=until).status == 400
++
++
+<email>("until", ["2026-10-05", "2026-10-04"])
++def test_until_must_be_after_today(lib, until):
++    _, first, _ = queue(lib)
++    reply = pause(lib, first, until=until)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "until_not_future")
++
++
++def test_ready_and_closed_holds_cannot_be_paused(lib):
++    loan, first, second = queue(lib)
++    lib.give_back(loan["id"])
++    assert pause(lib, first).data["error"]["code"] == "hold_ready"
++    lib.api.delete(f"/holds/{second['id']}", member=second["member_id"])
++    assert pause(lib, second).data["error"]["code"] == "hold_closed"
++
++
++def test_pausing_an_unknown_hold_is_a_404(lib):
++    assert lib.api.post("/holds/99/pause", {"until": "2026-10-20"}, staff="s1").status == 404

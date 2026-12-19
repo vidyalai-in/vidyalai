@@ -1,0 +1,151 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..ab98ac4 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -73,6 +73,11 @@ def loan_view(loan):
+     return {k: loan[k] for k in ("id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at")}
+ 
+ 
++def loan_list_view(loan, works):
++    work = works.get(loan["work_id"]) or {}
++    return {**loan_view(loan), "title": work.get("title"), "author": work.get("author")}
++
++
+ def hold_view(hold):
+     return {k: hold[k] for k in ("id", "member_id", "work_id", "placed_at", "status", "copy_id", "ready_on")}
+ 
+@@ -119,7 +124,10 @@ def routes(router, ctx):
+     def member_loans(request, id):
+         require_self_or_staff(caller(request), id)
+         members.get(ctx, id)
+-        return page([loan_view(l) for l in loans.open_for_member(ctx, id, after(request), PAGE + 1)])
++        found = page(loans.open_for_member(ctx, id, after(request), PAGE + 1))
++        works = loans.works_for(ctx, found["items"])
++        found["items"] = [loan_list_view(l, works) for l in found["items"]]
++        return found
+ 
+     def return_loan(request, id):
+         who = caller(request)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..22a7d37 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,10 +1,14 @@
++import logging
+ from datetime import timedelta
+ 
+ from . import copies, fines, holds, members
++from .catalogue import CatalogueDown
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import not_found, refused
+ 
++log = logging.getLogger("lendline")
++
+ 
+ def get(ctx, id_):
+     loan = one(ctx.db, "SELECT * FROM loans WHERE id = ?", id_)
+@@ -14,10 +18,30 @@ def get(ctx, id_):
+ 
+ 
+ def open_for_member(ctx, member_id, after=0, limit=50):
+-    return rows(ctx.db, "SELECT * FROM loans WHERE member_id = ? AND returned_at IS NULL AND id > ? ORDER BY id LIMIT ?",
++    """Open loans, each with the work_id of its copy so the caller can look up the title."""
++    return rows(ctx.db,
++                "SELECT loans.*, copies.work_id AS work_id FROM loans JOIN copies ON copies.id = loans.copy_id "
++                "WHERE loans.member_id = ? AND loans.returned_at IS NULL AND loans.id > ? "
++                "ORDER BY loans.id LIMIT ?",
+                 member_id, after, limit)
+ 
+ 
++def works_for(ctx, loan_rows):
++    """Title and author for each work in these loans: one catalogue request, each work once.
++
++    Returns {work_id: record}. If the catalogue is down, returns {} so the caller shows nulls
++    instead of failing (see docs/policies/catalogue.md). Works it doesn't know are left out.
++    """
++    work_ids = list(dict.fromkeys(loan["work_id"] for loan in loan_rows))
++    if not work_ids:
++        return {}
++    try:
++        return ctx.catalogue.lookup_many(work_ids)
++    except CatalogueDown:
++        log.warning("catalogue is down; titles left out of a loan list")
++        return {}
++
++
+ def count_open(ctx, member_id):
+     return one(ctx.db, "SELECT COUNT(*) AS n FROM loans WHERE member_id = ? AND returned_at IS NULL", member_id)["n"]
+ 
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+index c39dfdb..1bbcfab 100644
+--- a/tests/test_loans.py
++++ b/tests/test_loans.py
+@@ -60,3 +60,67 @@ def test_staff_returns_are_audited(lib):
+     loan = lib.loan(lib.member())
+     lib.give_back(loan["id"])
+     assert [r["action"] for r in lib.rows("SELECT * FROM audit_log WHERE entity = 'loan'")] == ["loan.return"]
++
++
++def test_loan_list_shows_title_and_author(lib):
++    m = lib.member()
++    loan = lib.loan(m, work="w1")
++    [item] = lib.api.get(f"/members/{m}/loans", member=m).data["items"]
++    assert item["title"] == "Title of w1" and item["author"] == "Author of w1"
++    for key in ("id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at"):
++        assert item[key] == loan[key]
++
++
++def test_loan_list_looks_up_each_work_once_in_one_request(lib):
++    m = lib.member()
++    lib.loan(m, work="w1")
++    lib.loan(m, work="w1")
++    lib.loan(m, work="w2")
++    lib.catalogue.requests.clear()
++    items = lib.api.get(f"/members/{m}/loans", member=m).data["items"]
++    assert lib.catalogue.requests == [["w1", "w2"]]
++    assert [i["title"] for i in items] == ["Title of w1", "Title of w1", "Title of w2"]
++
++
++def test_loan_list_looks_up_only_the_page_it_returns(lib):
++    m = lib.member()
++    lib.app.ctx.config.max_loans = 100
++    for i in range(55):
++        lib.loan(m, work=f"w{i}")
++    lib.catalogue.requests.clear()
++    first = lib.api.get(f"/members/{m}/loans", member=m).data
++    assert len(first["items"]) == 50 and first["next"] is not None
++    assert len(lib.catalogue.requests) == 1 and len(lib.catalogue.requests[0]) == 50
++    rest = lib.api.get(f"/members/{m}/loans", member=m, after=first["next"]).data
++    assert [i["title"] for i in rest["items"]] == [f"Title of w{i}" for i in range(50, 55)]
++
++
++def test_returned_loans_are_not_looked_up(lib):
++    m = lib.member()
++    done = lib.loan(m, work="w1")
++    lib.loan(m, work="w2")
++    lib.give_back(done["id"])
++    lib.catalogue.requests.clear()
++    items = lib.api.get(f"/members/{m}/loans", member=m).data["items"]
++    assert [i["title"] for i in items] == ["Title of w2"]
++    assert lib.catalogue.requests == [["w2"]]
++
++
++def test_loan_list_still_works_when_the_catalogue_is_down(lib):
++    m = lib.member()
++    loan = lib.loan(m, work="w1")
++    lib.catalogue.down = True
++    reply = lib.api.get(f"/members/{m}/loans", member=m)
++    assert reply.status == 200
++    [item] = reply.data["items"]
++    assert item["title"] is None and item["author"] is None
++    assert item["id"] == loan["id"] and item["due_on"] == loan["due_on"]
++    assert reply.data["next"] is None
++
++
++def test_work_the_catalogue_does_not_know_shows_null(lib, monkeypatch):
++    m = lib.member()
++    lib.loan(m, work="w1")
++    monkeypatch.setattr(lib.catalogue, "lookup_many", lambda ids: {})
++    [item] = lib.api.get(f"/members/{m}/loans", member=m).data["items"]
++    assert item["title"] is None and item["author"] is None

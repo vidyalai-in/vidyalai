@@ -1,0 +1,16 @@
+# metrics.yaml: one speed number, one quality number, every choice written down.
+# Change a definition only in a pull request, and recompute the old periods when you do.
+repo: astral-sh/uv
+period: {start: 2026-09-01, end: 2026-09-30}   # merge dates, UTC, both included
+population:
+  base_branch: main
+  exclude_bot_authors: true                    # agent PRs opened under a person's account still count
+speed:
+  name: hours from opened to merged
+  statistic: median                            # p90 is always printed next to it
+quality:
+  name: share of merged PRs later reverted
+  denominator: merged PRs in the population    # not "PRs opened", not "reverts this month"
+  revert_window_days: 30                       # wait this long after `end` before you read the number
+  counts_as_revert: a merged PR whose body says "Reverts #N" or "Reverts <PR link>"
+  not_counted: fixes that repair the change instead of undoing it; direct pushes

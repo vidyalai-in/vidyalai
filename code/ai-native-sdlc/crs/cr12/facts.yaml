@@ -1,0 +1,12 @@
+id: cr12
+title: Memberships that run out
+facts:
+  - {id: F1, kind: ticket, text: "A new membership expires one year after joining."}
+  - {id: F2, kind: requester, text: "The expiry date itself still counts as a member day. From the next day it's expired."}
+  - {id: F3, kind: ticket, text: "An expired member can't borrow: 409."}
+  - {id: F4, kind: requester, text: "An expired member can't place holds either, but can still see their loans and return them."}
+  - {id: F5, kind: requester, text: "A loan is never due after the membership ends: the due date is moved up to the expiry date."}
+  - {id: F6, kind: requester, text: "Extending adds a year to the expiry date, or to today if the membership has already expired."}
+  - {id: F7, kind: requester, text: "Nobody who owes money can be extended: 409."}
+  - {id: F8, kind: policy, text: "Only staff can extend, and it writes an audit entry for the member."}
+  - {id: F9, kind: requester, text: "People who were members before this change all get 2027-06-30 as their expiry date."}

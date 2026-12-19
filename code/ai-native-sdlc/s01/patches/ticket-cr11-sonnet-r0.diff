@@ -1,0 +1,131 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..83bfe1d 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -128,6 +128,16 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "loan.return", "loan", id)
+         return loan_view(loan)
+ 
++    def return_copies(request):
++        who = caller(request)
++        require_staff(who)
++        ids = request.json().get("copy_ids")
++        if not isinstance(ids, list) or not all(type(i) is int for i in ids):
++            raise bad_request("copy_ids must be a list of copy ids.")
++        if len(ids) > PAGE:
++            raise bad_request(f"Send at most {PAGE} copy ids at a time.")
++        return {"items": loans.give_back_copies(ctx, who.staff_id, ids), "next": None}
++
+     def place_hold(request):
+         who = caller(request)
+         data = request.json()
+@@ -174,6 +184,7 @@ def routes(router, ctx):
+     router.add("POST", "/loans", borrow)
+     router.add("GET", "/loans/{id}", show_loan)
+     router.add("POST", "/loans/{id}/return", return_loan)
++    router.add("POST", "/returns/bulk", return_copies)
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..47ba58e 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,9 +1,9 @@
+ from datetime import timedelta
+ 
+-from . import copies, fines, holds, members
++from . import audit, copies, fines, holds, members
+ from .clock import stamp
+ from .db import insert, one, rows
+-from .errors import not_found, refused
++from .errors import Problem, not_found, refused
+ 
+ 
+ def get(ctx, id_):
+@@ -52,3 +52,26 @@ def give_back(ctx, id_):
+         fines.charge(ctx, loan["member_id"], id_, fee)
+     holds.shelve(ctx, loan["copy_id"])
+     return get(ctx, id_)
++
++
++def give_back_copy(ctx, copy_id):
++    """Close the open loan on a scanned copy."""
++    copies.get(ctx, copy_id)
++    loan = one(ctx.db, "SELECT id FROM loans WHERE copy_id = ? AND returned_at IS NULL", copy_id)
++    if not loan:
++        raise refused("not_on_loan", "This copy isn't on loan.")
++    return give_back(ctx, loan["id"])
++
++
++def give_back_copies(ctx, staff_id, copy_ids):
++    """Check in scanned copies in order. A refused copy is reported and doesn't stop the rest."""
++    results = []
++    for copy_id in copy_ids:
++        try:
++            loan = give_back_copy(ctx, copy_id)
++        except Problem as problem:              # refusals are raised before anything is written
++            results.append({"copy_id": copy_id, "result": problem.code})
++        else:
++            audit.record(ctx, staff_id, "loan.return", "loan", loan["id"])
++            results.append({"copy_id": copy_id, "result": "returned"})
++    return results
+diff --git a/tests/test_bulk_returns.py b/tests/test_bulk_returns.py
+new file mode 100644
+index 0000000..d659db1
+--- /dev/null
++++ b/tests/test_bulk_returns.py
+@@ -0,0 +1,53 @@
++import pytest
++
++
++def bulk(lib, copy_ids, **who):
++    return lib.api.post("/returns/bulk", {"copy_ids": copy_ids}, **(who or {"staff": "s1"}))
++
++
++def test_results_come_back_in_scan_order_and_failures_dont_stop_the_rest(lib):
++    m = lib.member()
++    first, second = lib.loan(m, work="w1"), lib.loan(m, work="w2")
++    shelved = lib.copy("w3")
++    scanned = [second["copy_id"], 999, shelved, first["copy_id"], second["copy_id"]]
++    reply = bulk(lib, scanned)
++    assert reply.status == 200
++    assert reply.data == {"items": [
++        {"copy_id": second["copy_id"], "result": "returned"},
++        {"copy_id": 999, "result": "not_found"},
++        {"copy_id": shelved, "result": "not_on_loan"},
++        {"copy_id": first["copy_id"], "result": "returned"},
++        {"copy_id": second["copy_id"], "result": "not_on_loan"},
++    ], "next": None}
++    assert lib.rows("SELECT * FROM loans WHERE returned_at IS NULL") == []
++    audit = lib.rows("SELECT staff_id, action, entity, entity_id FROM audit_log ORDER BY id")
++    assert audit == [{"staff_id": "s1", "action": "loan.return", "entity": "loan", "entity_id": loan["id"]}
++                     for loan in (second, first)]
++
++
++def test_late_copies_are_fined_and_held_copies_are_shelved(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a)
++    lib.hold(b)
++    lib.clock.advance(days=24)
++    bulk(lib, [loan["copy_id"]])
++    assert lib.balance(a) == 75
++    assert lib.api.get(f"/copies/{loan['copy_id']}", staff="s1").data["status"] == "on_hold_shelf"
++    assert [r["member_id"] for r in lib.rows("SELECT * FROM outbox")] == [b]
++
++
++def test_only_staff_can_check_in(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    assert bulk(lib, [loan["copy_id"]], member=m).status == 403
++    assert lib.rows("SELECT returned_at FROM loans") == [{"returned_at": None}]
++
++
+<email>("copy_ids", [None, 1, "1", ["1"], [True], [1.5], list(range(1, 52))])
++def test_malformed_requests_are_refused(lib, copy_ids):
++    assert bulk(lib, copy_ids).status == 400
++
++
++def test_fifty_copies_are_accepted(lib):
++    reply = bulk(lib, list(range(1, 51)))
++    assert reply.status == 200 and len(reply.data["items"]) == 50

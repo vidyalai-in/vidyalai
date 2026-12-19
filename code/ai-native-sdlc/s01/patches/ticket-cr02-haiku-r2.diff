@@ -1,0 +1,131 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..a647bb9 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -176,4 +176,9 @@ def routes(router, ctx):
+     router.add("POST", "/loans/{id}/return", return_loan)
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
++    def expire_holds(request):
++        require_staff(caller(request))
++        return {"expired": holds.expire_uncollected(ctx)}
++
+     router.add("POST", "/fines/{id}/pay", pay_fine)
++    router.add("POST", "/jobs/expire-holds", expire_holds)
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..217a4a3 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -1,3 +1,5 @@
++from datetime import timedelta
++
+ from . import copies, members, outbox
+ from .clock import stamp
+ from .db import insert, one, rows
+@@ -58,3 +60,18 @@ def shelve(ctx, copy_id):
+     outbox.send(ctx, hold["member_id"], "hold_ready",
+                 f"1 item you asked for is ready. We'll keep it for {ctx.config.hold_ready_days} days.")
+     return hold["id"]
++
++
++def expire_uncollected(ctx):
++    """Close ready holds that nobody collected within hold_ready_days, and pass their copies on.
++
++    A hold ready on day D is kept through day D + hold_ready_days and expires the day after.
++    Safe to run again: an expired hold is no longer 'ready', so it is never expired twice.
++    Returns how many holds were expired.
++    """
++    cutoff = (ctx.clock.today() - timedelta(days=ctx.config.hold_ready_days)).isoformat()
++    stale = rows(ctx.db, "SELECT * FROM holds WHERE status = 'ready' AND ready_on < ? ORDER BY id", cutoff)
++    for hold in stale:
++        ctx.db.execute("UPDATE holds SET status = 'expired' WHERE id = ?", (hold["id"],))
++        shelve(ctx, hold["copy_id"])
++    return len(stale)
+diff --git a/tests/test_holds.py b/tests/test_holds.py
+index b6e569b..bbe104d 100644
+--- a/tests/test_holds.py
++++ b/tests/test_holds.py
+@@ -31,3 +31,83 @@ def test_one_hold_per_work(lib):
+     m = lib.member()
+     lib.hold(m)
+     assert lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m).status == 409
++
++
++def test_an_uncollected_hold_expires_after_the_ready_period(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a)
++    lib.hold(b)
++    lib.give_back(loan["id"])                       # ready on 2026-10-05
++    lib.clock.advance(days=7)                       # still inside the 7 days
++    assert lib.api.post("/jobs/expire-holds", staff="s1").data == {"expired": 0}
++    lib.clock.advance(days=1)
++    assert lib.api.post("/jobs/expire-holds", staff="s1").data == {"expired": 1}
++    assert lib.api.get(f"/members/{b}/holds", member=b).data["items"] == []
++    assert lib.rows("SELECT status FROM holds WHERE member_id = ?", b) == [{"status": "expired"}]
++    assert lib.rows("SELECT status FROM copies WHERE id = ?", loan["copy_id"]) == [{"status": "available"}]
++
++
++def test_the_copy_passes_on_to_the_next_waiting_hold(lib):
++    a, b, c = lib.member(), lib.member(), lib.member()
++    loan = lib.loan(a)
++    lib.hold(b)
++    lib.hold(c)
++    lib.give_back(loan["id"])
++    lib.clock.advance(days=8)
++    assert lib.api.post("/jobs/expire-holds", staff="s1").data == {"expired": 1}
++    assert lib.api.get(f"/members/{c}/holds", member=c).data["items"][0]["status"] == "ready"
++    assert lib.rows("SELECT status FROM copies WHERE id = ?", loan["copy_id"]) == [{"status": "on_hold_shelf"}]
++    assert [r["member_id"] for r in lib.rows("SELECT * FROM outbox ORDER BY id")] == [b, c]
++    assert lib.api.post("/loans", {"member_id": c, "copy_id": loan["copy_id"]}, member=c).status == 201
++
++
++def test_a_collected_or_cancelled_hold_is_left_alone(lib):
++    a, b, c, d = lib.member(), lib.member(), lib.member(), lib.member()
++    loan = lib.loan(a)
++    lib.hold(b)
++    lib.give_back(loan["id"])
++    lib.loan(b, loan["copy_id"])                    # b collects the copy
++    other = lib.loan(c, work="w2")
++    cancelled = lib.hold(d, work="w2")
++    lib.give_back(other["id"])                      # d's hold becomes ready...
++    lib.api.delete(f"/holds/{cancelled['id']}", member=d)   # ...and is cancelled
++    lib.clock.advance(days=30)
++    assert lib.api.post("/jobs/expire-holds", staff="s1").data == {"expired": 0}
++    assert sorted(r["status"] for r in lib.rows("SELECT status FROM holds")) == ["cancelled", "collected"]
++
++
++def test_a_waiting_hold_is_not_expired(lib):
++    a, b = lib.member(), lib.member()
++    lib.loan(a)
++    lib.hold(b)
++    lib.clock.advance(days=30)
++    assert lib.api.post("/jobs/expire-holds", staff="s1").data == {"expired": 0}
++    assert lib.api.get(f"/members/{b}/holds", member=b).data["items"][0]["status"] == "waiting"
++
++
++def test_expiring_twice_does_nothing_the_second_time(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a)
++    lib.hold(b)
++    lib.give_back(loan["id"])
++    lib.clock.advance(days=8)
++    assert lib.api.post("/jobs/expire-holds", staff="s1").data == {"expired": 1}
++    assert lib.api.post("/jobs/expire-holds", staff="s1").data == {"expired": 0}
++    assert [r["member_id"] for r in lib.rows("SELECT * FROM outbox")] == [b]
++
++
++def test_expiring_writes_no_audit_entries(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a)
++    lib.hold(b)
++    lib.give_back(loan["id"])
++    before = lib.rows("SELECT COUNT(*) AS n FROM audit_log")
++    lib.clock.advance(days=8)
++    lib.api.post("/jobs/expire-holds", staff="s1")
++    assert lib.rows("SELECT COUNT(*) AS n FROM audit_log") == before
++
++
++def test_only_staff_can_run_the_expiry_job(lib):
++    m = lib.member()
++    assert lib.api.post("/jobs/expire-holds", member=m).status == 403
++    assert lib.api.post("/jobs/expire-holds").status == 403

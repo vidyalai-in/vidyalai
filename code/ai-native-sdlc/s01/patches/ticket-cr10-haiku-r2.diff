@@ -1,0 +1,263 @@
+diff --git a/docs/architecture.md b/docs/architecture.md
+index 54a1911..ba8f3ab 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -11,6 +11,7 @@
+ | `catalogue.py` | Client for the legacy catalogue, which owns titles and authors |
+ | `outbox.py` | Messages to members. Rows are picked up by the mail service; nothing is sent from here |
+ | `audit.py` | The audit log of staff actions |
++| `reports.py` | Read-only reports for the desk, such as the overdue list (CSV). Titles come from the catalogue |
+ | `config.py` | Loan rules that the library can change |
+ 
+ A request goes `web` -> `app` (route) -> a business module -> `db`. Handlers stay thin: they read the request,
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..b5cea75 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -1,7 +1,7 @@
+ import logging
+ from dataclasses import dataclass
+ 
+-from . import audit, copies, db, fines, holds, loans, members
++from . import audit, copies, db, fines, holds, loans, members, reports
+ from .auth import caller, require_self_or_staff, require_staff
+ from .catalogue import Catalogue
+ from .clock import Clock
+@@ -164,6 +164,10 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "fine.pay", "fine", id)
+         return fine_view(fine)
+ 
++    def overdue_report(request):
++        require_staff(caller(request))
++        return Response(200, text=reports.overdue_csv(ctx), content_type="text/csv")
++
+     router.add("POST", "/members", add_member)
+     router.add("GET", "/members/{id}", show_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+@@ -177,3 +181,4 @@ def routes(router, ctx):
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
++    router.add("GET", "/reports/overdue.csv", overdue_report)
+diff --git a/lendline/reports.py b/lendline/reports.py
+new file mode 100644
+index 0000000..264f886
+--- /dev/null
++++ b/lendline/reports.py
+@@ -0,0 +1,65 @@
++"""Reports for the desk. Read only: nothing here changes a loan, so nothing here writes an audit entry."""
++import csv
++import io
++import logging
++from datetime import date
++
++from .catalogue import MAX_BATCH, CatalogueDown
++from .db import rows
++
++log = logging.getLogger("lendline")
++
++OVERDUE_COLUMNS = ["loan_id", "member_id", "member_name", "copy_id", "work_id", "title", "author",
++                   "due_on", "days_overdue"]
++# Spreadsheets run a cell that starts with one of these as a formula.
++FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
++
++
++def _works(ctx, work_ids):
++    """Title and author for each work id, asked for once each, MAX_BATCH at a time.
++
++    If the catalogue is down, keep what we already have and leave the rest out (see docs/policies/catalogue.md).
++    """
++    found = {}
++    for start in range(0, len(work_ids), MAX_BATCH):
++        try:
++            found.update(ctx.catalogue.lookup_many(work_ids[start:start + MAX_BATCH]))
++        except CatalogueDown:
++            log.warning("catalogue unavailable: overdue report has no titles for some items")
++            break
++    return found
++
++
++def overdue(ctx):
++    """Open loans past their due date, oldest first. Titles and authors are None when the catalogue lacks them."""
++    today = ctx.clock.today()
++    found = rows(ctx.db,
++                 "SELECT loans.id AS loan_id, loans.member_id, members.name AS member_name, "
++                 "loans.copy_id, copies.work_id, loans.due_on "
++                 "FROM loans JOIN members ON members.id = loans.member_id "
++                 "JOIN copies ON copies.id = loans.copy_id "
++                 "WHERE loans.returned_at IS NULL AND loans.due_on < ? ORDER BY loans.due_on, loans.id",
++                 today.isoformat())
++    works = _works(ctx, sorted({r["work_id"] for r in found}))
++    for r in found:
++        work = works.get(r["work_id"]) or {}
++        r["title"] = work.get("title")
++        r["author"] = work.get("author")
++        r["days_overdue"] = (today - date.fromisoformat(r["due_on"])).days
++    return found
++
++
++def _safe(value):
++    """Stop a spreadsheet from running a value as a formula."""
++    if isinstance(value, str) and value.startswith(FORMULA_START):
++        return "'" + value
++    return value
++
++
++def overdue_csv(ctx):
++    out = io.StringIO()
++    writer = csv.DictWriter(out, fieldnames=OVERDUE_COLUMNS)
++    writer.writeheader()
++    for row in overdue(ctx):
++        writer.writerow({k: _safe(row.get(k)) for k in OVERDUE_COLUMNS})
++    return out.getvalue()
+diff --git a/lendline/web.py b/lendline/web.py
+index efefa72..492f286 100644
+--- a/lendline/web.py
++++ b/lendline/web.py
+@@ -45,7 +45,11 @@ class Router:
+ 
+     def add(self, method, pattern, handler):
+         """Pattern segments in braces are integers: /loans/{id}/return."""
+-        regex = re.compile("^" + re.sub(r"\{(\w+)\}", r"(?P<\1>\\d+)", pattern) + "$")
++        parts = []
++        for piece in re.split(r"(\{\w+\})", pattern):
++            named = re.fullmatch(r"\{(\w+)\}", piece)
++            parts.append(f"(?P<{named.group(1)}>\\d+)" if named else re.escape(piece))
++        regex = re.compile("^" + "".join(parts) + "$")
+         self.routes.append((method, regex, handler))
+ 
+     def match(self, method, path):
+diff --git a/tests/conftest.py b/tests/conftest.py
+index feb8b64..1f69caf 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -68,3 +68,9 @@ class Library:
+ @pytest.fixture
+ def lib():
+     return Library()
++
++
+<email>
++def big_lib():
++    """For tests that need more loans than the default limit allows."""
++    return Library(max_loans=100)
+diff --git a/tests/test_reports.py b/tests/test_reports.py
+new file mode 100644
+index 0000000..49957ee
+--- /dev/null
++++ b/tests/test_reports.py
+@@ -0,0 +1,114 @@
++import csv
++import io
++
++from lendline.catalogue import CatalogueDown
++from lendline.web import Request
++
++
++def parse(text):
++    return list(csv.DictReader(io.StringIO(text)))
++
++
++def test_overdue_report_lists_only_open_overdue_loans_oldest_first(lib):
++    a, b = lib.member("Asha Rao"), lib.member("Ben Ito")
++    early = lib.loan(a, work="w1")                       # due 2026-10-26
++    lib.clock.advance(days=3)
++    late = lib.loan(b, work="w2")                        # due 2026-10-29
++    returned = lib.loan(a, work="w3")                    # due 2026-10-29, returned below
++    lib.give_back(returned["id"])
++    lib.clock.advance(days=25)                           # now 2026-10-33
++    reply = lib.api.get("/reports/overdue.csv", staff="s1")
++
++    assert reply.status == 200
++    assert reply.content_type == "text/csv"
++    rows = parse(reply.text)
++    assert [r["loan_id"] for r in rows] == [str(early["id"]), str(late["id"])]
++    assert rows[0]["member_name"] == "Asha Rao" and rows[0]["member_id"] == str(a)
++    assert rows[0]["title"] == "Title of w1" and rows[0]["author"] == "Author of w1"
++    assert rows[0]["due_on"] == "2026-10-26"
++    assert rows[0]["days_overdue"] == "7"
++    assert rows[1]["days_overdue"] == "4"
++
++
++def test_loans_not_yet_due_are_left_out(lib):
++    m = lib.member()
++    lib.loan(m)
++    lib.clock.advance(days=20)                           # due 2026-10-26, a day away
++    assert parse(lib.api.get("/reports/overdue.csv", staff="s1").text) == []
++
++
++def test_the_header_is_always_there_and_nothing_is_looked_up_when_empty(lib):
++    text = lib.api.get("/reports/overdue.csv", staff="s1").text
++    assert text.splitlines()[0] == (
++        "loan_id,member_id,member_name,copy_id,work_id,title,author,due_on,days_overdue")
++    assert lib.catalogue.requests == []
++
++
++def test_members_and_strangers_cant_read_it(lib):
++    m = lib.member()
++    lib.loan(m)
++    lib.clock.advance(days=30)
++    assert lib.api.get("/reports/overdue.csv", member=m).status == 403
++    reply = lib.api.get("/reports/overdue.csv")
++    assert (reply.status, reply.data["error"]["code"]) == (403, "forbidden")
++
++
++def test_each_work_is_asked_for_once_and_in_batches_of_fifty(big_lib):
++    lib = big_lib
++    m = lib.member()
++    for i in range(60):
++        lib.loan(m, work=f"w{i % 55}")                   # 55 distinct works, five of them on two loans
++    lib.clock.advance(days=30)
++    rows = parse(lib.api.get("/reports/overdue.csv", staff="s1").text)
++
++    assert len(rows) == 60
++    asked = [w for batch in lib.catalogue.requests for w in batch]
++    assert sorted(asked) == sorted({f"w{i}" for i in range(55)})
++    assert all(len(batch) <= 50 for batch in lib.catalogue.requests)
++
++
++def test_a_catalogue_outage_still_gives_the_list_without_titles(lib):
++    m = lib.member()
++    lib.loan(m)
++    lib.clock.advance(days=30)
++    lib.catalogue.down = True
++    reply = lib.api.get("/reports/overdue.csv", staff="s1")
++    assert reply.status == 200
++    row = parse(reply.text)[0]
++    assert row["member_name"] == "Asha Rao"
++    assert row["title"] == "" and row["author"] == ""
++    assert len(lib.catalogue.requests) == 1              # asked once, not retried
++
++
++def test_a_catalogue_outage_partway_keeps_the_titles_already_fetched(big_lib):
++    lib = big_lib
++    m = lib.member()
++    for i in range(60):
++        lib.loan(m, work=f"w{i}")
++    lib.clock.advance(days=30)
++    real, calls = lib.catalogue.lookup_many, []
++
++    def second_batch_fails(work_ids):
++        calls.append(list(work_ids))
++        if len(calls) > 1:
++            raise CatalogueDown("switched off")
++        return real(work_ids)
++
++    lib.catalogue.lookup_many = second_batch_fails
++    rows = parse(lib.api.get("/reports/overdue.csv", staff="s1").text)
++    assert len(calls) == 2                               # the outage stops further lookups
++    assert len(rows) == 60
++    assert sum(1 for r in rows if r["title"]) == 50
++
++
++def test_cells_that_spreadsheets_would_run_are_neutralised(lib):
++    m = lib.api.post("/members", {"name": '=HYPERLINK("x")', "email": "e@example.org",
++                                  "card_number": "Z1"}, staff="s1").data["id"]
++    lib.loan(m)
++    lib.clock.advance(days=30)
++    rows = parse(lib.api.get("/reports/overdue.csv", staff="s1").text)
++    assert rows[0]["member_name"] == '\'=HYPERLINK("x")'
++
++
++def test_the_route_matches_the_exact_path(lib):
++    assert lib.app.handle(Request("GET", "/reports/overdueXcsv", {}, {"x-staff-id": "s1"})).status == 404

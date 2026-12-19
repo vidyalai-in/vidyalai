@@ -1,0 +1,12 @@
+id: cr06
+title: Show titles in the loans list
+facts:
+  - {id: F1, kind: ticket, text: "Each loan in the list has its title and author."}
+  - {id: F2, kind: requester, text: "The loan due soonest comes first."}
+  - {id: F3, kind: requester, text: "Each item also has days_left: days until the due date, negative when it's late."}
+  - {id: F4, kind: requester, text: "If the catalogue doesn't know a work, the title is Unknown title and the author is null."}
+  - {id: F5, kind: policy, text: "When the catalogue is down the list still works, with null titles and authors."}
+  - {id: F6, kind: policy, text: "One catalogue request per page, with each work once."}
+  - {id: F7, kind: policy, text: "Paging still works: every loan appears once across the pages."}
+  - {id: F8, kind: ticket, text: "The fields that are there today stay, because the phone app uses them."}
+  - {id: F9, kind: requester, text: "The single-loan page, GET /loans/{id}, shows title and author too."}

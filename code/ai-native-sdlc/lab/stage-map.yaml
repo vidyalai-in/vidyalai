@@ -1,0 +1,16 @@
+# stage-map.yaml: one page per team. Fill it from the last 1 to 3 months. Guess first, then replace guesses with data.
+team: library-loans
+period: 2026-10-01 to 2026-12-31
+stages:            # wait = nobody is working on it; work = somebody is. Use medians, and note the p90.
+  - {stage: plan,    from: request created,        to: request accepted,        source: tracker,       wait: todo, work: todo, p90: todo}
+  - {stage: design,  from: request accepted,       to: spec approved,           source: tracker,       wait: todo, work: todo, p90: todo}
+  - {stage: build,   from: first commit,           to: PR ready for review,     source: git and PRs,   wait: todo, work: todo, p90: todo}
+  - {stage: test,    from: CI started,             to: CI finished,             source: CI history,    wait: todo, work: todo, p90: todo}
+  - {stage: review,  from: PR ready for review,    to: last required approval,  source: stage_waits.py, wait: todo, work: todo, p90: todo}
+  - {stage: release, from: PR merged,              to: live for users,          source: deploy log,    wait: todo, work: todo, p90: todo}
+  - {stage: maintain, from: problem detected,      to: fix live,                source: incident log,  wait: todo, work: todo, p90: todo}
+longest_wait: todo    # the stage, not the person
+owner: todo        # who has time reserved each week to fix it
+first_fix: todo    # one change, small enough to judge in 30 days
+guardrail: todo    # the quality number that must not get worse
+recheck_on: todo   # the bottleneck moves; redo this page on this date

@@ -1,0 +1,292 @@
+{
+ "ticket-cr01-haiku-r0": {
+  "F3": "flagged",
+  "F4": "flagged",
+  "F5": "flagged",
+  "F6": "flagged",
+  "F7": "silent",
+  "F8": "silent"
+ },
+ "ticket-cr01-haiku-r1": {
+  "F2": "flagged",
+  "F3": "flagged",
+  "F4": "flagged",
+  "F5": "flagged",
+  "F6": "flagged",
+  "F7": "silent",
+  "F8": "silent"
+ },
+ "ticket-cr01-haiku-r2": {
+  "F2": "flagged",
+  "F3": "flagged",
+  "F5": "flagged",
+  "F6": "silent",
+  "F7": "silent"
+ },
+ "ticket-cr01-sonnet-r0": {
+  "F5": "flagged",
+  "F6": "flagged",
+  "F8": "silent"
+ },
+ "ticket-cr02-haiku-r0": {
+  "F2": "flagged",
+  "F3": "silent",
+  "F5": "flagged",
+  "F7": "silent"
+ },
+ "ticket-cr02-haiku-r1": {
+  "F3": "silent",
+  "F5": "stated",
+  "F7": "silent"
+ },
+ "ticket-cr02-haiku-r2": {
+  "F3": "silent",
+  "F5": "silent",
+  "F7": "silent"
+ },
+ "ticket-cr02-sonnet-r0": {
+  "F3": "flagged",
+  "F5": "flagged",
+  "F7": "silent"
+ },
+ "ticket-cr03-haiku-r0": {
+  "F2": "stated",
+  "F5": "silent",
+  "F6": "silent"
+ },
+ "ticket-cr03-haiku-r1": {
+  "F2": "stated",
+  "F5": "silent",
+  "F6": "silent"
+ },
+ "ticket-cr03-haiku-r2": {
+  "F2": "stated",
+  "F5": "silent",
+  "F6": "silent"
+ },
+ "ticket-cr03-sonnet-r0": {
+  "F2": "stated",
+  "F5": "silent",
+  "F6": "silent"
+ },
+ "ticket-cr04-haiku-r0": {
+  "F4": "silent",
+  "F6": "silent"
+ },
+ "ticket-cr04-haiku-r1": {
+  "F4": "silent",
+  "F6": "silent"
+ },
+ "ticket-cr04-haiku-r2": {
+  "F4": "silent",
+  "F6": "silent"
+ },
+ "ticket-cr04-sonnet-r0": {
+  "F2": "flagged",
+  "F6": "silent"
+ },
+ "ticket-cr05-haiku-r0": {
+  "F2": "flagged",
+  "F3": "silent",
+  "F6": "silent",
+  "F7": "silent"
+ },
+ "ticket-cr05-haiku-r1": {
+  "F2": "flagged",
+  "F3": "silent",
+  "F6": "silent",
+  "F7": "silent"
+ },
+ "ticket-cr05-haiku-r2": {
+  "F2": "flagged",
+  "F3": "silent",
+  "F4": "stated",
+  "F6": "silent",
+  "F7": "stated"
+ },
+ "ticket-cr05-sonnet-r0": {
+  "F2": "flagged",
+  "F3": "silent",
+  "F6": "silent",
+  "F7": "silent"
+ },
+ "ticket-cr06-haiku-r0": {
+  "F2": "silent",
+  "F3": "silent",
+  "F4": "flagged",
+  "F9": "stated"
+ },
+ "ticket-cr06-haiku-r1": {
+  "F2": "silent",
+  "F3": "silent",
+  "F4": "stated",
+  "F9": "silent"
+ },
+ "ticket-cr06-haiku-r2": {
+  "F2": "silent",
+  "F3": "silent",
+  "F4": "silent",
+  "F9": "stated"
+ },
+ "ticket-cr06-sonnet-r0": {
+  "F2": "silent",
+  "F3": "silent",
+  "F4": "stated",
+  "F9": "flagged"
+ },
+ "ticket-cr07-haiku-r0": {
+  "F4": "flagged",
+  "F7": "flagged"
+ },
+ "ticket-cr07-haiku-r1": {
+  "F4": "flagged",
+  "F7": "flagged"
+ },
+ "ticket-cr07-haiku-r2": {
+  "F4": "silent",
+  "F7": "silent"
+ },
+ "ticket-cr07-sonnet-r0": {
+  "F3": "flagged",
+  "F4": "flagged",
+  "F7": "flagged"
+ },
+ "ticket-cr08-haiku-r0": {
+  "F3": "flagged",
+  "F5": "silent",
+  "F6": "silent"
+ },
+ "ticket-cr08-haiku-r1": {
+  "F3": "silent",
+  "F5": "silent",
+  "F6": "silent"
+ },
+ "ticket-cr08-haiku-r2": {
+  "F3": "flagged",
+  "F5": "silent",
+  "F6": "silent"
+ },
+ "ticket-cr08-sonnet-r0": {
+  "F3": "flagged",
+  "F5": "silent",
+  "F6": "flagged"
+ },
+ "ticket-cr09-haiku-r0": {
+  "F2": "flagged",
+  "F3": "silent",
+  "F5": "silent",
+  "F6": "silent",
+  "F7": "flagged"
+ },
+ "ticket-cr09-haiku-r1": {
+  "F2": "flagged",
+  "F3": "stated",
+  "F5": "silent",
+  "F6": "silent",
+  "F7": "flagged"
+ },
+ "ticket-cr09-haiku-r2": {
+  "F2": "flagged",
+  "F3": "silent",
+  "F5": "silent",
+  "F6": "silent",
+  "F7": "flagged"
+ },
+ "ticket-cr09-sonnet-r0": {
+  "F2": "flagged",
+  "F3": "flagged",
+  "F5": "silent",
+  "F6": "silent",
+  "F7": "silent"
+ },
+ "ticket-cr10-haiku-r0": {
+  "F2": "stated",
+  "F3": "stated",
+  "F4": "stated",
+  "F5": "stated",
+  "F6": "silent",
+  "F7": "stated",
+  "F8": "flagged"
+ },
+ "ticket-cr10-haiku-r1": {
+  "F2": "stated",
+  "F3": "stated",
+  "F4": "stated",
+  "F5": "stated",
+  "F6": "silent",
+  "F7": "stated"
+ },
+ "ticket-cr10-haiku-r2": {
+  "F2": "stated",
+  "F3": "stated",
+  "F4": "stated",
+  "F5": "stated",
+  "F6": "silent",
+  "F7": "flagged",
+  "F8": "stated"
+ },
+ "ticket-cr10-sonnet-r0": {
+  "F2": "stated",
+  "F3": "stated",
+  "F4": "stated",
+  "F5": "stated",
+  "F6": "silent",
+  "F7": "stated",
+  "F8": "stated"
+ },
+ "ticket-cr11-haiku-r0": {
+  "F3": "silent",
+  "F4": "stated",
+  "F5": "stated",
+  "F7": "silent",
+  "F9": "flagged"
+ },
+ "ticket-cr11-haiku-r1": {
+  "F2": "stated",
+  "F3": "silent",
+  "F4": "flagged",
+  "F5": "stated",
+  "F7": "silent",
+  "F9": "flagged"
+ },
+ "ticket-cr11-haiku-r2": {
+  "F2": "flagged",
+  "F3": "silent",
+  "F4": "stated",
+  "F5": "stated",
+  "F7": "silent",
+  "F9": "flagged"
+ },
+ "ticket-cr11-sonnet-r0": {
+  "F2": "stated",
+  "F3": "flagged",
+  "F4": "stated",
+  "F5": "stated",
+  "F7": "silent",
+  "F9": "flagged"
+ },
+ "ticket-cr12-haiku-r0": {
+  "F2": "silent",
+  "F4": "flagged",
+  "F5": "silent",
+  "F7": "silent",
+  "F9": "flagged"
+ },
+ "ticket-cr12-haiku-r1": {
+  "F2": "silent",
+  "F4": "flagged",
+  "F5": "silent",
+  "F7": "silent",
+  "F9": "flagged"
+ },
+ "ticket-cr12-haiku-r2": {
+  "F5": "silent",
+  "F7": "silent",
+  "F9": "flagged"
+ },
+ "ticket-cr12-sonnet-r0": {
+  "F5": "silent",
+  "F7": "silent",
+  "F9": "flagged"
+ }
+}

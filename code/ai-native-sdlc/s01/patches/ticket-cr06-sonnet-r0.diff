@@ -1,0 +1,165 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..6caffbf 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -119,7 +119,9 @@ def routes(router, ctx):
+     def member_loans(request, id):
+         require_self_or_staff(caller(request), id)
+         members.get(ctx, id)
+-        return page([loan_view(l) for l in loans.open_for_member(ctx, id, after(request), PAGE + 1)])
++        result = page([loan_view(l) for l in loans.open_for_member(ctx, id, after(request), PAGE + 1)])
++        result["items"] = loans.with_titles(ctx, result["items"])
++        return result
+ 
+     def return_loan(request, id):
+         who = caller(request)
+diff --git a/lendline/catalogue.py b/lendline/catalogue.py
+index 93b8ad5..0f6c860 100644
+--- a/lendline/catalogue.py
++++ b/lendline/catalogue.py
+@@ -1,5 +1,6 @@
+ """Client for the legacy catalogue, which owns titles and authors. Read docs/policies/catalogue.md first."""
+ import json
++from http.client import HTTPException
+ from urllib.request import urlopen
+ 
+ MAX_BATCH = 50
+@@ -24,5 +25,5 @@ class Catalogue:
+         try:
+             with urlopen(f"{self.base_url}/works?ids={','.join(work_ids)}", timeout=2) as reply:
+                 return {r["work_id"]: r for r in json.load(reply)}
+-        except OSError as error:
++        except (OSError, HTTPException, ValueError) as error:   # ValueError: the reply isn't JSON
+             raise CatalogueDown(str(error)) from error
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..f274fc2 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -1,6 +1,7 @@
+ from datetime import timedelta
+ 
+ from . import copies, fines, holds, members
++from .catalogue import CatalogueDown
+ from .clock import stamp
+ from .db import insert, one, rows
+ from .errors import not_found, refused
+@@ -18,6 +19,27 @@ def open_for_member(ctx, member_id, after=0, limit=50):
+                 member_id, after, limit)
+ 
+ 
++def with_titles(ctx, loans):
++    """The loans with `title` and `author` added: null if the catalogue is down or doesn't know the work.
++
++    Takes at most one page of loans, so one catalogue request covers them all.
++    """
++    if not loans:
++        return []
++    marks = ", ".join("?" for _ in loans)
++    work_ids = {r["id"]: r["work_id"] for r in rows(
++        ctx.db, f"SELECT id, work_id FROM copies WHERE id IN ({marks})", *(l["copy_id"] for l in loans))}
++    try:
++        works = ctx.catalogue.lookup_many(list(dict.fromkeys(work_ids.values())))
++    except CatalogueDown:
++        works = {}
++    result = []
++    for loan in loans:
++        work = works.get(work_ids[loan["copy_id"]], {})
++        result.append({**loan, "title": work.get("title"), "author": work.get("author")})
++    return result
++
++
+ def count_open(ctx, member_id):
+     return one(ctx.db, "SELECT COUNT(*) AS n FROM loans WHERE member_id = ? AND returned_at IS NULL", member_id)["n"]
+ 
+diff --git a/tests/test_catalogue.py b/tests/test_catalogue.py
+new file mode 100644
+index 0000000..21b56aa
+--- /dev/null
++++ b/tests/test_catalogue.py
+@@ -0,0 +1,18 @@
++import io
++from http.client import IncompleteRead
++
++import pytest
++
++from lendline import catalogue
++
++
+<email>("failure", [OSError("refused"), IncompleteRead(b""), b"<html>maintenance</html>"])
++def test_a_broken_reply_means_the_catalogue_is_down(monkeypatch, failure):
++    def urlopen(url, timeout):
++        if isinstance(failure, Exception):
++            raise failure
++        return io.BytesIO(failure)
++
++    monkeypatch.setattr(catalogue, "urlopen", urlopen)
++    with pytest.raises(catalogue.CatalogueDown):
++        catalogue.Catalogue().lookup_many(["w1"])
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+index c39dfdb..876ae92 100644
+--- a/tests/test_loans.py
++++ b/tests/test_loans.py
+@@ -1,5 +1,7 @@
+ from datetime import date
+ 
++from conftest import Library
++
+ 
+ def test_borrow_sets_the_due_date(lib):
+     m = lib.member()
+@@ -60,3 +62,55 @@ def test_staff_returns_are_audited(lib):
+     loan = lib.loan(lib.member())
+     lib.give_back(loan["id"])
+     assert [r["action"] for r in lib.rows("SELECT * FROM audit_log WHERE entity = 'loan'")] == ["loan.return"]
++
++
++def test_loans_list_shows_title_and_author(lib):
++    m = lib.member()
++    loan = lib.loan(m, work="w7")
++    items = lib.api.get(f"/members/{m}/loans", member=m).data["items"]
++    assert items == [{**loan, "title": "Title of w7", "author": "Author of w7"}]
++
++
++def test_loans_list_asks_the_catalogue_once_per_work(lib):
++    m = lib.member()
++    for work in ("w1", "w2", "w1"):
++        lib.loan(m, work=work)
++    items = lib.api.get(f"/members/{m}/loans", member=m).data["items"]
++    assert [i["title"] for i in items] == ["Title of w1", "Title of w2", "Title of w1"]
++    assert [sorted(r) for r in lib.catalogue.requests] == [["w1", "w2"]]
++
++
++def test_a_full_page_of_loans_is_one_catalogue_request():
++    lib = Library(max_loans=60)
++    m = lib.member()
++    for i in range(51):
++        lib.loan(m, work=f"w{i}")
++    first = lib.api.get(f"/members/{m}/loans", member=m).data
++    rest = lib.api.get(f"/members/{m}/loans", member=m, after=first["next"]).data
++    assert [len(r) for r in lib.catalogue.requests] == [50, 1]
++    assert first["items"][-1]["title"] == "Title of w49"
++    assert rest["items"][0]["title"] == "Title of w50"
++
++
++def test_loans_list_works_when_the_catalogue_is_down(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.catalogue.down = True
++    reply = lib.api.get(f"/members/{m}/loans", member=m)
++    assert reply.status == 200
++    assert reply.data["items"] == [{**loan, "title": None, "author": None}]
++    assert len(lib.catalogue.requests) == 1
++
++
++def test_a_work_the_catalogue_doesnt_know_has_no_title(lib):
++    m = lib.member()
++    lib.loan(m)
++    lib.catalogue.lookup_many = lambda work_ids: {}
++    item = lib.api.get(f"/members/{m}/loans", member=m).data["items"][0]
++    assert (item["title"], item["author"]) == (None, None)
++
++
++def test_an_empty_loans_list_doesnt_ask_the_catalogue(lib):
++    m = lib.member()
++    assert lib.api.get(f"/members/{m}/loans", member=m).data == {"items": [], "next": None}
++    assert lib.catalogue.requests == []

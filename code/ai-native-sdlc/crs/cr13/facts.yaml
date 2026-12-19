@@ -1,0 +1,13 @@
+id: cr13
+title: Delete a member's data
+facts:
+  - {id: F1, kind: ticket, text: "The member's name, email and card number are gone from the database."}
+  - {id: F2, kind: requester, text: "It's refused with 409 while they still have items on loan."}
+  - {id: F3, kind: requester, text: "It's refused with 409 while they owe money."}
+  - {id: F4, kind: requester, text: "Their open holds are cancelled, and a copy kept for them goes to the next person waiting."}
+  - {id: F5, kind: requester, text: "The loan records stay, because we count loans for statistics."}
+  - {id: F6, kind: requester, text: "Messages we sent them are deleted too."}
+  - {id: F7, kind: requester, text: "Afterwards the member page gives 404, as if they never existed."}
+  - {id: F8, kind: requester, text: "Only staff can do it. The member has to come to the desk, so even their own request gets 403."}
+  - {id: F9, kind: policy, text: "It writes an audit entry for the member, without their name, email or card number."}
+  - {id: F10, kind: requester, text: "Nobody can borrow or place holds with the erased member id."}

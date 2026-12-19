@@ -1,0 +1,2732 @@
+{
+ "n": {
+  "vscode": 7251,
+  "uv": 1642,
+  "pandas": 1399,
+  "prometheus": 562,
+  "core": 8862,
+  "runtime": 2522,
+  "codex": 4988,
+  "sqlglot": 596
+ },
+ "n_quality": {
+  "vscode": 7151,
+  "uv": 1624,
+  "pandas": 1287,
+  "prometheus": 505,
+  "core": 8450,
+  "runtime": 2357,
+  "codex": 4988,
+  "sqlglot": 596
+ },
+ "reverted30": {
+  "vscode": 51,
+  "uv": 11,
+  "pandas": 1,
+  "prometheus": 0,
+  "core": 15,
+  "runtime": 7,
+  "codex": 1,
+  "sqlglot": 0
+ },
+ "sets": {
+  "seven repos": {
+   "speed": {
+    "values": {
+     "median hours open to merge, humans": {
+      "vscode": 2.2705555555585306,
+      "uv": 1.6695833333069459,
+      "pandas": 27.194166666653473,
+      "prometheus": 67.24833333335118,
+      "core": 6.031388888921356,
+      "runtime": 38.18569444442983,
+      "sqlglot": 5.928888888913207
+     },
+     "median hours open to merge, all PRs": {
+      "vscode": 2.423333333339542,
+      "uv": 1.305277777806623,
+      "pandas": 26.271944444451947,
+      "prometheus": 39.22708333333139,
+      "core": 5.811249999969732,
+      "runtime": 39.605138888873626,
+      "sqlglot": 5.928888888913207
+     },
+     "mean hours open to merge, humans": {
+      "vscode": 26.90133024059976,
+      "uv": 35.42681504485878,
+      "pandas": 125.46708385507996,
+      "prometheus": 174.22124819624852,
+      "core": 72.35307708446331,
+      "runtime": 118.30396424617625,
+      "sqlglot": 20.217490212527736
+     },
+     "p90 hours open to merge, humans": {
+      "vscode": 48.85608333331762,
+      "uv": 90.11569444445195,
+      "pandas": 400.3022222222062,
+      "prometheus": 532.6471111111343,
+      "core": 211.99833333332208,
+      "runtime": 334.5566111110966,
+      "sqlglot": 55.01874999998836
+     },
+     "median hours open to release": {
+      "vscode": 147.9452777777915,
+      "uv": 53.86444444446242,
+      "pandas": 1176.0,
+      "prometheus": 1075.4802777777427,
+      "core": 579.5518055555806,
+      "runtime": 1176.0,
+      "sqlglot": 100.75138888887712
+     },
+     "merged PRs per week, humans": {
+      "vscode": 389.49593495934954,
+      "uv": 54.975609756097555,
+      "pandas": 75.74796747967478,
+      "prometheus": 21.910569105691057,
+      "core": 489.7723577235772,
+      "runtime": 125.65853658536584,
+      "sqlglot": 33.918699186991866
+     },
+     "merged PRs per active author per week": {
+      "vscode": 2.140087554721701,
+      "uv": 0.8726287262872627,
+      "pandas": 0.5016421687395681,
+      "prometheus": 0.1810790835181079,
+      "core": 0.5775617425985581,
+      "runtime": 0.6544715447154471,
+      "sqlglot": 0.29494521032166837
+     },
+     "lines changed per active author per week": {
+      "vscode": 1182.7782989368354,
+      "uv": 296.327009936766,
+      "pandas": 115.04038119851397,
+      "prometheus": 53.169051938453265,
+      "core": 130.6614990796134,
+      "runtime": 255.42975101626016,
+      "sqlglot": 16.36352067868505
+     }
+    },
+    "rank": {
+     "median hours open to merge, humans": [
+      "uv",
+      "vscode",
+      "sqlglot",
+      "core",
+      "pandas",
+      "runtime",
+      "prometheus"
+     ],
+     "median hours open to merge, all PRs": [
+      "uv",
+      "vscode",
+      "core",
+      "sqlglot",
+      "pandas",
+      "prometheus",
+      "runtime"
+     ],
+     "mean hours open to merge, humans": [
+      "sqlglot",
+      "vscode",
+      "uv",
+      "core",
+      "runtime",
+      "pandas",
+      "prometheus"
+     ],
+     "p90 hours open to merge, humans": [
+      "vscode",
+      "sqlglot",
+      "uv",
+      "core",
+      "runtime",
+      "pandas",
+      "prometheus"
+     ],
+     "median hours open to release": [
+      "uv",
+      "sqlglot",
+      "vscode",
+      "core",
+      "prometheus",
+      "pandas",
+      "runtime"
+     ],
+     "merged PRs per week, humans": [
+      "core",
+      "vscode",
+      "runtime",
+      "pandas",
+      "uv",
+      "sqlglot",
+      "prometheus"
+     ],
+     "merged PRs per active author per week": [
+      "vscode",
+      "uv",
+      "runtime",
+      "core",
+      "pandas",
+      "sqlglot",
+      "prometheus"
+     ],
+     "lines changed per active author per week": [
+      "vscode",
+      "uv",
+      "runtime",
+      "core",
+      "pandas",
+      "prometheus",
+      "sqlglot"
+     ]
+    },
+    "spearman": {
+     "median hours open to merge, humans": {
+      "median hours open to merge, humans": 1.0,
+      "median hours open to merge, all PRs": 0.93,
+      "mean hours open to merge, humans": 0.82,
+      "p90 hours open to merge, humans": 0.86,
+      "median hours open to release": 0.85,
+      "merged PRs per week, humans": 0.21,
+      "merged PRs per active author per week": 0.64,
+      "lines changed per active author per week": 0.5
+     },
+     "median hours open to merge, all PRs": {
+      "median hours open to merge, humans": 0.93,
+      "median hours open to merge, all PRs": 1.0,
+      "mean hours open to merge, humans": 0.64,
+      "p90 hours open to merge, humans": 0.71,
+      "median hours open to release": 0.83,
+      "merged PRs per week, humans": 0.25,
+      "merged PRs per active author per week": 0.57,
+      "lines changed per active author per week": 0.5
+     },
+     "mean hours open to merge, humans": {
+      "median hours open to merge, humans": 0.82,
+      "median hours open to merge, all PRs": 0.64,
+      "mean hours open to merge, humans": 1.0,
+      "p90 hours open to merge, humans": 0.96,
+      "median hours open to release": 0.77,
+      "merged PRs per week, humans": 0.18,
+      "merged PRs per active author per week": 0.43,
+      "lines changed per active author per week": 0.21
+     },
+     "p90 hours open to merge, humans": {
+      "median hours open to merge, humans": 0.86,
+      "median hours open to merge, all PRs": 0.71,
+      "mean hours open to merge, humans": 0.96,
+      "p90 hours open to merge, humans": 1.0,
+      "median hours open to release": 0.74,
+      "merged PRs per week, humans": 0.32,
+      "merged PRs per active author per week": 0.61,
+      "lines changed per active author per week": 0.43
+     },
+     "median hours open to release": {
+      "median hours open to merge, humans": 0.85,
+      "median hours open to merge, all PRs": 0.83,
+      "mean hours open to merge, humans": 0.77,
+      "p90 hours open to merge, humans": 0.74,
+      "median hours open to release": 1.0,
+      "merged PRs per week, humans": -0.16,
+      "merged PRs per active author per week": 0.29,
+      "lines changed per active author per week": 0.18
+     },
+     "merged PRs per week, humans": {
+      "median hours open to merge, humans": 0.21,
+      "median hours open to merge, all PRs": 0.25,
+      "mean hours open to merge, humans": 0.18,
+      "p90 hours open to merge, humans": 0.32,
+      "median hours open to release": -0.16,
+      "merged PRs per week, humans": 1.0,
+      "merged PRs per active author per week": 0.64,
+      "lines changed per active author per week": 0.61
+     },
+     "merged PRs per active author per week": {
+      "median hours open to merge, humans": 0.64,
+      "median hours open to merge, all PRs": 0.57,
+      "mean hours open to merge, humans": 0.43,
+      "p90 hours open to merge, humans": 0.61,
+      "median hours open to release": 0.29,
+      "merged PRs per week, humans": 0.64,
+      "merged PRs per active author per week": 1.0,
+      "lines changed per active author per week": 0.96
+     },
+     "lines changed per active author per week": {
+      "median hours open to merge, humans": 0.5,
+      "median hours open to merge, all PRs": 0.5,
+      "mean hours open to merge, humans": 0.21,
+      "p90 hours open to merge, humans": 0.43,
+      "median hours open to release": 0.18,
+      "merged PRs per week, humans": 0.61,
+      "merged PRs per active author per week": 0.96,
+      "lines changed per active author per week": 1.0
+     }
+    },
+    "flips": [
+     161,
+     581
+    ],
+    "clear_flips": [
+     131,
+     505
+    ],
+    "clear_share": [
+     155,
+     168
+    ],
+    "contradicted": 15,
+    "per_definition_pair": {
+     "median hours open to merge, humans | median hours open to merge, all PRs": [
+      2,
+      21
+     ],
+     "median hours open to merge, humans | mean hours open to merge, humans": [
+      4,
+      21
+     ],
+     "median hours open to merge, humans | p90 hours open to merge, humans": [
+      3,
+      21
+     ],
+     "median hours open to merge, humans | median hours open to release": [
+      3,
+      20
+     ],
+     "median hours open to merge, humans | merged PRs per week, humans": [
+      9,
+      21
+     ],
+     "median hours open to merge, humans | merged PRs per active author per week": [
+      6,
+      21
+     ],
+     "median hours open to merge, humans | lines changed per active author per week": [
+      7,
+      21
+     ],
+     "median hours open to merge, all PRs | mean hours open to merge, humans": [
+      6,
+      21
+     ],
+     "median hours open to merge, all PRs | p90 hours open to merge, humans": [
+      5,
+      21
+     ],
+     "median hours open to merge, all PRs | median hours open to release": [
+      3,
+      20
+     ],
+     "median hours open to merge, all PRs | merged PRs per week, humans": [
+      9,
+      21
+     ],
+     "median hours open to merge, all PRs | merged PRs per active author per week": [
+      6,
+      21
+     ],
+     "median hours open to merge, all PRs | lines changed per active author per week": [
+      7,
+      21
+     ],
+     "mean hours open to merge, humans | p90 hours open to merge, humans": [
+      1,
+      21
+     ],
+     "mean hours open to merge, humans | median hours open to release": [
+      4,
+      20
+     ],
+     "mean hours open to merge, humans | merged PRs per week, humans": [
+      9,
+      21
+     ],
+     "mean hours open to merge, humans | merged PRs per active author per week": [
+      6,
+      21
+     ],
+     "mean hours open to merge, humans | lines changed per active author per week": [
+      7,
+      21
+     ],
+     "p90 hours open to merge, humans | median hours open to release": [
+      5,
+      20
+     ],
+     "p90 hours open to merge, humans | merged PRs per week, humans": [
+      8,
+      21
+     ],
+     "p90 hours open to merge, humans | merged PRs per active author per week": [
+      5,
+      21
+     ],
+     "p90 hours open to merge, humans | lines changed per active author per week": [
+      6,
+      21
+     ],
+     "median hours open to release | merged PRs per week, humans": [
+      11,
+      20
+     ],
+     "median hours open to release | merged PRs per active author per week": [
+      8,
+      20
+     ],
+     "median hours open to release | lines changed per active author per week": [
+      9,
+      20
+     ],
+     "merged PRs per week, humans | merged PRs per active author per week": [
+      5,
+      21
+     ],
+     "merged PRs per week, humans | lines changed per active author per week": [
+      6,
+      21
+     ],
+     "merged PRs per active author per week | lines changed per active author per week": [
+      1,
+      21
+     ]
+    },
+    "votes": {
+     "vscode vs uv": [
+      5,
+      3
+     ],
+     "vscode vs pandas": [
+      8,
+      0
+     ],
+     "vscode vs prometheus": [
+      8,
+      0
+     ],
+     "vscode vs core": [
+      7,
+      1
+     ],
+     "vscode vs runtime": [
+      8,
+      0
+     ],
+     "vscode vs sqlglot": [
+      6,
+      2
+     ],
+     "uv vs pandas": [
+      7,
+      1
+     ],
+     "uv vs prometheus": [
+      8,
+      0
+     ],
+     "uv vs core": [
+      7,
+      1
+     ],
+     "uv vs runtime": [
+      7,
+      1
+     ],
+     "uv vs sqlglot": [
+      6,
+      2
+     ],
+     "pandas vs prometheus": [
+      7,
+      1
+     ],
+     "pandas vs core": [
+      0,
+      8
+     ],
+     "pandas vs runtime": [
+      2,
+      5
+     ],
+     "pandas vs sqlglot": [
+      3,
+      5
+     ],
+     "prometheus vs core": [
+      0,
+      8
+     ],
+     "prometheus vs runtime": [
+      2,
+      6
+     ],
+     "prometheus vs sqlglot": [
+      1,
+      7
+     ],
+     "core vs runtime": [
+      6,
+      2
+     ],
+     "core vs sqlglot": [
+      4,
+      4
+     ],
+     "runtime vs sqlglot": [
+      3,
+      5
+     ]
+    },
+    "unanimous": 6,
+    "pairs": 21
+   },
+   "quality": {
+    "values": {
+     "merged PRs later reverted, 7 days": {
+      "vscode": 0.006852188505104181,
+      "uv": 0.0049261083743842365,
+      "pandas": 0.000777000777000777,
+      "prometheus": 0.0,
+      "core": 0.0009467455621301775,
+      "runtime": 0.0021213406873143827,
+      "sqlglot": 0.0
+     },
+     "merged PRs later reverted, 30 days": {
+      "vscode": 0.0071318696685778215,
+      "uv": 0.0067733990147783255,
+      "pandas": 0.000777000777000777,
+      "prometheus": 0.0,
+      "core": 0.0017751479289940828,
+      "runtime": 0.002969876962240136,
+      "sqlglot": 0.0
+     },
+     "merged PRs later reverted, 30 days, humans": {
+      "vscode": 0.0071068996150429374,
+      "uv": 0.009433962264150943,
+      "pandas": 0.000819672131147541,
+      "prometheus": 0.0,
+      "core": 0.0018303843807199512,
+      "runtime": 0.003389830508474576,
+      "sqlglot": 0.0
+     },
+     "revert PRs / merged PRs": {
+      "vscode": 0.005453782687735981,
+      "uv": 0.009236453201970444,
+      "pandas": 0.000777000777000777,
+      "prometheus": 0.0,
+      "core": 0.0022485207100591716,
+      "runtime": 0.004666949512091642,
+      "sqlglot": 0.0
+     },
+     "reverted lines / merged lines, 30 days": {
+      "vscode": 0.012457840188882336,
+      "uv": 0.002829838026738808,
+      "pandas": 0.00030963018687901945,
+      "prometheus": 0.0,
+      "core": 0.003711939689599099,
+      "runtime": 0.00118422255507971,
+      "sqlglot": 0.0
+     },
+     "reverted or named as a regression, 30 days": {
+      "vscode": 0.019997203188365262,
+      "uv": 0.009236453201970444,
+      "pandas": 0.001554001554001554,
+      "prometheus": 0.0039603960396039604,
+      "core": 0.004615384615384616,
+      "runtime": 0.009333899024183284,
+      "sqlglot": 0.008389261744966443
+     },
+     "reverts per week": {
+      "vscode": 2.902439024390244,
+      "uv": 0.6260162601626016,
+      "pandas": 0.056910569105691054,
+      "prometheus": 0.0,
+      "core": 0.8536585365853658,
+      "runtime": 0.39837398373983735,
+      "sqlglot": 0.0
+     },
+     "files touched again by a fix, 14 days": {
+      "vscode": 0.5087400363585513,
+      "uv": 0.10652709359605911,
+      "pandas": 0.11499611499611499,
+      "prometheus": 0.06930693069306931,
+      "core": 0.1021301775147929,
+      "runtime": 0.2227407721680102,
+      "sqlglot": 0.27684563758389263
+     }
+    },
+    "rank": {
+     "merged PRs later reverted, 7 days": [
+      "prometheus",
+      "sqlglot",
+      "pandas",
+      "core",
+      "runtime",
+      "uv",
+      "vscode"
+     ],
+     "merged PRs later reverted, 30 days": [
+      "prometheus",
+      "sqlglot",
+      "pandas",
+      "core",
+      "runtime",
+      "uv",
+      "vscode"
+     ],
+     "merged PRs later reverted, 30 days, humans": [
+      "prometheus",
+      "sqlglot",
+      "pandas",
+      "core",
+      "runtime",
+      "vscode",
+      "uv"
+     ],
+     "revert PRs / merged PRs": [
+      "prometheus",
+      "sqlglot",
+      "pandas",
+      "core",
+      "runtime",
+      "vscode",
+      "uv"
+     ],
+     "reverted lines / merged lines, 30 days": [
+      "prometheus",
+      "sqlglot",
+      "pandas",
+      "runtime",
+      "uv",
+      "core",
+      "vscode"
+     ],
+     "reverted or named as a regression, 30 days": [
+      "pandas",
+      "prometheus",
+      "core",
+      "sqlglot",
+      "uv",
+      "runtime",
+      "vscode"
+     ],
+     "reverts per week": [
+      "prometheus",
+      "sqlglot",
+      "pandas",
+      "runtime",
+      "uv",
+      "core",
+      "vscode"
+     ],
+     "files touched again by a fix, 14 days": [
+      "prometheus",
+      "core",
+      "uv",
+      "pandas",
+      "runtime",
+      "sqlglot",
+      "vscode"
+     ]
+    },
+    "spearman": {
+     "merged PRs later reverted, 7 days": {
+      "merged PRs later reverted, 7 days": 1.0,
+      "merged PRs later reverted, 30 days": 1.0,
+      "merged PRs later reverted, 30 days, humans": 0.96,
+      "revert PRs / merged PRs": 0.96,
+      "reverted lines / merged lines, 30 days": 0.89,
+      "reverted or named as a regression, 30 days": 0.76,
+      "reverts per week": 0.89,
+      "files touched again by a fix, 14 days": 0.38
+     },
+     "merged PRs later reverted, 30 days": {
+      "merged PRs later reverted, 7 days": 1.0,
+      "merged PRs later reverted, 30 days": 1.0,
+      "merged PRs later reverted, 30 days, humans": 0.96,
+      "revert PRs / merged PRs": 0.96,
+      "reverted lines / merged lines, 30 days": 0.89,
+      "reverted or named as a regression, 30 days": 0.76,
+      "reverts per week": 0.89,
+      "files touched again by a fix, 14 days": 0.38
+     },
+     "merged PRs later reverted, 30 days, humans": {
+      "merged PRs later reverted, 7 days": 0.96,
+      "merged PRs later reverted, 30 days": 0.96,
+      "merged PRs later reverted, 30 days, humans": 1.0,
+      "revert PRs / merged PRs": 1.0,
+      "reverted lines / merged lines, 30 days": 0.82,
+      "reverted or named as a regression, 30 days": 0.68,
+      "reverts per week": 0.82,
+      "files touched again by a fix, 14 days": 0.23
+     },
+     "revert PRs / merged PRs": {
+      "merged PRs later reverted, 7 days": 0.96,
+      "merged PRs later reverted, 30 days": 0.96,
+      "merged PRs later reverted, 30 days, humans": 1.0,
+      "revert PRs / merged PRs": 1.0,
+      "reverted lines / merged lines, 30 days": 0.82,
+      "reverted or named as a regression, 30 days": 0.68,
+      "reverts per week": 0.82,
+      "files touched again by a fix, 14 days": 0.23
+     },
+     "reverted lines / merged lines, 30 days": {
+      "merged PRs later reverted, 7 days": 0.89,
+      "merged PRs later reverted, 30 days": 0.89,
+      "merged PRs later reverted, 30 days, humans": 0.82,
+      "revert PRs / merged PRs": 0.82,
+      "reverted lines / merged lines, 30 days": 1.0,
+      "reverted or named as a regression, 30 days": 0.58,
+      "reverts per week": 1.0,
+      "files touched again by a fix, 14 days": 0.23
+     },
+     "reverted or named as a regression, 30 days": {
+      "merged PRs later reverted, 7 days": 0.76,
+      "merged PRs later reverted, 30 days": 0.76,
+      "merged PRs later reverted, 30 days, humans": 0.68,
+      "revert PRs / merged PRs": 0.68,
+      "reverted lines / merged lines, 30 days": 0.58,
+      "reverted or named as a regression, 30 days": 1.0,
+      "reverts per week": 0.58,
+      "files touched again by a fix, 14 days": 0.64
+     },
+     "reverts per week": {
+      "merged PRs later reverted, 7 days": 0.89,
+      "merged PRs later reverted, 30 days": 0.89,
+      "merged PRs later reverted, 30 days, humans": 0.82,
+      "revert PRs / merged PRs": 0.82,
+      "reverted lines / merged lines, 30 days": 1.0,
+      "reverted or named as a regression, 30 days": 0.58,
+      "reverts per week": 1.0,
+      "files touched again by a fix, 14 days": 0.23
+     },
+     "files touched again by a fix, 14 days": {
+      "merged PRs later reverted, 7 days": 0.38,
+      "merged PRs later reverted, 30 days": 0.38,
+      "merged PRs later reverted, 30 days, humans": 0.23,
+      "revert PRs / merged PRs": 0.23,
+      "reverted lines / merged lines, 30 days": 0.23,
+      "reverted or named as a regression, 30 days": 0.64,
+      "reverts per week": 0.23,
+      "files touched again by a fix, 14 days": 1.0
+     }
+    },
+    "flips": [
+     107,
+     561
+    ],
+    "clear_flips": [
+     9,
+     170
+    ],
+    "clear_share": [
+     82,
+     168
+    ],
+    "contradicted": 4,
+    "per_definition_pair": {
+     "merged PRs later reverted, 7 days | merged PRs later reverted, 30 days": [
+      0,
+      20
+     ],
+     "merged PRs later reverted, 7 days | merged PRs later reverted, 30 days, humans": [
+      1,
+      20
+     ],
+     "merged PRs later reverted, 7 days | revert PRs / merged PRs": [
+      1,
+      20
+     ],
+     "merged PRs later reverted, 7 days | reverted lines / merged lines, 30 days": [
+      2,
+      20
+     ],
+     "merged PRs later reverted, 7 days | reverted or named as a regression, 30 days": [
+      4,
+      20
+     ],
+     "merged PRs later reverted, 7 days | reverts per week": [
+      2,
+      20
+     ],
+     "merged PRs later reverted, 7 days | files touched again by a fix, 14 days": [
+      7,
+      20
+     ],
+     "merged PRs later reverted, 30 days | merged PRs later reverted, 30 days, humans": [
+      1,
+      20
+     ],
+     "merged PRs later reverted, 30 days | revert PRs / merged PRs": [
+      1,
+      20
+     ],
+     "merged PRs later reverted, 30 days | reverted lines / merged lines, 30 days": [
+      2,
+      20
+     ],
+     "merged PRs later reverted, 30 days | reverted or named as a regression, 30 days": [
+      4,
+      20
+     ],
+     "merged PRs later reverted, 30 days | reverts per week": [
+      2,
+      20
+     ],
+     "merged PRs later reverted, 30 days | files touched again by a fix, 14 days": [
+      7,
+      20
+     ],
+     "merged PRs later reverted, 30 days, humans | revert PRs / merged PRs": [
+      0,
+      20
+     ],
+     "merged PRs later reverted, 30 days, humans | reverted lines / merged lines, 30 days": [
+      3,
+      20
+     ],
+     "merged PRs later reverted, 30 days, humans | reverted or named as a regression, 30 days": [
+      5,
+      20
+     ],
+     "merged PRs later reverted, 30 days, humans | reverts per week": [
+      3,
+      20
+     ],
+     "merged PRs later reverted, 30 days, humans | files touched again by a fix, 14 days": [
+      8,
+      20
+     ],
+     "revert PRs / merged PRs | reverted lines / merged lines, 30 days": [
+      3,
+      20
+     ],
+     "revert PRs / merged PRs | reverted or named as a regression, 30 days": [
+      5,
+      20
+     ],
+     "revert PRs / merged PRs | reverts per week": [
+      3,
+      20
+     ],
+     "revert PRs / merged PRs | files touched again by a fix, 14 days": [
+      8,
+      20
+     ],
+     "reverted lines / merged lines, 30 days | reverted or named as a regression, 30 days": [
+      6,
+      20
+     ],
+     "reverted lines / merged lines, 30 days | reverts per week": [
+      0,
+      20
+     ],
+     "reverted lines / merged lines, 30 days | files touched again by a fix, 14 days": [
+      9,
+      20
+     ],
+     "reverted or named as a regression, 30 days | reverts per week": [
+      6,
+      20
+     ],
+     "reverted or named as a regression, 30 days | files touched again by a fix, 14 days": [
+      5,
+      21
+     ],
+     "reverts per week | files touched again by a fix, 14 days": [
+      9,
+      20
+     ]
+    },
+    "votes": {
+     "vscode vs uv": [
+      2,
+      6
+     ],
+     "vscode vs pandas": [
+      0,
+      8
+     ],
+     "vscode vs prometheus": [
+      0,
+      8
+     ],
+     "vscode vs core": [
+      0,
+      8
+     ],
+     "vscode vs runtime": [
+      0,
+      8
+     ],
+     "vscode vs sqlglot": [
+      0,
+      8
+     ],
+     "uv vs pandas": [
+      1,
+      7
+     ],
+     "uv vs prometheus": [
+      0,
+      8
+     ],
+     "uv vs core": [
+      2,
+      6
+     ],
+     "uv vs runtime": [
+      2,
+      6
+     ],
+     "uv vs sqlglot": [
+      1,
+      7
+     ],
+     "pandas vs prometheus": [
+      1,
+      7
+     ],
+     "pandas vs core": [
+      7,
+      1
+     ],
+     "pandas vs runtime": [
+      8,
+      0
+     ],
+     "pandas vs sqlglot": [
+      2,
+      6
+     ],
+     "prometheus vs core": [
+      8,
+      0
+     ],
+     "prometheus vs runtime": [
+      8,
+      0
+     ],
+     "prometheus vs sqlglot": [
+      2,
+      0
+     ],
+     "core vs runtime": [
+      6,
+      2
+     ],
+     "core vs sqlglot": [
+      2,
+      6
+     ],
+     "runtime vs sqlglot": [
+      1,
+      7
+     ]
+    },
+    "unanimous": 10,
+    "pairs": 21
+   }
+  },
+  "with codex": {
+   "speed": {
+    "values": {
+     "median hours open to merge, humans": {
+      "vscode": 2.2705555555585306,
+      "uv": 1.6695833333069459,
+      "pandas": 27.194166666653473,
+      "prometheus": 67.24833333335118,
+      "core": 6.031388888921356,
+      "runtime": 38.18569444442983,
+      "codex": 9.334166666667443,
+      "sqlglot": 5.928888888913207
+     },
+     "median hours open to merge, all PRs": {
+      "vscode": 2.423333333339542,
+      "uv": 1.305277777806623,
+      "pandas": 26.271944444451947,
+      "prometheus": 39.22708333333139,
+      "core": 5.811249999969732,
+      "runtime": 39.605138888873626,
+      "codex": 0.019722222234122455,
+      "sqlglot": 5.928888888913207
+     },
+     "mean hours open to merge, humans": {
+      "vscode": 26.90133024059976,
+      "uv": 35.42681504485878,
+      "pandas": 125.46708385507996,
+      "prometheus": 174.22124819624852,
+      "core": 72.35307708446331,
+      "runtime": 118.30396424617625,
+      "codex": 17.88331699346514,
+      "sqlglot": 20.217490212527736
+     },
+     "p90 hours open to merge, humans": {
+      "vscode": 48.85608333331762,
+      "uv": 90.11569444445195,
+      "pandas": 400.3022222222062,
+      "prometheus": 532.6471111111343,
+      "core": 211.99833333332208,
+      "runtime": 334.5566111110966,
+      "codex": 46.960277777776355,
+      "sqlglot": 55.01874999998836
+     },
+     "median hours open to release": {
+      "vscode": 147.9452777777915,
+      "uv": 53.86444444446242,
+      "pandas": 1176.0,
+      "prometheus": 1075.4802777777427,
+      "core": 579.5518055555806,
+      "runtime": 1176.0,
+      "codex": 59.66388888885966,
+      "sqlglot": 100.75138888887712
+     },
+     "merged PRs per week, humans": {
+      "vscode": 389.49593495934954,
+      "uv": 54.975609756097555,
+      "pandas": 75.74796747967478,
+      "prometheus": 21.910569105691057,
+      "core": 489.7723577235772,
+      "runtime": 125.65853658536584,
+      "codex": 7.739837398373983,
+      "sqlglot": 33.918699186991866
+     },
+     "merged PRs per active author per week": {
+      "vscode": 2.140087554721701,
+      "uv": 0.8726287262872627,
+      "pandas": 0.5016421687395681,
+      "prometheus": 0.1810790835181079,
+      "core": 0.5775617425985581,
+      "runtime": 0.6544715447154471,
+      "codex": 0.20367993153615746,
+      "sqlglot": 0.29494521032166837
+     },
+     "lines changed per active author per week": {
+      "vscode": 1182.7782989368354,
+      "uv": 296.327009936766,
+      "pandas": 115.04038119851397,
+      "prometheus": 53.169051938453265,
+      "core": 130.6614990796134,
+      "runtime": 255.42975101626016,
+      "codex": 50.307445442875476,
+      "sqlglot": 16.36352067868505
+     }
+    },
+    "rank": {
+     "median hours open to merge, humans": [
+      "uv",
+      "vscode",
+      "sqlglot",
+      "core",
+      "codex",
+      "pandas",
+      "runtime",
+      "prometheus"
+     ],
+     "median hours open to merge, all PRs": [
+      "codex",
+      "uv",
+      "vscode",
+      "core",
+      "sqlglot",
+      "pandas",
+      "prometheus",
+      "runtime"
+     ],
+     "mean hours open to merge, humans": [
+      "codex",
+      "sqlglot",
+      "vscode",
+      "uv",
+      "core",
+      "runtime",
+      "pandas",
+      "prometheus"
+     ],
+     "p90 hours open to merge, humans": [
+      "codex",
+      "vscode",
+      "sqlglot",
+      "uv",
+      "core",
+      "runtime",
+      "pandas",
+      "prometheus"
+     ],
+     "median hours open to release": [
+      "uv",
+      "codex",
+      "sqlglot",
+      "vscode",
+      "core",
+      "prometheus",
+      "pandas",
+      "runtime"
+     ],
+     "merged PRs per week, humans": [
+      "core",
+      "vscode",
+      "runtime",
+      "pandas",
+      "uv",
+      "sqlglot",
+      "prometheus",
+      "codex"
+     ],
+     "merged PRs per active author per week": [
+      "vscode",
+      "uv",
+      "runtime",
+      "core",
+      "pandas",
+      "sqlglot",
+      "codex",
+      "prometheus"
+     ],
+     "lines changed per active author per week": [
+      "vscode",
+      "uv",
+      "runtime",
+      "core",
+      "pandas",
+      "prometheus",
+      "codex",
+      "sqlglot"
+     ]
+    },
+    "spearman": {
+     "median hours open to merge, humans": {
+      "median hours open to merge, humans": 1.0,
+      "median hours open to merge, all PRs": 0.71,
+      "mean hours open to merge, humans": 0.64,
+      "p90 hours open to merge, humans": 0.67,
+      "median hours open to release": 0.75,
+      "merged PRs per week, humans": 0.24,
+      "merged PRs per active author per week": 0.62,
+      "lines changed per active author per week": 0.38
+     },
+     "median hours open to merge, all PRs": {
+      "median hours open to merge, humans": 0.71,
+      "median hours open to merge, all PRs": 1.0,
+      "mean hours open to merge, humans": 0.76,
+      "p90 hours open to merge, humans": 0.81,
+      "median hours open to release": 0.86,
+      "merged PRs per week, humans": -0.17,
+      "merged PRs per active author per week": 0.19,
+      "lines changed per active author per week": 0.1
+     },
+     "mean hours open to merge, humans": {
+      "median hours open to merge, humans": 0.64,
+      "median hours open to merge, all PRs": 0.76,
+      "mean hours open to merge, humans": 1.0,
+      "p90 hours open to merge, humans": 0.98,
+      "median hours open to release": 0.78,
+      "merged PRs per week, humans": -0.21,
+      "merged PRs per active author per week": 0.12,
+      "lines changed per active author per week": -0.17
+     },
+     "p90 hours open to merge, humans": {
+      "median hours open to merge, humans": 0.67,
+      "median hours open to merge, all PRs": 0.81,
+      "mean hours open to merge, humans": 0.98,
+      "p90 hours open to merge, humans": 1.0,
+      "median hours open to release": 0.75,
+      "merged PRs per week, humans": -0.12,
+      "merged PRs per active author per week": 0.24,
+      "lines changed per active author per week": 0.0
+     },
+     "median hours open to release": {
+      "median hours open to merge, humans": 0.75,
+      "median hours open to merge, all PRs": 0.86,
+      "mean hours open to merge, humans": 0.78,
+      "p90 hours open to merge, humans": 0.75,
+      "median hours open to release": 1.0,
+      "merged PRs per week, humans": -0.37,
+      "merged PRs per active author per week": 0.1,
+      "lines changed per active author per week": -0.05
+     },
+     "merged PRs per week, humans": {
+      "median hours open to merge, humans": 0.24,
+      "median hours open to merge, all PRs": -0.17,
+      "mean hours open to merge, humans": -0.21,
+      "p90 hours open to merge, humans": -0.12,
+      "median hours open to release": -0.37,
+      "merged PRs per week, humans": 1.0,
+      "merged PRs per active author per week": 0.74,
+      "lines changed per active author per week": 0.69
+     },
+     "merged PRs per active author per week": {
+      "median hours open to merge, humans": 0.62,
+      "median hours open to merge, all PRs": 0.19,
+      "mean hours open to merge, humans": 0.12,
+      "p90 hours open to merge, humans": 0.24,
+      "median hours open to release": 0.1,
+      "merged PRs per week, humans": 0.74,
+      "merged PRs per active author per week": 1.0,
+      "lines changed per active author per week": 0.9
+     },
+     "lines changed per active author per week": {
+      "median hours open to merge, humans": 0.38,
+      "median hours open to merge, all PRs": 0.1,
+      "mean hours open to merge, humans": -0.17,
+      "p90 hours open to merge, humans": 0.0,
+      "median hours open to release": -0.05,
+      "merged PRs per week, humans": 0.69,
+      "merged PRs per active author per week": 0.9,
+      "lines changed per active author per week": 1.0
+     }
+    },
+    "flips": [
+     265,
+     777
+    ],
+    "clear_flips": [
+     208,
+     649
+    ],
+    "clear_share": [
+     203,
+     224
+    ],
+    "contradicted": 22,
+    "per_definition_pair": {
+     "median hours open to merge, humans | median hours open to merge, all PRs": [
+      6,
+      28
+     ],
+     "median hours open to merge, humans | mean hours open to merge, humans": [
+      8,
+      28
+     ],
+     "median hours open to merge, humans | p90 hours open to merge, humans": [
+      7,
+      28
+     ],
+     "median hours open to merge, humans | median hours open to release": [
+      6,
+      27
+     ],
+     "median hours open to merge, humans | merged PRs per week, humans": [
+      12,
+      28
+     ],
+     "median hours open to merge, humans | merged PRs per active author per week": [
+      8,
+      28
+     ],
+     "median hours open to merge, humans | lines changed per active author per week": [
+      11,
+      28
+     ],
+     "median hours open to merge, all PRs | mean hours open to merge, humans": [
+      6,
+      28
+     ],
+     "median hours open to merge, all PRs | p90 hours open to merge, humans": [
+      5,
+      28
+     ],
+     "median hours open to merge, all PRs | median hours open to release": [
+      4,
+      27
+     ],
+     "median hours open to merge, all PRs | merged PRs per week, humans": [
+      16,
+      28
+     ],
+     "median hours open to merge, all PRs | merged PRs per active author per week": [
+      12,
+      28
+     ],
+     "median hours open to merge, all PRs | lines changed per active author per week": [
+      13,
+      28
+     ],
+     "mean hours open to merge, humans | p90 hours open to merge, humans": [
+      1,
+      28
+     ],
+     "mean hours open to merge, humans | median hours open to release": [
+      5,
+      27
+     ],
+     "mean hours open to merge, humans | merged PRs per week, humans": [
+      16,
+      28
+     ],
+     "mean hours open to merge, humans | merged PRs per active author per week": [
+      12,
+      28
+     ],
+     "mean hours open to merge, humans | lines changed per active author per week": [
+      13,
+      28
+     ],
+     "p90 hours open to merge, humans | median hours open to release": [
+      6,
+      27
+     ],
+     "p90 hours open to merge, humans | merged PRs per week, humans": [
+      15,
+      28
+     ],
+     "p90 hours open to merge, humans | merged PRs per active author per week": [
+      11,
+      28
+     ],
+     "p90 hours open to merge, humans | lines changed per active author per week": [
+      12,
+      28
+     ],
+     "median hours open to release | merged PRs per week, humans": [
+      17,
+      27
+     ],
+     "median hours open to release | merged PRs per active author per week": [
+      13,
+      27
+     ],
+     "median hours open to release | lines changed per active author per week": [
+      14,
+      27
+     ],
+     "merged PRs per week, humans | merged PRs per active author per week": [
+      6,
+      28
+     ],
+     "merged PRs per week, humans | lines changed per active author per week": [
+      7,
+      28
+     ],
+     "merged PRs per active author per week | lines changed per active author per week": [
+      3,
+      28
+     ]
+    },
+    "votes": {
+     "vscode vs uv": [
+      5,
+      3
+     ],
+     "vscode vs pandas": [
+      8,
+      0
+     ],
+     "vscode vs prometheus": [
+      8,
+      0
+     ],
+     "vscode vs core": [
+      7,
+      1
+     ],
+     "vscode vs runtime": [
+      8,
+      0
+     ],
+     "vscode vs codex": [
+      4,
+      4
+     ],
+     "vscode vs sqlglot": [
+      6,
+      2
+     ],
+     "uv vs pandas": [
+      7,
+      1
+     ],
+     "uv vs prometheus": [
+      8,
+      0
+     ],
+     "uv vs core": [
+      7,
+      1
+     ],
+     "uv vs runtime": [
+      7,
+      1
+     ],
+     "uv vs codex": [
+      5,
+      3
+     ],
+     "uv vs sqlglot": [
+      6,
+      2
+     ],
+     "pandas vs prometheus": [
+      7,
+      1
+     ],
+     "pandas vs core": [
+      0,
+      8
+     ],
+     "pandas vs runtime": [
+      2,
+      5
+     ],
+     "pandas vs codex": [
+      3,
+      5
+     ],
+     "pandas vs sqlglot": [
+      3,
+      5
+     ],
+     "prometheus vs core": [
+      0,
+      8
+     ],
+     "prometheus vs runtime": [
+      2,
+      6
+     ],
+     "prometheus vs codex": [
+      2,
+      6
+     ],
+     "prometheus vs sqlglot": [
+      1,
+      7
+     ],
+     "core vs runtime": [
+      6,
+      2
+     ],
+     "core vs codex": [
+      4,
+      4
+     ],
+     "core vs sqlglot": [
+      4,
+      4
+     ],
+     "runtime vs codex": [
+      3,
+      5
+     ],
+     "runtime vs sqlglot": [
+      3,
+      5
+     ],
+     "codex vs sqlglot": [
+      5,
+      3
+     ]
+    },
+    "unanimous": 6,
+    "pairs": 28
+   },
+   "quality": {
+    "values": {
+     "merged PRs later reverted, 7 days": {
+      "vscode": 0.006852188505104181,
+      "uv": 0.0049261083743842365,
+      "pandas": 0.000777000777000777,
+      "prometheus": 0.0,
+      "core": 0.0009467455621301775,
+      "runtime": 0.0021213406873143827,
+      "codex": 0.00020048115477145148,
+      "sqlglot": 0.0
+     },
+     "merged PRs later reverted, 30 days": {
+      "vscode": 0.0071318696685778215,
+      "uv": 0.0067733990147783255,
+      "pandas": 0.000777000777000777,
+      "prometheus": 0.0,
+      "core": 0.0017751479289940828,
+      "runtime": 0.002969876962240136,
+      "codex": 0.00020048115477145148,
+      "sqlglot": 0.0
+     },
+     "merged PRs later reverted, 30 days, humans": {
+      "vscode": 0.0071068996150429374,
+      "uv": 0.009433962264150943,
+      "pandas": 0.000819672131147541,
+      "prometheus": 0.0,
+      "core": 0.0018303843807199512,
+      "runtime": 0.003389830508474576,
+      "codex": 0.007352941176470588,
+      "sqlglot": 0.0
+     },
+     "revert PRs / merged PRs": {
+      "vscode": 0.005453782687735981,
+      "uv": 0.009236453201970444,
+      "pandas": 0.000777000777000777,
+      "prometheus": 0.0,
+      "core": 0.0022485207100591716,
+      "runtime": 0.004666949512091642,
+      "codex": 0.0006014434643143544,
+      "sqlglot": 0.0
+     },
+     "reverted lines / merged lines, 30 days": {
+      "vscode": 0.012457840188882336,
+      "uv": 0.002829838026738808,
+      "pandas": 0.00030963018687901945,
+      "prometheus": 0.0,
+      "core": 0.003711939689599099,
+      "runtime": 0.00118422255507971,
+      "codex": 0.00014911481886653585,
+      "sqlglot": 0.0
+     },
+     "reverted or named as a regression, 30 days": {
+      "vscode": 0.019997203188365262,
+      "uv": 0.009236453201970444,
+      "pandas": 0.001554001554001554,
+      "prometheus": 0.0039603960396039604,
+      "core": 0.004615384615384616,
+      "runtime": 0.009333899024183284,
+      "codex": 0.0010024057738572574,
+      "sqlglot": 0.008389261744966443
+     },
+     "reverts per week": {
+      "vscode": 2.902439024390244,
+      "uv": 0.6260162601626016,
+      "pandas": 0.056910569105691054,
+      "prometheus": 0.0,
+      "core": 0.8536585365853658,
+      "runtime": 0.39837398373983735,
+      "codex": 0.056910569105691054,
+      "sqlglot": 0.0
+     },
+     "files touched again by a fix, 14 days": {
+      "vscode": 0.5087400363585513,
+      "uv": 0.10652709359605911,
+      "pandas": 0.11499611499611499,
+      "prometheus": 0.06930693069306931,
+      "core": 0.1021301775147929,
+      "runtime": 0.2227407721680102,
+      "codex": 0.1413392141138733,
+      "sqlglot": 0.27684563758389263
+     }
+    },
+    "rank": {
+     "merged PRs later reverted, 7 days": [
+      "prometheus",
+      "sqlglot",
+      "codex",
+      "pandas",
+      "core",
+      "runtime",
+      "uv",
+      "vscode"
+     ],
+     "merged PRs later reverted, 30 days": [
+      "prometheus",
+      "sqlglot",
+      "codex",
+      "pandas",
+      "core",
+      "runtime",
+      "uv",
+      "vscode"
+     ],
+     "merged PRs later reverted, 30 days, humans": [
+      "prometheus",
+      "sqlglot",
+      "pandas",
+      "core",
+      "runtime",
+      "vscode",
+      "codex",
+      "uv"
+     ],
+     "revert PRs / merged PRs": [
+      "prometheus",
+      "sqlglot",
+      "codex",
+      "pandas",
+      "core",
+      "runtime",
+      "vscode",
+      "uv"
+     ],
+     "reverted lines / merged lines, 30 days": [
+      "prometheus",
+      "sqlglot",
+      "codex",
+      "pandas",
+      "runtime",
+      "uv",
+      "core",
+      "vscode"
+     ],
+     "reverted or named as a regression, 30 days": [
+      "codex",
+      "pandas",
+      "prometheus",
+      "core",
+      "sqlglot",
+      "uv",
+      "runtime",
+      "vscode"
+     ],
+     "reverts per week": [
+      "prometheus",
+      "sqlglot",
+      "pandas",
+      "codex",
+      "runtime",
+      "uv",
+      "core",
+      "vscode"
+     ],
+     "files touched again by a fix, 14 days": [
+      "prometheus",
+      "core",
+      "uv",
+      "pandas",
+      "codex",
+      "runtime",
+      "sqlglot",
+      "vscode"
+     ]
+    },
+    "spearman": {
+     "merged PRs later reverted, 7 days": {
+      "merged PRs later reverted, 7 days": 1.0,
+      "merged PRs later reverted, 30 days": 1.0,
+      "merged PRs later reverted, 30 days, humans": 0.71,
+      "revert PRs / merged PRs": 0.98,
+      "reverted lines / merged lines, 30 days": 0.93,
+      "reverted or named as a regression, 30 days": 0.69,
+      "reverts per week": 0.92,
+      "files touched again by a fix, 14 days": 0.29
+     },
+     "merged PRs later reverted, 30 days": {
+      "merged PRs later reverted, 7 days": 1.0,
+      "merged PRs later reverted, 30 days": 1.0,
+      "merged PRs later reverted, 30 days, humans": 0.71,
+      "revert PRs / merged PRs": 0.98,
+      "reverted lines / merged lines, 30 days": 0.93,
+      "reverted or named as a regression, 30 days": 0.69,
+      "reverts per week": 0.92,
+      "files touched again by a fix, 14 days": 0.29
+     },
+     "merged PRs later reverted, 30 days, humans": {
+      "merged PRs later reverted, 7 days": 0.71,
+      "merged PRs later reverted, 30 days": 0.71,
+      "merged PRs later reverted, 30 days, humans": 1.0,
+      "revert PRs / merged PRs": 0.76,
+      "reverted lines / merged lines, 30 days": 0.59,
+      "reverted or named as a regression, 30 days": 0.24,
+      "reverts per week": 0.64,
+      "files touched again by a fix, 14 days": 0.17
+     },
+     "revert PRs / merged PRs": {
+      "merged PRs later reverted, 7 days": 0.98,
+      "merged PRs later reverted, 30 days": 0.98,
+      "merged PRs later reverted, 30 days, humans": 0.76,
+      "revert PRs / merged PRs": 1.0,
+      "reverted lines / merged lines, 30 days": 0.88,
+      "reverted or named as a regression, 30 days": 0.65,
+      "reverts per week": 0.87,
+      "files touched again by a fix, 14 days": 0.17
+     },
+     "reverted lines / merged lines, 30 days": {
+      "merged PRs later reverted, 7 days": 0.93,
+      "merged PRs later reverted, 30 days": 0.93,
+      "merged PRs later reverted, 30 days, humans": 0.59,
+      "revert PRs / merged PRs": 0.88,
+      "reverted lines / merged lines, 30 days": 1.0,
+      "reverted or named as a regression, 30 days": 0.57,
+      "reverts per week": 0.99,
+      "files touched again by a fix, 14 days": 0.17
+     },
+     "reverted or named as a regression, 30 days": {
+      "merged PRs later reverted, 7 days": 0.69,
+      "merged PRs later reverted, 30 days": 0.69,
+      "merged PRs later reverted, 30 days, humans": 0.24,
+      "revert PRs / merged PRs": 0.65,
+      "reverted lines / merged lines, 30 days": 0.57,
+      "reverted or named as a regression, 30 days": 1.0,
+      "reverts per week": 0.57,
+      "files touched again by a fix, 14 days": 0.5
+     },
+     "reverts per week": {
+      "merged PRs later reverted, 7 days": 0.92,
+      "merged PRs later reverted, 30 days": 0.92,
+      "merged PRs later reverted, 30 days, humans": 0.64,
+      "revert PRs / merged PRs": 0.87,
+      "reverted lines / merged lines, 30 days": 0.99,
+      "reverted or named as a regression, 30 days": 0.57,
+      "reverts per week": 1.0,
+      "files touched again by a fix, 14 days": 0.18
+     },
+     "files touched again by a fix, 14 days": {
+      "merged PRs later reverted, 7 days": 0.29,
+      "merged PRs later reverted, 30 days": 0.29,
+      "merged PRs later reverted, 30 days, humans": 0.17,
+      "revert PRs / merged PRs": 0.17,
+      "reverted lines / merged lines, 30 days": 0.17,
+      "reverted or named as a regression, 30 days": 0.5,
+      "reverts per week": 0.18,
+      "files touched again by a fix, 14 days": 1.0
+     }
+    },
+    "flips": [
+     169,
+     750
+    ],
+    "clear_flips": [
+     18,
+     226
+    ],
+    "clear_share": [
+     109,
+     224
+    ],
+    "contradicted": 6,
+    "per_definition_pair": {
+     "merged PRs later reverted, 7 days | merged PRs later reverted, 30 days": [
+      0,
+      27
+     ],
+     "merged PRs later reverted, 7 days | merged PRs later reverted, 30 days, humans": [
+      5,
+      27
+     ],
+     "merged PRs later reverted, 7 days | revert PRs / merged PRs": [
+      1,
+      27
+     ],
+     "merged PRs later reverted, 7 days | reverted lines / merged lines, 30 days": [
+      2,
+      27
+     ],
+     "merged PRs later reverted, 7 days | reverted or named as a regression, 30 days": [
+      6,
+      27
+     ],
+     "merged PRs later reverted, 7 days | reverts per week": [
+      2,
+      26
+     ],
+     "merged PRs later reverted, 7 days | files touched again by a fix, 14 days": [
+      11,
+      27
+     ],
+     "merged PRs later reverted, 30 days | merged PRs later reverted, 30 days, humans": [
+      5,
+      27
+     ],
+     "merged PRs later reverted, 30 days | revert PRs / merged PRs": [
+      1,
+      27
+     ],
+     "merged PRs later reverted, 30 days | reverted lines / merged lines, 30 days": [
+      2,
+      27
+     ],
+     "merged PRs later reverted, 30 days | reverted or named as a regression, 30 days": [
+      6,
+      27
+     ],
+     "merged PRs later reverted, 30 days | reverts per week": [
+      2,
+      26
+     ],
+     "merged PRs later reverted, 30 days | files touched again by a fix, 14 days": [
+      11,
+      27
+     ],
+     "merged PRs later reverted, 30 days, humans | revert PRs / merged PRs": [
+      4,
+      27
+     ],
+     "merged PRs later reverted, 30 days, humans | reverted lines / merged lines, 30 days": [
+      7,
+      27
+     ],
+     "merged PRs later reverted, 30 days, humans | reverted or named as a regression, 30 days": [
+      11,
+      27
+     ],
+     "merged PRs later reverted, 30 days, humans | reverts per week": [
+      6,
+      26
+     ],
+     "merged PRs later reverted, 30 days, humans | files touched again by a fix, 14 days": [
+      12,
+      27
+     ],
+     "revert PRs / merged PRs | reverted lines / merged lines, 30 days": [
+      3,
+      27
+     ],
+     "revert PRs / merged PRs | reverted or named as a regression, 30 days": [
+      7,
+      27
+     ],
+     "revert PRs / merged PRs | reverts per week": [
+      3,
+      26
+     ],
+     "revert PRs / merged PRs | files touched again by a fix, 14 days": [
+      12,
+      27
+     ],
+     "reverted lines / merged lines, 30 days | reverted or named as a regression, 30 days": [
+      8,
+      27
+     ],
+     "reverted lines / merged lines, 30 days | reverts per week": [
+      0,
+      26
+     ],
+     "reverted lines / merged lines, 30 days | files touched again by a fix, 14 days": [
+      13,
+      27
+     ],
+     "reverted or named as a regression, 30 days | reverts per week": [
+      8,
+      26
+     ],
+     "reverted or named as a regression, 30 days | files touched again by a fix, 14 days": [
+      9,
+      28
+     ],
+     "reverts per week | files touched again by a fix, 14 days": [
+      12,
+      26
+     ]
+    },
+    "votes": {
+     "vscode vs uv": [
+      2,
+      6
+     ],
+     "vscode vs pandas": [
+      0,
+      8
+     ],
+     "vscode vs prometheus": [
+      0,
+      8
+     ],
+     "vscode vs core": [
+      0,
+      8
+     ],
+     "vscode vs runtime": [
+      0,
+      8
+     ],
+     "vscode vs codex": [
+      1,
+      7
+     ],
+     "vscode vs sqlglot": [
+      0,
+      8
+     ],
+     "uv vs pandas": [
+      1,
+      7
+     ],
+     "uv vs prometheus": [
+      0,
+      8
+     ],
+     "uv vs core": [
+      2,
+      6
+     ],
+     "uv vs runtime": [
+      2,
+      6
+     ],
+     "uv vs codex": [
+      1,
+      7
+     ],
+     "uv vs sqlglot": [
+      1,
+      7
+     ],
+     "pandas vs prometheus": [
+      1,
+      7
+     ],
+     "pandas vs core": [
+      7,
+      1
+     ],
+     "pandas vs runtime": [
+      8,
+      0
+     ],
+     "pandas vs codex": [
+      2,
+      5
+     ],
+     "pandas vs sqlglot": [
+      2,
+      6
+     ],
+     "prometheus vs core": [
+      8,
+      0
+     ],
+     "prometheus vs runtime": [
+      8,
+      0
+     ],
+     "prometheus vs codex": [
+      7,
+      1
+     ],
+     "prometheus vs sqlglot": [
+      2,
+      0
+     ],
+     "core vs runtime": [
+      6,
+      2
+     ],
+     "core vs codex": [
+      2,
+      6
+     ],
+     "core vs sqlglot": [
+      2,
+      6
+     ],
+     "runtime vs codex": [
+      1,
+      7
+     ],
+     "runtime vs sqlglot": [
+      1,
+      7
+     ],
+     "codex vs sqlglot": [
+      2,
+      6
+     ]
+    },
+    "unanimous": 10,
+    "pairs": 28
+   }
+  }
+ },
+ "halves": {
+  "vscode": {
+   "speed": {
+    "median hours open to merge, humans": {
+     "first": 2.2664,
+     "second": 2.2778,
+     "direction": -1,
+     "clear": 0
+    },
+    "median hours open to merge, all PRs": {
+     "first": 2.4778,
+     "second": 2.3872,
+     "direction": 1,
+     "clear": 0
+    },
+    "mean hours open to merge, humans": {
+     "first": 23.5239,
+     "second": 29.4251,
+     "direction": -1,
+     "clear": -1
+    },
+    "p90 hours open to merge, humans": {
+     "first": 44.4674,
+     "second": 52.6403,
+     "direction": -1,
+     "clear": 0
+    },
+    "median hours open to release": {
+     "first": 145.55,
+     "second": 149.395,
+     "direction": -1,
+     "clear": -1
+    },
+    "merged PRs per week, humans": {
+     "first": 330.4677,
+     "second": 449.4918,
+     "direction": 1,
+     "clear": 1
+    },
+    "merged PRs per active author per week": {
+     "first": 2.777,
+     "second": 3.6249,
+     "direction": 1,
+     "clear": 1
+    },
+    "lines changed per active author per week": {
+     "first": 1284.8283,
+     "second": 2247.2517,
+     "direction": 1,
+     "clear": 1
+    }
+   },
+   "quality": {
+    "merged PRs later reverted, 7 days": {
+     "first": 0.0083,
+     "second": 0.0057,
+     "direction": 1,
+     "clear": 0
+    },
+    "merged PRs later reverted, 30 days": {
+     "first": 0.0089,
+     "second": 0.0057,
+     "direction": 1,
+     "clear": 0
+    },
+    "merged PRs later reverted, 30 days, humans": {
+     "first": 0.009,
+     "second": 0.0057,
+     "direction": 1,
+     "clear": 0
+    },
+    "revert PRs / merged PRs": {
+     "first": 0.0067,
+     "second": 0.0045,
+     "direction": 1,
+     "clear": 0
+    },
+    "reverted lines / merged lines, 30 days": {
+     "first": 0.0078,
+     "second": 0.015,
+     "direction": -1,
+     "clear": 0
+    },
+    "reverted or named as a regression, 30 days": {
+     "first": 0.0182,
+     "second": 0.0214,
+     "direction": -1,
+     "clear": 0
+    },
+    "reverts per week": {
+     "first": 3.1613,
+     "second": 2.6393,
+     "direction": 1,
+     "clear": 0
+    },
+    "files touched again by a fix, 14 days": {
+     "first": 0.5046,
+     "second": 0.5119,
+     "direction": -1,
+     "clear": 0
+    }
+   }
+  },
+  "uv": {
+   "speed": {
+    "median hours open to merge, humans": {
+     "first": 1.621,
+     "second": 1.7243,
+     "direction": -1,
+     "clear": 0
+    },
+    "median hours open to merge, all PRs": {
+     "first": 1.5917,
+     "second": 1.0747,
+     "direction": 1,
+     "clear": 1
+    },
+    "mean hours open to merge, humans": {
+     "first": 36.696,
+     "second": 34.2241,
+     "direction": 1,
+     "clear": 0
+    },
+    "p90 hours open to merge, humans": {
+     "first": 71.6613,
+     "second": 96.1118,
+     "direction": -1,
+     "clear": 0
+    },
+    "median hours open to release": {
+     "first": 65.5554,
+     "second": 51.1817,
+     "direction": 1,
+     "clear": 0
+    },
+    "merged PRs per week, humans": {
+     "first": 53.0645,
+     "second": 56.918,
+     "direction": 1,
+     "clear": 0
+    },
+    "merged PRs per active author per week": {
+     "first": 1.3964,
+     "second": 1.6262,
+     "direction": 1,
+     "clear": 0
+    },
+    "lines changed per active author per week": {
+     "first": 600.556,
+     "second": 412.8,
+     "direction": -1,
+     "clear": 0
+    }
+   },
+   "quality": {
+    "merged PRs later reverted, 7 days": {
+     "first": 0.0065,
+     "second": 0.0035,
+     "direction": 1,
+     "clear": 0
+    },
+    "merged PRs later reverted, 30 days": {
+     "first": 0.0077,
+     "second": 0.0059,
+     "direction": 1,
+     "clear": 0
+    },
+    "merged PRs later reverted, 30 days, humans": {
+     "first": 0.0108,
+     "second": 0.0081,
+     "direction": 1,
+     "clear": 0
+    },
+    "revert PRs / merged PRs": {
+     "first": 0.009,
+     "second": 0.0094,
+     "direction": -1,
+     "clear": 0
+    },
+    "reverted lines / merged lines, 30 days": {
+     "first": 0.0015,
+     "second": 0.004,
+     "direction": -1,
+     "clear": 0
+    },
+    "reverted or named as a regression, 30 days": {
+     "first": 0.0103,
+     "second": 0.0082,
+     "direction": 1,
+     "clear": 0
+    },
+    "reverts per week": {
+     "first": 0.6774,
+     "second": 0.5738,
+     "direction": 1,
+     "clear": 0
+    },
+    "files touched again by a fix, 14 days": {
+     "first": 0.1355,
+     "second": 0.0801,
+     "direction": 1,
+     "clear": 1
+    }
+   }
+  },
+  "pandas": {
+   "speed": {
+    "median hours open to merge, humans": {
+     "first": 34.2067,
+     "second": 26.2389,
+     "direction": 1,
+     "clear": 0
+    },
+    "median hours open to merge, all PRs": {
+     "first": 27.3897,
+     "second": 25.9431,
+     "direction": 1,
+     "clear": 0
+    },
+    "mean hours open to merge, humans": {
+     "first": 119.2491,
+     "second": 128.4858,
+     "direction": -1,
+     "clear": 0
+    },
+    "p90 hours open to merge, humans": {
+     "first": 395.5318,
+     "second": 398.4286,
+     "direction": -1,
+     "clear": 0
+    },
+    "median hours open to release": {
+     "first": 1176.0,
+     "second": 1176.0,
+     "direction": 0,
+     "clear": 0
+    },
+    "merged PRs per week, humans": {
+     "first": 49.1129,
+     "second": 102.8197,
+     "direction": 1,
+     "clear": 1
+    },
+    "merged PRs per active author per week": {
+     "first": 0.8324,
+     "second": 0.9982,
+     "direction": 1,
+     "clear": 0
+    },
+    "lines changed per active author per week": {
+     "first": 425.8499,
+     "second": 92.1353,
+     "direction": -1,
+     "clear": -1
+    }
+   },
+   "quality": {
+    "merged PRs later reverted, 7 days": {
+     "first": 0.0,
+     "second": 0.0012,
+     "direction": -1,
+     "clear": 0
+    },
+    "merged PRs later reverted, 30 days": {
+     "first": 0.0,
+     "second": 0.0012,
+     "direction": -1,
+     "clear": 0
+    },
+    "merged PRs later reverted, 30 days, humans": {
+     "first": 0.0,
+     "second": 0.0012,
+     "direction": -1,
+     "clear": 0
+    },
+    "revert PRs / merged PRs": {
+     "first": 0.0,
+     "second": 0.0012,
+     "direction": -1,
+     "clear": 0
+    },
+    "reverted lines / merged lines, 30 days": {
+     "first": 0.0,
+     "second": 0.0009,
+     "direction": -1,
+     "clear": 0
+    },
+    "reverted or named as a regression, 30 days": {
+     "first": 0.0023,
+     "second": 0.0012,
+     "direction": 1,
+     "clear": 0
+    },
+    "reverts per week": {
+     "first": 0.0,
+     "second": 0.1148,
+     "direction": -1,
+     "clear": 0
+    },
+    "files touched again by a fix, 14 days": {
+     "first": 0.1494,
+     "second": 0.0974,
+     "direction": 1,
+     "clear": 1
+    }
+   }
+  },
+  "prometheus": {
+   "speed": {
+    "median hours open to merge, humans": {
+     "first": 54.0947,
+     "second": 83.0332,
+     "direction": -1,
+     "clear": 0
+    },
+    "median hours open to merge, all PRs": {
+     "first": 61.525,
+     "second": 25.4117,
+     "direction": 1,
+     "clear": 1
+    },
+    "mean hours open to merge, humans": {
+     "first": 154.567,
+     "second": 191.6596,
+     "direction": -1,
+     "clear": 0
+    },
+    "p90 hours open to merge, humans": {
+     "first": 482.4817,
+     "second": 583.7221,
+     "direction": -1,
+     "clear": 0
+    },
+    "median hours open to release": {
+     "first": 1054.4753,
+     "second": 1076.0807,
+     "direction": -1,
+     "clear": 0
+    },
+    "merged PRs per week, humans": {
+     "first": 20.4355,
+     "second": 23.4098,
+     "direction": 1,
+     "clear": 1
+    },
+    "merged PRs per active author per week": {
+     "first": 0.2799,
+     "second": 0.3297,
+     "direction": 1,
+     "clear": 1
+    },
+    "lines changed per active author per week": {
+     "first": 46.4017,
+     "second": 134.2187,
+     "direction": 1,
+     "clear": 1
+    }
+   },
+   "quality": {
+    "merged PRs later reverted, 7 days": {
+     "first": 0.0,
+     "second": 0.0,
+     "direction": 0,
+     "clear": 0
+    },
+    "merged PRs later reverted, 30 days": {
+     "first": 0.0,
+     "second": 0.0,
+     "direction": 0,
+     "clear": 0
+    },
+    "merged PRs later reverted, 30 days, humans": {
+     "first": 0.0,
+     "second": 0.0,
+     "direction": 0,
+     "clear": 0
+    },
+    "revert PRs / merged PRs": {
+     "first": 0.0,
+     "second": 0.0,
+     "direction": 0,
+     "clear": 0
+    },
+    "reverted lines / merged lines, 30 days": {
+     "first": 0.0,
+     "second": 0.0,
+     "direction": 0,
+     "clear": 0
+    },
+    "reverted or named as a regression, 30 days": {
+     "first": 0.0095,
+     "second": 0.0,
+     "direction": 1,
+     "clear": 0
+    },
+    "reverts per week": {
+     "first": 0.0,
+     "second": 0.0,
+     "direction": 0,
+     "clear": 0
+    },
+    "files touched again by a fix, 14 days": {
+     "first": 0.0758,
+     "second": 0.0646,
+     "direction": 1,
+     "clear": 0
+    }
+   }
+  },
+  "core": {
+   "speed": {
+    "median hours open to merge, humans": {
+     "first": 9.0086,
+     "second": 4.8233,
+     "direction": 1,
+     "clear": 1
+    },
+    "median hours open to merge, all PRs": {
+     "first": 8.4331,
+     "second": 4.7439,
+     "direction": 1,
+     "clear": 1
+    },
+    "mean hours open to merge, humans": {
+     "first": 86.1631,
+     "second": 65.1055,
+     "direction": 1,
+     "clear": 1
+    },
+    "p90 hours open to merge, humans": {
+     "first": 276.4198,
+     "second": 179.4035,
+     "direction": 1,
+     "clear": 1
+    },
+    "median hours open to release": {
+     "first": 653.579,
+     "second": 550.4482,
+     "direction": 1,
+     "clear": 1
+    },
+    "merged PRs per week, humans": {
+     "first": 334.4194,
+     "second": 647.6721,
+     "direction": 1,
+     "clear": 1
+    },
+    "merged PRs per active author per week": {
+     "first": 0.8,
+     "second": 1.0741,
+     "direction": 1,
+     "clear": 1
+    },
+    "lines changed per active author per week": {
+     "first": 145.3151,
+     "second": 268.1274,
+     "direction": 1,
+     "clear": 1
+    }
+   },
+   "quality": {
+    "merged PRs later reverted, 7 days": {
+     "first": 0.0007,
+     "second": 0.0011,
+     "direction": -1,
+     "clear": 0
+    },
+    "merged PRs later reverted, 30 days": {
+     "first": 0.001,
+     "second": 0.0022,
+     "direction": -1,
+     "clear": 0
+    },
+    "merged PRs later reverted, 30 days, humans": {
+     "first": 0.0011,
+     "second": 0.0022,
+     "direction": -1,
+     "clear": 0
+    },
+    "revert PRs / merged PRs": {
+     "first": 0.0017,
+     "second": 0.0025,
+     "direction": -1,
+     "clear": 0
+    },
+    "reverted lines / merged lines, 30 days": {
+     "first": 0.0004,
+     "second": 0.0049,
+     "direction": -1,
+     "clear": 0
+    },
+    "reverted or named as a regression, 30 days": {
+     "first": 0.0048,
+     "second": 0.0045,
+     "direction": 1,
+     "clear": 0
+    },
+    "reverts per week": {
+     "first": 0.3387,
+     "second": 1.377,
+     "direction": -1,
+     "clear": -1
+    },
+    "files touched again by a fix, 14 days": {
+     "first": 0.0854,
+     "second": 0.1108,
+     "direction": -1,
+     "clear": -1
+    }
+   }
+  },
+  "runtime": {
+   "speed": {
+    "median hours open to merge, humans": {
+     "first": 40.795,
+     "second": 36.4356,
+     "direction": 1,
+     "clear": 0
+    },
+    "median hours open to merge, all PRs": {
+     "first": 41.4011,
+     "second": 38.1539,
+     "direction": 1,
+     "clear": 0
+    },
+    "mean hours open to merge, humans": {
+     "first": 120.5132,
+     "second": 116.2417,
+     "direction": 1,
+     "clear": 0
+    },
+    "p90 hours open to merge, humans": {
+     "first": 333.3519,
+     "second": 336.8905,
+     "direction": -1,
+     "clear": 0
+    },
+    "median hours open to release": {
+     "first": 1176.0,
+     "second": 1176.0,
+     "direction": 0,
+     "clear": 0
+    },
+    "merged PRs per week, humans": {
+     "first": 120.3548,
+     "second": 131.0492,
+     "direction": 1,
+     "clear": 1
+    },
+    "merged PRs per active author per week": {
+     "first": 0.8982,
+     "second": 0.9928,
+     "direction": 1,
+     "clear": 1
+    },
+    "lines changed per active author per week": {
+     "first": 363.39,
+     "second": 374.2157,
+     "direction": 1,
+     "clear": 0
+    }
+   },
+   "quality": {
+    "merged PRs later reverted, 7 days": {
+     "first": 0.0017,
+     "second": 0.0025,
+     "direction": -1,
+     "clear": 0
+    },
+    "merged PRs later reverted, 30 days": {
+     "first": 0.0034,
+     "second": 0.0025,
+     "direction": 1,
+     "clear": 0
+    },
+    "merged PRs later reverted, 30 days, humans": {
+     "first": 0.004,
+     "second": 0.0028,
+     "direction": 1,
+     "clear": 0
+    },
+    "revert PRs / merged PRs": {
+     "first": 0.0051,
+     "second": 0.0042,
+     "direction": 1,
+     "clear": 0
+    },
+    "reverted lines / merged lines, 30 days": {
+     "first": 0.0005,
+     "second": 0.0019,
+     "direction": -1,
+     "clear": 0
+    },
+    "reverted or named as a regression, 30 days": {
+     "first": 0.0093,
+     "second": 0.0093,
+     "direction": -1,
+     "clear": 0
+    },
+    "reverts per week": {
+     "first": 0.4516,
+     "second": 0.3443,
+     "direction": 1,
+     "clear": 0
+    },
+    "files touched again by a fix, 14 days": {
+     "first": 0.212,
+     "second": 0.2334,
+     "direction": -1,
+     "clear": 0
+    }
+   }
+  },
+  "codex": {
+   "speed": {
+    "median hours open to merge, humans": {
+     "first": null,
+     "second": null,
+     "direction": null,
+     "clear": null
+    },
+    "median hours open to merge, all PRs": {
+     "first": null,
+     "second": null,
+     "direction": null,
+     "clear": null
+    },
+    "mean hours open to merge, humans": {
+     "first": null,
+     "second": null,
+     "direction": null,
+     "clear": null
+    },
+    "p90 hours open to merge, humans": {
+     "first": null,
+     "second": null,
+     "direction": null,
+     "clear": null
+    },
+    "median hours open to release": {
+     "first": null,
+     "second": null,
+     "direction": null,
+     "clear": null
+    },
+    "merged PRs per week, humans": {
+     "first": null,
+     "second": null,
+     "direction": null,
+     "clear": null
+    },
+    "merged PRs per active author per week": {
+     "first": null,
+     "second": null,
+     "direction": null,
+     "clear": null
+    },
+    "lines changed per active author per week": {
+     "first": null,
+     "second": null,
+     "direction": null,
+     "clear": null
+    }
+   },
+   "quality": {
+    "merged PRs later reverted, 7 days": {
+     "first": null,
+     "second": null,
+     "direction": null,
+     "clear": null
+    },
+    "merged PRs later reverted, 30 days": {
+     "first": null,
+     "second": null,
+     "direction": null,
+     "clear": null
+    },
+    "merged PRs later reverted, 30 days, humans": {
+     "first": null,
+     "second": null,
+     "direction": null,
+     "clear": null
+    },
+    "revert PRs / merged PRs": {
+     "first": null,
+     "second": null,
+     "direction": null,
+     "clear": null
+    },
+    "reverted lines / merged lines, 30 days": {
+     "first": null,
+     "second": null,
+     "direction": null,
+     "clear": null
+    },
+    "reverted or named as a regression, 30 days": {
+     "first": null,
+     "second": null,
+     "direction": null,
+     "clear": null
+    },
+    "reverts per week": {
+     "first": null,
+     "second": null,
+     "direction": null,
+     "clear": null
+    },
+    "files touched again by a fix, 14 days": {
+     "first": null,
+     "second": null,
+     "direction": null,
+     "clear": null
+    }
+   }
+  },
+  "sqlglot": {
+   "speed": {
+    "median hours open to merge, humans": {
+     "first": 7.5597,
+     "second": 5.0183,
+     "direction": 1,
+     "clear": 0
+    },
+    "median hours open to merge, all PRs": {
+     "first": 7.5597,
+     "second": 5.0183,
+     "direction": 1,
+     "clear": 0
+    },
+    "mean hours open to merge, humans": {
+     "first": 22.9825,
+     "second": 17.9119,
+     "direction": 1,
+     "clear": 0
+    },
+    "p90 hours open to merge, humans": {
+     "first": 67.0433,
+     "second": 48.48,
+     "direction": 1,
+     "clear": 1
+    },
+    "median hours open to release": {
+     "first": 144.3036,
+     "second": 76.3708,
+     "direction": 1,
+     "clear": 1
+    },
+    "merged PRs per week, humans": {
+     "first": 30.5968,
+     "second": 37.2951,
+     "direction": 1,
+     "clear": 1
+    },
+    "merged PRs per active author per week": {
+     "first": 0.5563,
+     "second": 0.4721,
+     "direction": -1,
+     "clear": 0
+    },
+    "lines changed per active author per week": {
+     "first": 27.4457,
+     "second": 28.6101,
+     "direction": 1,
+     "clear": 0
+    }
+   },
+   "quality": {
+    "merged PRs later reverted, 7 days": {
+     "first": 0.0,
+     "second": 0.0,
+     "direction": 0,
+     "clear": 0
+    },
+    "merged PRs later reverted, 30 days": {
+     "first": 0.0,
+     "second": 0.0,
+     "direction": 0,
+     "clear": 0
+    },
+    "merged PRs later reverted, 30 days, humans": {
+     "first": 0.0,
+     "second": 0.0,
+     "direction": 0,
+     "clear": 0
+    },
+    "revert PRs / merged PRs": {
+     "first": 0.0,
+     "second": 0.0,
+     "direction": 0,
+     "clear": 0
+    },
+    "reverted lines / merged lines, 30 days": {
+     "first": 0.0,
+     "second": 0.0,
+     "direction": 0,
+     "clear": 0
+    },
+    "reverted or named as a regression, 30 days": {
+     "first": 0.0074,
+     "second": 0.0092,
+     "direction": -1,
+     "clear": 0
+    },
+    "reverts per week": {
+     "first": 0.0,
+     "second": 0.0,
+     "direction": 0,
+     "clear": 0
+    },
+    "files touched again by a fix, 14 days": {
+     "first": 0.2325,
+     "second": 0.3138,
+     "direction": -1,
+     "clear": -1
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,13 @@
+id: cr14
+title: One payment for everything owed
+facts:
+  - {id: F1, kind: ticket, text: "The payment reduces what the member owes, across several fines."}
+  - {id: F2, kind: requester, text: "The oldest fine is paid off first, then the next."}
+  - {id: F3, kind: requester, text: "Paying more than the member owes is refused with 409, and nothing is taken."}
+  - {id: F4, kind: requester, text: "The smallest payment is 100 cents, unless it clears the whole balance. Smaller is refused with 409."}
+  - {id: F5, kind: requester, text: "The till sometimes sends a payment twice. The same receipt_no again takes nothing and gives the same answer as the first time."}
+  - {id: F6, kind: requester, text: "receipt_no is required: without it, or with a blank one, it's a 400."}
+  - {id: F7, kind: requester, text: "The member gets a message with the amount paid and what is still owed, written like $5.00."}
+  - {id: F8, kind: policy, text: "Only staff can take payments: 403."}
+  - {id: F9, kind: policy, text: "It is written to the audit log."}
+  - {id: F10, kind: policy, text: "An amount that is zero, negative or not an integer is a 400."}

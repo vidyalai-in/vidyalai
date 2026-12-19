@@ -1,0 +1,12 @@
+id: cr16
+title: Which titles need more copies
+facts:
+  - {id: F1, kind: ticket, text: "Titles with people waiting are listed, with how many are waiting and how many copies we have."}
+  - {id: F2, kind: requester, text: "A title is listed only when more than 3 people are waiting per copy."}
+  - {id: F3, kind: requester, text: "A title with people waiting and no copies at all is always listed."}
+  - {id: F4, kind: requester, text: "Missing copies don't count as copies."}
+  - {id: F5, kind: requester, text: "buy is enough to bring it down to 3 people per copy."}
+  - {id: F6, kind: requester, text: "The titles with the most people waiting per copy come first; those with no copies come before all others."}
+  - {id: F7, kind: requester, text: "Holds placed more than 180 days ago are ignored."}
+  - {id: F8, kind: policy, text: "One catalogue request, and null titles when the catalogue is down."}
+  - {id: F9, kind: policy, text: "Only staff can see it, and the answer has the standard list shape."}

@@ -1,0 +1,225 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..3c89fb5 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -91,6 +91,13 @@ def routes(router, ctx):
+         require_self_or_staff(caller(request), id)
+         return {**members.get(ctx, id), "balance_cents": fines.balance_cents(ctx, id)}
+ 
++    def extend_member(request, id):
++        who = caller(request)
++        require_staff(who)
++        member = members.extend(ctx, id)
++        audit.record(ctx, who.staff_id, "member.extend", "member", id, request.json().get("reason"))
++        return member
++
+     def add_copy(request):
+         require_staff(caller(request))
+         return Response(201, copies.add(ctx, request.json().get("work_id")))
+@@ -169,6 +176,7 @@ def routes(router, ctx):
+     router.add("GET", "/members/{id}/loans", member_loans)
+     router.add("GET", "/members/{id}/holds", member_holds)
+     router.add("GET", "/members/{id}/fines", member_fines)
++    router.add("POST", "/members/{id}/extend", extend_member)
+     router.add("POST", "/copies", add_copy)
+     router.add("GET", "/copies/{id}", show_copy)
+     router.add("POST", "/loans", borrow)
+diff --git a/lendline/config.py b/lendline/config.py
+index 803c85a..7fae55a 100644
+--- a/lendline/config.py
++++ b/lendline/config.py
+@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
+ 
+ @dataclass
+ class Config:
++    membership_months: int = 12
+     loan_days: int = 21
+     max_loans: int = 10
+     max_holds: int = 8
+diff --git a/lendline/holds.py b/lendline/holds.py
+index 6e99678..4aba417 100644
+--- a/lendline/holds.py
++++ b/lendline/holds.py
+@@ -18,7 +18,7 @@ def for_member(ctx, member_id):
+ 
+ 
+ def place(ctx, member_id, work_id):
+-    members.get(ctx, member_id)
++    members.require_active(ctx, member_id)
+     if not work_id:
+         raise bad_request("work_id is required.")
+     mine = for_member(ctx, member_id)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..eab6861 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -23,7 +23,7 @@ def count_open(ctx, member_id):
+ 
+ 
+ def borrow(ctx, member_id, copy_id):
+-    members.get(ctx, member_id)
++    members.require_active(ctx, member_id)
+     copy = copies.get(ctx, copy_id)
+     if fines.balance_cents(ctx, member_id) >= ctx.config.block_at_cents:
+         raise refused("fines_owed", "Pay what you owe before borrowing more.")
+diff --git a/lendline/members.py b/lendline/members.py
+index eedd779..e701b08 100644
+--- a/lendline/members.py
++++ b/lendline/members.py
+@@ -1,12 +1,24 @@
++import calendar
++from datetime import date
++
+ from .db import insert, one
+-from .errors import bad_request, not_found
++from .errors import bad_request, not_found, refused
++
++
++def add_months(day, months):
++    """Same day of the month, `months` later. A day that doesn't exist then (29 Feb) becomes the month's last day."""
++    index = day.month - 1 + months
++    year, month = day.year + index // 12, index % 12 + 1
++    return date(year, month, min(day.day, calendar.monthrange(year, month)[1]))
+ 
+ 
+ def add(ctx, name, email, card_number):
+     if not (name and email and card_number):
+         raise bad_request("name, email and card_number are required.")
++    today = ctx.clock.today()
+     id_ = insert(ctx.db, "members", name=name, email=email, card_number=card_number,
+-                 joined_on=ctx.clock.today().isoformat())
++                 joined_on=today.isoformat(),
++                 expires_on=add_months(today, ctx.config.membership_months).isoformat())
+     return get(ctx, id_)
+ 
+ 
+@@ -15,3 +27,18 @@ def get(ctx, id_):
+     if not member:
+         raise not_found("member", id_)
+     return member
++
++
++def require_active(ctx, id_):
++    """A membership is good up to and including its expiry date."""
++    if get(ctx, id_)["expires_on"] < ctx.clock.today().isoformat():
++        raise refused("membership_expired", "Renew your membership before borrowing or placing holds.")
++
++
++def extend(ctx, id_):
++    """Adds one membership period to the current expiry, or to today if the membership has already run out."""
++    member = get(ctx, id_)
++    start = max(date.fromisoformat(member["expires_on"]), ctx.clock.today())
++    ctx.db.execute("UPDATE members SET expires_on = ? WHERE id = ?",
++                   (add_months(start, ctx.config.membership_months).isoformat(), id_))
++    return get(ctx, id_)
+diff --git a/lendline/migrations/002_membership_expiry.sql b/lendline/migrations/002_membership_expiry.sql
+new file mode 100644
+index 0000000..7800bd7
+--- /dev/null
++++ b/lendline/migrations/002_membership_expiry.sql
+@@ -0,0 +1,3 @@
++ALTER TABLE members ADD COLUMN expires_on TEXT;
++-- Existing members get a year from when they joined. Staff can extend them.
++UPDATE members SET expires_on = date(joined_on, '+12 months');
+diff --git a/tests/test_members.py b/tests/test_members.py
+new file mode 100644
+index 0000000..29287a0
+--- /dev/null
++++ b/tests/test_members.py
+@@ -0,0 +1,96 @@
++from datetime import date
++
++from lendline.members import add_months
++
++
++def test_a_new_membership_runs_for_a_year(lib):
++    m = lib.member()
++    assert lib.api.get(f"/members/{m}", staff="s1").data["expires_on"] == "2027-10-05"
++
++
++def test_post_members_returns_the_expiry(lib):
++    reply = lib.api.post("/members", {"name": "A", "email": "a@example.org", "card_number": "X1"}, staff="s1")
++    assert reply.status == 201
++    assert reply.data["expires_on"] == "2027-10-05"
++
++
++def test_a_leap_day_joiner_expires_on_the_last_day_of_february(lib):
++    other = type(lib)(start="2028-02-29T10:00:00")
++    m = other.member()
++    assert other.api.get(f"/members/{m}", staff="s1").data["expires_on"] == "2029-02-28"
++
++
++def test_add_months_wraps_years_and_clamps_days():
++    assert add_months(date(2026, 11, 30), 12) == date(2027, 11, 30)
++    assert add_months(date(2026, 12, 31), 2) == date(2027, 2, 28)
++    assert add_months(date(2026, 1, 31), 1) == date(2026, 2, 28)
++
++
++def test_the_expiry_day_is_still_a_member(lib):
++    m = lib.member()
++    lib.clock.advance(days=365)
++    lib.loan(m)
++
++
++def test_an_expired_member_cant_borrow(lib):
++    m, copy = lib.member(), lib.copy()
++    lib.clock.advance(days=366)
++    reply = lib.api.post("/loans", {"member_id": m, "copy_id": copy}, member=m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "membership_expired")
++
++
++def test_an_expired_member_cant_place_a_hold(lib):
++    m = lib.member()
++    lib.clock.advance(days=366)
++    reply = lib.api.post("/holds", {"member_id": m, "work_id": "w1"}, member=m)
++    assert (reply.status, reply.data["error"]["code"]) == (409, "membership_expired")
++    assert lib.rows("SELECT * FROM holds") == []
++
++
++def test_an_expired_member_can_still_return_a_loan(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=400)
++    assert lib.api.post(f"/loans/{loan['id']}/return", staff="s1").status == 200
++
++
++def test_staff_extend_a_membership_from_its_expiry(lib):
++    m = lib.member()
++    reply = lib.api.post(f"/members/{m}/extend", staff="s1")
++    assert reply.status == 200
++    assert reply.data["id"] == m and reply.data["expires_on"] == "2028-10-05"
++
++
++def test_extending_an_expired_membership_starts_from_today(lib):
++    m = lib.member()
++    lib.clock.advance(days=400)
++    assert lib.api.post(f"/members/{m}/extend", staff="s1").data["expires_on"] == "2028-11-09"
++
++
++def test_an_extended_member_can_borrow_again(lib):
++    m = lib.member()
++    lib.clock.advance(days=400)
++    lib.api.post(f"/members/{m}/extend", staff="s1")
++    lib.loan(m)
++
++
++def test_members_cant_extend_memberships(lib):
++    m = lib.member()
++    assert lib.api.post(f"/members/{m}/extend", member=m).status == 403
++    assert lib.api.get(f"/members/{m}", staff="s1").data["expires_on"] == "2027-10-05"
++
++
++def test_extending_a_missing_member_is_a_404(lib):
++    assert lib.api.post("/members/999/extend", staff="s1").status == 404
++
++
++def test_extensions_are_audited(lib):
++    m = lib.member()
++    lib.api.post(f"/members/{m}/extend", {"reason": "renewed at desk"}, staff="s1")
++    [row] = lib.rows("SELECT * FROM audit_log WHERE entity = 'member'")
++    assert (row["staff_id"], row["action"], row["entity_id"], row["reason"]) == ("s1", "member.extend", m, "renewed at desk")
++
++
++def test_a_refused_extension_writes_no_audit_entry(lib):
++    lib.api.post("/members/999/extend", staff="s1")
++    assert lib.rows("SELECT * FROM audit_log") == []

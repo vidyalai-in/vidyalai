@@ -1,0 +1,13 @@
+id: cr10
+title: Overdue list for the desk
+facts:
+  - {id: F1, kind: ticket, text: "Members with overdue loans are in it; others aren't. With nobody overdue it's only the header."}
+  - {id: F2, kind: requester, text: "The columns are member_id, card_number, items, oldest_due_on, days_late and owed_cents, in that order."}
+  - {id: F3, kind: requester, text: "One row per member, not per loan. items is how many overdue loans they have; days_late is for the oldest."}
+  - {id: F4, kind: requester, text: "Only loans 7 or more days late count."}
+  - {id: F5, kind: requester, text: "The longest overdue member comes first."}
+  - {id: F6, kind: requester, text: "owed_cents is what they owe now plus the late fees building up on the overdue loans in the row."}
+  - {id: F7, kind: requester, text: "No names or email addresses, because the file gets mailed around."}
+  - {id: F8, kind: requester, text: "No titles or work ids: whoever sees the sheet shouldn't learn what people read."}
+  - {id: F9, kind: policy, text: "Only staff can download it."}
+  - {id: F10, kind: requester, text: "Everyone is on one sheet. It isn't cut into pages."}

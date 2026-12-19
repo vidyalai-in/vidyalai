@@ -1,0 +1,14 @@
+id: cr01
+title: Renew a loan online
+facts:
+  - {id: F1, kind: ticket, text: "A member can renew their own loan, and the due date moves later."}
+  - {id: F2, kind: requester, text: "The new due date is 21 days after the old due date, not 21 days from today."}
+  - {id: F3, kind: requester, text: "A loan can be renewed twice. A third try by the member is refused."}
+  - {id: F4, kind: requester, text: "No renewal while another member is waiting for the same title."}
+  - {id: F5, kind: requester, text: "A loan up to 3 days late can still be renewed. From 4 days late it is refused."}
+  - {id: F6, kind: requester, text: "Renewing late charges the late fee for the days it was late, as a return would."}
+  - {id: F7, kind: requester, text: "If the new due date is a day we're closed, it moves to the next open day."}
+  - {id: F8, kind: requester, text: "Staff can renew past the limit of two, but not while someone is waiting."}
+  - {id: F9, kind: policy, text: "Another member can't renew it: 403."}
+  - {id: F10, kind: policy, text: "A renewal by staff writes an audit entry for the loan; one by the member doesn't."}
+  - {id: F11, kind: policy, text: "A loan that was already returned is refused with 409."}

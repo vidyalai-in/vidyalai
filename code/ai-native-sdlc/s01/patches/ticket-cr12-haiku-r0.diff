@@ -1,0 +1,185 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..5caa3fb 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -95,6 +95,14 @@ def routes(router, ctx):
+         require_staff(caller(request))
+         return Response(201, copies.add(ctx, request.json().get("work_id")))
+ 
++    def extend_member(request, id):
++        who = caller(request)
++        require_staff(who)
++        reason = request.json().get("reason")
++        member = members.extend(ctx, id)
++        audit.record(ctx, who.staff_id, "member.extend", "member", id, reason)
++        return member
++
+     def show_copy(request, id):
+         caller(request)
+         return copies.get(ctx, id)
+@@ -166,6 +174,7 @@ def routes(router, ctx):
+ 
+     router.add("POST", "/members", add_member)
+     router.add("GET", "/members/{id}", show_member)
++    router.add("POST", "/members/{id}/extend", extend_member)
+     router.add("GET", "/members/{id}/loans", member_loans)
+     router.add("GET", "/members/{id}/holds", member_holds)
+     router.add("GET", "/members/{id}/fines", member_fines)
+diff --git a/lendline/members.py b/lendline/members.py
+index eedd779..e25b0f3 100644
+--- a/lendline/members.py
++++ b/lendline/members.py
+@@ -1,12 +1,31 @@
++from datetime import date
++
+ from .db import insert, one
+ from .errors import bad_request, not_found
+ 
+ 
++def add_year(day):
++    """One year on. 29 February goes to 28 February in a year that has none."""
++    try:
++        return day.replace(year=day.year + 1)
++    except ValueError:
++        return day.replace(year=day.year + 1, day=28)
++
++
+ def add(ctx, name, email, card_number):
+     if not (name and email and card_number):
+         raise bad_request("name, email and card_number are required.")
++    today = ctx.clock.today()
+     id_ = insert(ctx.db, "members", name=name, email=email, card_number=card_number,
+-                 joined_on=ctx.clock.today().isoformat())
++                 joined_on=today.isoformat(), expires_on=add_year(today).isoformat())
++    return get(ctx, id_)
++
++
++def extend(ctx, id_):
++    """Adds a year to the membership. A membership that has already run out counts from today."""
++    member = get(ctx, id_)
++    start = max(date.fromisoformat(member["expires_on"]), ctx.clock.today())
++    ctx.db.execute("UPDATE members SET expires_on = ? WHERE id = ?", (add_year(start).isoformat(), id_))
+     return get(ctx, id_)
+ 
+ 
+diff --git a/lendline/migrations/002_membership_expiry.sql b/lendline/migrations/002_membership_expiry.sql
+new file mode 100644
+index 0000000..5bc86ff
+--- /dev/null
++++ b/lendline/migrations/002_membership_expiry.sql
+@@ -0,0 +1,3 @@
++ALTER TABLE members ADD COLUMN expires_on TEXT;
++-- Existing members get one year from the day they joined. New members get it from the app (members.add).
++UPDATE members SET expires_on = date(joined_on, '+1 year');
+diff --git a/tests/test_members.py b/tests/test_members.py
+new file mode 100644
+index 0000000..0f951b8
+--- /dev/null
++++ b/tests/test_members.py
+@@ -0,0 +1,106 @@
++import sqlite3
++from datetime import date
++from pathlib import Path
++
++from lendline import create_app, db
++from lendline.catalogue import Catalogue
++from lendline.clock import FixedClock
++from lendline.config import Config
++from lendline.web import Client
++
++
++def days_between(a, b):
++    return (date.fromisoformat(b) - date.fromisoformat(a)).days
++
++
++def test_a_new_membership_runs_for_a_year(lib):
++    reply = lib.api.post("/members", {"name": "Asha Rao", "email": "a@example.org", "card_number": "X1"},
++                         staff="s1")
++    assert reply.status == 201
++    assert reply.data["joined_on"] == "2026-10-05"
++    assert reply.data["expires_on"] == "2027-10-05"
++
++
++def test_a_leap_day_joiner_expires_on_28_february():
++    app = create_app(clock=FixedClock("2028-02-29T10:00:00"), catalogue=Catalogue(), config=Config())
++    api = Client(app)
++    data = api.post("/members", {"name": "Leap", "email": "l@example.org", "card_number": "L1"}, staff="s1").data
++    assert data["expires_on"] == "2029-02-28"
++
++
++def test_show_member_includes_expiry(lib):
++    m = lib.member()
++    data = lib.api.get(f"/members/{m}", staff="s1").data
++    assert data["expires_on"] == "2027-10-05"
++
++
++def test_extend_adds_a_year_to_a_current_membership(lib):
++    m = lib.member()
++    reply = lib.api.post(f"/members/{m}/extend", staff="s1")
++    assert reply.status == 200
++    assert reply.data["id"] == m
++    assert reply.data["expires_on"] == "2028-10-05"
++    assert lib.api.get(f"/members/{m}", staff="s1").data["expires_on"] == "2028-10-05"
++
++
++def test_extend_a_lapsed_membership_counts_from_today(lib):
++    m = lib.member()
++    lib.clock.advance(days=days_between("2026-10-05", "2028-01-10"))
++    reply = lib.api.post(f"/members/{m}/extend", staff="s1")
++    assert reply.data["expires_on"] == "2029-01-10"
++
++
++def test_extending_twice_stacks_years(lib):
++    m = lib.member()
++    lib.api.post(f"/members/{m}/extend", staff="s1")
++    reply = lib.api.post(f"/members/{m}/extend", staff="s1")
++    assert reply.data["expires_on"] == "2029-10-05"
++
++
++def test_only_staff_extend_memberships(lib):
++    m = lib.member()
++    assert lib.api.post(f"/members/{m}/extend", member=m).status == 403
++    assert lib.api.post(f"/members/{m}/extend").status == 403
++    assert lib.api.get(f"/members/{m}", staff="s1").data["expires_on"] == "2027-10-05"
++
++
++def test_extending_an_unknown_member_is_a_404(lib):
++    reply = lib.api.post("/members/999/extend", staff="s1")
++    assert reply.status == 404
++
++
++def test_extend_is_audited_with_the_reason(lib):
++    m = lib.member()
++    lib.api.post(f"/members/{m}/extend", {"reason": "renewed at the desk"}, staff="s7")
++    rows = lib.rows("SELECT * FROM audit_log WHERE entity = 'member'")
++    assert [(r["staff_id"], r["action"], r["entity_id"], r["reason"]) for r in rows] == \
++        [("s7", "member.extend", m, "renewed at the desk")]
++
++
++def test_extend_without_a_reason_is_audited(lib):
++    m = lib.member()
++    lib.api.post(f"/members/{m}/extend", staff="s1")
++    rows = lib.rows("SELECT * FROM audit_log WHERE entity = 'member'")
++    assert [(r["action"], r["reason"]) for r in rows] == [("member.extend", None)]
++
++
++def test_a_refused_extend_writes_no_audit_entry(lib):
++    m = lib.member()
++    lib.api.post(f"/members/{m}/extend", member=m)
++    lib.api.post("/members/999/extend", staff="s1")
++    assert lib.rows("SELECT * FROM audit_log") == []
++
++
++def test_existing_members_get_a_year_from_joining(tmp_path):
++    path = tmp_path / "lendline.db"
++    migrations = Path(db.__file__).parent / "migrations"
++    old = sqlite3.connect(path, isolation_level=None)
++    old.execute("CREATE TABLE schema_version (name TEXT PRIMARY KEY)")
++    old.executescript((migrations / "001_init.sql").read_text())
++    old.execute("INSERT INTO schema_version VALUES ('001_init.sql')")
++    old.execute("INSERT INTO members (name, email, card_number, joined_on) "
++                "VALUES ('Old', 'o@example.org', 'O1', '2025-03-01')")
++    old.close()
++
++    upgraded = db.connect(str(path))
++    assert upgraded.execute("SELECT expires_on FROM members").fetchone()[0] == "2026-03-01"

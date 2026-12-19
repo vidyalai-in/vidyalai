@@ -1,0 +1,13 @@
+id: cr02
+title: Expire holds nobody collects
+facts:
+  - {id: F1, kind: ticket, text: "A ready hold that was kept too long becomes expired, and the copy is available again."}
+  - {id: F2, kind: requester, text: "We keep it for 7 days after the day it became ready. It expires on the day after that."}
+  - {id: F3, kind: requester, text: "Days we're closed don't count toward the 7."}
+  - {id: F4, kind: ticket, text: "If someone else is waiting, the copy goes to them and they get their own full 7 days."}
+  - {id: F5, kind: requester, text: "The member whose hold expired gets a message saying so."}
+  - {id: F6, kind: policy, text: "That message doesn't name the title or the work."}
+  - {id: F7, kind: requester, text: "After letting a hold expire, a member can't place a hold on that same title for 14 days."}
+  - {id: F8, kind: policy, text: "Only staff can call the job: 403 for a member."}
+  - {id: F9, kind: policy, text: "The job writes no audit entries."}
+  - {id: F10, kind: policy, text: "Calling it again the same day changes nothing and sends nothing."}

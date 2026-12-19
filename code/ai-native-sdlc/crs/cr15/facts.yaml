@@ -1,0 +1,12 @@
+id: cr15
+title: Lend equipment
+facts:
+  - {id: F1, kind: ticket, text: "Staff can add equipment, members can borrow it, and the copy shows its kind."}
+  - {id: F2, kind: requester, text: "Equipment is lent for 3 days."}
+  - {id: F3, kind: requester, text: "A member can have one piece of equipment at a time."}
+  - {id: F4, kind: requester, text: "Late equipment costs 500 cents a day instead of 25."}
+  - {id: F5, kind: requester, text: "Members who owe anything at all can't borrow equipment."}
+  - {id: F6, kind: requester, text: "Equipment on loan doesn't count toward the ten-loan limit."}
+  - {id: F7, kind: requester, text: "Nobody can place a hold on equipment: 409."}
+  - {id: F8, kind: ticket, text: "Copies that exist today, and ones added without a kind, are books, and book rules don't change."}
+  - {id: F9, kind: policy, text: "Any other kind is a 400."}

@@ -1,0 +1,198 @@
+diff --git a/lendline/app.py b/lendline/app.py
+index 2a32fe9..5a6ffe0 100644
+--- a/lendline/app.py
++++ b/lendline/app.py
+@@ -70,7 +70,8 @@ def after(request):
+ 
+ 
+ def loan_view(loan):
+-    return {k: loan[k] for k in ("id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at")}
++    return {k: loan[k] for k in ("id", "member_id", "copy_id", "borrowed_at", "due_on", "returned_at",
++                                 "lost_at", "found_at")}
+ 
+ 
+ def hold_view(hold):
+@@ -128,6 +129,20 @@ def routes(router, ctx):
+         audit.record(ctx, who.staff_id, "loan.return", "loan", id)
+         return loan_view(loan)
+ 
++    def lose_loan(request, id):
++        who = caller(request)
++        require_staff(who)
++        loan = loans.mark_lost(ctx, id)
++        audit.record(ctx, who.staff_id, "loan.lost", "loan", id)
++        return loan_view(loan)
++
++    def find_loan(request, id):
++        who = caller(request)
++        require_staff(who)
++        loan = loans.mark_found(ctx, id)
++        audit.record(ctx, who.staff_id, "loan.found", "loan", id)
++        return loan_view(loan)
++
+     def place_hold(request):
+         who = caller(request)
+         data = request.json()
+@@ -174,6 +189,8 @@ def routes(router, ctx):
+     router.add("POST", "/loans", borrow)
+     router.add("GET", "/loans/{id}", show_loan)
+     router.add("POST", "/loans/{id}/return", return_loan)
++    router.add("POST", "/loans/{id}/lost", lose_loan)
++    router.add("POST", "/loans/{id}/found", find_loan)
+     router.add("POST", "/holds", place_hold)
+     router.add("DELETE", "/holds/{id}", cancel_hold)
+     router.add("POST", "/fines/{id}/pay", pay_fine)
+diff --git a/lendline/loans.py b/lendline/loans.py
+index 746a4bc..829ff56 100644
+--- a/lendline/loans.py
++++ b/lendline/loans.py
+@@ -52,3 +52,26 @@ def give_back(ctx, id_):
+         fines.charge(ctx, loan["member_id"], id_, fee)
+     holds.shelve(ctx, loan["copy_id"])
+     return get(ctx, id_)
++
++
++def mark_lost(ctx, id_):
++    """Close the loan and take the copy out of use. No fine is charged."""
++    loan = get(ctx, id_)
++    if loan["returned_at"]:
++        raise refused("already_closed", "This loan is already closed.")
++    now = stamp(ctx.clock.now())
++    ctx.db.execute("UPDATE loans SET returned_at = ?, lost_at = ? WHERE id = ?", (now, now, id_))
++    copies.set_status(ctx, loan["copy_id"], "missing")
++    return get(ctx, id_)
++
++
++def mark_found(ctx, id_):
++    """A lost copy has turned up: put it back into use. The loan stays closed."""
++    loan = get(ctx, id_)
++    if not loan["lost_at"]:
++        raise refused("not_lost", "This item wasn't recorded as lost.")
++    if loan["found_at"]:
++        raise refused("already_found", "This item was already recorded as found.")
++    ctx.db.execute("UPDATE loans SET found_at = ? WHERE id = ?", (stamp(ctx.clock.now()), id_))
++    holds.shelve(ctx, loan["copy_id"])
++    return get(ctx, id_)
+diff --git a/lendline/migrations/002_lost_loans.sql b/lendline/migrations/002_lost_loans.sql
+new file mode 100644
+index 0000000..23c0c3e
+--- /dev/null
++++ b/lendline/migrations/002_lost_loans.sql
+@@ -0,0 +1,3 @@
++-- A lost loan is closed (returned_at is set) and marked here. found_at is set if the copy turns up.
++ALTER TABLE loans ADD COLUMN lost_at TEXT;
++ALTER TABLE loans ADD COLUMN found_at TEXT;
+diff --git a/tests/test_lost.py b/tests/test_lost.py
+new file mode 100644
+index 0000000..ef5920f
+--- /dev/null
++++ b/tests/test_lost.py
+@@ -0,0 +1,108 @@
++import pytest
++
++
++def lose(lib, loan_id):
++    return lib.api.post(f"/loans/{loan_id}/lost", staff="s1")
++
++
++def find(lib, loan_id):
++    return lib.api.post(f"/loans/{loan_id}/found", staff="s1")
++
++
++def copy_status(lib, copy_id):
++    return lib.api.get(f"/copies/{copy_id}", staff="s1").data["status"]
++
++
++def test_losing_closes_the_loan_and_takes_the_copy_out_of_use(lib):
++    m, other = lib.member(), lib.member()
++    loan = lib.loan(m)
++    reply = lose(lib, loan["id"])
++    assert reply.status == 200
++    assert reply.data["lost_at"] == reply.data["returned_at"] == "2026-10-05T10:00:00Z"
++    assert reply.data["found_at"] is None
++    assert lib.api.get(f"/members/{m}/loans", member=m).data["items"] == []
++    assert copy_status(lib, loan["copy_id"]) == "missing"
++    again = lib.api.post("/loans", {"member_id": other, "copy_id": loan["copy_id"]}, member=other)
++    assert (again.status, again.data["error"]["code"]) == (409, "not_available")
++
++
++def test_losing_an_overdue_item_charges_nothing(lib):
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=40)
++    lose(lib, loan["id"])
++    find(lib, loan["id"])
++    assert lib.balance(m) == 0
++
++
++def test_a_found_copy_is_available_again(lib):
++    loan = lib.loan(lib.member())
++    lose(lib, loan["id"])
++    lib.clock.advance(days=3)
++    reply = find(lib, loan["id"])
++    assert reply.status == 200
++    assert reply.data["found_at"] == "2026-10-08T10:00:00Z"
++    assert reply.data["returned_at"] == "2026-10-05T10:00:00Z"
++    assert copy_status(lib, loan["copy_id"]) == "available"
++
++
++def test_a_found_copy_goes_to_the_next_hold(lib):
++    a, b = lib.member(), lib.member()
++    loan = lib.loan(a)
++    hold = lib.hold(b)
++    lose(lib, loan["id"])
++    assert lib.rows("SELECT status FROM holds WHERE id = ?", hold["id"]) == [{"status": "waiting"}]
++    find(lib, loan["id"])
++    assert copy_status(lib, loan["copy_id"]) == "on_hold_shelf"
++    assert lib.rows("SELECT status FROM holds WHERE id = ?", hold["id"]) == [{"status": "ready"}]
++    assert [r["member_id"] for r in lib.rows("SELECT * FROM outbox")] == [b]
++
++
+<email>("action", ["lost", "found"])
++def test_only_staff_can_do_it(lib, action):
++    m = lib.member()
++    loan = lib.loan(m)
++    if action == "found":
++        lose(lib, loan["id"])
++    before = lib.rows("SELECT * FROM loans")
++    assert lib.api.post(f"/loans/{loan['id']}/{action}", member=m).status == 403
++    assert lib.rows("SELECT * FROM loans") == before
++
++
+<email>("action", ["lost", "found"])
++def test_unknown_loan(lib, action):
++    assert lib.api.post(f"/loans/99/{action}", staff="s1").status == 404
++
++
++def test_refusals_change_and_audit_nothing(lib):
++    m = lib.member()
++    open_loan, returned = lib.loan(m), lib.loan(m, work="w2")
++    lib.give_back(returned["id"])
++    assert find(lib, open_loan["id"]).data["error"]["code"] == "not_lost"
++    assert find(lib, returned["id"]).data["error"]["code"] == "not_lost"
++    assert lose(lib, returned["id"]).data["error"]["code"] == "already_closed"
++    assert [r["action"] for r in lib.rows("SELECT * FROM audit_log")] == ["loan.return"]
++    lose(lib, open_loan["id"])
++    assert lose(lib, open_loan["id"]).status == 409
++    assert lib.api.post(f"/loans/{open_loan['id']}/return", staff="s1").status == 409
++    assert copy_status(lib, open_loan["copy_id"]) == "missing"
++
++
++def test_finding_twice_cant_release_a_later_loss(lib):
++    a, b = lib.member(), lib.member()
++    first = lib.loan(a)
++    lose(lib, first["id"])
++    find(lib, first["id"])
++    second = lib.loan(b, first["copy_id"])
++    lose(lib, second["id"])
++    assert find(lib, first["id"]).data["error"]["code"] == "already_found"
++    assert copy_status(lib, first["copy_id"]) == "missing"
++
++
++def test_both_actions_are_audited(lib):
++    loan = lib.loan(lib.member())
++    lose(lib, loan["id"])
++    find(lib, loan["id"])
++    entries = lib.rows("SELECT staff_id, action, entity, entity_id FROM audit_log ORDER BY id")
++    assert entries == [{"staff_id": "s1", "action": a, "entity": "loan", "entity_id": loan["id"]}
++                       for a in ("loan.lost", "loan.found")]

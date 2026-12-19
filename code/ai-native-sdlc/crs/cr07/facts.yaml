@@ -1,0 +1,13 @@
+id: cr07
+title: Pause a hold
+facts:
+  - {id: F1, kind: ticket, text: "A returned copy skips a paused hold and goes to the next person waiting."}
+  - {id: F2, kind: requester, text: "The hold keeps its place in the queue: when the pause ends it is ahead of later ones again."}
+  - {id: F3, kind: requester, text: "The hold is paused through the until date itself and counts again the day after."}
+  - {id: F4, kind: requester, text: "A pause can be at most 90 days from today. Longer is refused with 409."}
+  - {id: F5, kind: requester, text: "A hold that is already ready to collect can't be paused: 409."}
+  - {id: F6, kind: requester, text: "If everyone waiting is paused, the copy goes back on the open shelf."}
+  - {id: F7, kind: requester, text: "Pausing again replaces the date, and until null ends the pause at once."}
+  - {id: F8, kind: policy, text: "A date that is missing, malformed or in the past is a 400."}
+  - {id: F9, kind: policy, text: "Another member gets 403."}
+  - {id: F10, kind: policy, text: "Staff pausing a hold writes an audit entry; a member pausing their own doesn't."}

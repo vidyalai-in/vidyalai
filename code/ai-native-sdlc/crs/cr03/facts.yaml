@@ -1,0 +1,13 @@
+id: cr03
+title: Waive a fine
+facts:
+  - {id: F1, kind: ticket, text: "After a waiver the member no longer owes that money."}
+  - {id: F2, kind: requester, text: "amount_cents is optional. Left out, the whole unpaid rest is waived; given, only that much."}
+  - {id: F3, kind: requester, text: "A reason is required. Without one, or with a blank one, the request is a 400."}
+  - {id: F4, kind: requester, text: "A waiver isn't a payment: amount_cents and paid_cents on the fine stay as they were."}
+  - {id: F5, kind: requester, text: "Ordinary staff can waive at most 2000 cents at a time. More needs a manager, whose staff id starts with mgr-. Otherwise 403."}
+  - {id: F6, kind: requester, text: "The member gets a message that says how much was waived, written like $2.50."}
+  - {id: F7, kind: policy, text: "Members can't waive fines: 403."}
+  - {id: F8, kind: policy, text: "A waiver writes an audit entry for the fine, with the reason."}
+  - {id: F9, kind: policy, text: "Waiving more than is still owed is refused with 409, and nothing changes."}
+  - {id: F10, kind: policy, text: "An amount that is zero, negative or not an integer is a 400."}

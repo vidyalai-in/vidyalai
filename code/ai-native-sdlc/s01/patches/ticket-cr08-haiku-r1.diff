@@ -1,0 +1,64 @@
+diff --git a/lendline/fines.py b/lendline/fines.py
+index e134395..5a43ed5 100644
+--- a/lendline/fines.py
++++ b/lendline/fines.py
+@@ -1,4 +1,4 @@
+-from datetime import date
++from datetime import date, timedelta
+ 
+ from .clock import stamp
+ from .db import insert, one, rows
+@@ -23,8 +23,11 @@ def balance_cents(ctx, member_id):
+ 
+ 
+ def late_fee_cents(ctx, due_on, returned_on):
+-    days = (returned_on - date.fromisoformat(due_on)).days
+-    return max(days, 0) * ctx.config.fine_per_day_cents
++    """A fine for each overdue day the library was open. Days it was closed are free."""
++    due = date.fromisoformat(due_on)
++    overdue = (returned_on - due).days
++    open_days = sum(1 for n in range(1, overdue + 1) if ctx.config.is_open(due + timedelta(days=n)))
++    return open_days * ctx.config.fine_per_day_cents
+ 
+ 
+ def charge(ctx, member_id, loan_id, amount_cents):
+diff --git a/tests/test_loans.py b/tests/test_loans.py
+index c39dfdb..a69ec33 100644
+--- a/tests/test_loans.py
++++ b/tests/test_loans.py
+@@ -39,6 +39,35 @@ def test_return_on_time_is_free(lib):
+     assert lib.balance(m) == 0
+ 
+ 
++def test_closed_sundays_in_the_overdue_period_are_free(lib):
++    # Due Mon 2026-10-26; back Mon 2026-11-02. Overdue Oct 27 to Nov 2: seven days, one of them a Sunday.
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=28)
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 6 * 25
++
++
++def test_extra_closed_dates_in_the_overdue_period_are_free(lib):
++    # Due Mon 2026-10-26; back Fri 2026-10-30. Overdue Oct 27 to 30, and Oct 28 is a closed day.
++    lib.app.ctx.config.closed_dates.add(date(2026, 10, 28))
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=25)
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 3 * 25
++
++
++def test_overdue_only_on_closed_days_charges_nothing(lib):
++    lib.app.ctx.config.closed_dates.update({date(2026, 10, 27), date(2026, 10, 28), date(2026, 10, 29)})
++    m = lib.member()
++    loan = lib.loan(m)
++    lib.clock.advance(days=24)
++    lib.give_back(loan["id"])
++    assert lib.balance(m) == 0
++    assert lib.rows("SELECT * FROM fines WHERE member_id = ?", m) == []
++
++
+ def test_too_much_owed_blocks_borrowing(lib):
+     m = lib.member()
+     loan = lib.loan(m)

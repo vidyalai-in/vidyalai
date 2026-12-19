@@ -1,0 +1,13 @@
+id: cr11
+title: Check in the night book drop
+facts:
+  - {id: F1, kind: ticket, text: "Every scanned copy that is on loan gets its loan closed."}
+  - {id: F2, kind: requester, text: "One bad scan doesn't stop the others. An unknown copy gets the result unknown_copy."}
+  - {id: F3, kind: requester, text: "The drop is emptied in the morning, so returns count as made on the last open day before today. Late fees use that day."}
+  - {id: F4, kind: requester, text: "The same copy scanned twice appears once in the answer."}
+  - {id: F5, kind: requester, text: "A copy that isn't on loan gets the result not_on_loan. If it was marked missing, it goes back into use."}
+  - {id: F6, kind: ticket, text: "Copies that someone is waiting for go to that person."}
+  - {id: F7, kind: requester, text: "Each returned item says for_hold: true when it has to go to the hold shelf, otherwise false."}
+  - {id: F8, kind: policy, text: "Each loan that is closed gets its own audit entry."}
+  - {id: F9, kind: requester, text: "At most 100 scans at once. More is a 400 and nothing is checked in."}
+  - {id: F10, kind: policy, text: "Only staff can do this, and copy_ids must be a list of integers, or it's a 400."}
