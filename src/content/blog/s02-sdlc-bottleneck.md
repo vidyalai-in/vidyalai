@@ -167,7 +167,7 @@ Each scenario ran 400 times, for 60 working days, after 20 simulated days to let
 | 5x, 30% of PRs need no human | 65% | 50.8 | 2.1 h (2.0-2.1) | 1.4 |
 | 5x, each PR split in two | 100% | 44.2 | 65.5 h (63.0-67.9) | 220 |
 
-Taking 30% of PRs out of the human queue brought the wait back to the baseline without adding a reviewer. Which 30% is safe to take out is the subject of Part 9.
+Taking 30% of PRs out of the human queue brought the wait back to the baseline without adding a reviewer. Which 30% is safe to take out is the subject of [Part 9](/blog/risk-tiered-code-review/).
 
 Splitting PRs made things much worse here, and that result depends on one assumption. Every review in the model costs 10 fixed minutes, so two halves cost 10 minutes more than one whole. With a fixed cost of 2 minutes, splitting barely mattered: 3.9 hours against 3.8 unsplit. The model also leaves out the usual reasons to prefer small changes, such as better reviews and easier rollbacks. What it does show is that splitting adds no review capacity.
 

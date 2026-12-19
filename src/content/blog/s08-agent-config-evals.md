@@ -326,7 +326,7 @@ A September 2026 preprint on [choosing a subset of benchmark tasks](https://arxi
 
 ## What's next
 
-The agent's pull requests still need someone to approve them, and there are more of them every week. Part 9 looks at code review at agent speed: which changes can go through with less review, which never should, and what a risk classifier would have waved through on real merged pull requests.
+The agent's pull requests still need someone to approve them, and there are more of them every week. [Part 9](/blog/risk-tiered-code-review/) looks at code review at agent speed: which changes can go through with less review, which never should, and what a risk classifier would have waved through on real merged pull requests.
 
 ## Further reading
 

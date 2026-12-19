@@ -1,0 +1,12 @@
+flowchart TD
+  P["Pull request"] --> R["Rule script:<br/>paths and size"]
+  P --> M["Model: effect<br/>and reach"]
+  R --> T{"Stricter<br/>tier wins"}
+  M --> T
+  T -->|"low"| L["Checks pass:<br/>author merges"]
+  T -->|"medium"| O["One person<br/>approves"]
+  T -->|"high"| H["Two people<br/>approve"]
+  L --> W["Watch reverts<br/>and fixes, by tier"]
+  O --> W
+  H --> W
+  W -.->|"tighten"| T

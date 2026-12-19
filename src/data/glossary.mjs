@@ -5640,7 +5640,7 @@ export const GLOSSARY = [
   {
     id: 'shadow',
     term: 'Shadow traffic',
-    match: ['shadow traffic', 'shadow mode', 'shadow test', 'shadow tests', 'shadow testing'],
+    match: ['shadow traffic', 'shadow test', 'shadow tests', 'shadow testing'],
     def: 'Running a new version on copies of real requests without showing its output to users, so it can be compared safely.',
     article: 'prompt-rollback-production',
     source: { title: 'Shadow tests (Amazon SageMaker docs)', url: 'https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html' },
@@ -7570,5 +7570,21 @@ export const GLOSSARY = [
     def: 'A test that passes and fails on the same code.',
     article: 'agent-config-evals',
     source: { title: 'Flaky Tests at Google and How We Mitigate Them (Google Testing Blog, 2016)', url: 'https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html' },
+  },
+  {
+    id: 'shadow-mode',
+    term: 'Shadow mode',
+    match: ['shadow mode'],
+    def: 'Running a new system on real work and recording its answers while nobody acts on them, so they can be compared with what happened.',
+    article: 'risk-tiered-code-review',
+    source: { title: 'Claude Approvals, observe mode (Claude Code docs)', url: 'https://code.claude.com/docs/en/approvals' },
+  },
+  {
+    id: 'risk-tier',
+    term: 'Risk tier',
+    match: ['risk tier', 'risk tiers', 'risk-tiered'],
+    def: 'A level of risk given to a change, with a fixed rule for how many people must approve it.',
+    article: 'risk-tiered-code-review',
+    source: { title: 'Solving code review at Anthropic', url: 'https://claude.dev/blog/solving-code-review-at-anthropic/' },
   },
 ];
