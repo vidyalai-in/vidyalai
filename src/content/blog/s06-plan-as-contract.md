@@ -83,7 +83,7 @@ The first two need only the list of changed files. The last two need a conventio
 
 ![Flowchart from top to bottom. A spec with numbered rules leads to an agent that drafts plan.md. An engineer agrees or sends it back. Once merged, a fresh session builds the code and tests. A drift check compares the branch with the plan. If they match, the change goes to review. If the code is wrong, the branch is fixed; if the plan is wrong, plan.md is edited in the same change. Both lead back to the check.](/diagrams/s06-plan-loop.svg "The plan as a contract: agreed before the build, compared after it, and corrected in the open when it was wrong.")
 
-A mismatch tells you that the two disagree, and someone still has to say which one is wrong. The check can't see behavior either. Code that does the wrong thing in the right file passes. So does a test that says `# R4` and proves nothing about R4. Part 7 looks at what the agent's tests are worth.
+A mismatch tells you that the two disagree, and someone still has to say which one is wrong. The check can't see behavior either. Code that does the wrong thing in the right file passes. So does a test that says `# R4` and proves nothing about R4. [Part 7](/blog/verifying-agent-code/) looks at what the agent's tests are worth.
 
 ## Step 3: decide whether the code or the plan is wrong
 
@@ -371,7 +371,7 @@ Skip the separate merge for the plan, the CI job and the status line. Let the ag
 
 ## What's next
 
-The check in this part counts a rule as covered when a test carries its number, which says nothing about the test. Part 7 takes the tests from these same branches, breaks the code underneath them on purpose, and counts how many notice.
+The check in this part counts a rule as covered when a test carries its number, which says nothing about the test. [Part 7](/blog/verifying-agent-code/) takes the tests from these same branches, breaks the code underneath them on purpose, and counts how many notice.
 
 ## Further reading
 

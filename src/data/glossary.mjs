@@ -7539,4 +7539,20 @@ export const GLOSSARY = [
     article: 'plan-as-contract',
     source: { title: 'Claude Code plan mode as the default starting point (Claude Academy)', url: 'https://academy.claude.com/courses/ai-native-sdlc-playbook/plan-mode' },
   },
+  {
+    id: 'mutation-testing',
+    term: 'Mutation testing',
+    match: ['mutation testing', 'mutation score', 'mutation scores'],
+    def: 'Breaking code on purpose, one small fault at a time, to see whether its tests notice. The mutation score is the share of faults that make a test fail.',
+    article: 'verifying-agent-code',
+    source: { title: 'Does mutation testing improve testing practices? (Petrović et al., 2021)', url: 'https://arxiv.org/abs/2103.07189' },
+  },
+  {
+    id: 'test-coverage',
+    term: 'Test coverage',
+    match: ['test coverage', 'code coverage'],
+    def: 'The share of the code that runs while the tests run, whether or not any test checks the result.',
+    article: 'verifying-agent-code',
+    source: { title: 'Coverage Is Not Strongly Correlated with Test Suite Effectiveness (Inozemtseva and Holmes, 2014)', url: 'https://www.cs.ubc.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf' },
+  },
 ];

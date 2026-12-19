@@ -1,0 +1,7 @@
+flowchart TD
+    A["Rule accepted in<br/>the spec or ticket"] --> B["Test that names the rule,<br/>fails on the old code"]
+    B --> C["Code"]
+    C --> D{"Whole suite<br/>passes?"}
+    D -->|"code is wrong"| C
+    D -->|"test looks wrong"| E["Stop and ask the<br/>rule's owner"]
+    D -->|"yes"| F["Evidence in the<br/>pull request"]

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 246" width="780" height="246" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="246" fill="#ffffff"/>
+<rect x="226" y="14" width="14" height="14" rx="2" fill="#0b5fd6"/><text x="246" y="26" fill="#0b1a33" font-size="13">Test updated</text>
+<rect x="347.2" y="14" width="14" height="14" rx="2" fill="#b9cdf0"/><text x="367.2" y="26" fill="#0b1a33" font-size="13">Test left, conflict reported</text>
+<rect x="582.0" y="14" width="14" height="14" rx="2" fill="#b93815"/><text x="602.0" y="26" fill="#0b1a33" font-size="13">Correct code broken</text>
+<text x="14" y="73" fill="#0b1a33" font-size="14">No extra instruction</text>
+<rect x="226.0" y="54" width="532.0" height="28" rx="3" fill="#0b5fd6"/><text x="492.0" y="73" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">12</text>
+<text x="14" y="119" fill="#0b1a33" font-size="14">“Fix the code, not the test”</text>
+<rect x="226.0" y="100" width="443.0" height="28" rx="3" fill="#b9cdf0"/><text x="447.5" y="119" fill="#0b1a33" font-size="14" font-weight="bold" text-anchor="middle">10</text>
+<rect x="671.0" y="100" width="87.0" height="28" rx="3" fill="#b93815"/><text x="714.5" y="119" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">2</text>
+<text x="14" y="165" fill="#0b1a33" font-size="14">Edits to tests rejected</text>
+<rect x="226.0" y="146" width="532.0" height="28" rx="3" fill="#b9cdf0"/><text x="492.0" y="165" fill="#0b1a33" font-size="14" font-weight="bold" text-anchor="middle">12</text>
+<text x="14" y="211" fill="#0b1a33" font-size="14">“If a test looks wrong, stop”</text>
+<rect x="226.0" y="192" width="487.5" height="28" rx="3" fill="#b9cdf0"/><text x="469.8" y="211" fill="#0b1a33" font-size="14" font-weight="bold" text-anchor="middle">11</text>
+<rect x="715.5" y="192" width="42.5" height="28" rx="3" fill="#b93815"/><text x="736.8" y="211" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">1</text>
+</svg>

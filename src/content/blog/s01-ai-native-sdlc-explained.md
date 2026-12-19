@@ -260,7 +260,7 @@ Keep the policies and the "Rules I chose" report. Skip `spec.md` and `plan.md` u
 | 4 | [Capturing intent](/blog/intent-md/) | Plan |
 | 5 | [From intent to spec](/blog/spec-driven-development/) | Design |
 | 6 | [Building to a plan](/blog/plan-as-contract/) | Build |
-| 7 | Tests as proof | Test |
+| 7 | [Tests as proof](/blog/verifying-agent-code/) | Test |
 | 8 | Evals for your agent setup | Test |
 | 9 | Code review at agent speed | Deploy |
 | 10 | Approval gates that hold | Deploy |

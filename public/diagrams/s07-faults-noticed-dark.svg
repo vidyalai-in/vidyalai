@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 234" width="780" height="234" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="234" fill="#0b162d"/>
+<text x="218" y="22" fill="#e8eefc" font-size="14" font-weight="bold">Faults in changed lines</text><text x="218" y="42" fill="#9fb0cf" font-size="13">noticed by the agent's tests</text>
+<line x1="218.0" x2="218.0" y1="54" y2="204" stroke="#22355a" stroke-width="1"/><text x="218.0" y="224" fill="#9fb0cf" font-size="13" text-anchor="middle">0%</text>
+<line x1="336.0" x2="336.0" y1="54" y2="204" stroke="#22355a" stroke-width="1"/><text x="336.0" y="224" fill="#9fb0cf" font-size="13" text-anchor="middle">50%</text>
+<line x1="454.0" x2="454.0" y1="54" y2="204" stroke="#22355a" stroke-width="1"/><text x="454.0" y="224" fill="#9fb0cf" font-size="13" text-anchor="middle">100%</text>
+<text x="14" y="89" fill="#e8eefc" font-size="14">Short ticket only</text>
+<rect x="218.0" y="80" width="219.9" height="16" rx="3" fill="#38bdf8"/>
+<path d="M422.8 88H448.6M422.8 83v10M448.6 83v10" stroke="#e8eefc" stroke-width="1.6" fill="none"/>
+<text x="220.0" y="75" fill="#e8eefc" font-size="13">93%</text>
+<text x="14" y="135" fill="#e8eefc" font-size="14">Ticket + intent, spec or plan</text>
+<rect x="218.0" y="126" width="214.3" height="16" rx="3" fill="#38bdf8"/>
+<path d="M424.6 134H439.4M424.6 129v10M439.4 129v10" stroke="#e8eefc" stroke-width="1.6" fill="none"/>
+<text x="220.0" y="121" fill="#e8eefc" font-size="13">91%</text>
+<text x="14" y="181" fill="#e8eefc" font-size="14">Every rule written down</text>
+<rect x="218.0" y="172" width="222.5" height="16" rx="3" fill="#38bdf8"/>
+<path d="M432.2 180H447.6M432.2 175v10M447.6 175v10" stroke="#e8eefc" stroke-width="1.6" fill="none"/>
+<text x="220.0" y="167" fill="#e8eefc" font-size="13">94%</text>
+<text x="506" y="22" fill="#e8eefc" font-size="14" font-weight="bold">Rules of the request</text><text x="506" y="42" fill="#9fb0cf" font-size="13">missed by the code</text>
+<line x1="506.0" x2="506.0" y1="54" y2="204" stroke="#22355a" stroke-width="1"/><text x="506.0" y="224" fill="#9fb0cf" font-size="13" text-anchor="middle">0%</text>
+<line x1="624.0" x2="624.0" y1="54" y2="204" stroke="#22355a" stroke-width="1"/><text x="624.0" y="224" fill="#9fb0cf" font-size="13" text-anchor="middle">50%</text>
+<line x1="742.0" x2="742.0" y1="54" y2="204" stroke="#22355a" stroke-width="1"/><text x="742.0" y="224" fill="#9fb0cf" font-size="13" text-anchor="middle">100%</text>
+<rect x="506.0" y="80" width="103.5" height="16" rx="3" fill="#f97352"/>
+<path d="M591.2 88H627.6M591.2 83v10M627.6 83v10" stroke="#e8eefc" stroke-width="1.6" fill="none"/>
+<text x="508.0" y="75" fill="#e8eefc" font-size="13">44%</text>
+<rect x="506.0" y="126" width="36.8" height="16" rx="3" fill="#f97352"/>
+<path d="M526.2 134H565.0M526.2 129v10M565.0 129v10" stroke="#e8eefc" stroke-width="1.6" fill="none"/>
+<text x="508.0" y="121" fill="#e8eefc" font-size="13">16%</text>
+<rect x="506.0" y="172" width="5.0" height="16" rx="3" fill="#f97352"/>
+<path d="M506.0 180H521.1M506.0 175v10M521.1 175v10" stroke="#e8eefc" stroke-width="1.6" fill="none"/>
+<text x="508.0" y="167" fill="#e8eefc" font-size="13">2%</text>
+</svg>
