@@ -97,7 +97,7 @@ claude -p "$(cat triage.md)" --model claude-haiku-5-5 \
 
 `--tools` limits what exists, `dontAsk` [denies anything that would prompt](https://code.claude.com/docs/en/permission-modes), and the schema forces one of four verdicts. The prompt file defines them. [Coding Agents in Practice Part 11](/blog/claude-code-headless-ci/) covers headless runs and how a CI job signs in.
 
-Start read-only, because the log is text that a library or a stranger's pull request can write. Part 13 tests what agents do with such text. Letting the agent open a pull request with a fix can come later, behind the same gates as any other change.
+Start read-only, because the log is text that a library or a stranger's pull request can write. [Part 13](/blog/securing-ai-sdlc/) tests what agents do with such text. Letting the agent open a pull request with a fix can come later, behind the same gates as any other change.
 
 ## Releasing in steps, with a way back
 

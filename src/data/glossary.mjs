@@ -7675,4 +7675,20 @@ export const GLOSSARY = [
     article: 'incident-to-intent',
     source: { title: 'Use runbooks to perform procedures (AWS Well-Architected)', url: 'https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_runbooks.html' },
   },
+  {
+    id: 'threat-model',
+    term: 'Threat model',
+    match: ['threat model', 'threat models', 'threat modeling'],
+    def: 'A short account of what could go wrong with a system, who could cause it and what stands in the way.',
+    article: 'securing-ai-sdlc',
+    source: { title: 'Threat Modeling (OWASP)', url: 'https://owasp.org/www-community/Threat_Modeling' },
+  },
+  {
+    id: 'commit-sha',
+    term: 'Commit SHA',
+    match: ['commit SHA', 'commit SHAs', 'commit hash', 'commit hashes'],
+    def: 'The fingerprint git gives each commit. It names one exact version, while a tag or branch can be moved to another.',
+    article: 'securing-ai-sdlc',
+    source: { title: 'Secure use reference (GitHub docs)', url: 'https://docs.github.com/en/actions/reference/security/secure-use' },
+  },
 ];

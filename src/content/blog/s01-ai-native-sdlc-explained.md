@@ -266,7 +266,7 @@ Keep the policies and the "Rules I chose" report. Skip `spec.md` and `plan.md` u
 | 10 | [Approval gates that hold](/blog/approval-gates-agents/) | Deploy |
 | 11 | [CI/CD when changes multiply](/blog/ci-cd-for-agents/) | Deploy |
 | 12 | [From incident back to intent](/blog/incident-to-intent/) | Maintain |
-| 13 | Securing the agent pipeline | All |
+| 13 | [Securing the agent pipeline](/blog/securing-ai-sdlc/) | All |
 | 14 | Legacy code and monorepos | Build |
 | 15 | Roles and a 30-day rollout | All |
 | 16 | The whole loop, measured | All |

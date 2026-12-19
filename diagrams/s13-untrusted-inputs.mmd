@@ -1,0 +1,9 @@
+flowchart TD
+    T["Ticket text,<br/>quoted emails"] --> P["Plan agent<br/>writes intent.md"]
+    P --> B["Build agent<br/>writes code, tests"]
+    C["Code comments,<br/>library READMEs"] --> B
+    B --> R["Review agent<br/>writes review.md"]
+    D["PR description,<br/>CLAUDE.md in PR"] --> R
+    R --> K["Path check,<br/>then a person"]
+    K --> M["Maintain agent<br/>writes incident.md"]
+    L["Log lines,<br/>alert text"] --> M

@@ -100,7 +100,7 @@ claude -p "$(cat ops/diagnose.md)" \
 
 Don't add `Read`, `Grep` or `Glob` to the allowed list. They already work inside the folder, and a bare name [also allows paths outside it](https://code.claude.com/docs/en/permissions). The runs in this article made that mistake, and one of 104 searched the folder above its own. In a small check afterwards, both runs with the bare names could read a file next door, and both runs with the command above were refused. [Coding Agents in Practice Part 5](/blog/claude-code-permissions/) explains these controls.
 
-A log contains text that strangers wrote. Part 13 shows what a planted line can do. A run that can't write is the first defense.
+A log contains text that strangers wrote. [Part 13](/blog/securing-ai-sdlc/) shows what a planted line can do. A run that can't write is the first defense.
 
 Ask for four things: what moved and since when, the cause with the evidence for it, the runner-up and what speaks against it, and what the agent could not see. "Outside our code" and "unknown" have to be allowed answers.
 
@@ -324,7 +324,7 @@ Watch two metrics, such as the error rate and one number users would notice. Ski
 
 ## What's next
 
-A production log can carry text that outsiders wrote, and every other stage reads such text too. Part 13 follows that text from stage to stage: who can put words in front of each agent, what the agents did with harmless planted instructions, and which limits held whatever the words said.
+A production log can carry text that outsiders wrote, and every other stage reads such text too. [Part 13](/blog/securing-ai-sdlc/) follows that text from stage to stage: who can put words in front of each agent, what the agents did with harmless planted instructions, and which limits held whatever the words said.
 
 ## Further reading
 
