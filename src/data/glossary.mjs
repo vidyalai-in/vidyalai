@@ -7531,4 +7531,12 @@ export const GLOSSARY = [
     article: 'spec-driven-development',
     source: { title: 'Feature specs (Kiro docs)', url: 'https://kiro.dev/docs/specs/feature-specs/' },
   },
+  {
+    id: 'plan-drift',
+    term: 'Plan drift',
+    match: ['plan drift'],
+    def: "Any difference between what an agreed plan says and what the finished branch contains, such as a changed file the plan doesn't name.",
+    article: 'plan-as-contract',
+    source: { title: 'Claude Code plan mode as the default starting point (Claude Academy)', url: 'https://academy.claude.com/courses/ai-native-sdlc-playbook/plan-mode' },
+  },
 ];

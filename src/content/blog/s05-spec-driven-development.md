@@ -53,7 +53,7 @@ The example is an acceptance criterion, a concrete case that shows whether the r
 
 ### What goes in the design notes
 
-Keep them to the decisions that are expensive to reverse or that cross a module boundary: a new column, a new endpoint, a job that has to survive being run twice. Leave the file list and the order of work to the plan, which is Part 6.
+Keep them to the decisions that are expensive to reverse or that cross a module boundary: a new column, a new endpoint, a job that has to survive being run twice. Leave the file list and the order of work to the plan, which is [Part 6](/blog/plan-as-contract/).
 
 There is evidence for keeping this section short. In [a study of spec files on GitHub](https://arxiv.org/abs/2608.25202), 77.6% of the specs the authors judged also described how to build the software. Of those, 75% named classes, functions, file paths, data structures or library versions, which change whenever somebody refactors. The authors conclude that a spec with more implementation detail goes stale sooner.
 
@@ -94,7 +94,7 @@ Pick one and write it at the top of the file, so that nobody reads a frozen reco
 
 [Part 1](/blog/ai-native-sdlc-explained/) compared the overall processes. These are the differences in the spec itself, from each project's own documentation, read on December 19, 2026. None of the three was run for this article.
 
-| | [GitHub Spec Kit](https://github.github.io/spec-kit/quickstart.html) | [Kiro](https://kiro.dev/docs/specs/feature-specs/) | [AWS AI-DLC](https://github.com/awslabs/aidlc-workflows) |
+| What to compare | [GitHub Spec Kit](https://github.github.io/spec-kit/quickstart.html) | [Kiro](https://kiro.dev/docs/specs/feature-specs/) | [AWS AI-DLC](https://github.com/awslabs/aidlc-workflows) |
 |---|---|---|---|
 | Rule format | `FR-001: System MUST ...`, plus user stories with Given/When/Then scenarios | `WHEN ... THE SYSTEM SHALL ...`, a notation called EARS | Functional and non-functional requirements with permanent ids |
 | When something is unclear | Makes an informed guess, and marks at most 3 points `NEEDS CLARIFICATION` | An optional analysis turns gaps into questions | Writes a questions file and checks the answers against each other |
@@ -308,7 +308,7 @@ Skip the spec file for most changes. Keep the numbered rules in the intent file,
 
 ## What's next
 
-The spec says what must be true when the work is done. It doesn't say which files will change, in what order, or which test proves each rule. Part 6 turns these same specs into plans, and checks the finished code against them.
+The spec says what must be true when the work is done. It doesn't say which files will change, in what order, or which test proves each rule. [Part 6](/blog/plan-as-contract/) turns these same specs into plans, and checks the finished code against them.
 
 ## Further reading
 

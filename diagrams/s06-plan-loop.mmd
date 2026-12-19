@@ -1,0 +1,11 @@
+flowchart TD
+  S["spec.md<br/>numbered rules"] --> P["Agent drafts plan.md"]
+  P --> E{"Engineer agrees?"}
+  E -->|"no"| P
+  E -->|"yes, merged"| B["Fresh session builds<br/>code and tests"]
+  B --> C{"Drift check:<br/>branch = plan?"}
+  C -->|"yes"| R["Review"]
+  C -->|"no, the code is wrong"| F["Fix the branch"]
+  C -->|"no, the plan is wrong"| U["Edit plan.md<br/>in the same change"]
+  F --> C
+  U --> C
