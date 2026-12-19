@@ -1,0 +1,9 @@
+{
+ "metric": "messages_queued",
+ "hour": "2026-12-10T14:00:00Z",
+ "raised_at": "2026-12-10T15:00:00Z",
+ "reading": 0,
+ "normal_for_this_hour": 312,
+ "rule": "less than a fifth of the normal number in the 14:00 hour",
+ "spreads_above_normal": null
+}

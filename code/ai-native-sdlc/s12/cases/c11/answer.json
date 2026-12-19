@@ -1,0 +1,23 @@
+{
+ "case": "c11",
+ "fault": "slow_catalogue",
+ "where": "outside",
+ "metric": "p95_ms",
+ "commit": null,
+ "files": [],
+ "innocent": [
+  "ba6c92cd",
+  "9f6188e9",
+  "71f9d570",
+  "0a5761b6",
+  "3897180e"
+ ],
+ "last_deploy": "3897180e",
+ "alert_hour": "2026-12-10T16:00:00Z",
+ "reading": 1905,
+ "normal": 136,
+ "hours_from_cause": 1,
+ "alert_without_cause": false,
+ "reading_without_cause": 152,
+ "tests_pass_at_every_deploy": true
+}

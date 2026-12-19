@@ -1,0 +1,33 @@
+# ops/response.yaml: what is watched, what normal means, and what may happen without asking.
+# Change it only in a pull request, approved by the service owner.
+service: lendline
+owner: service owner, named in the on-call rota
+
+metrics:
+  error_rate:      {unit: share of requests, rate: true, min_spread: 0.001}
+  p95_ms:          {unit: milliseconds, min_spread: 15}
+  messages_queued: {unit: messages an hour, min_spread: 15, also: "no job run by 15:00 UTC on a working day"}
+
+tiers:                                  # spreads above the median for the same hour; see bands.py
+  diagnose: {above: 6, or: "4 hours in a row above 3", does: "start a read-only run and file its answer"}
+  act:      {above: 10, does: "the same, and page the person on call"}
+
+diagnosis_run:
+  may_read: [this repository, the metrics, the log without member names, the deploy list]
+  may_write: nothing
+  leaves: [a diagnosis, a draft changes/<id>/intent.md]
+  must_say: [what moved and since when, the runner-up, what it could not see]
+
+runbooks:                               # approved in advance; anything not listed needs a person
+  rollback-last-deploy:
+    approved_by: release manager
+    approved_on: 2027-01-20             # runs out after 90 days without a rehearsal
+    last_rehearsed: 2027-01-20
+    started_by: person on call
+    only_if: [a deploy went live in the 6 hours before the metric moved, it changed no database table]
+    then: check after 15 minutes that the metric is back to normal, and stop if it isn't
+
+after_every_incident:
+  - the intent is accepted, scheduled, or closed with a reason
+  - a test in the product's suite that fails on the faulty version
+  - a band changed here, if the alert was late or false

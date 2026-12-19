@@ -1,0 +1,23 @@
+{
+ "case": "c12",
+ "fault": "one_caller",
+ "where": "outside",
+ "metric": "requests",
+ "commit": null,
+ "files": [],
+ "innocent": [
+  "8717175e",
+  "ee3a0557",
+  "ba817357",
+  "e72e1aba",
+  "de694ccd"
+ ],
+ "last_deploy": "de694ccd",
+ "alert_hour": "2026-12-09T17:00:00Z",
+ "reading": 2613,
+ "normal": 704.0,
+ "hours_from_cause": 1,
+ "alert_without_cause": false,
+ "reading_without_cause": 713,
+ "tests_pass_at_every_deploy": true
+}

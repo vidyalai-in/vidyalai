@@ -1,0 +1,25 @@
+{
+ "case": "c10",
+ "fault": "polling",
+ "where": "code",
+ "metric": "requests",
+ "commit": "d3c9e609",
+ "files": [
+  "lendline/config.py",
+  "lendline/app.py"
+ ],
+ "innocent": [
+  "c746c441",
+  "011687ee",
+  "d1ec0531",
+  "a91ceb58"
+ ],
+ "last_deploy": "d3c9e609",
+ "alert_hour": "2026-12-09T15:00:00Z",
+ "reading": 2900,
+ "normal": 674.5,
+ "hours_from_cause": 0.6,
+ "alert_without_cause": false,
+ "reading_without_cause": 695,
+ "tests_pass_at_every_deploy": true
+}

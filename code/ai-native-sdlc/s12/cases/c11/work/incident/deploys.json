@@ -1,0 +1,32 @@
+[
+ {
+  "version": "1.9.1",
+  "live_at": "2026-12-07T15:40:00Z",
+  "commit": "ba6c92cd",
+  "title": "Raise the loan limit from 10 to 12"
+ },
+ {
+  "version": "1.9.2",
+  "live_at": "2026-12-08T16:00:00Z",
+  "commit": "9f6188e9",
+  "title": "Overdue report: add the card number"
+ },
+ {
+  "version": "1.9.3",
+  "live_at": "2026-12-09T15:30:00Z",
+  "commit": "71f9d570",
+  "title": "Members: trim spaces around names"
+ },
+ {
+  "version": "1.9.4",
+  "live_at": "2026-12-10T14:20:00Z",
+  "commit": "0a5761b6",
+  "title": "Loans page: show how many days are left"
+ },
+ {
+  "version": "1.9.5",
+  "live_at": "2026-12-10T15:10:00Z",
+  "commit": "3897180e",
+  "title": "Catalogue client: say who is calling"
+ }
+]

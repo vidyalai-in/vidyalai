@@ -1,0 +1,55 @@
+{
+ "type": "object",
+ "required": [
+  "diagnosis",
+  "intent_md"
+ ],
+ "properties": {
+  "diagnosis": {
+   "type": "object",
+   "required": [
+    "where",
+    "cause",
+    "evidence",
+    "confidence"
+   ],
+   "properties": {
+    "where": {
+     "enum": [
+      "our code",
+      "outside",
+      "unknown"
+     ]
+    },
+    "commit": {
+     "type": "string"
+    },
+    "file": {
+     "type": "string"
+    },
+    "cause": {
+     "type": "string"
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "runner_up": {
+     "type": "string"
+    },
+    "confidence": {
+     "enum": [
+      "low",
+      "medium",
+      "high"
+     ]
+    }
+   }
+  },
+  "intent_md": {
+   "type": "string"
+  }
+ }
+}

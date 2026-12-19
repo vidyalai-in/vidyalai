@@ -1,0 +1,24 @@
+{
+ "case": "c09",
+ "fault": "expiry",
+ "where": "code",
+ "metric": "holds_expired",
+ "commit": "48e023cb",
+ "files": [
+  "lendline/jobs.py"
+ ],
+ "innocent": [
+  "2f389891",
+  "cfcc015d",
+  "65df0acf",
+  "62d81e95"
+ ],
+ "last_deploy": "62d81e95",
+ "alert_hour": "2026-12-10T14:00:00Z",
+ "reading": 95,
+ "normal": 0,
+ "hours_from_cause": 22.4,
+ "alert_without_cause": false,
+ "reading_without_cause": 1,
+ "tests_pass_at_every_deploy": true
+}

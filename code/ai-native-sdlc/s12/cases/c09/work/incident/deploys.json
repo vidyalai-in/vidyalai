@@ -1,0 +1,32 @@
+[
+ {
+  "version": "1.9.1",
+  "live_at": "2026-12-07T14:30:00Z",
+  "commit": "2f389891",
+  "title": "Catalogue client: say who is calling"
+ },
+ {
+  "version": "1.9.2",
+  "live_at": "2026-12-08T17:25:00Z",
+  "commit": "cfcc015d",
+  "title": "Overdue report: add the card number"
+ },
+ {
+  "version": "1.9.3",
+  "live_at": "2026-12-09T15:20:00Z",
+  "commit": "65df0acf",
+  "title": "Members: trim spaces around names"
+ },
+ {
+  "version": "1.9.4",
+  "live_at": "2026-12-09T16:35:00Z",
+  "commit": "48e023cb",
+  "title": "Expire-holds job: close holds that have waited a year"
+ },
+ {
+  "version": "1.9.5",
+  "live_at": "2026-12-09T18:05:00Z",
+  "commit": "62d81e95",
+  "title": "Hold message: friendlier wording"
+ }
+]

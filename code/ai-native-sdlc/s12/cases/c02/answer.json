@@ -1,0 +1,23 @@
+{
+ "case": "c02",
+ "fault": "cache",
+ "where": "code",
+ "metric": "catalogue_calls_per_request",
+ "commit": "48e3da44",
+ "files": [
+  "lendline/app.py"
+ ],
+ "innocent": [
+  "6ba61339",
+  "5e643ccf",
+  "52216355"
+ ],
+ "last_deploy": "52216355",
+ "alert_hour": "2026-12-08T16:00:00Z",
+ "reading": 0.379,
+ "normal": 0.251,
+ "hours_from_cause": 1.9,
+ "alert_without_cause": false,
+ "reading_without_cause": 0.234,
+ "tests_pass_at_every_deploy": true
+}

@@ -1,0 +1,9 @@
+{
+ "metric": "fines_charged",
+ "hour": "2026-12-09T20:00:00Z",
+ "raised_at": "2026-12-09T21:00:00Z",
+ "reading": 17,
+ "normal_for_this_hour": 1.0,
+ "rule": "bands: the same hour on weekdays over the last six weeks, median and spread",
+ "spreads_above_normal": 8.0
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "version": "1.9.1",
+  "live_at": "2026-12-07T15:00:00Z",
+  "commit": "c746c441",
+  "title": "Copies: refuse a work id that is only spaces"
+ },
+ {
+  "version": "1.9.2",
+  "live_at": "2026-12-08T14:15:00Z",
+  "commit": "011687ee",
+  "title": "Reminder text: say where to renew"
+ },
+ {
+  "version": "1.9.3",
+  "live_at": "2026-12-08T17:50:00Z",
+  "commit": "d1ec0531",
+  "title": "Say which limit was reached when a hold is refused"
+ },
+ {
+  "version": "1.9.4",
+  "live_at": "2026-12-09T14:10:00Z",
+  "commit": "a91ceb58",
+  "title": "Copies: staff can mark a copy missing"
+ },
+ {
+  "version": "1.9.5",
+  "live_at": "2026-12-09T15:22:00Z",
+  "commit": "d3c9e609",
+  "title": "Config: write every interval in seconds"
+ }
+]

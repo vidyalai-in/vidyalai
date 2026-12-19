@@ -1,0 +1,9 @@
+{
+ "metric": "error_rate",
+ "hour": "2026-12-09T00:00:00Z",
+ "raised_at": "2026-12-09T01:00:00Z",
+ "reading": 0.0636,
+ "normal_for_this_hour": 0.0,
+ "rule": "bands: the same hour on weekdays over the last six weeks, median and spread",
+ "spreads_above_normal": 63.6
+}

@@ -1,0 +1,24 @@
+{
+ "case": "c07",
+ "fault": "connection",
+ "where": "code",
+ "metric": "error_rate",
+ "commit": "26a9fa1a",
+ "files": [
+  "lendline/catalogue.py"
+ ],
+ "innocent": [
+  "98f70b38",
+  "d9b74a8a",
+  "0aa1739f",
+  "bbd5a3ad"
+ ],
+ "last_deploy": "bbd5a3ad",
+ "alert_hour": "2026-12-09T00:00:00Z",
+ "reading": 0.0636,
+ "normal": 0.0,
+ "hours_from_cause": 10.1,
+ "alert_without_cause": false,
+ "reading_without_cause": 0.0,
+ "tests_pass_at_every_deploy": true
+}

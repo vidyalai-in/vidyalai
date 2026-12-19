@@ -1,0 +1,24 @@
+{
+ "case": "c08",
+ "fault": "pacing",
+ "where": "code",
+ "metric": "error_rate",
+ "commit": "74d52457",
+ "files": [
+  "lendline/jobs.py"
+ ],
+ "innocent": [
+  "deadd3fd",
+  "7390765d",
+  "ebb6554e",
+  "b0611377"
+ ],
+ "last_deploy": "74d52457",
+ "alert_hour": "2026-12-10T14:00:00Z",
+ "reading": 0.0138,
+ "normal": 0.0,
+ "hours_from_cause": 20.5,
+ "alert_without_cause": false,
+ "reading_without_cause": 0.0,
+ "tests_pass_at_every_deploy": true
+}

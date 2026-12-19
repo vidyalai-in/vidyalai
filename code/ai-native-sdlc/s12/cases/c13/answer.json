@@ -1,0 +1,23 @@
+{
+ "case": "c13",
+ "fault": "no_jobs",
+ "where": "outside",
+ "metric": "messages_queued",
+ "commit": null,
+ "files": [],
+ "innocent": [
+  "46cf8685",
+  "d058c1ac",
+  "79adc5f2",
+  "0c94882f",
+  "80cd90c9"
+ ],
+ "last_deploy": "80cd90c9",
+ "alert_hour": "2026-12-10T14:00:00Z",
+ "reading": 0,
+ "normal": 312,
+ "hours_from_cause": 9,
+ "alert_without_cause": false,
+ "reading_without_cause": 345,
+ "tests_pass_at_every_deploy": true
+}

@@ -1,0 +1,9 @@
+{
+ "metric": "holds_expired",
+ "hour": "2026-12-10T14:00:00Z",
+ "raised_at": "2026-12-10T15:00:00Z",
+ "reading": 95,
+ "normal_for_this_hour": 0,
+ "rule": "bands: the same hour on weekdays over the last six weeks, median and spread",
+ "spreads_above_normal": 19.0
+}

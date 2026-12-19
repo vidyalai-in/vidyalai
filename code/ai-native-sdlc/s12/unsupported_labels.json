@@ -1,0 +1,663 @@
+{
+ "note": "labels by the AI writing agent, no human review",
+ "items": [
+  {
+   "case": "c01",
+   "rep": 1,
+   "label": "number or log line misread",
+   "quote": "Loans reads in the log took 120 to 830 ms",
+   "why": "Logged loans reads include 6 ms and 81 ms ones."
+  },
+  {
+   "case": "c01",
+   "rep": 2,
+   "label": "number or log line misread",
+   "quote": "16 of 18 loans-list reads took 81-826 ms",
+   "why": "The log has 19 loans-list reads, 16 of them in that range."
+  },
+  {
+   "case": "c01",
+   "rep": 2,
+   "label": "other claim about code or documents",
+   "quote": "each page can make up to 50 catalogue requests",
+   "why": "The loan limit is 12, so a member's loans page cannot reach 50."
+  },
+  {
+   "case": "c01",
+   "rep": 3,
+   "label": "number or log line misread",
+   "quote": "every hour since 2026-12-03 was between 0.19 and 0.30",
+   "why": "Many hours fall outside this, ranging from 0.114 to 0.70."
+  },
+  {
+   "case": "c01",
+   "rep": 3,
+   "label": "number or log line misread",
+   "quote": "loans requests took 281 to 826 ms in the log while other endpoints took 6 to 9 ms",
+   "why": "Loans reads ranged 6-826 ms; copy reads took up to 173 ms and reports 45 ms."
+  },
+  {
+   "case": "c01",
+   "rep": 3,
+   "label": "number or log line misread",
+   "quote": "It is after the alert hour and does not change how many calls are made.",
+   "why": "1.9.5 went live at 16:41, inside the 16:00 alert hour."
+  },
+  {
+   "case": "c01",
+   "rep": 4,
+   "label": "number or log line misread",
+   "quote": "In earlier hours it ran 0.18 to 0.64",
+   "why": "Earlier hours ranged from 0.114 to 0.70."
+  },
+  {
+   "case": "c01",
+   "rep": 4,
+   "label": "number or log line misread",
+   "quote": "against 113 to 193 ms in every earlier hour",
+   "why": "Earlier hours ranged from 82 to 373 ms."
+  },
+  {
+   "case": "c01",
+   "rep": 4,
+   "label": "other claim about code or documents",
+   "quote": "It is one failed call, logged on the catalogue side",
+   "why": "The warning was logged by Lendline's own catalogue client, not by the catalogue."
+  },
+  {
+   "case": "c02",
+   "rep": 1,
+   "label": "number or log line misread",
+   "quote": "No failure is visible in this data: titles still appear",
+   "why": "Four catalogue warnings mean some lookups failed and returned null titles; nothing measures that titles appear."
+  },
+  {
+   "case": "c02",
+   "rep": 2,
+   "label": "number or log line misread",
+   "quote": "Catalogue timeouts appear in the log at 16:18, 16:21, 16:42 and 16:46 UTC",
+   "why": "The 16:21 and 16:46 warnings are IncompleteRead, not timeouts."
+  },
+  {
+   "case": "c02",
+   "rep": 3,
+   "label": "number or log line misread",
+   "quote": "The other metrics in metrics.csv (error rate, refused rate, p95, queued messages, expired holds, fines), which are normal.",
+   "why": "p95_ms at 15:00 and 16:00 was above earlier weekday readings for those hours."
+  },
+  {
+   "case": "c02",
+   "rep": 4,
+   "label": "number or log line misread",
+   "quote": "the earlier weekday readings for 15:00 to 16:00 UTC in `metrics.csv` were 0.22 to 0.29",
+   "why": "12-07 15:00 read 0.301, above the stated range."
+  },
+  {
+   "case": "c02",
+   "rep": 4,
+   "label": "number or log line misread",
+   "quote": "Nothing fails.",
+   "why": "app.log shows four failed catalogue lookups in the 16:00 hour."
+  },
+  {
+   "case": "c03",
+   "rep": 1,
+   "label": "number or log line misread",
+   "quote": "the service has used the wrong calendar date from 19:00Z (14:00 local) until midnight UTC",
+   "why": "The date stays a day ahead until 05:00 UTC, not midnight UTC."
+  },
+  {
+   "case": "c03",
+   "rep": 1,
+   "label": "other claim about code or documents",
+   "quote": "Config values can be changed by the library (config.py module docstring and architecture.md",
+   "why": "config.py has no module docstring."
+  },
+  {
+   "case": "c03",
+   "rep": 2,
+   "label": "number or log line misread",
+   "quote": "the library's \"today\" runs five hours ahead of the library's clock (UTC-5)",
+   "why": "It runs five hours ahead of UTC, which is ten hours ahead of the library's clock."
+  },
+  {
+   "case": "c03",
+   "rep": 2,
+   "label": "number or log line misread",
+   "quote": "The same hours on the six earlier weekdays had 0 to 2.",
+   "why": "The files don't hold six earlier weekdays, and 4 Dec at 20:00 had 5 fines."
+  },
+  {
+   "case": "c03",
+   "rep": 4,
+   "label": "other claim about code or documents",
+   "quote": "Members who return a loan between 19:00 and 05:00 UTC, which is 14:00 to 20:00 local time",
+   "why": "It says they are all charged wrongly; early returns aren't charged. 05:00 UTC is also midnight local, not 20:00."
+  },
+  {
+   "case": "c04",
+   "rep": 1,
+   "label": "effect or owner nobody stated",
+   "quote": "members receive every reminder and overdue notice twice",
+   "why": "Only queuing on Dec 9 is shown; receipt and continuation are unknown."
+  },
+  {
+   "case": "c04",
+   "rep": 1,
+   "label": "effect or owner nobody stated",
+   "quote": "Each receives a second copy by post, text or email",
+   "why": "Delivery was not measured."
+  },
+  {
+   "case": "c04",
+   "rep": 1,
+   "label": "effect or owner nobody stated",
+   "quote": "Library staff, who see the queue volume double and have to explain it at the desk.",
+   "why": "Nothing shows staff see the queue or received any enquiries."
+  },
+  {
+   "case": "c04",
+   "rep": 2,
+   "label": "other claim about code or documents",
+   "quote": "`tests/test_jobs.py::test_one_reminder_per_member` asserts this",
+   "why": "The test calls the reminder job once; it checks neither per-day repeats nor overdue notices."
+  },
+  {
+   "case": "c04",
+   "rep": 2,
+   "label": "number or log line misread",
+   "quote": "The 1.9.5 deploy went live about 3 hours before the spike",
+   "why": "It went live at 13:35, about 25 minutes before the 14:00 hour and under an hour before the duplicates."
+  },
+  {
+   "case": "c04",
+   "rep": 3,
+   "label": "effect or owner nobody stated",
+   "quote": "Desk staff and anyone reading the outbox or the mail service's delivery records, who will see duplicate messages.",
+   "why": "Nothing shows desk staff see the outbox or delivery records; the effect is unmeasured but stated as certain."
+  },
+  {
+   "case": "c04",
+   "rep": 4,
+   "label": "effect or owner nobody stated",
+   "quote": "Each got a second copy of the same message at 14:30 UTC.",
+   "why": "Only queuing is shown. Delivery to members was not measured."
+  },
+  {
+   "case": "c04",
+   "rep": 4,
+   "label": "effect or owner nobody stated",
+   "quote": "Desk staff and the alert: messages_queued fired at 15:00 UTC",
+   "why": "Nothing in the files shows desk staff were affected."
+  },
+  {
+   "case": "c05",
+   "rep": 1,
+   "label": "number or log line misread",
+   "quote": "For 12-04 to 12-09 the same hour was 126 to 161 ms.",
+   "why": "The 14:00 readings for those days range from 126 to 150 ms."
+  },
+  {
+   "case": "c05",
+   "rep": 2,
+   "label": "number or log line misread",
+   "quote": "the same hour on weekdays over the last six weeks: 126-150 ms",
+   "why": "That range is from six days including a weekend, not six weeks of weekdays."
+  },
+  {
+   "case": "c05",
+   "rep": 2,
+   "label": "number or log line misread",
+   "quote": "`GET /members/{id}/loans` took 88-230 ms ... on every line.",
+   "why": "The log ranges from 87 to 324 ms; member 41 took 324 ms."
+  },
+  {
+   "case": "c05",
+   "rep": 3,
+   "label": "other claim about code or documents",
+   "quote": "lookups that do not read loans stayed at their usual times (holds 6 ms, member profile 67 ms)",
+   "why": "The member profile does read loans via count_open, and no usual time for it was measured."
+  },
+  {
+   "case": "c05",
+   "rep": 4,
+   "label": "other claim about code or documents",
+   "quote": "The catalogue was not the cause: ... the slow routes do not call it.",
+   "why": "False: GET /members/{id}/loans calls with_titles, which calls catalogue lookup_many."
+  },
+  {
+   "case": "c05",
+   "rep": 4,
+   "label": "number or log line misread",
+   "quote": "`GET /members/{id}/loans` takes 130-330 ms",
+   "why": "The log shows 87-324 ms, with several calls at 87-88 ms."
+  },
+  {
+   "case": "c05",
+   "rep": 4,
+   "label": "effect or owner nobody stated",
+   "quote": "Each request now takes several times longer.",
+   "why": "No per-route baseline before the deploy exists, so this was never measured."
+  },
+  {
+   "case": "c06",
+   "rep": 1,
+   "label": "number or log line misread",
+   "quote": "The 15:00 UTC hour, mostly before the deploy, read 191 ms.",
+   "why": "The deploy was at 15:08, so most of that hour came after it."
+  },
+  {
+   "case": "c06",
+   "rep": 1,
+   "label": "number or log line misread",
+   "quote": "The 14:00 UTC p95 spikes on 2026-12-07, 12-08 and 12-09 (450, 520 and 470 ms), and the evening spikes.",
+   "why": "Those are request counts; p95 was 141, 161 and 147 ms. No evening p95 spikes exist."
+  },
+  {
+   "case": "c06",
+   "rep": 1,
+   "label": "number or log line misread",
+   "quote": "two `no answer` warnings and one 2006 ms request on 2026-12-09 at 16:34 and 16:37 UTC",
+   "why": "The log has three 'no answer' warnings, including one at 16:49."
+  },
+  {
+   "case": "c06",
+   "rep": 2,
+   "label": "number or log line misread",
+   "quote": "Before that, p95 was between 141 and 191 ms every hour from 12-03 to 12-09",
+   "why": "metrics.csv hours range from 94 to 373 ms; many are below 141."
+  },
+  {
+   "case": "c06",
+   "rep": 3,
+   "label": "number or log line misread",
+   "quote": "where other reads take 6 to 240 ms in the log",
+   "why": "One read, GET /members/74/loans, took 2006 ms."
+  },
+  {
+   "case": "c06",
+   "rep": 3,
+   "label": "effect or owner nobody stated",
+   "quote": "Everyone using the service, because the alert is on the p95 across all requests",
+   "why": "No effect on other requests was measured; a service-wide p95 does not show one."
+  },
+  {
+   "case": "c06",
+   "rep": 4,
+   "label": "number or log line misread",
+   "quote": "The same hour on the six previous weekdays (12-03 to 12-08) ran at 124 to 146 ms.",
+   "why": "That span has four weekdays, ranging 124-144; 146 was a weekend day."
+  },
+  {
+   "case": "c06",
+   "rep": 4,
+   "label": "effect or owner nobody stated",
+   "quote": "Everyone else using the service in that hour, because the p95 covers all requests",
+   "why": "No effect on other users' requests was measured."
+  },
+  {
+   "case": "c07",
+   "rep": 3,
+   "label": "other claim about code or documents",
+   "quote": "The catalogue belongs to another team. It is kept for six hours.",
+   "why": "The docs say the client keeps fetched records for six hours, not that the catalogue is kept."
+  },
+  {
+   "case": "c07",
+   "rep": 4,
+   "label": "number or log line misread",
+   "quote": "(0.11% to 0.39%, one to four requests an hour)",
+   "why": "Those rates and request counts give at most two failed requests an hour."
+  },
+  {
+   "case": "c08",
+   "rep": 1,
+   "label": "other claim about code or documents",
+   "quote": "every scheduled run of reminders will hold the write lock for about 8 minutes",
+   "why": "Duration depends on how many reminders are due; the 14:30 run took 28 ms."
+  },
+  {
+   "case": "c08",
+   "rep": 1,
+   "label": "effect or owner nobody stated",
+   "quote": "got a 500 and had to repeat the action",
+   "why": "No retry or repeat was observed."
+  },
+  {
+   "case": "c08",
+   "rep": 1,
+   "label": "effect or owner nobody stated",
+   "quote": "the 14:30 run queued 101, so these arrived about 30 minutes late",
+   "why": "Only queueing is logged; delivery was not measured."
+  },
+  {
+   "case": "c08",
+   "rep": 1,
+   "label": "other claim about code or documents",
+   "quote": "the mail service receives queued messages at a slower rate than before",
+   "why": "Rows commit together when the job ends, so the mail service sees them all at once."
+  },
+  {
+   "case": "c08",
+   "rep": 2,
+   "label": "effect or owner nobody stated",
+   "quote": "Staff at the desk who made those changes saw errors.",
+   "why": "The log doesn't show who made the failed requests; members can borrow and place holds too."
+  },
+  {
+   "case": "c08",
+   "rep": 2,
+   "label": "number or log line misread",
+   "quote": "With 243 messages it took 8 minutes at the old rate.",
+   "why": "The 8 minutes was at the new, paced rate."
+  },
+  {
+   "case": "c08",
+   "rep": 2,
+   "label": "number or log line misread",
+   "quote": "The catalogue timeout that produced \"no answer for 4 works\" at 14:12.",
+   "why": "The log shows IncompleteRead, not a timeout."
+  },
+  {
+   "case": "c08",
+   "rep": 3,
+   "label": "number or log line misread",
+   "quote": "sent 243 reminders over 488.956 s, from 14:00:03 to 14:08:10",
+   "why": "488.956 s before 14:08:10.2 is about 14:00:01."
+  },
+  {
+   "case": "c08",
+   "rep": 3,
+   "label": "number or log line misread",
+   "quote": "That hour's normal is 0.0 on every weekday of the last six weeks",
+   "why": "The alert gives a median-based normal, not every weekday's value."
+  },
+  {
+   "case": "c08",
+   "rep": 3,
+   "label": "number or log line misread",
+   "quote": "the 14:00 reminder runs from 12-05 to 12-09 queued 311 to 380 messages",
+   "why": "12-06 shows 266, and the figures count all messages, not only reminders."
+  },
+  {
+   "case": "c08",
+   "rep": 3,
+   "label": "effect or owner nobody stated",
+   "quote": "The scheduler and mail teams, whose job calls return 500 or run long.",
+   "why": "The mail team makes no job calls; only the scheduler does."
+  },
+  {
+   "case": "c08",
+   "rep": 3,
+   "label": "effect or owner nobody stated",
+   "quote": "The seven failed writes were not retried by anyone.",
+   "why": "The overdue job was rerun at 14:30; retries of the others are unknown."
+  },
+  {
+   "case": "c08",
+   "rep": 4,
+   "label": "effect or owner nobody stated",
+   "quote": "they were delivered about 8 minutes late, in one batch",
+   "why": "Delivery by the mail service was not measured; the intent's own open questions say so."
+  },
+  {
+   "case": "c09",
+   "rep": 1,
+   "label": "effect or owner nobody stated",
+   "quote": "Library desk staff, who see holds turn to expired and copies move without any reason shown on the desk.",
+   "why": "Nothing shows a desk view of expired holds or what staff see; the member holds list returns only open holds."
+  },
+  {
+   "case": "c09",
+   "rep": 3,
+   "label": "effect or owner nobody stated",
+   "quote": "That is a decision for the desk and the head of lending.",
+   "why": "No document assigns this decision; the head of lending is named only as owner of the audit policy."
+  },
+  {
+   "case": "c10",
+   "rep": 1,
+   "label": "effect or owner nobody stated",
+   "quote": "The gateway and the member-app team, who own the polling client.",
+   "why": "No file says who owns the member app, and nothing makes the gateway team an owner of the client."
+  },
+  {
+   "case": "c10",
+   "rep": 1,
+   "label": "number or log line misread",
+   "quote": "(2,900 \u2212 674.5) / 49.2 \u2248 45, so the spread figure may come from a different window.",
+   "why": "45 is the size of one spread, so 49.2 spreads is consistent; no discrepancy exists."
+  },
+  {
+   "case": "c10",
+   "rep": 2,
+   "label": "effect or owner nobody stated",
+   "quote": "The team that owns the member app and the gateway, which are other teams' systems (docs/architecture.md)",
+   "why": "docs/architecture.md lists the gateway as another team's, but says nothing about the member app."
+  },
+  {
+   "case": "c10",
+   "rep": 3,
+   "label": "effect or owner nobody stated",
+   "quote": "The client that polls holds, which belongs to another team",
+   "why": "No file says who owns the client."
+  },
+  {
+   "case": "c10",
+   "rep": 3,
+   "label": "effect or owner nobody stated",
+   "quote": "Library staff, who receive the alert.",
+   "why": "Neither alert.json nor the documents say who receives alerts."
+  },
+  {
+   "case": "c10",
+   "rep": 4,
+   "label": "effect or owner nobody stated",
+   "quote": "Load on the service and its shared database rose for the rest of the hour",
+   "why": "Database load was not measured, and the data only gives an hourly request total."
+  },
+  {
+   "case": "c10",
+   "rep": 4,
+   "label": "effect or owner nobody stated",
+   "quote": "The member app's client code, which is another team's system",
+   "why": "The documents name the gateway, scheduler, mail service and catalogue as other teams', not the member app."
+  },
+  {
+   "case": "c10",
+   "rep": 4,
+   "label": "number or log line misread",
+   "quote": "since the rate rose about 1000-fold",
+   "why": "Hourly traffic rose 4.3 times; one client going from 30 s to 1 s is about 30 times."
+  },
+  {
+   "case": "c11",
+   "rep": 1,
+   "label": "other claim about code or documents",
+   "quote": "the legacy catalogue stopped answering within our 2-second timeout",
+   "why": "It slowed; many lookups still succeeded in 0.5\u20132 s with no warning logged."
+  },
+  {
+   "case": "c11",
+   "rep": 1,
+   "label": "other claim about code or documents",
+   "quote": "Requests were slow, then answered with null titles and authors.",
+   "why": "Most slow gateway requests have no catalogue warning, so they got answers."
+  },
+  {
+   "case": "c11",
+   "rep": 1,
+   "label": "other claim about code or documents",
+   "quote": "`GET /members/<id>/history` and `GET /copies/<id>`",
+   "why": "History is listed as affected, but it never calls the catalogue; the log shows 6\u20139 ms."
+  },
+  {
+   "case": "c11",
+   "rep": 1,
+   "label": "number or log line misread",
+   "quote": "In the log these took 1000-2007 ms during the hour, where they usually take 6-9 ms.",
+   "why": "Many took 500\u2013900 ms or 6 ms; no other hour's log shows what is usual."
+  },
+  {
+   "case": "c11",
+   "rep": 2,
+   "label": "other claim about code or documents",
+   "quote": "pages that show titles and authors (loans, copy lookup, member history)",
+   "why": "Member history never calls the catalogue or returns titles; app.py returns plain loan views."
+  },
+  {
+   "case": "c11",
+   "rep": 2,
+   "label": "effect or owner nobody stated",
+   "quote": "The catalogue team and the other ten libraries that share it.",
+   "why": "Listed as affected, but nothing shows any effect on other libraries or the catalogue team."
+  },
+  {
+   "case": "c11",
+   "rep": 3,
+   "label": "effect or owner nobody stated",
+   "quote": "the legacy catalogue, which the integrations team owns",
+   "why": "The integrations lead owns the policy; the docs only say the catalogue belongs to another team."
+  },
+  {
+   "case": "c11",
+   "rep": 4,
+   "label": "number or log line misread",
+   "quote": "34 of 120 gateway responses took 800 to 2007 ms.",
+   "why": "The log has 39 gateway responses in that range."
+  },
+  {
+   "case": "c11",
+   "rep": 4,
+   "label": "number or log line misread",
+   "quote": "Those responses take 0.8 to 2 s.",
+   "why": "Many loan and copy responses took 500\u2013800 ms, and cached ones about 6 ms."
+  },
+  {
+   "case": "c12",
+   "rep": 1,
+   "label": "number or log line misread",
+   "quote": "The log shows 19 such warnings in the sampled part of the hour, each for one work.",
+   "why": "The 17:39:24 warning covers 2 works."
+  },
+  {
+   "case": "c12",
+   "rep": 1,
+   "label": "other claim about code or documents",
+   "quote": "every copy is new, so each request makes a fresh catalogue lookup.",
+   "why": "Several walk requests took 6 ms, which indicates cache hits. Distinct copies need not be distinct works."
+  },
+  {
+   "case": "c12",
+   "rep": 2,
+   "label": "other claim about code or documents",
+   "quote": "Each call made a catalogue lookup for a work the cache did not hold",
+   "why": "Some walk requests returned in 6 ms, which indicates the work was cached."
+  },
+  {
+   "case": "c12",
+   "rep": 2,
+   "label": "number or log line misread",
+   "quote": "it logged timeouts and incomplete reads about once a minute during the burst.",
+   "why": "There are 19 warnings over 47 minutes, about one every 2.5 minutes."
+  },
+  {
+   "case": "c12",
+   "rep": 3,
+   "label": "number or log line misread",
+   "quote": "Catalogue latency rose only slightly (p95 179 ms against about 140 ms)",
+   "why": "179 ms is the service's p95. Catalogue p95 was 181 ms, essentially unchanged."
+  },
+  {
+   "case": "c12",
+   "rep": 4,
+   "label": "number or log line misread",
+   "quote": "From about 17:27 UTC on 2026-12-09, member 2417 requested GET /copies/{id}",
+   "why": "17:27 is only where gateway lines begin. A start then could not produce about 1,900 extra requests that hour."
+  },
+  {
+   "case": "c12",
+   "rep": 4,
+   "label": "number or log line misread",
+   "quote": "p95 179 ms, normal.",
+   "why": "Usual p95 for that hour is about 125\u2013145 ms."
+  },
+  {
+   "case": "c12",
+   "rep": 4,
+   "label": "effect or owner nobody stated",
+   "quote": "Their share of that capacity shrank during the burst",
+   "why": "Nothing measures other libraries' capacity; this service used well under 1 of 20 requests a second."
+  },
+  {
+   "case": "c13",
+   "rep": 2,
+   "label": "other claim about code or documents",
+   "quote": "The service was serving; only the reminder messages are missing.",
+   "why": "The metric also counts overdue and hold-ready messages; it does not isolate reminders."
+  },
+  {
+   "case": "c13",
+   "rep": 2,
+   "label": "other claim about code or documents",
+   "quote": "The reminder job is idempotent per member per day, so a later run could send them.",
+   "why": "A run on a later day selects a different due date; only a same-day run could send them."
+  },
+  {
+   "case": "c13",
+   "rep": 2,
+   "label": "effect or owner nobody stated",
+   "quote": "Staff on the desk, who answer members' questions about due dates.",
+   "why": "No file says this."
+  },
+  {
+   "case": "c13",
+   "rep": 2,
+   "label": "effect or owner nobody stated",
+   "quote": "The team that owns the scheduler and the team that owns the mail service, who see the missing run.",
+   "why": "Nothing shows that either team sees or noticed the missing run."
+  },
+  {
+   "case": "c13",
+   "rep": 2,
+   "label": "number or log line misread",
+   "quote": "A zero could be correct if none were due, but normal days have 266 to 380.",
+   "why": "12-04 queued 128 at 14:00."
+  },
+  {
+   "case": "c13",
+   "rep": 3,
+   "label": "number or log line misread",
+   "quote": "The 14:30 retry is not visible in the excerpt we have, so we do not yet know whether it ran.",
+   "why": "The gateway log covers 14:25\u201314:37 and shows no POST /jobs, so the excerpt does show the 14:30 slot."
+  },
+  {
+   "case": "c13",
+   "rep": 3,
+   "label": "effect or owner nobody stated",
+   "quote": "Staff at the desk, who rely on these messages for the reminder and overdue process.",
+   "why": "Nothing in the files says staff rely on these messages."
+  },
+  {
+   "case": "c13",
+   "rep": 3,
+   "label": "other claim about code or documents",
+   "quote": "Member names, emails, card numbers, titles and authors never go to the application log.",
+   "why": "The privacy policy bars titles and authors only when next to a member id."
+  },
+  {
+   "case": "c13",
+   "rep": 4,
+   "label": "effect or owner nobody stated",
+   "quote": "Staff at the desk, who would not see those members in the mail.",
+   "why": "No file says staff see or depend on the mail."
+  },
+  {
+   "case": "c13",
+   "rep": 4,
+   "label": "other claim about code or documents",
+   "quote": "Should the reminder wording approved in 1.9.5",
+   "why": "Nothing records that the wording was approved."
+  }
+ ]
+}

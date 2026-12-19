@@ -1,0 +1,55 @@
+{
+ "error_rate": {
+  "course_2s_hours": [
+   35.446,
+   35.000975,
+   35.869
+  ],
+  "course_2s_alerts": [
+   21.975,
+   21.77395,
+   22.191025
+  ]
+ },
+ "p95_ms": {
+  "course_2s_hours": [
+   112.708,
+   111.69865,
+   113.67305
+  ],
+  "course_2s_alerts": [
+   22.349,
+   22.208,
+   22.49
+  ]
+ },
+ "catalogue_calls": {
+  "course_2s_hours": [
+   133.164,
+   132.44095000000002,
+   133.89102499999998
+  ],
+  "course_2s_alerts": [
+   22.929,
+   22.842,
+   23.012
+  ]
+ },
+ "reminders": {
+  "course_2s_hours": [
+   29.892,
+   29.871,
+   29.912
+  ],
+  "course_2s_alerts": [
+   29.892,
+   29.873,
+   29.911
+  ]
+ },
+ "error_rate_3s_at_night": 0.8265007869294762,
+ "error_rate_3s_requests_median": 53.0,
+ "error_rate_3s_errors_median": 2.0,
+ "requests_median": 191.0,
+ "night_share_of_hours": 0.3333333333333333
+}

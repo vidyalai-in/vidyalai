@@ -1,0 +1,9 @@
+{
+ "metric": "catalogue_calls_per_request",
+ "hour": "2026-12-09T16:00:00Z",
+ "raised_at": "2026-12-09T17:00:00Z",
+ "reading": 0.944,
+ "normal_for_this_hour": 0.2535,
+ "rule": "bands: the same hour on weekdays over the last six weeks, median and spread",
+ "spreads_above_normal": 34.5
+}

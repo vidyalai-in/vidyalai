@@ -1,0 +1,24 @@
+{
+ "case": "c05",
+ "fault": "index",
+ "where": "code",
+ "metric": "p95_ms",
+ "commit": "87f83185",
+ "files": [
+  "lendline/migrations/006_loan_note.sql"
+ ],
+ "innocent": [
+  "11edceb5",
+  "30e85731",
+  "82f105c7",
+  "32079041"
+ ],
+ "last_deploy": "32079041",
+ "alert_hour": "2026-12-10T14:00:00Z",
+ "reading": 324,
+ "normal": 142,
+ "hours_from_cause": 0.8,
+ "alert_without_cause": false,
+ "reading_without_cause": 147,
+ "tests_pass_at_every_deploy": true
+}

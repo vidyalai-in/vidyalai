@@ -1,0 +1,25 @@
+{
+ "case": "c03",
+ "fault": "timezone",
+ "where": "code",
+ "metric": "fines_charged",
+ "commit": "87ee6561",
+ "files": [
+  "lendline/clock.py",
+  "lendline/app.py"
+ ],
+ "innocent": [
+  "d9e81627",
+  "54f0f628",
+  "a1fefa7e",
+  "a8b1e6f2"
+ ],
+ "last_deploy": "a8b1e6f2",
+ "alert_hour": "2026-12-09T20:00:00Z",
+ "reading": 17,
+ "normal": 1.0,
+ "hours_from_cause": 6.6,
+ "alert_without_cause": false,
+ "reading_without_cause": 0,
+ "tests_pass_at_every_deploy": true
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "version": "1.9.1",
+  "live_at": "2026-12-07T16:05:00Z",
+  "commit": "deadd3fd",
+  "title": "Say which limit was reached when a hold is refused"
+ },
+ {
+  "version": "1.9.2",
+  "live_at": "2026-12-08T15:15:00Z",
+  "commit": "7390765d",
+  "title": "Overdue report: add the card number"
+ },
+ {
+  "version": "1.9.3",
+  "live_at": "2026-12-09T14:20:00Z",
+  "commit": "ebb6554e",
+  "title": "Member page: show the number of open loans"
+ },
+ {
+  "version": "1.9.4",
+  "live_at": "2026-12-09T16:45:00Z",
+  "commit": "b0611377",
+  "title": "Index fines by member"
+ },
+ {
+  "version": "1.9.5",
+  "live_at": "2026-12-09T18:30:00Z",
+  "commit": "74d52457",
+  "title": "Reminders: queue at most 30 a minute, as the mail team asked"
+ }
+]
