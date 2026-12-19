@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 520" width="780" height="520" font-family="Arial,Helvetica,sans-serif" role="img">
+<rect width="780" height="520" fill="#0b162d"/>
+<text x="172.0" y="24.0" fill="#e8eefc" font-size="12.5" text-anchor="start" font-weight="bold">False alarms a month</text>
+<line x1="172.0" x2="172.0" y1="80" y2="490" stroke="#22355a" stroke-width="1"/>
+<text x="172.0" y="506.0" fill="#9fb0cf" font-size="11" text-anchor="middle">0</text>
+<line x1="233.0" x2="233.0" y1="80" y2="490" stroke="#22355a" stroke-width="1"/>
+<text x="233.0" y="506.0" fill="#9fb0cf" font-size="11" text-anchor="middle">15</text>
+<line x1="294.0" x2="294.0" y1="80" y2="490" stroke="#22355a" stroke-width="1"/>
+<text x="294.0" y="506.0" fill="#9fb0cf" font-size="11" text-anchor="middle">30</text>
+<rect x="172" y="82" width="43.8" height="13" fill="#fb923c"/>
+<text x="221.8" y="93.0" fill="#e8eefc" font-size="11" text-anchor="start">10.8</text>
+<rect x="172" y="104" width="52.5" height="13" fill="#fb923c"/>
+<text x="230.5" y="115.0" fill="#e8eefc" font-size="11" text-anchor="start">12.9</text>
+<rect x="172" y="126" width="1.9" height="13" fill="#fb923c"/>
+<text x="179.9" y="137.0" fill="#e8eefc" font-size="11" text-anchor="start">0.5</text>
+<rect x="172" y="188" width="14.1" height="13" fill="#fb923c"/>
+<text x="192.1" y="199.0" fill="#e8eefc" font-size="11" text-anchor="start">3.5</text>
+<rect x="172" y="210" width="85.5" height="13" fill="#fb923c"/>
+<text x="263.5" y="221.0" fill="#e8eefc" font-size="11" text-anchor="start">21.0</text>
+<rect x="172" y="232" width="14.3" height="13" fill="#fb923c"/>
+<text x="192.3" y="243.0" fill="#e8eefc" font-size="11" text-anchor="start">3.5</text>
+<rect x="172" y="294" width="2.9" height="13" fill="#fb923c"/>
+<text x="180.9" y="305.0" fill="#e8eefc" font-size="11" text-anchor="start">0.7</text>
+<rect x="172" y="316" width="90.2" height="13" fill="#fb923c"/>
+<text x="257.2" y="327.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">22.2</text>
+<rect x="172" y="338" width="1.5" height="13" fill="#fb923c"/>
+<text x="178.0" y="349.0" fill="#e8eefc" font-size="11" text-anchor="start">0.0</text>
+<rect x="172" y="400" width="111.8" height="13" fill="#fb923c"/>
+<text x="278.8" y="411.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">27.5</text>
+<rect x="172" y="422" width="111.8" height="13" fill="#fb923c"/>
+<text x="278.8" y="433.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">27.5</text>
+<rect x="172" y="444" width="1.5" height="13" fill="#fb923c"/>
+<text x="178.0" y="455.0" fill="#e8eefc" font-size="11" text-anchor="start">0.0</text>
+<text x="318.0" y="24.0" fill="#e8eefc" font-size="12.5" text-anchor="start" font-weight="bold">Steps caught, %</text>
+<line x1="318.0" x2="318.0" y1="80" y2="490" stroke="#22355a" stroke-width="1"/>
+<text x="318.0" y="506.0" fill="#9fb0cf" font-size="11" text-anchor="middle">0</text>
+<line x1="379.0" x2="379.0" y1="80" y2="490" stroke="#22355a" stroke-width="1"/>
+<text x="379.0" y="506.0" fill="#9fb0cf" font-size="11" text-anchor="middle">50</text>
+<line x1="440.0" x2="440.0" y1="80" y2="490" stroke="#22355a" stroke-width="1"/>
+<text x="440.0" y="506.0" fill="#9fb0cf" font-size="11" text-anchor="middle">100</text>
+<rect x="318" y="82" width="122.0" height="13" fill="#38bdf8"/>
+<text x="435.0" y="93.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="318" y="104" width="122.0" height="13" fill="#38bdf8"/>
+<text x="435.0" y="115.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="318" y="126" width="121.5" height="13" fill="#38bdf8"/>
+<text x="434.5" y="137.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="318" y="188" width="119.1" height="13" fill="#38bdf8"/>
+<text x="432.1" y="199.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">98%</text>
+<rect x="318" y="210" width="121.8" height="13" fill="#38bdf8"/>
+<text x="434.8" y="221.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="318" y="232" width="122.0" height="13" fill="#38bdf8"/>
+<text x="435.0" y="243.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="318" y="294" width="122.0" height="13" fill="#38bdf8"/>
+<text x="435.0" y="305.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="318" y="316" width="122.0" height="13" fill="#38bdf8"/>
+<text x="435.0" y="327.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="318" y="338" width="122.0" height="13" fill="#38bdf8"/>
+<text x="435.0" y="349.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="318" y="400" width="17.0" height="13" fill="#38bdf8"/>
+<text x="341.0" y="411.0" fill="#e8eefc" font-size="11" text-anchor="start">14%</text>
+<rect x="318" y="422" width="17.0" height="13" fill="#38bdf8"/>
+<text x="341.0" y="433.0" fill="#e8eefc" font-size="11" text-anchor="start">14%</text>
+<rect x="318" y="444" width="98.7" height="13" fill="#38bdf8"/>
+<text x="411.7" y="455.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">81%</text>
+<text x="464.0" y="24.0" fill="#e8eefc" font-size="12.5" text-anchor="start" font-weight="bold">Drifts caught, %</text>
+<line x1="464.0" x2="464.0" y1="80" y2="490" stroke="#22355a" stroke-width="1"/>
+<text x="464.0" y="506.0" fill="#9fb0cf" font-size="11" text-anchor="middle">0</text>
+<line x1="525.0" x2="525.0" y1="80" y2="490" stroke="#22355a" stroke-width="1"/>
+<text x="525.0" y="506.0" fill="#9fb0cf" font-size="11" text-anchor="middle">50</text>
+<line x1="586.0" x2="586.0" y1="80" y2="490" stroke="#22355a" stroke-width="1"/>
+<text x="586.0" y="506.0" fill="#9fb0cf" font-size="11" text-anchor="middle">100</text>
+<rect x="464" y="82" width="122.0" height="13" fill="#38bdf8"/>
+<text x="581.0" y="93.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="464" y="104" width="122.0" height="13" fill="#38bdf8"/>
+<text x="581.0" y="115.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="464" y="126" width="122.0" height="13" fill="#38bdf8"/>
+<text x="581.0" y="137.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="464" y="188" width="120.3" height="13" fill="#38bdf8"/>
+<text x="579.3" y="199.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">99%</text>
+<rect x="464" y="210" width="122.0" height="13" fill="#38bdf8"/>
+<text x="581.0" y="221.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="464" y="232" width="122.0" height="13" fill="#38bdf8"/>
+<text x="581.0" y="243.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="464" y="294" width="122.0" height="13" fill="#38bdf8"/>
+<text x="581.0" y="305.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="464" y="316" width="122.0" height="13" fill="#38bdf8"/>
+<text x="581.0" y="327.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="464" y="338" width="122.0" height="13" fill="#38bdf8"/>
+<text x="581.0" y="349.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="464" y="400" width="76.1" height="13" fill="#38bdf8"/>
+<text x="546.1" y="411.0" fill="#e8eefc" font-size="11" text-anchor="start">62%</text>
+<rect x="464" y="422" width="76.1" height="13" fill="#38bdf8"/>
+<text x="546.1" y="433.0" fill="#e8eefc" font-size="11" text-anchor="start">62%</text>
+<rect x="464" y="444" width="98.3" height="13" fill="#38bdf8"/>
+<text x="557.3" y="455.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">81%</text>
+<text x="610.0" y="24.0" fill="#e8eefc" font-size="12.5" text-anchor="start" font-weight="bold">Spikes caught, %</text>
+<line x1="610.0" x2="610.0" y1="80" y2="490" stroke="#22355a" stroke-width="1"/>
+<text x="610.0" y="506.0" fill="#9fb0cf" font-size="11" text-anchor="middle">0</text>
+<line x1="671.0" x2="671.0" y1="80" y2="490" stroke="#22355a" stroke-width="1"/>
+<text x="671.0" y="506.0" fill="#9fb0cf" font-size="11" text-anchor="middle">50</text>
+<line x1="732.0" x2="732.0" y1="80" y2="490" stroke="#22355a" stroke-width="1"/>
+<text x="732.0" y="506.0" fill="#9fb0cf" font-size="11" text-anchor="middle">100</text>
+<rect x="610" y="82" width="117.1" height="13" fill="#38bdf8"/>
+<text x="722.1" y="93.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">96%</text>
+<rect x="610" y="104" width="119.1" height="13" fill="#38bdf8"/>
+<text x="724.1" y="115.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">98%</text>
+<rect x="610" y="126" width="101.3" height="13" fill="#38bdf8"/>
+<text x="706.3" y="137.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">83%</text>
+<rect x="610" y="188" width="120.8" height="13" fill="#38bdf8"/>
+<text x="725.8" y="199.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">99%</text>
+<rect x="610" y="210" width="114.2" height="13" fill="#38bdf8"/>
+<text x="719.2" y="221.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">94%</text>
+<rect x="610" y="232" width="122.0" height="13" fill="#38bdf8"/>
+<text x="727.0" y="243.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="610" y="294" width="122.0" height="13" fill="#38bdf8"/>
+<text x="727.0" y="305.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="610" y="316" width="113.0" height="13" fill="#38bdf8"/>
+<text x="718.0" y="327.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">93%</text>
+<rect x="610" y="338" width="122.0" height="13" fill="#38bdf8"/>
+<text x="727.0" y="349.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">100%</text>
+<rect x="610" y="400" width="8.2" height="13" fill="#38bdf8"/>
+<text x="624.2" y="411.0" fill="#e8eefc" font-size="11" text-anchor="start">7%</text>
+<rect x="610" y="422" width="8.2" height="13" fill="#38bdf8"/>
+<text x="624.2" y="433.0" fill="#e8eefc" font-size="11" text-anchor="start">7%</text>
+<rect x="610" y="444" width="114.2" height="13" fill="#38bdf8"/>
+<text x="719.2" y="455.0" fill="#0b162d" font-size="11" text-anchor="end" font-weight="bold">94%</text>
+<rect x="10" y="59" width="760" height="19" fill="#0b162d"/>
+<text x="14.0" y="73.0" fill="#e8eefc" font-size="13" text-anchor="start" font-weight="bold">Error rate</text>
+<text x="14.0" y="93.0" fill="#9fb0cf" font-size="12.5" text-anchor="start">Plain 3 sigma</text>
+<text x="14.0" y="115.0" fill="#9fb0cf" font-size="12.5" text-anchor="start">3 sigma + run rules</text>
+<text x="14.0" y="137.0" fill="#9fb0cf" font-size="12.5" text-anchor="start">Same hour, median</text>
+<rect x="10" y="165" width="760" height="19" fill="#0b162d"/>
+<text x="14.0" y="179.0" fill="#e8eefc" font-size="13" text-anchor="start" font-weight="bold">p95 latency</text>
+<text x="14.0" y="199.0" fill="#9fb0cf" font-size="12.5" text-anchor="start">Plain 3 sigma</text>
+<text x="14.0" y="221.0" fill="#9fb0cf" font-size="12.5" text-anchor="start">3 sigma + run rules</text>
+<text x="14.0" y="243.0" fill="#9fb0cf" font-size="12.5" text-anchor="start">Same hour, median</text>
+<rect x="10" y="271" width="760" height="19" fill="#0b162d"/>
+<text x="14.0" y="285.0" fill="#e8eefc" font-size="13" text-anchor="start" font-weight="bold">Catalogue calls per request</text>
+<text x="14.0" y="305.0" fill="#9fb0cf" font-size="12.5" text-anchor="start">Plain 3 sigma</text>
+<text x="14.0" y="327.0" fill="#9fb0cf" font-size="12.5" text-anchor="start">3 sigma + run rules</text>
+<text x="14.0" y="349.0" fill="#9fb0cf" font-size="12.5" text-anchor="start">Same hour, median</text>
+<rect x="10" y="377" width="760" height="19" fill="#0b162d"/>
+<text x="14.0" y="391.0" fill="#e8eefc" font-size="13" text-anchor="start" font-weight="bold">Reminders sent (one job a day)</text>
+<text x="14.0" y="411.0" fill="#9fb0cf" font-size="12.5" text-anchor="start">Plain 3 sigma</text>
+<text x="14.0" y="433.0" fill="#9fb0cf" font-size="12.5" text-anchor="start">3 sigma + run rules</text>
+<text x="14.0" y="455.0" fill="#9fb0cf" font-size="12.5" text-anchor="start">Same hour, median</text>
+</svg>

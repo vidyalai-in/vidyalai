@@ -1,0 +1,10 @@
+flowchart TD
+  A["Hourly metrics"] --> B["Script compares each reading<br/>with the same hour on similar days"]
+  B -- "normal" --> A
+  B -- "far above normal" --> C["Read-only agent run:<br/>metrics, log, deploys, code"]
+  C --> D["Diagnosis and<br/>draft intent.md"]
+  D --> E{"On-call engineer"}
+  E -- "fix now or later" --> F["Spec, plan, pull request<br/>with a regression test"]
+  E -- "stop the damage" --> G["Approved runbook,<br/>such as a rollback"]
+  E -- "outside our code" --> H["Message to<br/>the other team"]
+  E -- "false alarm" --> I["Change the band,<br/>in a pull request"]

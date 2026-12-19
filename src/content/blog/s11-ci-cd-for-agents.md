@@ -345,7 +345,7 @@ Keep the full run on every pull request until it takes more than about ten minut
 
 ## What's next
 
-After a rollback someone still has to find out what went wrong. Part 12 follows an alert from the first odd number to a diagnosis and a new `intent.md`.
+After a rollback someone still has to find out what went wrong. [Part 12](/blog/incident-to-intent/) follows an alert from the first odd number to a diagnosis and a new `intent.md`.
 
 ## Further reading
 
