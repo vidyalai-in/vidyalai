@@ -1,0 +1,11 @@
+flowchart TD
+  T["Ticket:<br/>a line or two"] --> R["Agent reads<br/>docs and code"]
+  R --> Q["Asks 1 to 4 questions"]
+  Q --> P["Requester answers"]
+  P --> I["Agent updates intent.md"]
+  I -->|"more to ask"| Q
+  I -->|"nothing left to ask"| O["Product owner reviews"]
+  P -.->|"I don't know"| U["Open question<br/>in intent.md"]
+  U --> O
+  O -->|"merged"| S["Spec (Part 5)"]
+  O -->|"closed, with a reason"| X["Not built"]

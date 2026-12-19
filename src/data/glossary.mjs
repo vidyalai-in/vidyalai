@@ -7491,4 +7491,20 @@ export const GLOSSARY = [
     article: 'ai-delivery-metrics',
     source: { title: 'Our PRs doubled every 45 days (Anthropic, 2026)', url: 'https://claude.dev/blog/our-prs-doubled-every-45-days/' },
   },
+  {
+    id: 'product-owner',
+    term: 'Product owner',
+    match: ['product owner', 'product owners'],
+    def: 'The person who decides what a team builds next and whether a request is accepted.',
+    article: 'intent-md',
+    source: { title: 'The Scrum Guide (Schwaber and Sutherland, 2020)', url: 'https://scrumguides.org/scrum-guide.html' },
+  },
+  {
+    id: 'intent-file',
+    term: 'Intent file (intent.md)',
+    match: ['intent.md', 'intent file', 'intent files'],
+    def: 'A short file that records what a requester wants, why, and within which limits, before anyone designs a solution.',
+    article: 'intent-md',
+    source: { title: 'Capture as intent.md (Claude Academy)', url: 'https://academy.claude.com/courses/ai-native-sdlc-playbook/capture-intent' },
+  },
 ];

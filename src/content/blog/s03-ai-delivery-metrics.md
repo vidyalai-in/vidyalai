@@ -281,7 +281,7 @@ Keep the speed number and drop the revert rate, because you won't have enough ch
 
 ## What's next
 
-You can now find the bottleneck and tell whether a fix worked. The next parts go stage by stage, starting at the beginning. Part 4 covers capturing intent: what to ask a requester before an agent writes anything, and how many hidden constraints an interview brings out that a one-line request misses.
+You can now find the bottleneck and tell whether a fix worked. The next parts go stage by stage, starting at the beginning. [Part 4](/blog/intent-md/) covers capturing intent: what to ask a requester before an agent writes anything, and how many hidden constraints an interview brings out that a one-line request misses.
 
 ## Further reading
 

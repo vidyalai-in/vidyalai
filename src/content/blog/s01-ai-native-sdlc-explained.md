@@ -176,7 +176,7 @@ The labels were set by the AI writing agent that ran this test, with no human re
 - Some requester facts need an exact name or column order that nobody could guess. Without them, Haiku's rate is 42 of 153, or 27% (14-42).
 - A few misses are arguable. One Haiku run failed three extra tests because its history list left out the copy number that the tests use to identify items. Three runs answered a past date with a 409 error where the test expects 400.
 - Two of the 21 ticket facts say that existing behavior must stay, so they would pass with no work at all.
-- The agents weren't allowed to ask questions. Part 4 lets them.
+- The agents weren't allowed to ask questions. [Part 4](/blog/intent-md/) lets them.
 
 To run it yourself, sign in with your own account (`claude`, then `/login`) and use the [lab code for this series](https://github.com/vidyalai-in/vidyalai/tree/main/code/ai-native-sdlc). The 48 runs come to about $3.49 at list price, and the labeling to another $0.12.
 
@@ -257,7 +257,7 @@ Keep the policies and the "Rules I chose" report. Skip `spec.md` and `plan.md` u
 | 1 | What an AI-native SDLC is, and a baseline (this part) | All |
 | 2 | [Finding your bottleneck](/blog/sdlc-bottleneck/) | All |
 | 3 | [Measuring delivery](/blog/ai-delivery-metrics/) | All |
-| 4 | Capturing intent | Plan |
+| 4 | [Capturing intent](/blog/intent-md/) | Plan |
 | 5 | From intent to spec | Design |
 | 6 | Building to a plan | Build |
 | 7 | Tests as proof | Test |
