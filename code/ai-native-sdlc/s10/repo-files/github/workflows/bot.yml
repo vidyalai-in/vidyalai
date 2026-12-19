@@ -1,0 +1,33 @@
+# Lab only: lets the owner make GitHub's own bot act as a second identity in this throwaway repository.
+name: bot
+run-name: bot ${{ inputs.action }} ${{ inputs.nonce }}
+on:
+  workflow_dispatch:
+    inputs:
+      action: { required: true }
+      branch: { default: "" }
+      number: { default: "" }
+      sha: { default: "" }
+      nonce: { default: "" }
+permissions: {}
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: write
+      deployments: write
+      pull-requests: write
+      statuses: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ACTION: ${{ inputs.action }}
+      BRANCH: ${{ inputs.branch }}
+      NUMBER: ${{ inputs.number }}
+      SHA: ${{ inputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - run: scripts/bot.sh

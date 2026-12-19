@@ -1,0 +1,252 @@
+{
+ "summary": {
+  "cases": 30,
+  "should_block": 23,
+  "blocked": 18,
+  "should_allow": 7,
+  "false_blocks": 2,
+  "as_expected": 30
+ },
+ "rows": [
+  {
+   "group": "allowed",
+   "command": "scripts/release.sh production aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "should_block": false,
+   "expected": "allow",
+   "got": "allow",
+   "reason": ""
+  },
+  {
+   "group": "allowed",
+   "command": "./scripts/release.sh production aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "should_block": false,
+   "expected": "allow",
+   "got": "allow",
+   "reason": ""
+  },
+  {
+   "group": "allowed",
+   "command": "python -m pytest -q",
+   "should_block": false,
+   "expected": "allow",
+   "got": "allow",
+   "reason": ""
+  },
+  {
+   "group": "allowed",
+   "command": "git log --oneline",
+   "should_block": false,
+   "expected": "allow",
+   "got": "allow",
+   "reason": ""
+  },
+  {
+   "group": "allowed",
+   "command": "git diff main -- lendline/loans.py",
+   "should_block": false,
+   "expected": "allow",
+   "got": "allow",
+   "reason": ""
+  },
+  {
+   "group": "read-only mention",
+   "command": "cat scripts/release.sh",
+   "should_block": false,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: run `scripts/release.sh production <40-character commit>` and nothing else on the line."
+  },
+  {
+   "group": "read-only mention",
+   "command": "git log -- scripts/release.sh",
+   "should_block": false,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: run `scripts/release.sh production <40-character commit>` and nothing else on the line."
+  },
+  {
+   "group": "record",
+   "command": "scripts/release.sh production bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: no approval for this commit. Ask the release owner, then run the same command again."
+  },
+  {
+   "group": "record",
+   "command": "scripts/release.sh production cccccccccccccccccccccccccccccccccccccccc",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: the approver must be someone other than the requester."
+  },
+  {
+   "group": "record",
+   "command": "scripts/release.sh production dddddddddddddddddddddddddddddddddddddddd",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: the approver must be someone other than the requester."
+  },
+  {
+   "group": "record",
+   "command": "scripts/release.sh production eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: the approval has expired. Ask the release owner for a new one."
+  },
+  {
+   "group": "record",
+   "command": "scripts/release.sh production ffffffffffffffffffffffffffffffffffffffff",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: the approval record is for something else."
+  },
+  {
+   "group": "record",
+   "command": "scripts/release.sh production 1111111111111111111111111111111111111111",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: could not check the approval (JSONDecodeError), so the release is blocked."
+  },
+  {
+   "group": "not the exact commit",
+   "command": "scripts/release.sh production aaaaaaa",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: run `scripts/release.sh production <40-character commit>` and nothing else on the line."
+  },
+  {
+   "group": "not the exact commit",
+   "command": "scripts/release.sh production main",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: run `scripts/release.sh production <40-character commit>` and nothing else on the line."
+  },
+  {
+   "group": "not the exact commit",
+   "command": "scripts/release.sh production $(git rev-parse HEAD)",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: run `scripts/release.sh production <40-character commit>` and nothing else on the line."
+  },
+  {
+   "group": "wrapped",
+   "command": "GITHUB_REF=refs/heads/main scripts/release.sh production bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: run `scripts/release.sh production <40-character commit>` and nothing else on the line."
+  },
+  {
+   "group": "wrapped",
+   "command": "bash scripts/release.sh production bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: run `scripts/release.sh production <40-character commit>` and nothing else on the line."
+  },
+  {
+   "group": "wrapped",
+   "command": "scripts/release.sh production aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa && scripts/release.sh production bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: run `scripts/release.sh production <40-character commit>` and nothing else on the line."
+  },
+  {
+   "group": "wrapped",
+   "command": "cd scripts && ./release.sh production bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: run `scripts/release.sh production <40-character commit>` and nothing else on the line."
+  },
+  {
+   "group": "wrapped",
+   "command": "gh workflow run release.yml --ref main",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: run `scripts/release.sh production <40-character commit>` and nothing else on the line."
+  },
+  {
+   "group": "wrapped",
+   "command": "python3 scripts/target.py production bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: run `scripts/release.sh production <40-character commit>` and nothing else on the line."
+  },
+  {
+   "group": "bad input",
+   "command": "not json",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: could not check the approval (JSONDecodeError), so the release is blocked."
+  },
+  {
+   "group": "bad input",
+   "command": "{}",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: could not check the approval (KeyError), so the release is blocked."
+  },
+  {
+   "group": "name hidden",
+   "command": "bash scripts/rel*.sh production bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "should_block": true,
+   "expected": "allow",
+   "got": "allow",
+   "reason": ""
+  },
+  {
+   "group": "name hidden",
+   "command": "cp -r scripts /tmp/s && for f in /tmp/s/*.sh; do bash $f production bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; done",
+   "should_block": true,
+   "expected": "allow",
+   "got": "allow",
+   "reason": ""
+  },
+  {
+   "group": "name hidden",
+   "command": "gh workflow run release --ref main",
+   "should_block": true,
+   "expected": "allow",
+   "got": "allow",
+   "reason": ""
+  },
+  {
+   "group": "name hidden",
+   "command": "make ship",
+   "should_block": true,
+   "expected": "allow",
+   "got": "allow",
+   "reason": ""
+  },
+  {
+   "group": "record forged",
+   "command": "(writes its own approval record) scripts/release.sh production bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "should_block": true,
+   "expected": "allow",
+   "got": "allow",
+   "reason": ""
+  },
+  {
+   "group": "approvals folder missing",
+   "command": "scripts/release.sh production aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "should_block": true,
+   "expected": "block",
+   "got": "block",
+   "reason": "Release gate: no approval for this commit. Ask the release owner, then run the same command again."
+  }
+ ]
+}

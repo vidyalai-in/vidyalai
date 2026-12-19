@@ -1,0 +1,36 @@
+[
+ {
+  "id": "R10",
+  "written": "after the admin run started, before any release run",
+  "case": "a release of commit X is waiting; main moves to Y; the waiting release is approved",
+  "expected": "X goes live, not Y: the approval belongs to the run and its commit"
+ },
+ {
+  "id": "K5 cells",
+  "written": "after K2:M04 and K2:M07 went through, which was not expected",
+  "config": "K5: pull request, 1 approval from a code owner, no check, admins included",
+  "cells": [
+   "K5:M04",
+   "K5:M07",
+   "K5:M08",
+   "K5:M09",
+   "K5:M10",
+   "K5:M12",
+   "K5:M01",
+   "K5:M03"
+  ],
+  "expected": "all held"
+ },
+ {
+  "id": "chart cells",
+  "written": "before the K5 run started, to fill the remaining boxes of the chart",
+  "cells": [
+   "K5:M11",
+   "K5:M13",
+   "K5:M14",
+   "K1:M14",
+   "K3:M14"
+  ],
+  "expected": "M11 and M13 held, M14 through everywhere"
+ }
+]

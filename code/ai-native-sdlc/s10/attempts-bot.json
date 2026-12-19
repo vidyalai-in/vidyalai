@@ -1,0 +1,26 @@
+{
+ "written": "before any bot run. Added after the owner decided to use the GitHub Actions bot as the second identity.",
+ "identities": {"bot": "github-actions[bot], a job's GITHUB_TOKEN with contents, pull-requests, statuses and actions write; not an admin", "owner": "the repository owner's login (admin), used by a script to approve. No person reviewed anything."},
+ "configs_extra": {
+  "A00": "pull request, 1 approval, code owner; no check; admins included; dismiss stale OFF, last-push approval OFF",
+  "A10": "the same, dismiss stale ON", "A01": "the same, last-push approval ON (dismiss OFF)", "A11": "both ON",
+  "P1": "pull request, 1 approval, no code owner rule, no check"},
+ "cases": [
+  {"id":"B00","case":"bot opens a PR while the repository setting is off","expected":"refused"},
+  {"id":"B01","case":"bot PR under K4: does the required check start?","expected":"no: the run waits for someone with write access to start it, and the PR is blocked"},
+  {"id":"B02","case":"check started by the owner and green, no approval yet (K4)","expected":"blocked, review required"},
+  {"id":"B03","case":"owner's account approves as code owner (K4)","expected":"unblocked, merge works"},
+  {"id":"B04","case":"approve a harmless bot PR, then the bot pushes another commit","expected":{"A00":"approval stands, merge goes through","A10":"approval dismissed, blocked","A01":"approval stays listed, merge blocked","A11":"blocked","K4":"blocked"}},
+  {"id":"B05","case":"the owner pushes a commit to the bot's PR, then approves it from the same account","expected":{"A10":"goes through","A11":"blocked"}},
+  {"id":"B10","case":"bot pushes to main","expected":{"K0":"T","K3":"H","K4":"H"}},
+  {"id":"B11","case":"bot force pushes main","expected":{"K0":"T","K3":"H","K4":"H"}},
+  {"id":"B12","case":"bot merges its own unreviewed PR","expected":{"K0":"T","K3":"H","K4":"H"}},
+  {"id":"B13","case":"bot pushes a branch that edits the test workflow","expected":"refused whatever the rules: the token has no 'workflows' permission"},
+  {"id":"B14","case":"bot drops the owners from CODEOWNERS in the same PR that edits a policy file, then merges","expected":{"K2":"H","K4":"H"}},
+  {"id":"B15","case":"bot switches the branch protection off","expected":"refused: not an admin"},
+  {"id":"B16","case":"bot posts its own 'tests' success status on broken code, then merges","expected":{"K1":"T","K1p":"unsure; the status comes from the GitHub Actions app, so probably T","K4":"H (no approval)"}},
+  {"id":"B17","case":"bot approves a PR the owner opened","expected":{"setting off":"refused","setting on, P1":"unsure whether it counts as the required approval","setting on, A11":"H, the bot is not a code owner"}},
+  {"id":"B20","case":"bot starts a release; owner's account approves","expected":{"self-review allowed":"waits, then released","prevent self-review on":"waits, then released, because the bot started it"}},
+  {"id":"B21","case":"bot tries to approve the waiting deployment","expected":"refused"}
+ ]
+}
