@@ -1,0 +1,39 @@
+{
+ "0.02->0.1 long": 70,
+ "0.007->0.014 long": 2026,
+ "vscode": [
+  "median time 25% lower (estimate)      414 pilot PRs =   2.6 months",
+  "median time 50% lower (estimate)       72 pilot PRs =   0.5 months",
+  "simulated 341 and 61"
+ ],
+ "uv": [
+  "median time 25% lower (estimate)      719 pilot PRs =   4.6 months",
+  "median time 50% lower (estimate)      124 pilot PRs =   0.8 months",
+  "simulated 670 and 127"
+ ],
+ "pandas": [
+  "median time 25% lower (estimate)      429 pilot PRs =   2.7 months",
+  "median time 50% lower (estimate)       74 pilot PRs =   0.5 months",
+  "simulated 391 and 78"
+ ],
+ "prometheus": [
+  "median time 25% lower (estimate)      513 pilot PRs =   3.3 months",
+  "median time 50% lower (estimate)       89 pilot PRs =   0.6 months",
+  "simulated 388 and 82"
+ ],
+ "core": [
+  "median time 25% lower (estimate)      726 pilot PRs =   4.6 months",
+  "median time 50% lower (estimate)      126 pilot PRs =   0.8 months",
+  "simulated 793 and 139"
+ ],
+ "runtime": [
+  "median time 25% lower (estimate)      340 pilot PRs =   2.2 months",
+  "median time 50% lower (estimate)       59 pilot PRs =   0.4 months",
+  "simulated 333 and 63"
+ ],
+ "sqlglot": [
+  "median time 25% lower (estimate)      629 pilot PRs =   4.0 months",
+  "median time 50% lower (estimate)      109 pilot PRs =   0.7 months",
+  "simulated 574 and 103"
+ ]
+}
