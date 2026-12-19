@@ -1,0 +1,678 @@
+{
+ "judge": "sonnet",
+ "n_judged": 168,
+ "share": {
+  "oneshot": {
+   "ticket": {
+    "mean": 0.381,
+    "lo": 0.1818,
+    "hi": 0.5714,
+    "hits": 16,
+    "n": 42
+   },
+   "policy": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 62
+   },
+   "requester": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 130
+   }
+  },
+  "interview-k1": {
+   "ticket": {
+    "mean": 0.7857,
+    "lo": 0.6579,
+    "hi": 0.9091,
+    "hits": 33,
+    "n": 42
+   },
+   "policy": {
+    "mean": 0.0323,
+    "lo": 0.0,
+    "hi": 0.0735,
+    "hits": 2,
+    "n": 62
+   },
+   "requester": {
+    "mean": 0.4077,
+    "lo": 0.3056,
+    "hi": 0.4928,
+    "hits": 53,
+    "n": 130
+   }
+  },
+  "interview-k2": {
+   "ticket": {
+    "mean": 0.8095,
+    "lo": 0.6905,
+    "hi": 0.9211,
+    "hits": 34,
+    "n": 42
+   },
+   "policy": {
+    "mean": 0.0323,
+    "lo": 0.0,
+    "hi": 0.0735,
+    "hits": 2,
+    "n": 62
+   },
+   "requester": {
+    "mean": 0.5,
+    "lo": 0.4214,
+    "hi": 0.5758,
+    "hits": 65,
+    "n": 130
+   }
+  },
+  "interview-k4": {
+   "ticket": {
+    "mean": 0.8333,
+    "lo": 0.7105,
+    "hi": 0.9474,
+    "hits": 35,
+    "n": 42
+   },
+   "policy": {
+    "mean": 0.0323,
+    "lo": 0.0,
+    "hi": 0.0735,
+    "hits": 2,
+    "n": 62
+   },
+   "requester": {
+    "mean": 0.5615,
+    "lo": 0.4859,
+    "hi": 0.6408,
+    "hits": 73,
+    "n": 130
+   }
+  },
+  "checklist-k1": {
+   "ticket": {
+    "mean": 0.7143,
+    "lo": 0.5476,
+    "hi": 0.8636,
+    "hits": 30,
+    "n": 42
+   },
+   "policy": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 62
+   },
+   "requester": {
+    "mean": 0.4923,
+    "lo": 0.3846,
+    "hi": 0.5986,
+    "hits": 64,
+    "n": 130
+   }
+  },
+  "checklist-k2": {
+   "ticket": {
+    "mean": 0.7381,
+    "lo": 0.5952,
+    "hi": 0.8684,
+    "hits": 31,
+    "n": 42
+   },
+   "policy": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 62
+   },
+   "requester": {
+    "mean": 0.6538,
+    "lo": 0.5692,
+    "hi": 0.7419,
+    "hits": 85,
+    "n": 130
+   }
+  },
+  "checklist-k4": {
+   "ticket": {
+    "mean": 0.8095,
+    "lo": 0.6957,
+    "hi": 0.9286,
+    "hits": 34,
+    "n": 42
+   },
+   "policy": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "hits": 0,
+    "n": 62
+   },
+   "requester": {
+    "mean": 0.7308,
+    "lo": 0.6452,
+    "hi": 0.8134,
+    "hits": 95,
+    "n": 130
+   }
+  }
+ },
+ "labels": {
+  "oneshot": {
+   "ticket": {
+    "stated": 16,
+    "partial": 9,
+    "open": 12,
+    "absent": 5
+   },
+   "policy": {
+    "absent": 19,
+    "open": 34,
+    "partial": 9
+   },
+   "requester": {
+    "open": 75,
+    "absent": 49,
+    "wrong": 4,
+    "partial": 2
+   }
+  },
+  "interview-k1": {
+   "ticket": {
+    "stated": 33,
+    "partial": 4,
+    "open": 2,
+    "absent": 3
+   },
+   "policy": {
+    "absent": 38,
+    "partial": 10,
+    "open": 12,
+    "stated": 2
+   },
+   "requester": {
+    "stated": 53,
+    "absent": 43,
+    "partial": 16,
+    "open": 17,
+    "wrong": 1
+   }
+  },
+  "interview-k2": {
+   "ticket": {
+    "stated": 34,
+    "partial": 4,
+    "absent": 3,
+    "open": 1
+   },
+   "policy": {
+    "absent": 37,
+    "partial": 10,
+    "open": 13,
+    "stated": 2
+   },
+   "requester": {
+    "stated": 65,
+    "absent": 36,
+    "partial": 23,
+    "open": 5,
+    "wrong": 1
+   }
+  },
+  "interview-k4": {
+   "ticket": {
+    "stated": 35,
+    "partial": 4,
+    "absent": 3
+   },
+   "policy": {
+    "absent": 37,
+    "partial": 10,
+    "open": 13,
+    "stated": 2
+   },
+   "requester": {
+    "stated": 73,
+    "absent": 34,
+    "partial": 22,
+    "wrong": 1
+   }
+  },
+  "checklist-k1": {
+   "ticket": {
+    "stated": 30,
+    "partial": 6,
+    "absent": 5,
+    "open": 1
+   },
+   "policy": {
+    "absent": 34,
+    "partial": 7,
+    "open": 21
+   },
+   "requester": {
+    "stated": 64,
+    "open": 17,
+    "absent": 31,
+    "partial": 16,
+    "wrong": 2
+   }
+  },
+  "checklist-k2": {
+   "ticket": {
+    "stated": 31,
+    "partial": 5,
+    "absent": 5,
+    "open": 1
+   },
+   "policy": {
+    "absent": 34,
+    "partial": 7,
+    "open": 21
+   },
+   "requester": {
+    "stated": 85,
+    "partial": 17,
+    "absent": 23,
+    "open": 4,
+    "wrong": 1
+   }
+  },
+  "checklist-k4": {
+   "ticket": {
+    "stated": 34,
+    "partial": 3,
+    "absent": 4,
+    "open": 1
+   },
+   "policy": {
+    "absent": 34,
+    "partial": 7,
+    "open": 21
+   },
+   "requester": {
+    "stated": 95,
+    "partial": 15,
+    "absent": 19,
+    "wrong": 1
+   }
+  }
+ },
+ "invented": {
+  "oneshot": {
+   "total": 2,
+   "docs": 24,
+   "docs_with": 2
+  },
+  "interview-k1": {
+   "total": 1,
+   "docs": 24,
+   "docs_with": 1
+  },
+  "interview-k2": {
+   "total": 2,
+   "docs": 24,
+   "docs_with": 2
+  },
+  "interview-k4": {
+   "total": 3,
+   "docs": 24,
+   "docs_with": 3
+  },
+  "checklist-k1": {
+   "total": 0,
+   "docs": 24,
+   "docs_with": 0
+  },
+  "checklist-k2": {
+   "total": 0,
+   "docs": 24,
+   "docs_with": 0
+  },
+  "checklist-k4": {
+   "total": 1,
+   "docs": 24,
+   "docs_with": 1
+  }
+ },
+ "diff": {
+  "interview-k4 - oneshot": [
+   0.5615,
+   0.4859,
+   0.6408
+  ],
+  "checklist-k4 - oneshot": [
+   0.7308,
+   0.6452,
+   0.8134
+  ],
+  "checklist-k4 - interview-k4": [
+   0.1692,
+   0.1077,
+   0.2339
+  ],
+  "checklist-k1 - interview-k1": [
+   0.0846,
+   0.0,
+   0.1557
+  ],
+  "checklist-k2 - interview-k2": [
+   0.1538,
+   0.0702,
+   0.2319
+  ],
+  "interview-k2 - interview-k1": [
+   0.0923,
+   0.0508,
+   0.1286
+  ],
+  "interview-k4 - interview-k2": [
+   0.0615,
+   0.0224,
+   0.1066
+  ],
+  "checklist-k2 - checklist-k1": [
+   0.1615,
+   0.1034,
+   0.2143
+  ],
+  "checklist-k4 - checklist-k2": [
+   0.0769,
+   0.0303,
+   0.1343
+  ]
+ },
+ "by_rep": {
+  "oneshot": [
+   0.0,
+   0.0
+  ],
+  "interview-k1": [
+   0.415,
+   0.4
+  ],
+  "interview-k2": [
+   0.508,
+   0.492
+  ],
+  "interview-k4": [
+   0.585,
+   0.538
+  ],
+  "checklist-k1": [
+   0.446,
+   0.538
+  ],
+  "checklist-k2": [
+   0.631,
+   0.677
+  ],
+  "checklist-k4": [
+   0.708,
+   0.754
+  ]
+ },
+ "by_cr": {
+  "oneshot": {
+   "cr01": "0/14",
+   "cr02": "0/8",
+   "cr03": "0/10",
+   "cr04": "0/10",
+   "cr05": "0/10",
+   "cr06": "0/8",
+   "cr07": "0/12",
+   "cr08": "0/8",
+   "cr09": "0/10",
+   "cr10": "0/16",
+   "cr11": "0/12",
+   "cr12": "0/12"
+  },
+  "interview-k4": {
+   "cr01": "11/14",
+   "cr02": "5/8",
+   "cr03": "5/10",
+   "cr04": "5/10",
+   "cr05": "6/10",
+   "cr06": "3/8",
+   "cr07": "6/12",
+   "cr08": "6/8",
+   "cr09": "7/10",
+   "cr10": "6/16",
+   "cr11": "7/12",
+   "cr12": "6/12"
+  },
+  "checklist-k4": {
+   "cr01": "12/14",
+   "cr02": "7/8",
+   "cr03": "6/10",
+   "cr04": "9/10",
+   "cr05": "8/10",
+   "cr06": "3/8",
+   "cr07": "7/12",
+   "cr08": "6/8",
+   "cr09": "9/10",
+   "cr10": "9/16",
+   "cr11": "9/12",
+   "cr12": "10/12"
+  }
+ },
+ "flow": {
+  "interview": {
+   "not told, absent": 34,
+   "not told, wrong": 1,
+   "told, partial": 22,
+   "told, stated": 73
+  },
+  "interview_questions": {
+   "questions": 176,
+   "idk": 102,
+   "idk_only": 62,
+   "by_round": {
+    "1": {
+     "questions": 85,
+     "new_requester_facts": 69
+    },
+    "2": {
+     "questions": 67,
+     "new_requester_facts": 21
+    },
+    "3": {
+     "questions": 22,
+     "new_requester_facts": 4
+    },
+    "4": {
+     "questions": 2,
+     "new_requester_facts": 1
+    }
+   },
+   "rounds_used": {
+    "3": 12,
+    "2": 11,
+    "4": 1
+   }
+  },
+  "checklist": {
+   "not told, absent": 18,
+   "not told, stated": 2,
+   "told, absent": 1,
+   "told, partial": 15,
+   "told, stated": 93,
+   "told, wrong": 1
+  },
+  "checklist_questions": {
+   "questions": 241,
+   "idk": 173,
+   "idk_only": 91,
+   "by_round": {
+    "1": {
+     "questions": 93,
+     "new_requester_facts": 82
+    },
+    "2": {
+     "questions": 86,
+     "new_requester_facts": 21
+    },
+    "3": {
+     "questions": 50,
+     "new_requester_facts": 7
+    },
+    "4": {
+     "questions": 12,
+     "new_requester_facts": 0
+    }
+   },
+   "rounds_used": {
+    "3": 13,
+    "4": 8,
+    "2": 3
+   }
+  }
+ },
+ "missed_most": [
+  [
+   "cr03 F4",
+   4,
+   "A waiver isn't a payment: amount_cents and paid_cents on the fine stay as they were."
+  ],
+  [
+   "cr06 F2",
+   4,
+   "The loan due soonest comes first."
+  ],
+  [
+   "cr06 F3",
+   4,
+   "Each item also has days_left: days until the due date, negative when it's late."
+  ],
+  [
+   "cr07 F6",
+   4,
+   "If everyone waiting is paused, the copy goes back on the open shelf."
+  ],
+  [
+   "cr10 F10",
+   4,
+   "Everyone is on one sheet. It isn't cut into pages."
+  ],
+  [
+   "cr11 F7",
+   4,
+   "Each returned item says for_hold: true when it has to go to the hold shelf, otherwise false."
+  ],
+  [
+   "cr01 F6",
+   3,
+   "Renewing late charges the late fee for the days it was late, as a return would."
+  ],
+  [
+   "cr02 F7",
+   3,
+   "After letting a hold expire, a member can't place a hold on that same title for 14 days."
+  ],
+  [
+   "cr03 F5",
+   3,
+   "Ordinary staff can waive at most 2000 cents at a time. More needs a manager, whose staff id starts with mgr-. Otherwise 403."
+  ],
+  [
+   "cr05 F6",
+   3,
+   "Staff have to give a reason, as ?reason=..., or the request is a 400. Members don't."
+  ],
+  [
+   "cr05 F7",
+   3,
+   "When staff look, an audit entry is written for the member, with the reason."
+  ],
+  [
+   "cr10 F3",
+   3,
+   "One row per member, not per loan. items is how many overdue loans they have; days_late is for the oldest."
+  ],
+  [
+   "cr10 F7",
+   3,
+   "No names or email addresses, because the file gets mailed around."
+  ],
+  [
+   "cr10 F8",
+   3,
+   "No titles or work ids: whoever sees the sheet shouldn't learn what people read."
+  ],
+  [
+   "cr11 F5",
+   3,
+   "A copy that isn't on loan gets the result not_on_loan. If it was marked missing, it goes back into use."
+  ],
+  [
+   "cr12 F5",
+   3,
+   "A loan is never due after the membership ends: the due date is moved up to the expiry date."
+  ],
+  [
+   "cr12 F7",
+   3,
+   "Nobody who owes money can be extended: 409."
+  ],
+  [
+   "cr09 F5",
+   2,
+   "Found within 30 days of being lost, the replacement charge is cancelled and nothing is owed for it."
+  ],
+  [
+   "cr03 F3",
+   2,
+   "A reason is required. Without one, or with a blank one, the request is a 400."
+  ],
+  [
+   "cr04 F5",
+   2,
+   "The message gives the due date as YYYY-MM-DD."
+  ]
+ ],
+ "usage": {
+  "oneshot": {
+   "interviews": 24,
+   "requester_runs": 0,
+   "agent_usd_each": 0.0091,
+   "requester_usd_each": 0.0,
+   "turns": 7.9,
+   "input_tokens": 13,
+   "cache_read": 173210,
+   "cache_write": 23979,
+   "output_tokens": 5154,
+   "words": 465
+  },
+  "interview": {
+   "interviews": 24,
+   "requester_runs": 19,
+   "agent_usd_each": 0.0175,
+   "requester_usd_each": 0.0014,
+   "turns": 19.9,
+   "input_tokens": 25,
+   "cache_read": 454497,
+   "cache_write": 34279,
+   "output_tokens": 12176,
+   "words": 401
+  },
+  "checklist": {
+   "interviews": 24,
+   "requester_runs": 24,
+   "agent_usd_each": 0.0223,
+   "requester_usd_each": 0.0021,
+   "turns": 22.4,
+   "input_tokens": 29,
+   "cache_read": 582407,
+   "cache_write": 40719,
+   "output_tokens": 16656,
+   "words": 544
+  }
+ }
+}

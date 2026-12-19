@@ -171,3 +171,4 @@ The sample app, its change requests and each part's scripts and results. The run
 | `lab/s01_*.py`, `s01/` | 1 | The ticket-only baseline: 48 graded runs with their patches, the labels for what each report mentioned, and the second judge |
 | `lab/s02_*.py`, `lab/stage_waits.py`, `lab/stage-map.yaml`, `s02/` | 2 | The pull request collector for eight public repositories (only aggregates are published, no logins), stage times, the queue simulation, and the article's script and template |
 | `lab/s03_flip.py`, `lab/delivery_metrics.py`, `lab/metrics.yaml`, `s03/` | 3 | The same repositories under 16 definitions of speed and quality, and the article's metrics script and definitions file |
+| `lab/s04_*.py`, `s04/` | 4 | The intent interviews: 72 intent files (and their state after each round), every question and answer, both judges' labels, and the sample checked for volunteered facts |
