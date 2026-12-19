@@ -1,0 +1,12 @@
+flowchart TD
+    B(["Could two people<br/>build it differently?"]) -- "yes" --> C["Interview<br/>intent.md"]
+    B -- "no" --> E["Build, verify.sh"]
+    C --> D(["Several owners,<br/>or split work?"])
+    D -- "yes" --> S["spec.md, plan.md<br/>owners answer"]
+    D -- "no" --> E
+    S --> E
+    E --> R(["Risk tier?"])
+    R -- "medium, high" --> P["People review"]
+    R -- "low" --> L["Merge, release,<br/>watch one number"]
+    P --> L
+    L -- "it moves" --> N["New intent.md"]

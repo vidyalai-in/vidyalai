@@ -301,7 +301,7 @@ subscription login; no API spend is planned. Parts 9-11 and 16 use a throwaway G
 | 13 | Jan 25 | Securing the Agent Pipeline | `securing-ai-sdlc` | Threat model by stage, untrusted tickets and PR text, agent identity, scoped tokens, audit trail | Harmless planted instructions in tickets, PRs and logs: what each stage's controls stop | Published 2026-12-19 |
 | 14 | Jan 27 | Legacy Code and Monorepos | `ai-sdlc-legacy-code` | Repo maps, per-area commands, characterization tests first, choosing a safe start | Change tasks on a large open-source repo with and without a repo map: success, tokens | Published 2026-12-19 |
 | 15 | Jan 29 | Roles and a 30-Day Rollout | `ai-sdlc-rollout` | Who owns what, pilot team, expand/hold/stop, sharing standards | How many PRs a pilot needs before a change in revert rate is visible (simulation) | Published 2026-12-19 |
-| 16 | Jan 31 | The Whole Loop, Measured | `ai-native-sdlc-playbook` | One change from intent to incident and back; templates; series review | Full loop vs one-shot on held-back change requests: quality, cost, time, human decisions | Planned |
+| 16 | Jan 31 | The Whole Loop, Measured | `ai-native-sdlc-playbook` | One change from intent to incident and back; templates; series review | Full loop vs one-shot on held-back change requests: quality, cost, time, human decisions | Published 2026-12-19 |
 
 ### Overlap with earlier series
 

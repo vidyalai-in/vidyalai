@@ -269,7 +269,7 @@ Keep the policies and the "Rules I chose" report. Skip `spec.md` and `plan.md` u
 | 13 | [Securing the agent pipeline](/blog/securing-ai-sdlc/) | All |
 | 14 | [Legacy code and monorepos](/blog/ai-sdlc-legacy-code/) | Build |
 | 15 | [Roles and a 30-day rollout](/blog/ai-sdlc-rollout/) | All |
-| 16 | The whole loop, measured | All |
+| 16 | [The whole loop, measured](/blog/ai-native-sdlc-playbook/) | All |
 
 ## Common misconceptions
 

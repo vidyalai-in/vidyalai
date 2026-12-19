@@ -339,7 +339,7 @@ You are the pilot team and the whole company, so skip the stop line, the steps a
 
 ## What's next
 
-Every stage now has its files, its checks and an owner. Part 16 puts them together: change requests that no earlier part has touched go through the whole loop, from intent to incident and back, next to the same requests handed to an agent in one line. It counts quality, cost, time, and how many decisions a person had to make.
+Every stage now has its files, its checks and an owner. [Part 16](/blog/ai-native-sdlc-playbook/) puts them together: change requests that no earlier part has touched go through the whole loop, from intent to incident and back, next to the same requests handed to an agent in one line. It counts quality, cost, time, and how many decisions a person had to make.
 
 ## Further reading
 
