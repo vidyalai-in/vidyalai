@@ -90,7 +90,7 @@ Several vendors describe this process, and their files look alike. The table is 
 | [GitHub Spec Kit](https://github.github.io/spec-kit/quickstart.html) | Specify, plan, tasks, implement, converge | `spec.md`, `plan.md`, `tasks.md`, and one "constitution" per project | Reviews each result before the next command |
 | [Kiro specs](https://kiro.dev/docs/specs/) | Requirements, design, tasks | `requirements.md`, `design.md`, `tasks.md` | Approves between phases, unless Quick Spec is chosen |
 
-Spec Kit and Kiro specs cover the path from request to code. The playbook and AI-DLC also cover release and operations. All four write the requirements down before the code, and all four expect a person to read them. Part 5 compares the spec formats in detail.
+Spec Kit and Kiro specs cover the path from request to code. The playbook and AI-DLC also cover release and operations. All four write the requirements down before the code, and all four expect a person to read them. [Part 5](/blog/spec-driven-development/) compares the spec formats in detail.
 
 ## What is evidence, and what is still a claim
 
@@ -258,7 +258,7 @@ Keep the policies and the "Rules I chose" report. Skip `spec.md` and `plan.md` u
 | 2 | [Finding your bottleneck](/blog/sdlc-bottleneck/) | All |
 | 3 | [Measuring delivery](/blog/ai-delivery-metrics/) | All |
 | 4 | [Capturing intent](/blog/intent-md/) | Plan |
-| 5 | From intent to spec | Design |
+| 5 | [From intent to spec](/blog/spec-driven-development/) | Design |
 | 6 | Building to a plan | Build |
 | 7 | Tests as proof | Test |
 | 8 | Evals for your agent setup | Test |

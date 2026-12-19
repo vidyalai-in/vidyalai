@@ -1,0 +1,10 @@
+flowchart TD
+  I["Accepted<br/>intent.md"] --> W["Agent writes<br/>spec.md"]
+  P["Policies,<br/>each with an owner"] --> W
+  C["Existing code"] --> W
+  W --> R["Rules R1, R2, ...<br/>source and example"]
+  W --> Q["Open questions,<br/>policy conflicts"]
+  Q --> O["Owners decide"]
+  O -->|"answer becomes a rule"| R
+  R --> A["Product owner<br/>accepts"]
+  A --> B["Plan, code, tests<br/>cite the numbers"]

@@ -7507,4 +7507,28 @@ export const GLOSSARY = [
     article: 'intent-md',
     source: { title: 'Capture as intent.md (Claude Academy)', url: 'https://academy.claude.com/courses/ai-native-sdlc-playbook/capture-intent' },
   },
+  {
+    id: 'spec-driven-development',
+    term: 'Spec-driven development',
+    match: ['spec-driven development'],
+    def: 'Writing a specification first and letting a coding agent build from it.',
+    article: 'spec-driven-development',
+    source: { title: 'Spec-Driven Development as Prescribed and as Practiced (Agarwal et al., 2026)', url: 'https://arxiv.org/abs/2608.25202' },
+  },
+  {
+    id: 'acceptance-criterion',
+    term: 'Acceptance criterion',
+    match: ['acceptance criterion', 'acceptance criteria'],
+    def: 'A concrete, checkable condition that a change must meet to be accepted.',
+    article: 'spec-driven-development',
+    source: { title: 'Feature specs (Kiro docs)', url: 'https://kiro.dev/docs/specs/feature-specs/' },
+  },
+  {
+    id: 'requirement-traceability',
+    term: 'Traceability',
+    match: ['traceability'],
+    def: 'Being able to follow a requirement to the code and tests that meet it, and back.',
+    article: 'spec-driven-development',
+    source: { title: 'Feature specs (Kiro docs)', url: 'https://kiro.dev/docs/specs/feature-specs/' },
+  },
 ];

@@ -159,7 +159,7 @@ It got all seven requester facts for this ticket. The second repeat got five, an
 - The same AI agent wrote the facts, the tickets and the checklist for this series, with no human review. The six topics may fit these facts better than they'll fit yours.
 - The simulated requester sometimes volunteered things. In 100 sampled answers that gave a fact away, 7 included something the question hadn't asked for, 3 of them in checklist interviews. The AI writing agent that ran the test labeled that sample.
 - A second judge, Haiku 5.5, labeled half of the final files. The two agreed on "stated or not" for 188 of 195 requester facts (96%; Cohen's kappa, which corrects for chance agreement, was 0.93).
-- It measures what reached the file. Whether a better file leads to better code is Part 5's question.
+- It measures what reached the file. Whether a better file leads to better code is [Part 5](/blog/spec-driven-development/)'s question.
 - It is one app and one small interviewing model, with two runs per request.
 
 To run it yourself, sign in with your own account (`claude`, then `/login`) and use the [lab code for this series](https://github.com/vidyalai-in/vidyalai/tree/main/code/ai-native-sdlc). All of it, with the pilot and both judges, came to about $3.26 at list price.
@@ -271,7 +271,7 @@ Skip the separate product owner, the code owner rule and the status line. Whoeve
 
 ## What's next
 
-The intent says what the library wants. It doesn't say that messages may not name a book, that staff actions are logged, or what happens when two policies disagree. Part 5 turns the intent files from this test into numbered specs, and checks whether any of it makes the code better.
+The intent says what the library wants. It doesn't say that messages may not name a book, that staff actions are logged, or what happens when two policies disagree. [Part 5](/blog/spec-driven-development/) turns the intent files from this test into numbered specs, and checks whether any of it makes the code better.
 
 ## Further reading
 
